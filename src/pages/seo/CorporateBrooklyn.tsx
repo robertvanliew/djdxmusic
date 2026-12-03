@@ -23,7 +23,8 @@ export default function CorporateBrooklyn() {
       answer={<>
         DJ DX is a Brooklyn-based corporate event DJ for office parties, client events, and holiday parties across the borough.
         Corporate events start at $2,800, with sound, a wireless mic, and MC announcements included and travel inside NYC
-        already in the price. You get a quote within 24 hours.
+        already in the price. You get a quote within 24 hours. Planning in Manhattan or elsewhere in the city? See{' '}
+        <Link to="/corporate-event-dj-nyc-nj-ct">corporate event DJ in NYC</Link>.
       </>}
       afterHero={<OpenDatesStrip mode="december" source="brooklyn" />}
       localHeading={<>Based in <span>Brooklyn</span></>}

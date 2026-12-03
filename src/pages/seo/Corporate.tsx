@@ -144,17 +144,17 @@ export default function Corporate() {
   return (
     <>
       <Helmet>
-        <title>Corporate Event DJ NYC | Office Parties From $2,800 | DJ DX</title>
+        <title>Corporate Event DJ NYC | Office Party DJ From $2,800 | DJ DX</title>
         <meta name="description" content="Corporate DJ for NYC office parties, galas and client events. Clients include Contentsquare, Saks Fifth Avenue and LS Power. From $2,800. COI and W-9 ready." />
         <link rel="canonical" href="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
-        <meta property="og:title" content="Corporate Event DJ NYC | Office Parties From $2,800 | DJ DX" />
+        <meta property="og:title" content="Corporate Event DJ NYC | Office Party DJ From $2,800 | DJ DX" />
         <meta property="og:description" content="Corporate DJ for NYC office parties, galas and client events. Clients include Contentsquare, Saks Fifth Avenue and LS Power. From $2,800. COI and W-9 ready." />
         <meta property="og:url" content="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
         <meta property="og:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Corporate Event DJ NYC | Office Parties From $2,800 | DJ DX" />
+        <meta name="twitter:title" content="Corporate Event DJ NYC | Office Party DJ From $2,800 | DJ DX" />
         <meta name="twitter:description" content="Corporate event and office party DJ for NYC, Brooklyn, Jersey City and the Tri-State. COI and W-9 ready. Quote in 24 hours." />
         <meta name="twitter:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
         <script type="application/ld+json">{JSON.stringify(CORP_SCHEMA)}</script>
@@ -177,11 +177,11 @@ export default function Corporate() {
             <span className="sec-label">Corporate Entertainment</span>
           </div>
           <h1 className="epk-title" style={{ fontSize: 'var(--text-6xl)', marginBottom: '1rem' }}>
-            Corporate Event DJ in NYC, Brooklyn and Jersey City
+            Corporate Event DJ in NYC
           </h1>
           <p className="epk-lead" style={{ maxWidth: '600px', margin: '0 auto', fontSize: 'var(--text-lg)' }}>
-            DJ DX is a corporate event DJ for office parties, client events, and galas in NYC, Brooklyn, Jersey City,
-            and across New York, New Jersey, and Connecticut. Clean sets, a clear MC voice, and paperwork your finance
+            DJ DX is a corporate DJ in NYC for office parties, conferences, client events, and galas, playing across
+            Manhattan, Brooklyn, New Jersey, and Connecticut. Clean sets, a clear MC voice, and paperwork your finance
             team can approve. Corporate events start at $2,800.
           </p>
           <div style={{ marginTop: '2rem' }}>

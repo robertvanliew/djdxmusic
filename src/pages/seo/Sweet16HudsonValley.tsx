@@ -15,18 +15,18 @@ export default function Sweet16HudsonValley() {
   return (
     <>
       <Helmet>
-        <title>Hudson Valley Sweet 16 DJ: Kingston, Saugerties, Millbrook</title>
-        <meta name="description" content="Sweet 16 DJ for Kingston, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
+        <title>Hudson Valley Sweet 16 & Birthday DJ: Red Hook, Kingston, New Paltz</title>
+        <meta name="description" content="Sweet 16 and birthday party DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
         <link rel="canonical" href="https://djdxmusic.com/sweet-16-dj-hudson-valley-ny" />
-        <meta property="og:title" content="Hudson Valley Sweet 16 DJ: Kingston, Saugerties, Millbrook" />
-        <meta property="og:description" content="Sweet 16 DJ for Kingston, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
+        <meta property="og:title" content="Hudson Valley Sweet 16 & Birthday DJ: Red Hook, Kingston, New Paltz" />
+        <meta property="og:description" content="Sweet 16 and birthday party DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
         <meta property="og:url" content="https://djdxmusic.com/sweet-16-dj-hudson-valley-ny" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Hudson Valley Sweet 16 DJ: Kingston, Saugerties, Millbrook" />
-        <meta name="twitter:description" content="Sweet 16 DJ for Kingston, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
+        <meta name="twitter:title" content="Hudson Valley Sweet 16 & Birthday DJ: Red Hook, Kingston, New Paltz" />
+        <meta name="twitter:description" content="Sweet 16 and birthday party DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[
@@ -156,7 +156,7 @@ export default function Sweet16HudsonValley() {
             <span className="sec-label">Sweet 16 DJ: Hudson Valley, NY</span>
           </div>
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
-            Sweet 16 DJ Serving the <span>Hudson Valley</span>
+            Sweet 16 and Birthday DJ <span>in the Hudson Valley</span>
           </h1>
           <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Sweet 16 DJ for Kingston, Saugerties, Millbrook, New Paltz, Red Hook, Wappingers Falls, Catskill, and Putnam County.
@@ -182,6 +182,7 @@ export default function Sweet16HudsonValley() {
                 <p>A sweet 16 is one of the most memorable nights of a teenager's life — and the DJ sets the entire tone. For every sweet 16, the process starts with a direct conversation about her specific music taste: what's in rotation on her Spotify right now, what artists she actually loves. Those are the starting points DJ DX builds the whole night around.</p>
                 <p>DJ DX travels to the Hudson Valley regularly for private events, bringing 25+ years and 500+ events across weddings, corporate galas, and private parties to every booking. The setlist is engineered in zones — an opening sequence that builds energy, a mid-point peak for the dance floor, a dedicated moment for the birthday highlight, and a closing hour that keeps the party going.</p>
                 <p>Today's teen crowd moves between hip-hop, pop, Afrobeats, Amapiano, Latin reggaeton, and TikTok-viral sounds without hesitation — and DJ DX moves with them. Parents in the room get moments too: a crowd-pleasing throwback sequence that signals the DJ understands the full room, not just the birthday girl.</p>
+                <p>Birthday parties work the same way. DJ DX plays birthday parties and private celebrations in Red Hook, Kingston, New Paltz, Saugerties, Millbrook, Wappingers Falls and Catskill, for any age, with the music built around the person being celebrated and the guests in the room. Send the date and the town for a quote within 24 hours.</p>
               </div>
             </div>
             <div className="about-aside">

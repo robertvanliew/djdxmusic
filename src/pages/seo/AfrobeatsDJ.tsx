@@ -16,17 +16,17 @@ export default function AfrobeatsDJ() {
   return (
     <>
       <Helmet>
-        <title>Afrobeats DJ NYC & NJ | Amapiano, Dancehall, Soca | DJ DX</title>
+        <title>Afrobeats DJ for Hire NYC & NJ | Amapiano, Dancehall | DJ DX</title>
         <meta name="description" content="Afrobeats DJ in New York and New Jersey. DJ DX plays Afrobeats, Amapiano, Afropop, Dancehall and Soca for weddings, cultural events and parties." />
         <link rel="canonical" href="https://djdxmusic.com/afrobeats-amapiano-dj-nyc-nj" />
-        <meta property="og:title" content="Afrobeats DJ NYC & NJ — DJ DX" />
+        <meta property="og:title" content="Afrobeats DJ for Hire NYC & NJ | DJ DX" />
         <meta property="og:description" content="Professional Afrobeats DJ in New York and New Jersey specializing in Amapiano, Afropop, Dancehall, and Soca. Book DJ DX for your wedding, cultural celebration, or private party." />
         <meta property="og:url" content="https://djdxmusic.com/afrobeats-amapiano-dj-nyc-nj" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Afrobeats DJ NYC & NJ — DJ DX" />
+        <meta name="twitter:title" content="Afrobeats DJ for Hire NYC & NJ | DJ DX" />
         <meta name="twitter:description" content="Professional Afrobeats DJ in New York and New Jersey specializing in Amapiano, Afropop, Dancehall, and Soca. Book DJ DX for your next event." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
@@ -155,7 +155,7 @@ export default function AfrobeatsDJ() {
             <span className="sec-label">Global Sounds</span>
           </div>
           <h1 className="epk-title" style={{ fontSize: 'var(--text-6xl)', marginBottom: '1rem' }}>
-            NYC's Premier Afrobeats DJ
+            Afrobeats DJ for Hire in NYC and NJ
           </h1>
           <p className="epk-lead" style={{ maxWidth: '600px', margin: '0 auto', fontSize: 'var(--text-lg)' }}>
             Bringing the authentic energy of the diaspora to your event. Unmatched blending of Afrobeats, Amapiano, Dancehall, and global club sounds across NY and NJ.

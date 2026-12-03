@@ -4,6 +4,8 @@ import OpenDatesStrip from '../../components/OpenDatesStrip';
 import BookingPrompt from '../../components/BookingPrompt';
 
 const FAQ: FaqItem[] = [
+  { q: 'Can we talk through a celebration or event in Jersey City before booking?', a: 'Yes, and it costs nothing. Text or email your date, the venue and what you are celebrating, whether that is a company party, a birthday, an anniversary or a private event, and you get a straight answer on availability and an itemized quote within 24 hours. A planning call is included with every booking.' },
+  { q: 'Do you DJ corporate events elsewhere in New Jersey?', a: 'Yes. Jersey City and Hoboken are home base, and DJ DX plays corporate events across Hudson County, Newark, Bergen County and Northern New Jersey. Travel outside the immediate area is quoted up front as its own line.' },
   { q: 'How much does a corporate event DJ cost in Jersey City?', a: 'DJ DX corporate events start at $2,800. That covers professional sound sized to the room, a wireless microphone for speeches, MC announcements, and a planning call. New Jersey travel is quoted up front as its own line, so the full total is clear before you sign.' },
   { q: 'Do you know Jersey City venues and office buildings?', a: 'Yes. DJ DX was born and raised in Jersey City and has been DJing in the city since 1998. Downtown, Newport, Exchange Place, Journal Square, and the Liberty State Park side of town are all home turf, as is nearby Hoboken.' },
   { q: 'Do you DJ holiday parties in Jersey City and Hoboken?', a: 'Yes. Office holiday parties in Jersey City and Hoboken start at $2,800 for up to five hours, with sound, wireless microphones and MC announcements included. New Jersey travel is quoted up front as its own line. The dates on this page show which December nights are still open to requests.' },
@@ -26,7 +28,9 @@ export default function CorporateJerseyCity() {
         DJ DX is a corporate event DJ in Jersey City, NJ, born and raised here and DJing in the city since 1998.
         Office parties, holiday parties and client events across Jersey City, Hoboken and Hudson County start at $2,800,
         with sound, a wireless mic for speeches, and MC announcements included. Send your date through the form on this page
-        and you will have a quote within 24 hours.
+        and you will have a quote within 24 hours. Birthdays, anniversaries and private celebrations in Jersey City are
+        booked the same way: see <Link to="/private-party-dj-nyc-nj">private party DJ</Link>, or for Manhattan offices,{' '}
+        <Link to="/corporate-event-dj-nyc-nj-ct">corporate event DJ in NYC</Link>.
       </>}
       afterHero={<><BookingPrompt /><OpenDatesStrip mode="december" source="jersey_city" /></>}
       localHeading={<>Born and Raised in <span>Jersey City</span></>}
