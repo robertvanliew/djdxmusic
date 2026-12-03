@@ -265,7 +265,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
           </ul>
         </div>
       </div>
-      {status === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again or email bookings@djdxmusic.com directly.</p>}
+      {status === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again, or text DJ DX at <a href="sms:+16464703469">646-470-3469</a>.</p>}
       <button type="submit" className="form-submit" disabled={status === 'sending'}>
         <span className="fs-sheen" aria-hidden="true" />
         {status === 'sending' ? <><span className="bf-disc" aria-hidden="true" /><span>Sending…</span></> : <><span>Send Inquiry</span><Arrow /></>}

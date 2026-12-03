@@ -144,6 +144,28 @@ const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+// ── Lead delivery ─────────────────────────────────────────────────────────────
+// Resend v6 does not throw when a send is rejected (bad key, unverified sender,
+// quota): it returns { error }. Before this, a rejected alert still answered
+// 200, the visitor saw "sent", GA4 counted a lead, and the email never existed.
+// Now every lead is also kept in Redis (newest first, last 1,000) and listed at
+// /api/booking?leads=<LEADS_KEY>, and a failed alert is logged loudly.
+// LEAD_NOTIFY_EMAIL (comma-separated) sends alerts straight to a real inbox
+// instead of through the bookings@ forward.
+const LEAD_TO = (process.env.LEAD_NOTIFY_EMAIL || 'bookings@djdxmusic.com').split(',').map(s => s.trim()).filter(Boolean);
+
+async function saveLead(lead: Record<string, unknown>): Promise<boolean> {
+  if (!REDIS_URL || !REDIS_TOKEN) return false;
+  try {
+    const r = await fetch(`${REDIS_URL}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['LPUSH', 'leads:log', JSON.stringify({ at: new Date().toISOString(), ...lead })], ['LTRIM', 'leads:log', '0', '999']]),
+    });
+    return r.ok;
+  } catch { return false; }
+}
+
 async function redis(cmds: (string | number)[][]): Promise<unknown[]> {
   if (!REDIS_URL || !REDIS_TOKEN) return [];
   const r = await fetch(`${REDIS_URL}/pipeline`, {
@@ -196,6 +218,20 @@ async function placeHold(date: string, email: string, name: string): Promise<Hol
 }
 
 async function handleGet(req: VercelRequest, res: VercelResponse) {
+  if (typeof req.query.leads === 'string') {
+    const key = process.env.LEADS_KEY || '';
+    const a = createHash('sha256').update(req.query.leads).digest('hex');
+    const b = createHash('sha256').update(key).digest('hex');
+    if (!key || a !== b) return res.status(404).send('Not found');
+    const [list] = await redis([['LRANGE', 'leads:log', 0, 199]]) as [string[] | undefined];
+    const leads = (list || []).map(s => { try { return JSON.parse(s) as Record<string, unknown>; } catch { return null; } }).filter(Boolean) as Record<string, unknown>[];
+    const cell = (v: unknown) => escapeHtml(v == null ? '' : String(v));
+    const when = (iso: unknown) => new Date(String(iso)).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const rows = leads.map(l => `<tr${l.emailed === false ? ' class="bad"' : ''}><td>${cell(when(l.at))}</td><td>${cell(l.source)}</td><td><b>${cell(l.name)}</b><br>${l.email ? `<a href="mailto:${cell(l.email)}">${cell(l.email)}</a>` : ''}${l.phone ? `<br><a href="tel:${cell(l.phone)}">${cell(l.phone)}</a>` : ''}</td><td>${cell(l.eventType)}<br>${cell(l.eventDate)}</td><td>${cell(l.location)}</td><td>${cell(l.message)}</td><td>${l.emailed === false ? `NOT emailed<br><small>${cell(l.emailError)}</small>` : 'emailed'}</td></tr>`).join('');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    return res.status(200).send(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Leads | DJ DX</title><style>body{font-family:Arial,sans-serif;background:#0c0c0c;color:#eee;padding:24px}h1{color:#C9A84C}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #333;padding:10px 8px;text-align:left;vertical-align:top}th{color:#999;font-weight:400}a{color:#C9A84C}tr.bad td{background:#3a1512}</style><h1>Leads (${leads.length})</h1><p>Newest first. Rows in red never reached your inbox.</p><table><tr><th>When (ET)</th><th>Form</th><th>Who</th><th>Event</th><th>Where</th><th>Message</th><th>Alert</th></tr>${rows || '<tr><td colspan="7">No leads stored yet.</td></tr>'}</table>`);
+  }
   if (req.query.holds) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ holds: await activeHolds() });
@@ -320,10 +356,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const safeLocation = escapeHtml(location);
   const safeMessage = escapeHtml(message);
 
+  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
+  let leadSaved = false;
+
   try {
-    await resend.emails.send({
+    const ownerSend = await resend.emails.send({
       from: process.env.FROM_EMAIL || 'DJ DX <noreply@djdxmusic.com>',
-      to: ['bookings@djdxmusic.com'],
+      to: LEAD_TO,
       replyTo: email || undefined,
       subject: `${holdTag}${aiReferral ? `[AI: ${escapeHtml(aiReferral)}] ` : ''}${quick ? 'Quick Inquiry' : 'New Booking Inquiry'}${pollId ? ' (from Music Poll)' : ''} — ${safeEventType} | ${safeEventDate}`,
       html: `
@@ -404,9 +443,18 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
       `,
     });
 
+    const ownerErr = ownerSend.error;
+    const saved = await saveLead({ ...leadRecord, emailed: !ownerErr, ...(ownerErr ? { emailError: ownerErr.message } : {}) });
+    leadSaved = saved;
+    if (ownerErr) {
+      console.error('LEAD ALERT EMAIL FAILED (lead saved: ' + saved + '):', ownerErr);
+      // Only tell the visitor it worked if the lead is safely stored somewhere.
+      if (!saved) return res.status(500).json({ error: 'Failed to send inquiry' });
+    }
+
     // Send confirmation to the person who inquired — only possible if we have their email
     if (email) {
-      await resend.emails.send({
+      const conf = await resend.emails.send({
         from: process.env.FROM_EMAIL || 'DJ DX <noreply@djdxmusic.com>',
         to: [email],
         subject: `Got your inquiry, ${safeName.split(' ')[0]} — DJ DX`,
@@ -429,6 +477,7 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
           </div>
         `,
       });
+      if (conf.error) console.error('Inquiry confirmation email failed:', conf.error);
     }
 
     const eventSourceUrl = typeof pageUrl === 'string' && pageUrl.startsWith('https://djdxmusic.com') ? pageUrl : 'https://djdxmusic.com/';
@@ -444,6 +493,9 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
     return res.status(200).json({ success: true, ...(hold && hold.status !== 'unavailable' ? { hold: { status: hold.status, expiresAt: hold.expiresAt } } : {}) });
   } catch (err) {
     console.error('Booking email error:', err);
+    if (!leadSaved && await saveLead({ ...leadRecord, emailed: false, emailError: String(err) })) {
+      return res.status(200).json({ success: true });
+    }
     return res.status(500).json({ error: 'Failed to send inquiry' });
   }
 }

@@ -10,6 +10,30 @@ import { createHash } from 'crypto';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// ── Lead delivery ─────────────────────────────────────────────────────────────
+// Resend v6 does not throw when a send is rejected (bad key, unverified sender,
+// quota): it returns { error }. Before this, a rejected alert still answered
+// 200, the visitor saw "sent", GA4 counted a lead, and the email never existed.
+// Now every lead is also kept in Redis (newest first, last 1,000) and listed at
+// /api/booking?leads=<LEADS_KEY>, and a failed alert is logged loudly.
+// LEAD_NOTIFY_EMAIL (comma-separated) sends alerts straight to a real inbox
+// instead of through the bookings@ forward.
+const LEAD_TO = (process.env.LEAD_NOTIFY_EMAIL || 'bookings@djdxmusic.com').split(',').map(s => s.trim()).filter(Boolean);
+const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
+const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
+
+async function saveLead(lead: Record<string, unknown>): Promise<boolean> {
+  if (!REDIS_URL || !REDIS_TOKEN) return false;
+  try {
+    const r = await fetch(`${REDIS_URL}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['LPUSH', 'leads:log', JSON.stringify({ at: new Date().toISOString(), ...lead })], ['LTRIM', 'leads:log', '0', '999']]),
+    });
+    return r.ok;
+  } catch { return false; }
+}
+
 // ── Spam guard ────────────────────────────────────────────────────────────────
 const SPAM_URL_RE = /https?:\/\//gi;
 // Was 2500ms — real users with browser autofill/password managers fill every
@@ -219,10 +243,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 <td style="padding: 10px 0; color: #111; font-size: 15px; font-weight: 600;">${safeVenue}</td>
               </tr>` : '';
 
+  // Booking-type messages go to the lead inbox; legal, privacy and support keep their own address.
+  const toList = route.to === 'bookings@djdxmusic.com' ? LEAD_TO : [route.to];
+  const leadRecord = { source: `contact:${subject}`, name, email, phone, eventType: route.label, eventDate: needsEventDetails ? eventDate : '', location: needsEventDetails ? venue : '', message: message.slice(0, 1500) };
+  let leadSaved = false;
+
   try {
-    await resend.emails.send({
+    const ownerSend = await resend.emails.send({
       from: process.env.FROM_EMAIL || 'DJ DX <noreply@djdxmusic.com>',
-      to: [route.to],
+      to: toList,
       replyTo: email,
       subject: `[${route.label}] ${safeName} — djdxmusic.com`,
       html: `
@@ -267,8 +296,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       `,
     });
 
+    const ownerErr = ownerSend.error;
+    const saved = await saveLead({ ...leadRecord, emailed: !ownerErr, ...(ownerErr ? { emailError: ownerErr.message } : {}) });
+    leadSaved = saved;
+    if (ownerErr) {
+      console.error('CONTACT ALERT EMAIL FAILED (lead saved: ' + saved + '):', ownerErr);
+      if (!saved) return res.status(500).json({ error: 'Failed to send message' });
+    }
+
     // Confirmation to sender
-    await resend.emails.send({
+    const conf = await resend.emails.send({
       from: process.env.FROM_EMAIL || 'DJ DX <noreply@djdxmusic.com>',
       to: [email],
       subject: `Got your message, ${safeName.split(' ')[0]} — DJ DX`,
@@ -288,6 +325,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       `,
     });
 
+    if (conf.error) console.error('Contact confirmation email failed:', conf.error);
+
     const clientIp = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim();
     const userAgent = req.headers['user-agent'];
     const eventId = typeof metaEventId === 'string' ? metaEventId : undefined;
@@ -300,6 +339,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ success: true });
   } catch (err) {
     console.error('Contact email error:', err);
+    if (!leadSaved && await saveLead({ ...leadRecord, emailed: false, emailError: String(err) })) {
+      return res.status(200).json({ success: true });
+    }
     return res.status(500).json({ error: 'Failed to send message' });
   }
 }
