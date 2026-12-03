@@ -172,7 +172,7 @@ export default function WeddingPackage() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.2rem, 5.5vw, 4rem)', marginBottom: '1.2rem' }}>
             One Team for DJ, <span>Live Music &amp; Video</span>
           </h1>
-          <p style={{ maxWidth: '620px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '620px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Instead of coordinating a DJ, a videographer, and live musicians separately — book one team that already works together. Packages from $6,200.
           </p>
           <a href="#packages" className="btn-gold">See Packages</a>
@@ -214,7 +214,7 @@ export default function WeddingPackage() {
       </section>
 
       {/* ── PACKAGES ── */}
-      <section id="packages" style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section id="packages" style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" /><span className="sec-label">Packages</span><span className="sec-overline-line" />
@@ -222,7 +222,7 @@ export default function WeddingPackage() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             Published Pricing — <span>No Sales Call Required</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '640px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '640px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
             Every tier is one all-in price. Final quotes are confirmed after a quick planning call to account for hours, travel, and any add-ons.
           </p>
 
@@ -234,7 +234,7 @@ export default function WeddingPackage() {
                   position: 'relative',
                   padding: '32px 28px',
                   borderRadius: '14px',
-                  background: tier.popular ? 'rgba(201,168,76,0.06)' : 'rgba(255,255,255,0.03)',
+                  background: tier.popular ? 'color-mix(in srgb, var(--gold) 6%, transparent)' : 'color-mix(in srgb, var(--white) 3%, transparent)',
                   border: tier.popular ? '1.5px solid rgba(201,168,76,0.5)' : '1px solid rgba(255,255,255,0.08)',
                   transform: tier.popular ? 'translateY(-8px)' : 'none',
                 }}
@@ -242,20 +242,20 @@ export default function WeddingPackage() {
                 {tier.popular && (
                   <span style={{
                     position: 'absolute', top: '-13px', left: '50%', transform: 'translateX(-50%)',
-                    background: 'var(--gold)', color: '#0c0c0c', fontSize: '11px', fontWeight: 800,
+                    background: 'var(--gold)', color: 'var(--surface)', fontSize: '11px', fontWeight: 800,
                     letterSpacing: '0.08em', textTransform: 'uppercase', padding: '5px 14px', borderRadius: '20px',
                   }}>
                     Most Popular
                   </span>
                 )}
-                <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.4rem', fontWeight: 800, color: 'var(--white)', marginBottom: '4px' }}>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.4rem', fontWeight: 800, color: 'var(--white)', marginBottom: '4px' }}>
                   {tier.name}
                 </h3>
-                <p style={{ fontSize: '0.88rem', color: 'rgba(242,242,242,0.55)', marginBottom: '18px', lineHeight: 1.5 }}>{tier.tagline}</p>
+                <p style={{ fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 55%, transparent)', marginBottom: '18px', lineHeight: 1.5 }}>{tier.tagline}</p>
                 <div style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--gold)', marginBottom: '22px' }}>{tier.price}</div>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {tier.features.map(f => (
-                    <li key={f} style={{ fontSize: '0.9rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.6, paddingLeft: '20px', position: 'relative' }}>
+                    <li key={f} style={{ fontSize: '0.9rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.6, paddingLeft: '20px', position: 'relative' }}>
                       <span style={{ position: 'absolute', left: 0, color: 'var(--gold)' }}>✓</span>
                       {f}
                     </li>
@@ -269,12 +269,12 @@ export default function WeddingPackage() {
           </div>
 
           <div style={{ marginTop: '40px', textAlign: 'center' }}>
-            <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.1rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '16px' }}>
+            <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '16px' }}>
               Available Add-Ons — Any Tier
             </h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
               {ADDONS.map(a => (
-                <span key={a.name} style={{ fontSize: '0.85rem', color: 'rgba(242,242,242,0.65)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '20px', padding: '8px 16px' }}>
+                <span key={a.name} style={{ fontSize: '0.85rem', color: 'color-mix(in srgb, var(--white) 65%, transparent)', background: 'color-mix(in srgb, var(--white) 4%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '20px', padding: '8px 16px' }}>
                   {a.name} <strong style={{ color: 'var(--gold)' }}>{a.price}</strong>
                 </span>
               ))}
@@ -298,9 +298,9 @@ export default function WeddingPackage() {
               { title: 'Real Professionals, Coordinated', desc: 'The videography and live music are delivered by established professionals DJ DX works with directly — one timeline, one team, on the same page before the day starts.' },
               { title: 'Published Pricing', desc: 'Every package price is right here. No quote-request games, no waiting on a callback to find out what something costs.' },
             ].map(f => (
-              <div key={f.title} style={{ padding: '24px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-                <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.1rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '10px' }}>{f.title}</h3>
-                <p style={{ color: 'rgba(242,242,242,0.65)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>{f.desc}</p>
+              <div key={f.title} style={{ padding: '24px', background: 'color-mix(in srgb, var(--white) 3%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '10px' }}>{f.title}</h3>
+                <p style={{ color: 'color-mix(in srgb, var(--white) 65%, transparent)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>{f.desc}</p>
               </div>
             ))}
           </div>
@@ -317,7 +317,7 @@ export default function WeddingPackage() {
             {FAQ_ITEMS.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -338,7 +338,7 @@ export default function WeddingPackage() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Package</span></div>
               <h2 className="sec-title">Request a <span>Package Quote</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Tell us your date, venue, and which package you're leaning toward — DJ DX will confirm final pricing and availability within 24 hours. Prefer email? Reach the packages team directly at <a href="mailto:packages@djdxmusic.com" style={{ color: 'var(--gold)' }}>packages@djdxmusic.com</a>.
               </p>
             </div>

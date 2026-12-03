@@ -159,7 +159,7 @@ export default function DJForHireNYC() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
             DJ for Hire in NYC <span>for Parties and Private Events</span>
           </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Birthdays, private parties, rooftop events, and weddings across NYC and NJ. DJ DX has played
             500+ events over 25+ years, and private parties start at $2,800.
           </p>
@@ -239,7 +239,7 @@ export default function DJForHireNYC() {
               </a>
             ))}
           </div>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', margin: '32px auto 0', maxWidth: '720px', fontSize: '0.98rem', lineHeight: 1.75 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', margin: '32px auto 0', maxWidth: '720px', fontSize: '0.98rem', lineHeight: 1.75 }}>
             Celebrating a milestone? See the <Link to="/birthday-party-dj-nyc-nj" style={{ color: 'var(--gold)' }}>birthday party DJ</Link> page.
             Planning a company event? See <Link to="/corporate-event-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>corporate event DJ services</Link>.
             December office party? Check dates with an <Link to="/holiday-party-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>office holiday party DJ</Link>.
@@ -262,7 +262,7 @@ export default function DJForHireNYC() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -279,7 +279,7 @@ export default function DJForHireNYC() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
               <h2 className="sec-title">Ready to Book <span>NYC's Best DJ?</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Tell us about your event and we'll respond within 24 hours with availability and a transparent custom quote. No hidden fees. No surprises.
               </p>
             </div>

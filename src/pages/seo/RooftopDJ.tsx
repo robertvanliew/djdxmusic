@@ -144,7 +144,7 @@ export default function RooftopDJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
             NYC's <span>Rooftop Party DJ</span>
           </h1>
-          <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Open sky, city skyline, and a soundtrack that matches the moment.
             From Manhattan terraces to Hamptons estates — DJ DX brings the summer.
           </p>
@@ -162,7 +162,7 @@ export default function RooftopDJ() {
                 <h2 className="sec-title">The City Is <span>the Venue</span></h2>
               </div>
               <div className="about-body sr" data-sr-delay="0.1s">
-                <p>Rooftop parties in New York City carry a specific magic — an open-air freedom that unlocks people in ways indoor venues can't, and a summer energy that demands a DJ who knows how to match the moment without overpowering it. DJ DX has performed outdoor and rooftop events across Manhattan, Brooklyn, and the Hamptons — most recently the NautaDutilh reception at <strong>620 Loft &amp; Garden</strong>, a rooftop space steps from Rockefeller Center with St. Patrick's Cathedral as the backdrop — building a deep understanding of how outdoor acoustics, weather, and the natural social flow of open-air events shape what the music needs to do.</p>
+                <p>Rooftop parties in New York City carry a specific magic — an open-air freedom that loosens people up in ways indoor venues can't, and a summer energy that demands a DJ who knows how to match the moment without overpowering it. DJ DX has performed outdoor and rooftop events across Manhattan, Brooklyn, and the Hamptons — most recently the NautaDutilh reception at <strong>620 Loft &amp; Garden</strong>, a rooftop space steps from Rockefeller Center with St. Patrick's Cathedral as the backdrop — building a deep understanding of how outdoor acoustics, weather, and the natural social flow of open-air events shape what the music needs to do.</p>
                 <p>Sound for rooftop events is a science: open spaces diffuse sound, wind creates challenges, and the balance between keeping the vibe alive and respecting residential surroundings requires experience and the right equipment configuration. DJ DX works with professional audio partners to ensure every rooftop event sounds clean, warm, and powerful at the appropriate level for the space.</p>
                 <p>Musically, rooftop sets are a DJ DX specialty. The genre blend for outdoor summer events: Afrobeats and Amapiano as the backbone, layered with contemporary R&amp;B for social hours, house music as the night builds, and Soca or Dancehall if the crowd wants to peak. A sophisticated progression that feels effortless.</p>
               </div>
@@ -186,7 +186,7 @@ export default function RooftopDJ() {
       </section>
 
       {/* ── RECENT BOOKING SHOWCASE ── */}
-      <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
@@ -196,7 +196,7 @@ export default function RooftopDJ() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             NautaDutilh Reception — <span>620 Loft &amp; Garden</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '680px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
             175 guests, evening rooftop reception steps from Rockefeller Center — St. Patrick's Cathedral spires and the Manhattan skyline framing the set from cocktail hour into the after-party.
           </p>
 
@@ -284,7 +284,7 @@ export default function RooftopDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -301,7 +301,7 @@ export default function RooftopDJ() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
               <h2 className="sec-title">Book the <span>Rooftop DJ Experience</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Planning an outdoor or rooftop event in New York City or the Hamptons? Fill out the form and we'll respond within 24 hours.
               </p>
             </div>

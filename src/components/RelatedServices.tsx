@@ -105,7 +105,7 @@ export default function RelatedServices() {
         <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '8px' }}>
           Related <span>DJ Services</span>
         </h2>
-        <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.6)', maxWidth: '620px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
+        <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 60%, transparent)', maxWidth: '620px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
           Other ways DJ DX serves the NYC, NJ, and CT area.
         </p>
 
@@ -126,7 +126,7 @@ export default function RelatedServices() {
                 style={{
                   display: 'block',
                   padding: '24px',
-                  background: 'rgba(255,255,255,0.03)',
+                  background: 'color-mix(in srgb, var(--white) 3%, transparent)',
                   border: '1px solid rgba(255,255,255,0.08)',
                   borderRadius: '10px',
                   textDecoration: 'none',
@@ -135,18 +135,18 @@ export default function RelatedServices() {
                   transition: 'border-color 0.2s ease, transform 0.2s ease, background 0.2s ease',
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = 'rgba(201,168,76,0.5)';
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.05)';
+                  e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--gold) 50%, transparent)';
+                  e.currentTarget.style.background = 'color-mix(in srgb, var(--white) 5%, transparent)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.03)';
+                  e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--white) 8%, transparent)';
+                  e.currentTarget.style.background = 'color-mix(in srgb, var(--white) 3%, transparent)';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 <h3 style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontFamily: 'var(--font-body)',
                   fontSize: '1.2rem',
                   fontWeight: 700,
                   color: 'var(--white)',
@@ -156,7 +156,7 @@ export default function RelatedServices() {
                   {item.title}
                 </h3>
                 <p style={{
-                  color: 'rgba(242,242,242,0.65)',
+                  color: 'color-mix(in srgb, var(--white) 65%, transparent)',
                   fontSize: '0.9rem',
                   lineHeight: 1.6,
                   margin: '0 0 14px',

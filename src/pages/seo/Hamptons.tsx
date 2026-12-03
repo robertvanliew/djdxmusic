@@ -369,7 +369,7 @@ export default function Hamptons() {
                   Throwing an event in the Hamptons requires a DJ who understands the assignment. Whether it's a sprawling private estate, a beachfront rental, or an exclusive country club, you need music curation that matches the sophistication of your guest list without losing the energy of a true summer celebration.
                 </p>
                 <p>
-                  <strong>Upscale, seamless, and dialed in.</strong> I specialize in reading rooms of high-profile guests, blending classic house, modern hits, disco, and cocktail lounge vibes exactly when the moment calls for it. No awkward pauses, no club cliché routines—just purely refined, high-end entertainment.
+                  <strong>Upscale and dialed in.</strong> I specialize in reading rooms of high-profile guests, blending classic house, modern hits, disco, and cocktail lounge vibes exactly when the moment calls for it. No awkward pauses, no club cliché routines—just purely refined, high-end entertainment.
                 </p>
                 <p>
                   With years of experience packing dance floors at the most prestigious venues in the North East, DJ DX and the Soul Shades duo deliver a premium musical experience worthy of a Hamptons summer.
@@ -381,7 +381,7 @@ export default function Hamptons() {
               <div className="stat-row sr" data-sr-delay="0.05s">
                 <div className="stat-meta">
                   <div className="stat-label" style={{ color: 'var(--gold)' }}>Curated Summer Soundscapes</div>
-                  <div className="stat-sub">From sun-drenched poolside deep house to sunset cocktail jazz, seamlessly transitioning into high-energy dance anthems after dark.</div>
+                  <div className="stat-sub">From sun-drenched poolside deep house to sunset cocktail jazz, moving into high-energy dance anthems after dark.</div>
                 </div>
               </div>
               <div className="stat-row sr" data-sr-delay="0.15s">
@@ -402,7 +402,7 @@ export default function Hamptons() {
       </section>
 
       {/* ── RECENT EVENT ── */}
-      <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
@@ -412,7 +412,7 @@ export default function Hamptons() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             Saks Fifth Avenue — <span>Private Estate, Water Mill</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '680px', margin: '0 auto 32px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 auto 32px', fontSize: '1rem', lineHeight: 1.7 }}>
             Most recently, I brought a golden-hour open-air set to a private estate in Water Mill for Saks Fifth Avenue — an intimate jewelry showcase featuring Jared Lehr, with a portion of the evening's sales supporting St. Jude Children's Research Hospital. Under a sailcloth tent with string lights overhead, the night moved from cocktail-hour house and disco into a full late-set groove as the sky shifted from gold to navy.
             {' '}<Link to="/work/saks-fifth-avenue-water-mill" style={{ color: 'var(--gold)' }}>Read the case study</Link>.
           </p>
@@ -550,7 +550,7 @@ export default function Hamptons() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>

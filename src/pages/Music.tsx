@@ -334,7 +334,7 @@ export default function Music() {
                 <img src={album.cover} alt={album.title} className="rl-album-cover" />
               ) : (
                 <div className="rl-album-cover rl-album-cover--empty">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" width="80" height="80" opacity="0.15">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" width="80" height="80" opacity="0.15">
                     <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
                   </svg>
                 </div>

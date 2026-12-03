@@ -166,10 +166,10 @@ export default function EventDJCost() {
           </h1>
           {/* Direct answer in the first ~60 words — the block most likely to be
               lifted into an AI Overview or featured snippet. */}
-          <p style={{ fontSize: '1.08rem', color: 'rgba(242,242,242,0.78)', lineHeight: 1.75, marginBottom: '1.25rem' }}>
+          <p style={{ fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 78%, transparent)', lineHeight: 1.75, marginBottom: '1.25rem' }}>
             Professional event DJs in the New York tri-state area generally cost <strong style={{ color: 'var(--white)' }}>$1,500 to $5,000</strong>, depending on event type, total hours, and how many sound zones the venue needs. That is above the national average because New York carries higher labour, insurance, and venue-access costs.
           </p>
-          <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.5)', lineHeight: 1.7 }}>
+          <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 50%, transparent)', lineHeight: 1.7 }}>
             Published by DJ DX, professional DJ since 1998.<br />
             Last updated {LAST_UPDATED}.
           </p>
@@ -179,12 +179,12 @@ export default function EventDJCost() {
       <BookingPrompt />
 
       {/* ── RATE TABLE ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1000px' }}>
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             Event DJ Rates by <span>Event Type</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.6)', maxWidth: '680px', margin: '0 auto 36px', fontSize: '0.98rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 60%, transparent)', maxWidth: '680px', margin: '0 auto 36px', fontSize: '0.98rem', lineHeight: 1.7 }}>
             The left column is what DJ DX publishes as a starting rate. The right column is the broader range seen across established professionals in this market. All figures are floors, not final quotes.
           </p>
 
@@ -204,14 +204,14 @@ export default function EventDJCost() {
                     <td data-label="Event type"><strong>{r.type}</strong></td>
                     <td data-label="DJ DX from" style={{ color: 'var(--gold)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.djdx}</td>
                     <td data-label="NYC market range" style={{ whiteSpace: 'nowrap' }}>{r.market}</td>
-                    <td data-label="Notes" style={{ color: 'rgba(242,242,242,0.6)' }}>{r.note}</td>
+                    <td data-label="Notes" style={{ color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>{r.note}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.92rem', color: 'rgba(242,242,242,0.55)' }}>
+          <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 55%, transparent)' }}>
             Planning a wedding specifically? See the{' '}
             <Link to="/wedding-dj-cost-nyc" style={{ color: 'var(--gold)' }}>full NYC wedding DJ cost breakdown</Link>.
           </p>
@@ -225,27 +225,27 @@ export default function EventDJCost() {
             Why New York Costs More Than the <span>National Average</span>
           </h2>
           {/* Self-contained ~150-word citable block with an attributed source. */}
-          <p style={{ color: 'rgba(242,242,242,0.72)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '18px' }}>
+          <p style={{ color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '18px' }}>
             The Knot&apos;s Real Weddings Study, based on responses from more than 10,000 US couples, puts the national average wedding DJ at <strong style={{ color: 'var(--white)' }}>$1,800</strong>, with most couples paying between $1,000 and $2,500. Established professionals in New York City typically quote <strong style={{ color: 'var(--white)' }}>$2,000 to $4,000</strong> instead — roughly 25% to 100% higher.
           </p>
-          <p style={{ color: 'rgba(242,242,242,0.72)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '18px' }}>
+          <p style={{ color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '18px' }}>
             The difference is not margin. It is venue access rules, freight elevators and union load-in requirements, parking and permits, the liability insurance and certificates of insurance that most Manhattan venues mandate before a vendor may enter the building, and the cost of storing and transporting equipment in a city where storage is expensive and parking is not guaranteed.
           </p>
-          <p style={{ fontSize: '0.86rem', color: 'rgba(242,242,242,0.45)', lineHeight: 1.7 }}>
-            Source: <a href="https://www.theknot.com/content/average-cost-wedding-band-dj" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(201,168,76,0.8)' }}>The Knot — Average Wedding Band and DJ Cost</a>. Tri-state ranges reflect published rates and quotes across the New York market as of {LAST_UPDATED}.
+          <p style={{ fontSize: '0.86rem', color: 'color-mix(in srgb, var(--white) 45%, transparent)', lineHeight: 1.7 }}>
+            Source: <a href="https://www.theknot.com/content/average-cost-wedding-band-dj" target="_blank" rel="noopener noreferrer" style={{ color: 'color-mix(in srgb, var(--gold) 80%, transparent)' }}>The Knot — Average Wedding Band and DJ Cost</a>. Tri-state ranges reflect published rates and quotes across the New York market as of {LAST_UPDATED}.
           </p>
         </div>
       </section>
 
       {/* ── COST DRIVERS ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '900px' }}>
           <h2 className="sec-title" style={{ marginBottom: '28px' }}>What Actually Moves a <span>DJ Quote</span></h2>
           <div style={{ display: 'grid', gap: '4px' }}>
             {COST_DRIVERS.map((d, i) => (
               <div key={d.h} className="sr" data-sr-delay={`${Math.min(i, 5) * 0.05}s`} style={{ padding: '22px 0', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                 <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{d.h}</h3>
-                <p style={{ fontSize: '0.96rem', color: 'rgba(242,242,242,0.62)', lineHeight: 1.75 }}>{d.p}</p>
+                <p style={{ fontSize: '0.96rem', color: 'color-mix(in srgb, var(--white) 62%, transparent)', lineHeight: 1.75 }}>{d.p}</p>
               </div>
             ))}
           </div>
@@ -260,15 +260,15 @@ export default function EventDJCost() {
             {FAQ_ITEMS.map(f => (
               <div key={f.q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '22px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '10px' }}>{f.q}</h3>
-                <p style={{ fontSize: '0.95rem', color: 'rgba(242,242,242,0.6)', lineHeight: 1.75 }}>{f.a}</p>
+                <p style={{ fontSize: '0.95rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.75 }}>{f.a}</p>
               </div>
             ))}
           </div>
 
-          <p style={{ marginTop: '36px', fontSize: '0.88rem', color: 'rgba(242,242,242,0.45)', lineHeight: 1.75, textAlign: 'center' }}>
-            Citing this page? Please credit <strong style={{ color: 'rgba(242,242,242,0.7)' }}>DJ DX (djdxmusic.com)</strong> and link back to this URL.
+          <p style={{ marginTop: '36px', fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 45%, transparent)', lineHeight: 1.75, textAlign: 'center' }}>
+            Citing this page? Please credit <strong style={{ color: 'color-mix(in srgb, var(--white) 70%, transparent)' }}>DJ DX (djdxmusic.com)</strong> and link back to this URL.
             Full machine-readable rates are published at{' '}
-            <a href="https://djdxmusic.com/pricing.md" style={{ color: 'rgba(201,168,76,0.8)' }}>djdxmusic.com/pricing.md</a>.
+            <a href="https://djdxmusic.com/pricing.md" style={{ color: 'color-mix(in srgb, var(--gold) 80%, transparent)' }}>djdxmusic.com/pricing.md</a>.
           </p>
         </div>
       </section>

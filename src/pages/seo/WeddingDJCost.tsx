@@ -194,7 +194,7 @@ export default function WeddingDJCost() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(1.9rem, 4.6vw, 3.2rem)', marginBottom: '1rem', maxWidth: '900px', marginLeft: 'auto', marginRight: 'auto' }}>
             How Much Does a Wedding DJ <span>Cost in NYC and NJ?</span>
           </h1>
-          <p style={{ maxWidth: '680px', margin: '0 auto', fontSize: '1.08rem', color: 'rgba(242,242,242,0.75)', lineHeight: 1.75 }}>
+          <p style={{ maxWidth: '680px', margin: '0 auto', fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 75%, transparent)', lineHeight: 1.75 }}>
             Established wedding DJs in New York City and New Jersey typically quote <strong style={{ color: 'var(--gold)' }}>$2,000 to $4,000</strong> for
             a full reception, against a national average of $1,800 in The Knot&apos;s Real Weddings Study. The price moves with the number of hours,
             the date, and add-ons like live violin or ceremony sound. DJ DX weddings start at <strong style={{ color: 'var(--gold)' }}>$2,800</strong> for
@@ -203,7 +203,7 @@ export default function WeddingDJCost() {
           <p style={{ marginTop: '18px' }}>
             <Link to="/event-dj-cost-nyc-nj-ct#quote-calculator" className="btn-gold">Get your exact starting price</Link>
           </p>
-          <p style={{ marginTop: '14px', fontSize: '12px', color: 'rgba(242,242,242,0.55)', letterSpacing: '0.08em' }}>
+          <p style={{ marginTop: '14px', fontSize: '12px', color: 'color-mix(in srgb, var(--white) 55%, transparent)', letterSpacing: '0.08em' }}>
             Last updated: November 23, 2026 · Rates good for 2027 weddings · Written by DJ DX · 25+ years, 500+ events, TED-featured
           </p>
         </div>
@@ -217,7 +217,7 @@ export default function WeddingDJCost() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '10px' }}>
             DJ DX Starting Rates — <span>Published, Not Hidden</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.6)', maxWidth: '640px', margin: '0 auto 40px', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 60%, transparent)', maxWidth: '640px', margin: '0 auto 40px', lineHeight: 1.7 }}>
             Most NYC DJ companies make you request a quote to see a single number. These are real starting rates —
             final quotes depend on date, hours, venue, and guest count, and arrive itemized within 24 hours.
           </p>
@@ -241,20 +241,20 @@ export default function WeddingDJCost() {
                   <tr key={pkg as string} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                     <td style={{ padding: '16px 12px', color: 'var(--white)', fontWeight: 600 }}>{pkg}</td>
                     <td style={{ padding: '16px 12px', color: 'var(--gold)', fontWeight: 700, whiteSpace: 'nowrap' }}>{price}</td>
-                    <td style={{ padding: '16px 12px', color: 'rgba(242,242,242,0.6)', lineHeight: 1.6 }}>{desc}</td>
+                    <td style={{ padding: '16px 12px', color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.6 }}>{desc}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ marginTop: '20px', fontSize: '0.88rem', color: 'rgba(242,242,242,0.5)', textAlign: 'center' }}>
+          <p style={{ marginTop: '20px', fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 50%, transparent)', textAlign: 'center' }}>
             Machine-readable rates for every service: <a href="/pricing.md" style={{ color: 'var(--gold)' }}>djdxmusic.com/pricing.md</a>
           </p>
         </div>
       </section>
 
       {/* ── WHAT MOVES THE PRICE ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <h2 className="sec-title" style={{ marginBottom: '28px' }}>What Actually Moves the <span>Price</span></h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
@@ -266,18 +266,18 @@ export default function WeddingDJCost() {
               ['Add-ons', 'Uplighting, a second ceremony sound system, extended after-party hours, or live violin. Each is itemized — you approve every line before signing.'],
               ['Who shows up', 'Agencies quote one price and send whichever roster DJ is free. With DJ DX the quote and the performer are the same person. That is what the rate buys.'],
             ].map(([h, body]) => (
-              <div key={h as string} style={{ padding: '24px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-                <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{h}</h3>
-                <p style={{ color: 'rgba(242,242,242,0.65)', fontSize: '0.93rem', lineHeight: 1.7, margin: 0 }}>{body}</p>
+              <div key={h as string} style={{ padding: '24px', background: 'color-mix(in srgb, var(--white) 3%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{h}</h3>
+                <p style={{ color: 'color-mix(in srgb, var(--white) 65%, transparent)', fontSize: '0.93rem', lineHeight: 1.7, margin: 0 }}>{body}</p>
               </div>
             ))}
           </div>
 
-          <div style={{ marginTop: '48px', padding: '32px', background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.25)', borderRadius: '12px' }}>
-            <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.5rem', fontWeight: 800, color: 'var(--white)', marginBottom: '12px' }}>
+          <div style={{ marginTop: '48px', padding: '32px', background: 'color-mix(in srgb, var(--gold) 6%, transparent)', border: '1px solid rgba(201,168,76,0.25)', borderRadius: '12px' }}>
+            <h2 style={{ fontFamily: 'var(--font-body)', fontSize: '1.5rem', fontWeight: 800, color: 'var(--white)', marginBottom: '12px' }}>
               DJ vs. Band: the honest math
             </h2>
-            <p style={{ color: 'rgba(242,242,242,0.7)', lineHeight: 1.75, margin: 0 }}>
+            <p style={{ color: 'color-mix(in srgb, var(--white) 70%, transparent)', lineHeight: 1.75, margin: 0 }}>
               A professional wedding band in NYC runs $8,000–$20,000+. A top-tier DJ covers every era and genre your
               guest list spans for $2,000–$5,000. The middle path most couples never hear about: live musicians layered
               over a DJ set. The <Link to="/violin-dj-duo-nyc-nj" style={{ color: 'var(--gold)' }}>Soul Shades violin + DJ duo</Link> starts
@@ -295,7 +295,7 @@ export default function WeddingDJCost() {
             {FAQ_ITEMS.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '22px' }}>
                 <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.93rem', color: 'rgba(242,242,242,0.6)', lineHeight: 1.75, margin: 0 }}>{a}</p>
+                <p style={{ fontSize: '0.93rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.75, margin: 0 }}>{a}</p>
               </div>
             ))}
           </div>

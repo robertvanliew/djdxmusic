@@ -22,7 +22,7 @@ export default function Privacy() {
           ← Back
         </button>
 
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: '#fff', marginBottom: '8px', lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: 'var(--white)', marginBottom: '8px', lineHeight: 1.1 }}>
           Privacy Policy
         </h1>
         <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '56px', opacity: 0.7 }}>
@@ -35,13 +35,13 @@ export default function Privacy() {
 
         <LegalSection title="2. Information We Collect">
           <p>We may collect the following types of information:</p>
-          <p style={{ marginTop: '16px', fontWeight: 600, color: 'rgba(255,255,255,0.9)' }}>Information You Provide Directly:</p>
+          <p style={{ marginTop: '16px', fontWeight: 600, color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Information You Provide Directly:</p>
           <ul style={{ paddingLeft: '24px', marginTop: '8px', lineHeight: 2 }}>
             <li>Email address (required for purchase and download delivery)</li>
             <li>Name (optional, provided at checkout)</li>
             <li>Payment information (processed directly by Stripe — we never see or store card details)</li>
           </ul>
-          <p style={{ marginTop: '16px', fontWeight: 600, color: 'rgba(255,255,255,0.9)' }}>Information Collected Automatically:</p>
+          <p style={{ marginTop: '16px', fontWeight: 600, color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Information Collected Automatically:</p>
           <ul style={{ paddingLeft: '24px', marginTop: '8px', lineHeight: 2 }}>
             <li>IP address and general location data</li>
             <li>Browser type and version</li>
@@ -66,11 +66,11 @@ export default function Privacy() {
         <LegalSection title="4. Third-Party Services">
           <p>We work with the following trusted third-party services that may process your data:</p>
           <ul style={{ paddingLeft: '24px', marginTop: '8px', lineHeight: 2 }}>
-            <li><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Stripe</strong> — Payment processing. Stripe processes all payment data in accordance with PCI-DSS standards. See <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>Stripe's Privacy Policy</a>.</li>
-            <li><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Resend</strong> — Transactional email delivery for purchase confirmations and download links.</li>
-            <li><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Cloudflare</strong> — Infrastructure, security, and file storage (R2). Your audio files are stored securely in Cloudflare R2 with time-limited access links.</li>
-            <li><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Vercel</strong> — Website hosting and serverless infrastructure.</li>
-            <li><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Upstash</strong> — Database storage for Office Party Music Poll settings and anonymous vote tallies.</li>
+            <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Stripe</strong> — Payment processing. Stripe processes all payment data in accordance with PCI-DSS standards. See <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>Stripe's Privacy Policy</a>.</li>
+            <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Resend</strong> — Transactional email delivery for purchase confirmations and download links.</li>
+            <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Cloudflare</strong> — Infrastructure, security, and file storage (R2). Your audio files are stored securely in Cloudflare R2 with time-limited access links.</li>
+            <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Vercel</strong> — Website hosting and serverless infrastructure.</li>
+            <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Upstash</strong> — Database storage for Office Party Music Poll settings and anonymous vote tallies.</li>
           </ul>
         </LegalSection>
 
@@ -79,9 +79,9 @@ export default function Privacy() {
         </LegalSection>
 
         <LegalSection title="5a. Office Party Music Poll">
-          <p><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Planners.</strong> When you create a music poll we collect your name and work email, and optionally your company, event type, event date, headcount, and location. We use these to run your poll, email you your voting and private results links (if you ask us to), and follow up about your event. Event tips are only sent if you tick that separate box. Your results link is protected by a private key; we store only a scrambled (hashed) version of it.</p>
-          <p style={{ marginTop: '12px' }}><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Voters.</strong> Voting is anonymous. We collect only the music answers you submit (genres, eras, energy level, and any song titles you type). We do not ask for your name or email. To limit duplicate votes, your browser stores a small "already voted" flag, and our server keeps a one-way hash of your network address and browser type that cannot be turned back into either.</p>
-          <p style={{ marginTop: '12px' }}><strong style={{ color: 'rgba(255,255,255,0.9)' }}>Retention.</strong> Polls close automatically 60 days after they are created, or earlier if the planner closes them. Poll settings and vote data are deleted automatically 180 days after the poll closes. A copy of the planner's contact details is kept as a business inquiry.</p>
+          <p><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Planners.</strong> When you create a music poll we collect your name and work email, and optionally your company, event type, event date, headcount, and location. We use these to run your poll, email you your voting and private results links (if you ask us to), and follow up about your event. Event tips are only sent if you tick that separate box. Your results link is protected by a private key; we store only a scrambled (hashed) version of it.</p>
+          <p style={{ marginTop: '12px' }}><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Voters.</strong> Voting is anonymous. We collect only the music answers you submit (genres, eras, energy level, and any song titles you type). We do not ask for your name or email. To limit duplicate votes, your browser stores a small "already voted" flag, and our server keeps a one-way hash of your network address and browser type that cannot be turned back into either.</p>
+          <p style={{ marginTop: '12px' }}><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Retention.</strong> Polls close automatically 60 days after they are created, or earlier if the planner closes them. Poll settings and vote data are deleted automatically 180 days after the poll closes. A copy of the planner's contact details is kept as a business inquiry.</p>
         </LegalSection>
 
         <LegalSection title="6. Cookies and Tracking">
@@ -138,10 +138,10 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
       }}>
         {title}
       </h2>
-      <div style={{ fontSize: '15px', lineHeight: 1.8, color: 'rgba(255,255,255,0.75)' }}>
+      <div style={{ fontSize: '15px', lineHeight: 1.8, color: 'color-mix(in srgb, var(--white) 75%, transparent)' }}>
         {children}
       </div>
-      <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', marginTop: '40px' }} />
+      <div style={{ height: '1px', background: 'color-mix(in srgb, var(--white) 6%, transparent)', marginTop: '40px' }} />
     </div>
   )
 }

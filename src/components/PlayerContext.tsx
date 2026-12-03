@@ -101,7 +101,7 @@ function MiniPlayer() {
   return (
     <div className="mini-player">
       <div className="mini-player-progress-bar">
-        <div className="mini-player-progress-fill" style={{ width: `${progress}%` }} />
+        <div className="mini-player-progress-fill" style={{ transform: `scaleX(${progress / 100})` }} />
       </div>
 
       <div className="mini-player-inner">

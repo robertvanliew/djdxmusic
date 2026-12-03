@@ -155,7 +155,7 @@ export default function RBHipHopDJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
             R&amp;B &amp; Hip-Hop Wedding DJ <span>in NYC &amp; NJ</span>
           </h1>
-          <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Soul for cocktail hour, 90s R&amp;B at dinner, an old school set for the family and a clean-edit dance floor.
             Weddings and parties from $2,800. 25+ years behind the decks. TED-featured artist.
           </p>
@@ -198,7 +198,7 @@ export default function RBHipHopDJ() {
       </section>
 
       {/* ── HOW AN R&B AND HIP-HOP WEDDING RUNS ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <div className="sec-overline"><span className="sec-label">The wedding day</span></div>
           <h2 className="sec-title" style={{ marginBottom: '20px' }}>How an R&amp;B and Hip-Hop <span>Wedding Runs</span></h2>
@@ -210,7 +210,7 @@ export default function RBHipHopDJ() {
             <li><strong>Peak hour.</strong> Hip-hop, R&amp;B and Afrobeats, mixed live to the room. Clean edits are the default; explicit versions only if you ask for them.</li>
             <li><strong>Last dance.</strong> A sing-along or a slow dance to close. See the <Link to="/last-dance-songs-wedding" style={{ color: 'var(--gold)' }}>last dance song finder</Link>.</li>
           </ul>
-          <p style={{ color: 'rgba(242,242,242,0.68)', fontSize: '1rem', lineHeight: 1.8, marginTop: '18px' }}>
+          <p style={{ color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '1rem', lineHeight: 1.8, marginTop: '18px' }}>
             Your must-play and do-not-play lists are set on the planning call. After the wedding you get a Set Receipt: every song that was played, checked against both lists.
             More on <Link to="/wedding-dj-nyc-nj" style={{ color: 'var(--gold)' }}>weddings in NYC and NJ</Link>, <Link to="/wedding-dj-cost-nyc" style={{ color: 'var(--gold)' }}>what a wedding DJ costs</Link>,
             and the <Link to="/wedding-welcome-party-after-party-dj-nyc-nj" style={{ color: 'var(--gold)' }}>welcome party and after-party</Link>.
@@ -263,7 +263,7 @@ export default function RBHipHopDJ() {
             ].map(s => (
               <div key={s.title} style={{ padding: '28px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                 <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px' }}>{s.title}</div>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.6)', lineHeight: 1.75 }}>{s.desc}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.75 }}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -287,7 +287,7 @@ export default function RBHipHopDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -304,7 +304,7 @@ export default function RBHipHopDJ() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
               <h2 className="sec-title">Request an <span>R&amp;B DJ Quote</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Fill out the form and DJ DX will get back to you within 24 hours with availability and pricing for your event.
               </p>
             </div>

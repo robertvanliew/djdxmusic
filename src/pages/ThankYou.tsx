@@ -45,13 +45,13 @@ export default function ThankYou() {
             height: '88px',
             margin: '0 auto 32px',
             borderRadius: '50%',
-            background: 'rgba(201,168,76,0.12)',
+            background: 'color-mix(in srgb, var(--gold) 12%, transparent)',
             border: '2px solid var(--gold)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg aria-hidden="true" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
           </div>
@@ -61,7 +61,7 @@ export default function ThankYou() {
           </div>
 
           <h1 style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
+            fontFamily: 'var(--font-body)',
             fontSize: 'clamp(2rem, 5vw, 3rem)',
             fontWeight: 800,
             color: 'var(--white)',
@@ -73,7 +73,7 @@ export default function ThankYou() {
 
           <p style={{
             fontSize: '1.1rem',
-            color: 'rgba(242,242,242,0.7)',
+            color: 'color-mix(in srgb, var(--white) 70%, transparent)',
             lineHeight: 1.7,
             marginBottom: '36px',
           }}>
@@ -83,7 +83,7 @@ export default function ThankYou() {
           </p>
 
           <div style={{
-            background: 'rgba(255,255,255,0.03)',
+            background: 'color-mix(in srgb, var(--white) 3%, transparent)',
             border: '1px solid rgba(201,168,76,0.18)',
             borderRadius: '8px',
             padding: '28px 32px',
@@ -91,7 +91,7 @@ export default function ThankYou() {
             textAlign: 'left',
           }}>
             <h2 style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: 'var(--font-body)',
               fontSize: '0.85rem',
               fontWeight: 800,
               letterSpacing: '0.18em',
@@ -105,7 +105,7 @@ export default function ThankYou() {
               margin: 0,
               fontSize: '0.98rem',
               lineHeight: 1.85,
-              color: 'rgba(242,242,242,0.75)',
+              color: 'color-mix(in srgb, var(--white) 75%, transparent)',
             }}>
               <li>An email from <strong style={{ color: 'var(--white)' }}>noreply@djdxmusic.com</strong> will arrive within 1&ndash;2 minutes.</li>
               <li>The email contains a <strong style={{ color: 'var(--white)' }}>secure download link</strong> for each track you purchased.</li>
@@ -121,7 +121,7 @@ export default function ThankYou() {
             padding: '20px 24px',
             marginBottom: '40px',
             fontSize: '0.92rem',
-            color: 'rgba(242,242,242,0.7)',
+            color: 'color-mix(in srgb, var(--white) 70%, transparent)',
             lineHeight: 1.7,
             textAlign: 'left',
           }}>

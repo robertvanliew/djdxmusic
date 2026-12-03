@@ -144,7 +144,7 @@ export default function PrivatePartyDJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
             NYC's Private <span>Party DJ</span>
           </h1>
-          <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Birthdays, anniversaries, milestones, and launch parties — DJ DX makes
             your private event the one your guests never stop talking about.
           </p>
@@ -210,7 +210,7 @@ export default function PrivatePartyDJ() {
               </div>
             ))}
           </div>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', margin: '32px auto 0', maxWidth: '720px', fontSize: '0.98rem', lineHeight: 1.75 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', margin: '32px auto 0', maxWidth: '720px', fontSize: '0.98rem', lineHeight: 1.75 }}>
             Planning a 30th, 40th, or 50th? See the <Link to="/birthday-party-dj-nyc-nj" style={{ color: 'var(--gold)' }}>birthday party DJ</Link> page
             for milestone birthdays at homes, restaurants, and rooftops.
           </p>
@@ -232,7 +232,7 @@ export default function PrivatePartyDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -249,7 +249,7 @@ export default function PrivatePartyDJ() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
               <h2 className="sec-title">Make Your Party <span>Unforgettable</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Ready to book a private party DJ in New York or New Jersey? Fill out the form with your event details and we'll respond within 24 hours.
               </p>
             </div>

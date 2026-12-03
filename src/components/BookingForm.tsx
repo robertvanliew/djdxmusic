@@ -19,7 +19,7 @@ const alt = (d: React.ReactNode) => (
 
 // Line icons for the commitments panel (24px grid, stroke inherits currentColor).
 const ico = (d: React.ReactNode) => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 );
 
 // The five documented fears people have hiring a DJ (substitutes, silence,

@@ -71,7 +71,7 @@ export default function CorporateJerseyCity() {
           </p>
           <blockquote style={{ borderLeft: '2px solid var(--gold)', paddingLeft: '14px', margin: 0 }}>
             <p style={{ fontStyle: 'italic', marginBottom: '6px' }}>&ldquo;The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.&rdquo;</p>
-            <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'rgba(242,242,242,0.6)' }}>Senior Office Manager, energy investment firm</cite>
+            <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>Senior Office Manager, energy investment firm</cite>
           </blockquote>
         </>,
         note: <>This booking was in Manhattan. It is the same setup used for office parties in the Newport and Exchange Place towers across the river.</>,

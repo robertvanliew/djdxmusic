@@ -253,7 +253,7 @@ export default function SongFinder({ kind }: { kind: Kind }) {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Check a Date</span></div>
               <h2 className="sec-title">Want these <span>mixed live?</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Send your date and venue. Your shortlist goes in the message, and you hear back within 24 hours.
               </p>
             </div>

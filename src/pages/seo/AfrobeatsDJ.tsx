@@ -182,7 +182,7 @@ export default function AfrobeatsDJ() {
                   Afrobeats and Amapiano aren't just genres; they require a deep understanding of rhythm, crowd energy, and the culture that drives the music. 
                 </p>
                 <p>
-                  DJ DX delivers a masterclass in global sound curation. Whether it's the soulful log drum baselines of South African Amapiano, the infectious grooves of Nigerian Afrobeats, or seamless transitions into Caribbean Dancehall and Soca, the floor stays moving.
+                  DJ DX delivers a masterclass in global sound curation. Whether it's the soulful log drum baselines of South African Amapiano, the infectious grooves of Nigerian Afrobeats, or smooth transitions into Caribbean Dancehall and Soca, the floor stays moving.
                 </p>
                 <p>
                   Perfect for cultural weddings, high-energy nightclub bookings, diaspora-focused brand activations, and private luxury parties where average Top 40 mixes simply won't cut it. 
@@ -199,7 +199,7 @@ export default function AfrobeatsDJ() {
               </div>
               <div className="stat-row sr" data-sr-delay="0.15s">
                 <div className="stat-meta">
-                  <div className="stat-label" style={{ color: 'var(--gold)' }}>Seamless Harmonic Mixing</div>
+                  <div className="stat-label" style={{ color: 'var(--gold)' }}>Harmonic Mixing</div>
                   <div className="stat-sub">Flawlessly transitioning cross-BPMs to keep the energy continuous and the dance floor packed all night long.</div>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function AfrobeatsDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>

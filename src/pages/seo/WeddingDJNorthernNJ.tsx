@@ -115,7 +115,7 @@ export default function WeddingDJNorthernNJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
             Northern NJ Wedding DJ — <span>Built for Multi-Cultural Celebrations</span>
           </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             The Venetian. Liberty House. Park Avenue Club. The Tides.
             R&amp;B, Hip-Hop, Afrobeats, Latin, Reggaeton — the music NJ weddings actually want.
           </p>
@@ -196,7 +196,7 @@ export default function WeddingDJNorthernNJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -216,7 +216,7 @@ export default function WeddingDJNorthernNJ() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your NJ Wedding</span></div>
               <h2 className="sec-title">Request a <span>Northern NJ Wedding DJ Quote</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Fill out the form and DJ DX will get back to you within 24 hours with availability and pricing for your Northern NJ wedding date.
               </p>
             </div>

@@ -101,7 +101,7 @@ function FaqSection() {
       <div className="section-inner">
         <div className="faq-header">
           <h2 className="sec-title">Frequently Asked <span>Questions</span></h2>
-          <p className="faq-subtitle">Everything you need to know about DJ DX</p>
+          <p className="faq-subtitle">Booking, pricing, music and setup, answered.</p>
         </div>
         <div className="faq-list" role="list">
           {FAQ_ITEMS.map((item, i) => (
@@ -1017,7 +1017,7 @@ function App() {
               <span className="vf-corner vf-corner--br" aria-hidden="true" />
             </div>
           </div>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.5)', fontSize: '0.85rem', marginTop: '16px' }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 50%, transparent)', fontSize: '0.85rem', marginTop: '16px' }}>
             Live in the Metaverse — in collaboration with Hourglass Sessions
           </p>
         </div>

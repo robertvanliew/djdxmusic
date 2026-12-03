@@ -129,7 +129,7 @@ export default function Contact() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2rem, 5vw, 3.4rem)', marginBottom: '1rem' }}>
             Contact <span>DJ DX</span>
           </h1>
-          <p style={{ maxWidth: '620px', margin: '0 auto', fontSize: '1.05rem', color: 'rgba(242,242,242,0.7)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '620px', margin: '0 auto', fontSize: '1.05rem', color: 'color-mix(in srgb, var(--white) 70%, transparent)', lineHeight: 1.7 }}>
             Pick a topic and your message lands in the right inbox automatically. Most replies within 24&ndash;48 hours.
           </p>
         </div>
@@ -219,10 +219,10 @@ export default function Contact() {
                     style={{
                       width: '100%',
                       padding: '14px 16px',
-                      background: 'rgba(255,255,255,0.04)',
+                      background: 'color-mix(in srgb, var(--white) 4%, transparent)',
                       border: '1px solid rgba(255,255,255,0.1)',
                       borderRadius: '6px',
-                      color: '#f2f2f2',
+                      color: 'var(--white)',
                       fontSize: '15px',
                       fontFamily: 'inherit',
                       cursor: 'pointer',
@@ -234,7 +234,7 @@ export default function Contact() {
                     }}
                   >
                     {SUBJECT_OPTIONS.map(opt => (
-                      <option key={opt.value} value={opt.value} style={{ background: '#0c0c0c', color: '#f2f2f2' }}>
+                      <option key={opt.value} value={opt.value} style={{ background: 'var(--surface)', color: 'var(--white)' }}>
                         {opt.label}
                       </option>
                     ))}
@@ -302,7 +302,7 @@ export default function Contact() {
                     value={fields.message}
                     onChange={e => set('message', e.target.value)}
                   />
-                  <div style={{ fontSize: '11px', color: 'rgba(242,242,242,0.4)', marginTop: '4px', textAlign: 'right' }}>
+                  <div style={{ fontSize: '11px', color: 'color-mix(in srgb, var(--white) 40%, transparent)', marginTop: '4px', textAlign: 'right' }}>
                     {fields.message.length} / 5000
                   </div>
                 </div>
@@ -326,10 +326,10 @@ export default function Contact() {
                   {status === 'sending' ? 'Sending…' : 'Send Message'}
                 </button>
 
-                <p style={{ fontSize: '12px', color: 'rgba(242,242,242,0.45)', marginTop: '16px', textAlign: 'center' }}>
+                <p style={{ fontSize: '12px', color: 'color-mix(in srgb, var(--white) 45%, transparent)', marginTop: '16px', textAlign: 'center' }}>
                   We respect your inbox. No spam. No newsletters unless you ask.
                 </p>
-                <p style={{ fontSize: '12px', color: 'rgba(242,242,242,0.45)', marginTop: '8px', textAlign: 'center' }}>
+                <p style={{ fontSize: '12px', color: 'color-mix(in srgb, var(--white) 45%, transparent)', marginTop: '8px', textAlign: 'center' }}>
                   Trouble with the form? Email{' '}
                   <a href={`mailto:${DIRECT_EMAILS[fields.subject] || 'bookings@djdxmusic.com'}`} style={{ color: 'var(--gold)' }}>
                     {DIRECT_EMAILS[fields.subject] || 'bookings@djdxmusic.com'}
@@ -341,7 +341,7 @@ export default function Contact() {
 
           {/* RIGHT — Direct Email Aliases */}
           <aside style={{
-            background: 'rgba(255,255,255,0.03)',
+            background: 'color-mix(in srgb, var(--white) 3%, transparent)',
             border: '1px solid rgba(201,168,76,0.18)',
             borderRadius: '10px',
             padding: '32px',
@@ -350,7 +350,7 @@ export default function Contact() {
               <span className="sec-label">Prefer Email Direct?</span>
             </div>
             <h2 style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
+              fontFamily: 'var(--font-body)',
               fontSize: '1.6rem',
               fontWeight: 800,
               color: 'var(--white)',
@@ -359,7 +359,7 @@ export default function Contact() {
             }}>
               Skip the form
             </h2>
-            <p style={{ fontSize: '0.95rem', color: 'rgba(242,242,242,0.65)', lineHeight: 1.7, marginBottom: '24px' }}>
+            <p style={{ fontSize: '0.95rem', color: 'color-mix(in srgb, var(--white) 65%, transparent)', lineHeight: 1.7, marginBottom: '24px' }}>
               All emails are routed to the right inbox by topic. Pick the one that fits.
             </p>
 
@@ -372,11 +372,11 @@ export default function Contact() {
                 { topic: 'Privacy', email: 'privacy@djdxmusic.com', desc: 'Data requests, GDPR, CCPA' },
               ].map(({ topic, email, desc }) => (
                 <li key={email} style={{ paddingBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                  <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.85)', marginBottom: '4px' }}>{topic}</div>
+                  <div style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'color-mix(in srgb, var(--gold) 85%, transparent)', marginBottom: '4px' }}>{topic}</div>
                   <a href={`mailto:${email}`} style={{ color: 'var(--white)', fontSize: '15px', fontWeight: 600, textDecoration: 'none' }}>
                     {email}
                   </a>
-                  <div style={{ fontSize: '12px', color: 'rgba(242,242,242,0.45)', marginTop: '2px' }}>{desc}</div>
+                  <div style={{ fontSize: '12px', color: 'color-mix(in srgb, var(--white) 45%, transparent)', marginTop: '2px' }}>{desc}</div>
                 </li>
               ))}
             </ul>
@@ -386,7 +386,7 @@ export default function Contact() {
               <Link to="/faq" style={{ color: 'var(--white)', fontSize: '15px', textDecoration: 'none' }}>
                 Browse the FAQ →
               </Link>
-              <p style={{ fontSize: '12px', color: 'rgba(242,242,242,0.45)', marginTop: '4px' }}>
+              <p style={{ fontSize: '12px', color: 'color-mix(in srgb, var(--white) 45%, transparent)', marginTop: '4px' }}>
                 Most common questions answered there.
               </p>
             </div>

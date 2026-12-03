@@ -66,7 +66,7 @@ const pressItems = [
   { href: 'https://www.youtube.com/watch?v=V2uWYlWhv64',                                                                                           name: 'HearRVA',          quote: "Featured on HearRVA — Richmond's premier music discovery channel" },
 ];
 
-const riderSections = RIDER.map((sec, i) => ({ ...sec, color: ['rgba(201,168,76,0.55)', 'rgba(201,168,76,0.38)', 'rgba(201,168,76,0.22)', 'rgba(201,168,76,0.12)'][i] }));
+const riderSections = RIDER.map((sec, i) => ({ ...sec, color: ['color-mix(in srgb, var(--gold) 55%, transparent)', 'color-mix(in srgb, var(--gold) 38%, transparent)', 'color-mix(in srgb, var(--gold) 22%, transparent)', 'color-mix(in srgb, var(--gold) 12%, transparent)'][i] }));
 
 const socials = [
   { name: 'Instagram', handle: '@djdx',           stat: 'Follow',  cta: 'View Profile',  href: 'https://instagram.com/djdx',              Icon: InstagramIcon, gradient: 'linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)', color: '#fd1d1d' },
@@ -464,7 +464,7 @@ export default function EPK() {
         {/* ── 05 · ASSETS ── */}
         <section className="epkr-chapter">
           <ChapterHead num="05" label="Downloads" title="Assets &amp;" accent="Media" />
-          <p id="photo-use" style={{ fontSize: '0.88rem', lineHeight: 1.7, color: 'rgba(242,242,242,0.65)', maxWidth: 760, margin: '0 0 28px' }}>
+          <p id="photo-use" style={{ fontSize: '0.88rem', lineHeight: 1.7, color: 'color-mix(in srgb, var(--white) 65%, transparent)', maxWidth: 760, margin: '0 0 28px' }}>
             <strong style={{ color: 'var(--white)' }}>Photo credits and use.</strong> The Saks Fifth Avenue Water Mill photos are
             © Linsey Kromer and appear with her permission; credit them as &ldquo;Linsey Kromer.&rdquo; Other photos on this site are
             owned by or used with permission of DJ DX unless credited otherwise. To use any photo, email{' '}
@@ -476,7 +476,7 @@ export default function EPK() {
 
             <div className="epkr-asset-card">
               <div className="epkr-asset-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
                 </svg>
               </div>
@@ -489,7 +489,7 @@ export default function EPK() {
 
             <div className="epkr-asset-card">
               <div className="epkr-asset-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
                 </svg>
               </div>
@@ -504,7 +504,7 @@ export default function EPK() {
             <div className="epkr-asset-card epkr-asset-card--gold" style={{ position: 'relative', overflow: 'hidden' }}>
               <div className="epkr-asset-glow" aria-hidden="true" />
               <div className="epkr-asset-icon epkr-asset-icon--gold">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>

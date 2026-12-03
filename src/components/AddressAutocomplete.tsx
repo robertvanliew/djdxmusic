@@ -105,7 +105,7 @@ export default function AddressAutocomplete({ id, label, value, onChange, onSele
             margin: '4px 0 0',
             padding: '6px',
             listStyle: 'none',
-            background: '#181818',
+            background: 'var(--panel)',
             border: '1px solid rgba(201,168,76,0.25)',
             borderRadius: '8px',
             boxShadow: '0 12px 28px rgba(0,0,0,0.45)',
@@ -123,14 +123,14 @@ export default function AddressAutocomplete({ id, label, value, onChange, onSele
                   textAlign: 'left',
                   background: 'transparent',
                   border: 'none',
-                  color: '#f2f2f2',
+                  color: 'var(--white)',
                   fontSize: '14px',
                   padding: '10px 10px',
                   borderRadius: '6px',
                   cursor: 'pointer',
                 }}
                 onMouseDown={e => e.preventDefault()}
-                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(201,168,76,0.12)')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--gold) 12%, transparent)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
                 {s.label}

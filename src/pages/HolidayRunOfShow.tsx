@@ -201,7 +201,7 @@ export default function HolidayRunOfShow() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Check a Date</span></div>
               <h2 className="sec-title">Timeline done? <span>Book the DJ.</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Office holiday parties start at $2,800 for up to five hours in NYC, with sound, wireless microphones and MC announcements included. Send your date and you hear back within 24 hours.
               </p>
             </div>

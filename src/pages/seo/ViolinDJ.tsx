@@ -164,7 +164,7 @@ export default function ViolinDJ() {
               </div>
               <div className="about-body sr" data-sr-delay="0.12s">
                 <p>
-                  You don't have to choose between the elegance of live musicians and the high energy of a club DJ. With the <strong>Soul Shades Live Violin & DJ Duo</strong>, your guests experience the sophisticated ambiance of live strings seamlessly escalating into an upbeat, packed dance floor.
+                  You don't have to choose between the elegance of live musicians and the high energy of a club DJ. With the <strong>Soul Shades Live Violin & DJ Duo</strong>, your guests experience the sophisticated ambiance of live strings building into an upbeat, packed dance floor.
                 </p>
                 <p>
                   We specialize in reading the room and bringing performances to life. From classical pop covers during cocktail hour to live electric violin solos over modern house, hip-hop, and Top 40 hits, this is not just a DJ set—it is a live concert experience tailored to your crowd.
@@ -200,7 +200,7 @@ export default function ViolinDJ() {
       </section>
 
       {/* ── HOW DJ + LIVE VIOLIN WORKS ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner nye-proof">
           <div>
             <div className="sec-overline"><span className="sec-label">How it works</span></div>
@@ -212,7 +212,7 @@ export default function ViolinDJ() {
               <li><strong>Dance floor.</strong> The violin comes back for featured moments over house, hip-hop and R&amp;B, played live on top of the mix.</li>
               <li><strong>One booking.</strong> One contract, one planning call and one sound system for both performers.</li>
             </ul>
-            <p style={{ color: 'rgba(242,242,242,0.68)', fontSize: '1rem', lineHeight: 1.8, marginTop: '18px' }}>
+            <p style={{ color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '1rem', lineHeight: 1.8, marginTop: '18px' }}>
               The duo starts at $3,500. Already booking DJ DX on his own? Live violin can be added to any DJ package from $150 an hour.
               The clip is from October 13, 2026: Soul Shades at Contentsquare's CX Circle NYC at <Link to="/venues/the-glasshouse-hells-kitchen" style={{ color: 'var(--gold)' }}>The Glasshouse</Link>, for more than 1,000 guests.
               Julie's ceremony and cocktail-hour work is on her own site, <a href="https://julieschatzmusic.com/" style={{ color: 'var(--gold)' }}>julieschatzmusic.com</a>.
@@ -238,7 +238,7 @@ export default function ViolinDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>

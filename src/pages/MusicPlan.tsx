@@ -387,7 +387,7 @@ export default function MusicPlan() {
                 <h1 className="mp-title">Let's plan your music</h1>
                 <p>This is where we build your night. Fill in what you know now and leave the rest blank. Nothing here is final, and we'll go through all of it together on our planning call. It takes about ten minutes.</p>
                 <p className="mp-progress" aria-live="polite">{startedCount} of {sections.length} sections started</p>
-                <div className="mp-bar" aria-hidden="true"><span style={{ width: `${(startedCount / sections.length) * 100}%` }} /></div>
+                <div className="mp-bar" aria-hidden="true"><span style={{ transform: `scaleX(${startedCount / sections.length})` }} /></div>
               </header>
 
               <form onSubmit={submit} noValidate>

@@ -90,9 +90,9 @@ const FAQ_ITEMS = [
   },
 ];
 
-const card = { padding: '24px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' } as const;
-const h3 = { fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.05em' } as const;
-const body = { color: 'rgba(242,242,242,0.68)', fontSize: '0.95rem', lineHeight: 1.75, margin: 0 } as const;
+const card = { padding: '24px', background: 'color-mix(in srgb, var(--white) 3%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' } as const;
+const h3 = { fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.05em' } as const;
+const body = { color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '0.95rem', lineHeight: 1.75, margin: 0 } as const;
 const gold = { color: 'var(--gold)' } as const;
 
 export default function HireCorporateDJGuide() {
@@ -149,12 +149,12 @@ export default function HireCorporateDJGuide() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(1.9rem, 4.6vw, 3.2rem)', marginBottom: '1rem', maxWidth: '900px', marginLeft: 'auto', marginRight: 'auto' }}>
             How to Hire a Corporate Event DJ <span>in NYC</span>
           </h1>
-          <p style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.08rem', color: 'rgba(242,242,242,0.75)', lineHeight: 1.75 }}>
+          <p style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 75%, transparent)', lineHeight: 1.75 }}>
             Book 90 to 120 days out for December. Budget <strong style={gold}>$1,500 to $5,000</strong>, the range most NYC, NJ and CT
             corporate DJs quote. Before you sign, get the DJ's name, an itemized quote, a certificate of insurance in your building's
             wording, and a written end time and overtime rate. The rest of this guide covers what to ask and what to watch for.
           </p>
-          <p style={{ marginTop: '14px', fontSize: '12px', color: 'rgba(242,242,242,0.55)', letterSpacing: '0.08em' }}>
+          <p style={{ marginTop: '14px', fontSize: '12px', color: 'color-mix(in srgb, var(--white) 55%, transparent)', letterSpacing: '0.08em' }}>
             Updated November 23, 2026 · Written by DJ DX · DJing since 1998 · Corporate clients include Contentsquare, Saks Fifth Avenue and LS Power
           </p>
         </div>
@@ -188,13 +188,13 @@ export default function HireCorporateDJGuide() {
                   <tr key={pkg} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                     <td style={{ padding: '16px 12px', color: 'var(--white)', fontWeight: 600 }}>{pkg}</td>
                     <td style={{ padding: '16px 12px', color: 'var(--gold)', fontWeight: 700, whiteSpace: 'nowrap' }}>{price}</td>
-                    <td style={{ padding: '16px 12px', color: 'rgba(242,242,242,0.6)', lineHeight: 1.6 }}>{desc}</td>
+                    <td style={{ padding: '16px 12px', color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.6 }}>{desc}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ marginTop: '18px', fontSize: '0.9rem', color: 'rgba(242,242,242,0.55)' }}>
+          <p style={{ marginTop: '18px', fontSize: '0.9rem', color: 'color-mix(in srgb, var(--white) 55%, transparent)' }}>
             Travel within NYC is included. New Jersey and Connecticut travel is quoted up front as its own line. COI and W-9 on request.
             Planning the whole budget? Try the free <Link to="/office-holiday-party-budget-calculator" style={gold}>holiday party budget calculator</Link>.
           </p>
@@ -202,7 +202,7 @@ export default function HireCorporateDJGuide() {
       </section>
 
       {/* ── QUESTIONS ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <h2 className="sec-title" style={{ marginBottom: '12px' }}>Nine Questions to Ask <span>Before You Sign</span></h2>
           <p style={{ ...body, marginBottom: '28px' }}>Send these to every DJ on your shortlist. The answers sort them faster than any demo video.</p>
@@ -220,10 +220,10 @@ export default function HireCorporateDJGuide() {
       {/* ── RED FLAGS + ROOM ── */}
       <section style={{ padding: '72px 24px', background: 'var(--dark)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
-          <div style={{ padding: '32px', background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.25)', borderRadius: '12px', marginBottom: '56px' }}>
-            <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.6rem', fontWeight: 800, color: 'var(--white)', marginBottom: '14px' }}>Red flags in a corporate DJ quote</h2>
+          <div style={{ padding: '32px', background: 'color-mix(in srgb, var(--gold) 6%, transparent)', border: '1px solid rgba(201,168,76,0.25)', borderRadius: '12px', marginBottom: '56px' }}>
+            <h2 style={{ fontFamily: 'var(--font-body)', fontSize: '1.6rem', fontWeight: 800, color: 'var(--white)', marginBottom: '14px' }}>Red flags in a corporate DJ quote</h2>
             <ul className="vn-list" style={{ margin: 0 }}>
-              {RED_FLAGS.map(f => <li key={f} style={{ color: 'rgba(242,242,242,0.75)', lineHeight: 1.7 }}>{f}</li>)}
+              {RED_FLAGS.map(f => <li key={f} style={{ color: 'color-mix(in srgb, var(--white) 75%, transparent)', lineHeight: 1.7 }}>{f}</li>)}
             </ul>
           </div>
 
@@ -248,7 +248,7 @@ export default function HireCorporateDJGuide() {
       </section>
 
       {/* ── TIMELINE ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <h2 className="sec-title" style={{ marginBottom: '24px' }}>When to Do <span>What</span></h2>
           <ol style={{ listStyle: 'none', margin: 0, padding: 0, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
@@ -291,14 +291,14 @@ export default function HireCorporateDJGuide() {
       </section>
 
       {/* ── FAQ ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '780px' }}>
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '40px' }}>Hiring a Corporate DJ: <span>FAQ</span></h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
             {FAQ_ITEMS.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '22px' }}>
                 <h3 style={{ fontSize: '1.02rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.93rem', color: 'rgba(242,242,242,0.6)', lineHeight: 1.75, margin: 0 }}>{a}</p>
+                <p style={{ fontSize: '0.93rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.75, margin: 0 }}>{a}</p>
               </div>
             ))}
           </div>

@@ -27,7 +27,7 @@ export default function Pricing() {
           ← Back
         </button>
 
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: '#fff', marginBottom: '8px', lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: 'var(--white)', marginBottom: '8px', lineHeight: 1.1 }}>
           Pricing
         </h1>
         <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '56px', opacity: 0.7 }}>
@@ -35,12 +35,12 @@ export default function Pricing() {
         </p>
 
         {/* Main pricing card */}
-        <div style={{ border: '1px solid rgba(201,168,76,0.25)', borderRadius: '16px', padding: '40px', marginBottom: '32px', background: 'rgba(201,168,76,0.04)' }}>
+        <div style={{ border: '1px solid rgba(201,168,76,0.25)', borderRadius: '16px', padding: '40px', marginBottom: '32px', background: 'color-mix(in srgb, var(--gold) 4%, transparent)' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', marginBottom: '8px' }}>
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3rem, 8vw, 5rem)', fontWeight: 700, color: 'var(--gold)', lineHeight: 1 }}>$3</span>
-            <span style={{ color: 'rgba(242,242,242,0.5)', fontSize: '16px', marginBottom: '12px' }}>/ track minimum</span>
+            <span style={{ color: 'color-mix(in srgb, var(--white) 50%, transparent)', fontSize: '16px', marginBottom: '12px' }}>/ track minimum</span>
           </div>
-          <p style={{ color: 'rgba(242,242,242,0.65)', fontSize: '15px', lineHeight: 1.6, marginBottom: '32px' }}>
+          <p style={{ color: 'color-mix(in srgb, var(--white) 65%, transparent)', fontSize: '15px', lineHeight: 1.6, marginBottom: '32px' }}>
             Every track starts at <strong style={{ color: 'var(--gold)' }}>$3.00</strong>. You choose what to pay — support the work as much as you'd like. All purchases include an instant download link delivered to your email.
           </p>
 
@@ -51,8 +51,8 @@ export default function Pricing() {
               { label: '10 Tracks', price: '$30+' },
               { label: 'Full Catalog', price: 'Your call' },
             ].map(({ label, price }) => (
-              <div key={label} style={{ border: '1px solid rgba(201,168,76,0.15)', borderRadius: '10px', padding: '20px', textAlign: 'center', background: 'rgba(255,255,255,0.02)' }}>
-                <div style={{ color: 'rgba(242,242,242,0.5)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '8px' }}>{label}</div>
+              <div key={label} style={{ border: '1px solid rgba(201,168,76,0.15)', borderRadius: '10px', padding: '20px', textAlign: 'center', background: 'color-mix(in srgb, var(--white) 2%, transparent)' }}>
+                <div style={{ color: 'color-mix(in srgb, var(--white) 50%, transparent)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '8px' }}>{label}</div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--gold)', fontWeight: 700 }}>{price}</div>
               </div>
             ))}
@@ -61,7 +61,7 @@ export default function Pricing() {
 
         {/* What's included */}
         <div style={{ border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '32px', marginBottom: '32px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: '#fff', marginBottom: '20px', fontWeight: 700 }}>What's Included</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--white)', marginBottom: '20px', fontWeight: 700 }}>What's Included</h2>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {[
               'High-quality MP3 download',
@@ -70,10 +70,10 @@ export default function Pricing() {
               'Exclusive blends, remixes & originals',
               'Preview tracks before you buy',
             ].map(item => (
-              <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'rgba(242,242,242,0.7)', fontSize: '15px' }}>
+              <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'color-mix(in srgb, var(--white) 70%, transparent)', fontSize: '15px' }}>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <circle cx="8" cy="8" r="8" fill="rgba(201,168,76,0.15)" />
-                  <polyline points="4,8 7,11 12,5" stroke="#C9A84C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="8" cy="8" r="8" fill="color-mix(in srgb, var(--gold) 15%, transparent)" />
+                  <polyline points="4,8 7,11 12,5" stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {item}
               </li>
@@ -83,7 +83,7 @@ export default function Pricing() {
 
         {/* FAQ */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '40px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: '#fff', marginBottom: '24px', fontWeight: 700 }}>Common Questions</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', color: 'var(--white)', marginBottom: '24px', fontWeight: 700 }}>Common Questions</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {[
               {
@@ -108,8 +108,8 @@ export default function Pricing() {
               },
             ].map(({ q, a }) => (
               <div key={q}>
-                <p style={{ color: '#fff', fontWeight: 600, fontSize: '15px', marginBottom: '6px' }}>{q}</p>
-                <p style={{ color: 'rgba(242,242,242,0.55)', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>{a}</p>
+                <p style={{ color: 'var(--white)', fontWeight: 600, fontSize: '15px', marginBottom: '6px' }}>{q}</p>
+                <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', fontSize: '14px', lineHeight: 1.65, margin: 0 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -119,11 +119,11 @@ export default function Pricing() {
         <div style={{ marginTop: '56px', textAlign: 'center' }}>
           <Link
             to="/#catalog"
-            style={{ display: 'inline-flex', textDecoration: 'none', alignItems: 'center', gap: '10px', padding: '14px 36px', background: 'linear-gradient(90deg, #C9A84C, #E2C97E)', color: '#0c0c0c', border: 'none', borderRadius: '10px', fontFamily: 'var(--font-condensed)', fontSize: '14px', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}
+            style={{ display: 'inline-flex', textDecoration: 'none', alignItems: 'center', gap: '10px', padding: '14px 36px', background: 'linear-gradient(90deg, #C9A84C, #E2C97E)', color: 'var(--surface)', border: 'none', borderRadius: '10px', fontFamily: 'var(--font-condensed)', fontSize: '14px', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer' }}
           >
             Browse the Catalog
           </Link>
-          <p style={{ color: 'rgba(242,242,242,0.45)', fontSize: '13px', marginTop: '24px' }}>
+          <p style={{ color: 'color-mix(in srgb, var(--white) 45%, transparent)', fontSize: '13px', marginTop: '24px' }}>
             <Link to="/music" style={{ color: 'var(--gold)' }}>Music</Link>
             {' · '}<Link to="/refunds" style={{ color: 'var(--gold)' }}>Refund policy</Link>
             {' · '}<Link to="/terms" style={{ color: 'var(--gold)' }}>Terms</Link>

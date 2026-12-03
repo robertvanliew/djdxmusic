@@ -87,7 +87,7 @@ const SCHEMA = [
 ];
 
 const h2 = { marginBottom: '18px' } as const;
-const lead = { color: 'rgba(242,242,242,0.68)', fontSize: '1rem', lineHeight: 1.8, margin: '0 0 24px' } as const;
+const lead = { color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '1rem', lineHeight: 1.8, margin: '0 0 24px' } as const;
 
 function Table({ rows, head }: { rows: string[][]; head: string[] }) {
   return (
@@ -153,7 +153,7 @@ export default function Planners() {
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}><span className="sec-label">Planners, Agencies and Venues</span></div>
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.1rem, 5.6vw, 4rem)', marginBottom: '1.2rem' }}>Booking DJ DX: <span>What Planners Need</span></h1>
-          <p style={{ maxWidth: '680px', margin: '0 auto 2rem', fontSize: '1.08rem', color: 'rgba(242,242,242,0.78)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '680px', margin: '0 auto 2rem', fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 78%, transparent)', lineHeight: 1.7 }}>
             One DJ, 25+ years, 500+ events across NYC, NJ and CT. Stage plot, input list, rates and paperwork are all on this page.
             Quotes within 24 hours. COI and W-9 on request. The DJ you book is the DJ who plays.
           </p>
@@ -199,7 +199,7 @@ export default function Planners() {
         </div>
       </section>
 
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '900px' }}>
           <h2 className="sec-title" style={h2}>Insurance and <span>Paperwork</span></h2>
           <p style={lead}>Everything your procurement or accounts payable team will ask for. Full terms are on the <Link to="/booking-policy" style={{ color: 'var(--gold)' }}>booking policy</Link>.</p>
@@ -214,7 +214,7 @@ export default function Planners() {
             {FAQ.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '22px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '10px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.62)', lineHeight: 1.75 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 62%, transparent)', lineHeight: 1.75 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -229,7 +229,7 @@ export default function Planners() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Check a Date</span></div>
               <h2 className="sec-title">Send the <span>Date and Venue</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Date, venue, hours and headcount is enough. You will have availability and an itemized quote within 24 hours.
                 Holding several dates for a client? List them in the message and DJ DX will reply with what is open.
               </p>

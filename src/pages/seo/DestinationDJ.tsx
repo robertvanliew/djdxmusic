@@ -173,7 +173,7 @@ export default function DestinationDJ() {
               </div>
               <div className="stat-row sr" data-sr-delay="0.25s">
                 <div className="stat-meta">
-                  <div className="stat-label" style={{ color: 'var(--gold)' }}>World-Class Peace of Mind</div>
+                  <div className="stat-label" style={{ color: 'var(--gold)' }}>Peace of Mind, Anywhere</div>
                   <div className="stat-sub">Knowing exactly who is showing up to perform removes the biggest anxiety of throwing a destination party. We guarantee a packed dance floor, anywhere.</div>
                 </div>
               </div>
@@ -197,7 +197,7 @@ export default function DestinationDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>

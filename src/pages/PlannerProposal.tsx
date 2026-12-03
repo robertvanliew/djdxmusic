@@ -223,7 +223,7 @@ export default function PlannerProposal() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Hold the Date</span></div>
               <h2 className="sec-title">Client said yes? <span>Lock it in.</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 The proposal goes in the message. You hear back within 24 hours with availability and the contract.
               </p>
             </div>

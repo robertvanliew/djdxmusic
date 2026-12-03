@@ -158,7 +158,7 @@ export default function Sweet16HudsonValley() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
             Sweet 16 DJ Serving the <span>Hudson Valley</span>
           </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Sweet 16 DJ for Kingston, Saugerties, Millbrook, New Paltz, Red Hook, Wappingers Falls, Catskill, and Putnam County.
             Clean, high-energy sets with hip-hop, pop, Afrobeats, and all the songs she's actually listening to right now.
             Sweet 16s start at $1,500, with travel from NYC quoted up front.
@@ -203,7 +203,7 @@ export default function Sweet16HudsonValley() {
       </section>
 
       {/* ── SERVICE AREA ── */}
-      <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '900px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
@@ -215,20 +215,20 @@ export default function Sweet16HudsonValley() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '32px' }}>
             <div>
-              <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
+              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
                 Ulster County
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(242,242,242,0.72)', fontSize: '0.95rem', lineHeight: 2 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '0.95rem', lineHeight: 2 }}>
                 <li>Kingston</li>
                 <li>New Paltz</li>
                 <li>Saugerties</li>
               </ul>
             </div>
             <div>
-              <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
+              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
                 Dutchess County
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(242,242,242,0.72)', fontSize: '0.95rem', lineHeight: 2 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '0.95rem', lineHeight: 2 }}>
                 <li>Red Hook</li>
                 <li>Wappingers Falls</li>
                 <li>Millbrook</li>
@@ -237,16 +237,16 @@ export default function Sweet16HudsonValley() {
               </ul>
             </div>
             <div>
-              <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
+              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' }}>
                 Greene &amp; Putnam Counties
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(242,242,242,0.72)', fontSize: '0.95rem', lineHeight: 2 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '0.95rem', lineHeight: 2 }}>
                 <li>Catskill</li>
                 <li>Putnam County (all towns)</li>
               </ul>
             </div>
           </div>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.5)', fontSize: '0.88rem', marginTop: '32px' }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 50%, transparent)', fontSize: '0.88rem', marginTop: '32px' }}>
             Don't see your town? Email <a href="mailto:bookings@djdxmusic.com" style={{ color: 'var(--gold)' }}>bookings@djdxmusic.com</a> — the Hudson Valley service area covers most of Ulster, Dutchess, Greene, and Putnam counties.
           </p>
         </div>
@@ -295,7 +295,7 @@ export default function Sweet16HudsonValley() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -312,7 +312,7 @@ export default function Sweet16HudsonValley() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
               <h2 className="sec-title">Make Her Sweet 16 <span>Unforgettable</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Looking for a sweet 16 DJ in the Hudson Valley? Fill out the form and we'll respond within 24 hours with availability and a custom, itemized quote.
               </p>
             </div>

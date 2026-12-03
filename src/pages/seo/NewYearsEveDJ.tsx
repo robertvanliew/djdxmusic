@@ -152,7 +152,7 @@ export default function NewYearsEveDJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 4.2rem)', marginBottom: '1.2rem' }}>
             New Year's Eve DJ for Hire in NYC: <span>One Night. One Set.</span>
           </h1>
-          <p style={{ maxWidth: '600px', margin: '0 auto 1rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '600px', margin: '0 auto 1rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Hire a New Year's Eve DJ for a private party, corporate gala or rooftop countdown in NYC and NJ.
             DJ DX takes one NYE booking a year and plans the midnight moment in advance.
           </p>
@@ -176,7 +176,7 @@ export default function NewYearsEveDJ() {
               <div className="about-body sr" data-sr-delay="0.1s">
                 <p>New Year's Eve is the only night of the year where the entire room counts down together to a single second. That moment — the transition from 11:59 to 12:00 — has to be perfect. The buildup, the drop, the eruption, the song choice that carries the room from excitement into celebration — these decisions require years of reading crowds and engineering peak moments. DJ DX has been engineering them for over two decades.</p>
                 <p>A DJ DX NYE set is an architecture, not a playlist. The early evening is designed for conversation and arrival energy — warm R&amp;B and neo-soul that sets a premium tone. As midnight approaches, the BPMs climb, the genres shift toward hip-hop and Afrobeats, and the energy builds in a curve that feels natural rather than forced. The countdown itself is a production moment: scripted, synced, and designed to make everyone erupt simultaneously.</p>
-                <p>After midnight, the job isn't done — it's just beginning. DJ DX keeps the energy elevated for the hours after midnight, transitioning seamlessly through genres and eras to ensure the party runs until the last guest is ready to leave. One NYE slot. One chance to make the night legendary.</p>
+                <p>After midnight, the job isn't done — it's just beginning. DJ DX keeps the energy high for the hours after midnight, moving through genres and eras to ensure the party runs until the last guest is ready to leave. One NYE slot. One chance to make the night legendary.</p>
               </div>
             </div>
             <div className="about-aside">
@@ -198,16 +198,16 @@ export default function NewYearsEveDJ() {
       </section>
 
       {/* ── PROOF: last New Year's Eve ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner nye-proof">
           <div>
             <div className="sec-overline"><span className="sec-label">Last New Year's Eve</span></div>
             <h2 className="sec-title" style={{ marginBottom: '18px' }}>The Argyle, <span>Chelsea</span></h2>
-            <p style={{ color: 'rgba(242,242,242,0.72)', fontSize: '1rem', lineHeight: 1.8, marginBottom: '14px' }}>
+            <p style={{ color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '1rem', lineHeight: 1.8, marginBottom: '14px' }}>
               On December 31, 2025, DJ DX played the New Year's Eve party at The Argyle, the cocktail lounge in Chelsea,
               with Julie Schatz on live violin. The clip is from that night: the countdown, and a full dance floor past midnight.
             </p>
-            <p style={{ color: 'rgba(242,242,242,0.72)', fontSize: '1rem', lineHeight: 1.8 }}>
+            <p style={{ color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '1rem', lineHeight: 1.8 }}>
               Photos and details are on the <Link to="/venues/the-argyle-chelsea" style={{ color: 'var(--gold)' }}>Argyle venue page</Link>.
               Want live violin over the countdown? That is <Link to="/violin-dj-duo-nyc-nj" style={{ color: 'var(--gold)' }}>Soul Shades</Link>.
             </p>
@@ -260,7 +260,7 @@ export default function NewYearsEveDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -279,7 +279,7 @@ export default function NewYearsEveDJ() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">NYE Bookings</span></div>
               <h2 className="sec-title">Reserve Your <span>NYE Date</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 One New Year's Eve slot available. Fill out the form with your event details and we'll respond within 24 hours. Don't wait — this date books months in advance.
               </p>
             </div>

@@ -163,7 +163,7 @@ export default function CaseStudy() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book DJ DX</span></div>
               <h2 className="sec-title">Check Your <span>Date</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.6)', lineHeight: 1.8, marginTop: '16px' }}>{c.cta}</p>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>{c.cta}</p>
             </div>
             <div className="booking-right"><BookingForm initial={{ eventType: c.bookingEventType }} /></div>
           </div>

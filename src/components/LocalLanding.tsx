@@ -75,7 +75,7 @@ export default function LocalLanding(p: Props) {
     },
   ];
 
-  const textStyle = { color: 'rgba(242,242,242,0.68)', fontSize: '1rem', lineHeight: 1.8 };
+  const textStyle = { color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '1rem', lineHeight: 1.8 };
 
   return (
     <>
@@ -107,7 +107,7 @@ export default function LocalLanding(p: Props) {
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}><span className="sec-label">{p.overline}</span></div>
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.1rem, 5.6vw, 4rem)', marginBottom: '1.2rem' }}>{p.h1}</h1>
-          <p style={{ maxWidth: '680px', margin: '0 auto 2rem', fontSize: '1.08rem', color: 'rgba(242,242,242,0.78)', lineHeight: 1.7 }}>{p.answer}</p>
+          <p style={{ maxWidth: '680px', margin: '0 auto 2rem', fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 78%, transparent)', lineHeight: 1.7 }}>{p.answer}</p>
           <div className="lp-cta" style={{ marginTop: 0 }}>
             <a href="#booking" className="btn-gold">Check My Date</a>
             <a href="#quote-calculator" className="lp-cta-alt">Get an instant starting price</a>
@@ -136,7 +136,7 @@ export default function LocalLanding(p: Props) {
       </section>
 
       {/* ── PROOF: a real booking or a labelled example ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <div className="sec-overline"><span className="sec-label">{p.proof.overline}</span></div>
           <h2 className="sec-title" style={{ marginBottom: '18px' }}>{p.proof.title}</h2>
@@ -145,7 +145,7 @@ export default function LocalLanding(p: Props) {
               style={{ width: '100%', height: 'auto', aspectRatio: '16 / 10', objectFit: 'cover', borderRadius: '10px', margin: '0 0 22px' }} />
           )}
           <div style={textStyle}>{p.proof.body}</div>
-          {p.proof.note && <p style={{ ...textStyle, fontSize: '0.88rem', marginTop: '14px', color: 'rgba(242,242,242,0.5)' }}>{p.proof.note}</p>}
+          {p.proof.note && <p style={{ ...textStyle, fontSize: '0.88rem', marginTop: '14px', color: 'color-mix(in srgb, var(--white) 50%, transparent)' }}>{p.proof.note}</p>}
         </div>
       </section>
 
@@ -178,7 +178,7 @@ export default function LocalLanding(p: Props) {
             {p.faq.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '22px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '10px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.62)', lineHeight: 1.75 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 62%, transparent)', lineHeight: 1.75 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -195,7 +195,7 @@ export default function LocalLanding(p: Props) {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
               <h2 className="sec-title">Check Your <span>Date</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Send your date, venue, and guest count. You will hear back within 24 hours with availability and an itemized quote.
                 Every booking has a written contract, and a 50% deposit holds the date.
               </p>
@@ -203,7 +203,7 @@ export default function LocalLanding(p: Props) {
                 <a href="#quote-calculator" style={{ color: 'var(--gold)' }}>Want a number first? Get an instant starting price</a>
               </p>
               <p style={{ marginTop: '8px', fontSize: '0.9rem' }}>
-                <Link to="/booking-policy" style={{ color: 'rgba(242,242,242,0.6)' }}>Read the booking policy</Link>
+                <Link to="/booking-policy" style={{ color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>Read the booking policy</Link>
               </p>
             </div>
             <div className="booking-right">

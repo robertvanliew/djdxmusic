@@ -210,7 +210,7 @@ export default function HolidayPartyDJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.1rem, 5.6vw, 4rem)', marginBottom: '1.2rem' }}>
             Office Holiday Party DJ <span>in NYC, NJ and CT</span>
           </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto 1rem', fontSize: '1.1rem', color: 'rgba(242,242,242,0.72)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto 1rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             An office holiday party DJ for corporate Christmas parties, year-end client events, and
             private holiday gatherings. One DJ, 25+ years, full sound, microphones and a free venue insurance certificate (COI) included.
           </p>
@@ -218,7 +218,7 @@ export default function HolidayPartyDJ() {
             From $2,800 for up to 5 hours · December {year} dates booking now
           </p>
           <a href="#booking" className="btn-gold">Check December Availability</a>
-          <p style={{ margin: '14px auto 0', fontSize: '0.92rem', color: 'rgba(242,242,242,0.7)' }}>
+          <p style={{ margin: '14px auto 0', fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 70%, transparent)' }}>
             Or text <a href={textHref("Hi DJ DX, I'd like to check a December date for a holiday party: ")} onClick={() => trackTextClick('holiday_hero')} style={{ color: 'var(--gold)' }}>{TEXT_NUMBER_DISPLAY}</a> with your date and guest count
           </p>
         </div>
@@ -272,7 +272,7 @@ export default function HolidayPartyDJ() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             {RECENT_CLIENT} — <span>In-Office Reception, Midtown Manhattan</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '720px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '720px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
             September 2026 — a corporate reception for {RECENT_CLIENT} held in their own Midtown Manhattan
             event space overlooking the city. This is the same format most office holiday parties take:
             a full DJ setup and sound system brought into a working office, cocktail-hour house and soul
@@ -373,7 +373,7 @@ export default function HolidayPartyDJ() {
             <li><strong>January parties:</strong> plenty of offices move the party to January to get a better venue and a better date. Same pricing, same setup.</li>
             <li><strong>Holding a date:</strong> a written contract and a 50% deposit. You get a yes or no on your date within 24 hours of asking.</li>
           </ul>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', margin: '28px auto 0', fontSize: '0.98rem', lineHeight: 1.75 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', margin: '28px auto 0', fontSize: '0.98rem', lineHeight: 1.75 }}>
             Planning something outside the holidays too? See <Link to="/corporate-event-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>corporate event DJ in NYC</Link> for
             client events, galas, launches, and summer parties. Office in Hudson County? See{' '}
             <Link to="/corporate-event-dj-jersey-city-nj" style={{ color: 'var(--gold)' }}>holiday party and corporate event DJ in Jersey City, NJ</Link>.
@@ -386,7 +386,7 @@ export default function HolidayPartyDJ() {
       </section>
 
       {/* ── PACKAGES (same tiers as the corporate page) ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }} id="packages">
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }} id="packages">
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" /><span className="sec-label">Holiday Party Packages</span><span className="sec-overline-line" />
@@ -394,7 +394,7 @@ export default function HolidayPartyDJ() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             Office Holiday Party <span>Packages</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '680px', margin: '0 auto 40px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 auto 40px', fontSize: '1rem', lineHeight: 1.7 }}>
             Starting prices for New York City. Travel outside NYC is quoted up front as its own line. A written contract and a 50% deposit hold your December date.
           </p>
           <div className="pkg-grid">
@@ -421,7 +421,7 @@ export default function HolidayPartyDJ() {
             </div>
             <h2 className="sec-title">Holiday Parties Across <span>the Tri-State Area</span></h2>
           </div>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', margin: '28px auto 0', fontSize: '1rem', lineHeight: 1.8 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', margin: '28px auto 0', fontSize: '1rem', lineHeight: 1.8 }}>
             <strong style={{ color: 'var(--white)' }}>New Jersey</strong> — Jersey City, Hoboken, Newark, Bergen County,
             Morris County, and the Northern New Jersey corporate corridor.
             <br /><br />
@@ -447,7 +447,7 @@ export default function HolidayPartyDJ() {
             {FAQ_ITEMS.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '22px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '10px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.75 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.75 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -471,7 +471,7 @@ export default function HolidayPartyDJ() {
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">December {year} Bookings</span></div>
               <h2 className="sec-title">Check Your <span>December Date</span></h2>
-              <p style={{ color: 'rgba(242,242,242,0.55)', lineHeight: 1.8, marginTop: '16px' }}>
+              <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
                 Send your date, venue, expected guest count, and whether you need microphones for a
                 program. You will get a straight yes or no on availability and an itemized quote within
                 24 hours — no packages to decode, no agency in between.

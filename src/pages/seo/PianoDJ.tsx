@@ -124,7 +124,7 @@ export default function PianoDJ() {
           </h1>
           <p className="epk-lead" style={{ maxWidth: '600px', margin: '0 auto', fontSize: 'var(--text-lg)' }}>
             The ultimate hybrid of timeless live keys and high-energy DJ sets. 
-            Elevate your luxury wedding or corporate gala in NYC, NJ, and CT.
+            Live piano and DJ for luxury weddings and corporate galas in NYC, NJ, and CT.
           </p>
           <div style={{ marginTop: '2rem' }}>
             <a href="#booking" className="btn-gold">Check Availability</a>
@@ -148,7 +148,7 @@ export default function PianoDJ() {
                   Why choose between a live band and a DJ when you can have both? The Piano & DJ duo is the perfect option for luxury events that want to start with elegance and end with a massive dance party.
                 </p>
                 <p>
-                  <strong>Seamless flow from cocktails to the dance floor.</strong> Imagine your guests arriving to gorgeous, soulful live piano versions of classic R&B, jazz, and modern hits during cocktail hour. Then, as dinner transitions into the reception, the heavy bass and dynamic drums of the DJ setup take over seamlessly. In between, experience jaw-dropping live piano solos played directly over deep house and top 40 anthems.
+                  <strong>One flow from cocktails to the dance floor.</strong> Imagine your guests arriving to gorgeous, soulful live piano versions of classic R&B, jazz, and modern hits during cocktail hour. Then, as dinner transitions into the reception, the heavy bass and dynamic drums of the DJ setup take over without a break. In between, experience jaw-dropping live piano solos played directly over deep house and top 40 anthems.
                 </p>
                 <p>
                   This hybrid approach gives you the organic, emotional feel of live instrumentation combined with the limitless song choices, heavy bass, and perfect mixing of a professional nightclub DJ.
@@ -195,7 +195,7 @@ export default function PianoDJ() {
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>

@@ -113,8 +113,8 @@ export default function FAQ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginBottom: '1rem' }}>
             About <span>DJ DX</span> — FAQ
           </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto', fontSize: '1.05rem', color: 'rgba(242,242,242,0.7)', lineHeight: 1.7 }}>
-            Everything you need to know about DJ DX, Soul Shades, the Hood Reggaeton series, booking, pricing, and the music.
+          <p style={{ maxWidth: '640px', margin: '0 auto', fontSize: '1.05rem', color: 'color-mix(in srgb, var(--white) 70%, transparent)', lineHeight: 1.7 }}>
+            Answers about DJ DX, Soul Shades, the Hood Reggaeton series, booking, pricing, and the music.
           </p>
         </div>
       </section>
@@ -128,7 +128,7 @@ export default function FAQ() {
               padding: '28px 0',
             }}>
               <h2 style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontFamily: 'var(--font-body)',
                 fontSize: 'clamp(1.3rem, 2.5vw, 1.6rem)',
                 fontWeight: 800,
                 color: 'var(--white)',
@@ -150,7 +150,7 @@ export default function FAQ() {
               <p style={{
                 fontSize: '1rem',
                 lineHeight: 1.8,
-                color: 'rgba(242,242,242,0.72)',
+                color: 'color-mix(in srgb, var(--white) 72%, transparent)',
                 marginBottom: 0,
               }}>
                 {a}

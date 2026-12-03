@@ -74,11 +74,11 @@ export default function LawFirmFinanceDJ() {
           </p>
           <blockquote style={{ borderLeft: '2px solid var(--gold)', paddingLeft: '14px', margin: '0 0 16px' }}>
             <p style={{ fontStyle: 'italic', marginBottom: '6px' }}>&ldquo;Your performance set the tone for our event, and the addition of the violin amplified our guests' experience and made the evening memorable.&rdquo;</p>
-            <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'rgba(242,242,242,0.6)' }}>Anna Naraine, NautaDutilh New York P.C.</cite>
+            <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>Anna Naraine, NautaDutilh New York P.C.</cite>
           </blockquote>
           <blockquote style={{ borderLeft: '2px solid var(--gold)', paddingLeft: '14px', margin: 0 }}>
             <p style={{ fontStyle: 'italic', marginBottom: '6px' }}>&ldquo;The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing — I don't think there are a lot of DJs who come with this built into the duo.&rdquo;</p>
-            <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'rgba(242,242,242,0.6)' }}>Sue Krebs, NautaDutilh New York P.C.</cite>
+            <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>Sue Krebs, NautaDutilh New York P.C.</cite>
           </blockquote>
         </>,
         note: <>Both quotes are about the Soul Shades DJ and live violin booking. More on the room: <Link to="/venues/620-loft-garden-rockefeller-center" style={{ color: 'var(--gold)' }}>620 Loft &amp; Garden</Link>. The full write-up: <Link to="/work/nautadutilh-620-loft-garden" style={{ color: 'var(--gold)' }}>NautaDutilh case study</Link>.</>,
@@ -119,7 +119,7 @@ export default function LawFirmFinanceDJ() {
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <div className="sec-overline"><span className="sec-label">In-office reception, September 2026</span></div>
           <h2 className="sec-title" style={{ marginBottom: '18px' }}>LS Power, <span>Midtown Manhattan</span></h2>
-          <div style={{ color: 'rgba(242,242,242,0.68)', fontSize: '1rem', lineHeight: 1.8 }}>
+          <div style={{ color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '1rem', lineHeight: 1.8 }}>
             <p style={{ marginBottom: '16px' }}>
               In September 2026 DJ DX played an in-office reception for the energy investment firm LS Power in its own Midtown
               Manhattan event space. The full DJ setup and sound came onto a working office floor. The night opened with
@@ -127,7 +127,7 @@ export default function LawFirmFinanceDJ() {
             </p>
             <blockquote style={{ borderLeft: '2px solid var(--gold)', paddingLeft: '14px', margin: 0 }}>
               <p style={{ fontStyle: 'italic', marginBottom: '6px' }}>&ldquo;The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.&rdquo;</p>
-              <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'rgba(242,242,242,0.6)' }}>Senior Office Manager, LS Power</cite>
+              <cite style={{ fontStyle: 'normal', fontSize: '0.88rem', color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>Senior Office Manager, LS Power</cite>
             </blockquote>
           </div>
         </div>

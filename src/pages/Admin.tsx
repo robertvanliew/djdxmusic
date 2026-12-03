@@ -35,25 +35,25 @@ function AdminLogin({ onAuth }: { onAuth: () => void }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0c0c0c', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <form onSubmit={handleSubmit} style={{ width: 340, padding: '40px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 16, display: 'flex', flexDirection: 'column', gap: 20 }}>
+    <div style={{ minHeight: '100vh', background: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <form onSubmit={handleSubmit} style={{ width: 340, padding: '40px', background: 'color-mix(in srgb, var(--white) 4%, transparent)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 16, display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div>
-          <div style={{ color: '#C9A84C', fontWeight: 800, fontSize: 22, letterSpacing: '0.05em', marginBottom: 4 }}>DJ DX</div>
-          <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Admin Panel</div>
+          <div style={{ color: 'var(--gold)', fontWeight: 800, fontSize: 22, letterSpacing: '0.05em', marginBottom: 4 }}>DJ DX</div>
+          <div style={{ color: 'color-mix(in srgb, var(--white) 40%, transparent)', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Admin Panel</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <label style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Password</label>
+          <label style={{ fontSize: 12, color: 'color-mix(in srgb, var(--white) 40%, transparent)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Password</label>
           <input
             type="password"
             value={pw}
             onChange={e => { setPw(e.target.value); setError(false); }}
             autoFocus
-            style={{ padding: '12px 16px', background: 'rgba(255,255,255,0.06)', border: `1px solid ${error ? '#EF4444' : 'rgba(255,255,255,0.12)'}`, borderRadius: 8, color: '#f2f2f2', fontSize: 15, outline: 'none' }}
+            style={{ padding: '12px 16px', background: 'color-mix(in srgb, var(--white) 6%, transparent)', border: `1px solid ${error ? '#EF4444' : 'color-mix(in srgb, var(--white) 12%, transparent)'}`, borderRadius: 8, color: 'var(--white)', fontSize: 15, outline: 'none' }}
             placeholder="Enter password"
           />
           {error && <span style={{ fontSize: 12, color: '#EF4444' }}>Incorrect password</span>}
         </div>
-        <button type="submit" disabled={loading || !pw} style={{ padding: '13px', background: '#C9A84C', border: 'none', borderRadius: 8, color: '#0c0c0c', fontWeight: 700, fontSize: 14, cursor: pw ? 'pointer' : 'not-allowed', opacity: pw ? 1 : 0.5 }}>
+        <button type="submit" disabled={loading || !pw} style={{ padding: '13px', background: 'var(--gold)', border: 'none', borderRadius: 8, color: 'var(--surface)', fontWeight: 700, fontSize: 14, cursor: pw ? 'pointer' : 'not-allowed', opacity: pw ? 1 : 0.5 }}>
           {loading ? 'Checking…' : 'Enter'}
         </button>
       </form>
@@ -62,7 +62,7 @@ function AdminLogin({ onAuth }: { onAuth: () => void }) {
 }
 
 const TAG_COLORS: Record<TrackTag, string> = {
-  Blend:    '#C9A84C',
+  Blend:    'var(--gold)',
   Remix:    '#8B5CF6',
   Original: '#10B981',
   Pack:     '#F59E0B',
@@ -212,26 +212,26 @@ function AdminPanel() {
   const visibleCount = tracks.filter(t => t.visible).length;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0c0c0c', color: '#f2f2f2', fontFamily: 'inherit' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--surface)', color: 'var(--white)', fontFamily: 'inherit' }}>
 
       {/* Header */}
-      <div style={{ borderBottom: '1px solid rgba(201,168,76,0.2)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, background: '#0c0c0c', zIndex: 50 }}>
+      <div style={{ borderBottom: '1px solid rgba(201,168,76,0.2)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, background: 'var(--surface)', zIndex: 50 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          <Link to="/" style={{ color: '#C9A84C', textDecoration: 'none', fontWeight: 700, fontSize: 18, letterSpacing: '0.05em' }}>
+          <Link to="/" style={{ color: 'var(--gold)', textDecoration: 'none', fontWeight: 700, fontSize: 18, letterSpacing: '0.05em' }}>
             DJ DX
           </Link>
-          <span style={{ color: 'rgba(255,255,255,0.3)' }}>/</span>
-          <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Music Admin</span>
+          <span style={{ color: 'color-mix(in srgb, var(--white) 30%, transparent)' }}>/</span>
+          <span style={{ color: 'color-mix(in srgb, var(--white) 60%, transparent)', fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Music Admin</span>
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{visibleCount} visible · {tracks.length - visibleCount} hidden</span>
-          <button onClick={handleReset} style={{ padding: '8px 16px', background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 6, color: 'rgba(255,255,255,0.5)', cursor: 'pointer', fontSize: 13 }}>
+          <span style={{ fontSize: 12, color: 'color-mix(in srgb, var(--white) 40%, transparent)' }}>{visibleCount} visible · {tracks.length - visibleCount} hidden</span>
+          <button onClick={handleReset} style={{ padding: '8px 16px', background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 6, color: 'color-mix(in srgb, var(--white) 50%, transparent)', cursor: 'pointer', fontSize: 13 }}>
             Reset
           </button>
-          <button onClick={handleSave} style={{ padding: '8px 20px', background: saveError ? '#EF4444' : saved ? '#10B981' : '#C9A84C', border: 'none', borderRadius: 6, color: saveError ? '#fff' : '#0c0c0c', cursor: 'pointer', fontWeight: 700, fontSize: 13, transition: 'background 0.3s' }}>
+          <button onClick={handleSave} style={{ padding: '8px 20px', background: saveError ? '#EF4444' : saved ? '#10B981' : 'var(--gold)', border: 'none', borderRadius: 6, color: saveError ? 'var(--white)' : 'var(--surface)', cursor: 'pointer', fontWeight: 700, fontSize: 13, transition: 'background 0.3s' }}>
             {saveError ? '✗ Save Failed' : saved ? '✓ Saved' : 'Save Changes'}
           </button>
-          <button onClick={() => { sessionStorage.removeItem(SESSION_KEY); window.location.reload(); }} style={{ padding: '8px 14px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, color: 'rgba(255,255,255,0.3)', cursor: 'pointer', fontSize: 12 }} title="Log out">
+          <button onClick={() => { sessionStorage.removeItem(SESSION_KEY); window.location.reload(); }} style={{ padding: '8px 14px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, color: 'color-mix(in srgb, var(--white) 30%, transparent)', cursor: 'pointer', fontSize: 12 }} title="Log out">
             ⏏ Logout
           </button>
         </div>
@@ -240,7 +240,7 @@ function AdminPanel() {
       {/* Store Tabs */}
       <div style={{ padding: '24px 32px 0', display: 'flex', gap: 8 }}>
         {([['djdx', 'DJ DX Store'], ['soulshades', 'Soul Shades Store']] as const).map(([tab, label]) => (
-          <button key={tab} onClick={() => setStoreTab(tab)} style={{ padding: '10px 22px', background: storeTab === tab ? '#C9A84C' : 'rgba(255,255,255,0.05)', border: `1px solid ${storeTab === tab ? '#C9A84C' : 'rgba(255,255,255,0.12)'}`, borderRadius: 8, color: storeTab === tab ? '#0c0c0c' : 'rgba(255,255,255,0.55)', cursor: 'pointer', fontWeight: storeTab === tab ? 700 : 400, fontSize: 13, letterSpacing: '0.06em', transition: 'all 0.2s' }}>
+          <button key={tab} onClick={() => setStoreTab(tab)} style={{ padding: '10px 22px', background: storeTab === tab ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 5%, transparent)', border: `1px solid ${storeTab === tab ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 12%, transparent)'}`, borderRadius: 8, color: storeTab === tab ? 'var(--surface)' : 'color-mix(in srgb, var(--white) 55%, transparent)', cursor: 'pointer', fontWeight: storeTab === tab ? 700 : 400, fontSize: 13, letterSpacing: '0.06em', transition: 'all 0.2s' }}>
             {label}
           </button>
         ))}
@@ -253,14 +253,14 @@ function AdminPanel() {
           placeholder="Search tracks or artists…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          style={{ flex: 1, maxWidth: 360, padding: '10px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#f2f2f2', fontSize: 14, outline: 'none' }}
+          style={{ flex: 1, maxWidth: 360, padding: '10px 16px', background: 'color-mix(in srgb, var(--white) 5%, transparent)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: 'var(--white)', fontSize: 14, outline: 'none' }}
         />
         {(['all', 'visible', 'hidden'] as const).map(f => (
-          <button key={f} onClick={() => setFilter(f)} style={{ padding: '8px 16px', background: filter === f ? 'rgba(201,168,76,0.15)' : 'transparent', border: `1px solid ${filter === f ? '#C9A84C' : 'rgba(255,255,255,0.1)'}`, borderRadius: 6, color: filter === f ? '#C9A84C' : 'rgba(255,255,255,0.5)', cursor: 'pointer', fontSize: 13, textTransform: 'capitalize' }}>
+          <button key={f} onClick={() => setFilter(f)} style={{ padding: '8px 16px', background: filter === f ? 'color-mix(in srgb, var(--gold) 15%, transparent)' : 'transparent', border: `1px solid ${filter === f ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 10%, transparent)'}`, borderRadius: 6, color: filter === f ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 50%, transparent)', cursor: 'pointer', fontSize: 13, textTransform: 'capitalize' }}>
             {f}
           </button>
         ))}
-        <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)', marginLeft: 8 }}>Drag rows to reorder</span>
+        <span style={{ fontSize: 12, color: 'color-mix(in srgb, var(--white) 30%, transparent)', marginLeft: 8 }}>Drag rows to reorder</span>
       </div>
 
       {/* Table */}
@@ -268,7 +268,7 @@ function AdminPanel() {
         <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, overflow: 'hidden' }}>
 
           {/* Table header */}
-          <div style={{ display: 'grid', gridTemplateColumns: '36px 40px 1.5fr 1fr 1fr 80px 90px 80px', gap: 0, padding: '12px 16px', background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.08)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '36px 40px 1.5fr 1fr 1fr 80px 90px 80px', gap: 0, padding: '12px 16px', background: 'color-mix(in srgb, var(--white) 4%, transparent)', borderBottom: '1px solid rgba(255,255,255,0.08)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'color-mix(in srgb, var(--white) 35%, transparent)' }}>
             <span />
             <span>#</span>
             <span>Title</span>
@@ -280,7 +280,7 @@ function AdminPanel() {
           </div>
 
           {filtered.length === 0 && (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'rgba(255,255,255,0.3)', fontSize: 14 }}>No tracks match</div>
+            <div style={{ padding: '40px', textAlign: 'center', color: 'color-mix(in srgb, var(--white) 30%, transparent)', fontSize: 14 }}>No tracks match</div>
           )}
 
           {filtered.map((track, idx) => (
@@ -297,7 +297,7 @@ function AdminPanel() {
                 gap: 0,
                 padding: '14px 16px',
                 borderBottom: idx < filtered.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
-                background: dragOverId === track.id ? 'rgba(201,168,76,0.12)' : track.visible ? 'transparent' : 'rgba(0,0,0,0.2)',
+                background: dragOverId === track.id ? 'color-mix(in srgb, var(--gold) 12%, transparent)' : track.visible ? 'transparent' : 'color-mix(in srgb, var(--black) 20%, transparent)',
                 borderTop: dragOverId === track.id ? '2px solid #C9A84C' : undefined,
                 opacity: track.visible ? 1 : 0.55,
                 alignItems: 'center',
@@ -306,25 +306,25 @@ function AdminPanel() {
               }}
             >
               {/* Drag handle */}
-              <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: 16, userSelect: 'none' }}>⠿</span>
+              <span style={{ color: 'color-mix(in srgb, var(--white) 20%, transparent)', fontSize: 16, userSelect: 'none' }}>⠿</span>
 
               {/* Order + move buttons */}
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-                <button onClick={() => moveUp(track.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.3)', cursor: 'pointer', fontSize: 10, padding: '1px 4px', lineHeight: 1 }}>▲</button>
-                <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', minWidth: 20, textAlign: 'center' }}>{track.order}</span>
-                <button onClick={() => moveDown(track.id)} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.3)', cursor: 'pointer', fontSize: 10, padding: '1px 4px', lineHeight: 1 }}>▼</button>
+                <button onClick={() => moveUp(track.id)} style={{ background: 'none', border: 'none', color: 'color-mix(in srgb, var(--white) 30%, transparent)', cursor: 'pointer', fontSize: 10, padding: '1px 4px', lineHeight: 1 }}>▲</button>
+                <span style={{ fontSize: 12, color: 'color-mix(in srgb, var(--white) 40%, transparent)', minWidth: 20, textAlign: 'center' }}>{track.order}</span>
+                <button onClick={() => moveDown(track.id)} style={{ background: 'none', border: 'none', color: 'color-mix(in srgb, var(--white) 30%, transparent)', cursor: 'pointer', fontSize: 10, padding: '1px 4px', lineHeight: 1 }}>▼</button>
               </div>
 
               {/* Title */}
-              <span style={{ fontSize: 14, fontWeight: 600, color: track.visible ? '#f2f2f2' : 'rgba(255,255,255,0.4)', paddingRight: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{track.title}</span>
+              <span style={{ fontSize: 14, fontWeight: 600, color: track.visible ? 'var(--white)' : 'color-mix(in srgb, var(--white) 40%, transparent)', paddingRight: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{track.title}</span>
 
               {/* Artists */}
-              <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', paddingRight: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{track.artists}</span>
+              <span style={{ fontSize: 13, color: 'color-mix(in srgb, var(--white) 45%, transparent)', paddingRight: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{track.artists}</span>
 
               {/* Album / Store */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 2, paddingRight: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {track.album && <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{track.album}</span>}
-                <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase' }}>{track.storePage === 'soulshades' ? 'Soul Shades Excl.' : track.storePage === 'all' ? 'All Stores' : 'Main Store'}</span>
+                {track.album && <span style={{ fontSize: 12, color: 'color-mix(in srgb, var(--white) 60%, transparent)' }}>{track.album}</span>}
+                <span style={{ fontSize: 10, color: 'color-mix(in srgb, var(--white) 30%, transparent)', textTransform: 'uppercase' }}>{track.storePage === 'soulshades' ? 'Soul Shades Excl.' : track.storePage === 'all' ? 'All Stores' : 'Main Store'}</span>
               </div>
 
               {/* Tag */}
@@ -336,10 +336,10 @@ function AdminPanel() {
               <div style={{ textAlign: 'center' }}>
                 <button
                   onClick={() => toggleVisible(track.id)}
-                  style={{ width: 44, height: 24, borderRadius: 12, background: track.visible ? '#C9A84C' : 'rgba(255,255,255,0.1)', border: 'none', cursor: 'pointer', position: 'relative', transition: 'background 0.2s' }}
+                  style={{ width: 44, height: 24, borderRadius: 12, background: track.visible ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 10%, transparent)', border: 'none', cursor: 'pointer', position: 'relative', transition: 'background 0.2s' }}
                   title={track.visible ? 'Hide from site' : 'Show on site'}
                 >
-                  <span style={{ position: 'absolute', top: 2, left: track.visible ? 22 : 2, width: 20, height: 20, borderRadius: '50%', background: '#fff', transition: 'left 0.2s', display: 'block' }} />
+                  <span style={{ position: 'absolute', top: 2, left: track.visible ? 22 : 2, width: 20, height: 20, borderRadius: '50%', background: 'var(--white)', transition: 'left 0.2s', display: 'block' }} />
                 </button>
               </div>
 
@@ -347,13 +347,13 @@ function AdminPanel() {
               <div style={{ textAlign: 'center' }}>
                 <button
                   onClick={() => playPreview(track)}
-                  style={{ width: 34, height: 34, borderRadius: '50%', background: playingId === track.id ? '#C9A84C' : 'rgba(255,255,255,0.08)', border: `1px solid ${playingId === track.id ? '#C9A84C' : 'rgba(255,255,255,0.12)'}`, color: playingId === track.id ? '#0c0c0c' : '#f2f2f2', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto' }}
+                  style={{ width: 34, height: 34, borderRadius: '50%', background: playingId === track.id ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 8%, transparent)', border: `1px solid ${playingId === track.id ? 'var(--gold)' : 'color-mix(in srgb, var(--white) 12%, transparent)'}`, color: playingId === track.id ? 'var(--surface)' : 'var(--white)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto' }}
                   title="Play 30s preview"
                 >
                   {playingId === track.id ? (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                   ) : (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
                   )}
                 </button>
               </div>
@@ -361,7 +361,7 @@ function AdminPanel() {
           ))}
         </div>
 
-        <p style={{ marginTop: 16, fontSize: 12, color: 'rgba(255,255,255,0.25)', textAlign: 'center' }}>
+        <p style={{ marginTop: 16, fontSize: 12, color: 'color-mix(in srgb, var(--white) 25%, transparent)', textAlign: 'center' }}>
           Click "Save Changes" to publish your order and visibility changes live for all visitors instantly.
         </p>
       </div>

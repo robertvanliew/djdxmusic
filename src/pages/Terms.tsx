@@ -22,7 +22,7 @@ export default function Terms() {
           ← Back
         </button>
 
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: '#fff', marginBottom: '8px', lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: 'var(--white)', marginBottom: '8px', lineHeight: 1.1 }}>
           Terms &amp; Conditions
         </h1>
         <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '56px', opacity: 0.7 }}>
@@ -106,10 +106,10 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
       }}>
         {title}
       </h2>
-      <div style={{ fontSize: '15px', lineHeight: 1.8, color: 'rgba(255,255,255,0.75)' }}>
+      <div style={{ fontSize: '15px', lineHeight: 1.8, color: 'color-mix(in srgb, var(--white) 75%, transparent)' }}>
         {children}
       </div>
-      <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', marginTop: '40px' }} />
+      <div style={{ height: '1px', background: 'color-mix(in srgb, var(--white) 6%, transparent)', marginTop: '40px' }} />
     </div>
   )
 }

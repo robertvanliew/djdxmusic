@@ -268,7 +268,7 @@ export default function Corporate() {
       </section>
 
       {/* ── PACKAGES ── */}
-      <section style={{ padding: '72px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }} id="packages">
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }} id="packages">
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" /><span className="sec-label">Packages</span><span className="sec-overline-line" />
@@ -276,7 +276,7 @@ export default function Corporate() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             Corporate DJ <span>Packages</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '680px', margin: '0 auto 40px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 auto 40px', fontSize: '1rem', lineHeight: 1.7 }}>
             Starting prices for New York City. Travel outside NYC is quoted up front as its own line. Every package comes with a written contract.
           </p>
           <div className="pkg-grid">
@@ -291,7 +291,7 @@ export default function Corporate() {
               </div>
             ))}
           </div>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.55)', margin: '28px auto 0', fontSize: '0.92rem', lineHeight: 1.7, maxWidth: '680px' }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 55%, transparent)', margin: '28px auto 0', fontSize: '0.92rem', lineHeight: 1.7, maxWidth: '680px' }}>
             Not sure which fits? <a href="#quote-calculator" style={{ color: 'var(--gold)' }}>Get an instant starting price</a> or
             send your date and headcount and you will have a quote within 24 hours. Planners and agencies: see the <Link to="/planners" style={{ color: 'var(--gold)' }}>planner page</Link> for the stage plot, input list and paperwork, or build a <Link to="/dj-proposal-for-planners" style={{ color: 'var(--gold)' }}>one-page proposal</Link> for your client. Still setting the budget? Try the <Link to="/office-holiday-party-budget-calculator" style={{ color: 'var(--gold)' }}>holiday party budget calculator</Link>.
           </p>
@@ -300,7 +300,7 @@ export default function Corporate() {
 
       {/* ── RECENT BOOKING SHOWCASE ── */}
       {/* ── MOST RECENT BOOKING — Manhattan corporate office reception ── */}
-      <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
@@ -310,7 +310,7 @@ export default function Corporate() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             {RECENT_CLIENT} — <span>Corporate Office Party, Midtown Manhattan</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '720px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '720px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
             September 2026 — an in-office corporate reception for {RECENT_CLIENT} in Midtown Manhattan, held in their own floor-to-ceiling-window event space overlooking the city. Full DJ setup and sound brought into a working office: cocktail-hour house and soul early, building into an open dance floor as the room filled.
           </p>
 
@@ -364,16 +364,16 @@ export default function Corporate() {
             </div>
           </div>
 
-          <h3 style={{ textAlign: 'center', fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.45rem', fontWeight: 800, color: 'var(--white)', margin: '56px 0 12px' }}>
+          <h3 style={{ textAlign: 'center', fontFamily: 'var(--font-body)', fontSize: '1.45rem', fontWeight: 800, color: 'var(--white)', margin: '56px 0 12px' }}>
             Booking a Corporate Holiday Party DJ in NYC for {new Date().getFullYear()}
           </h3>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '720px', margin: '0 auto', fontSize: '0.98rem', lineHeight: 1.75 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '720px', margin: '0 auto', fontSize: '0.98rem', lineHeight: 1.75 }}>
             Most corporate planners lock in holiday party entertainment 90 to 120 days out, which means December dates in Manhattan get claimed through September and October. If you are planning an office holiday party, a year-end client reception, or a company celebration anywhere in NYC, New Jersey, or Connecticut, the earlier you reach out the more likely your date is still open. Full details, pricing, and December availability are on the <a href="/holiday-party-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>holiday party DJ page</a>.
           </p>
         </div>
       </section>
 
-      <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
@@ -383,7 +383,7 @@ export default function Corporate() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             NautaDutilh Reception — <span>620 Loft &amp; Garden</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '680px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 auto 48px', fontSize: '1rem', lineHeight: 1.7 }}>
             June 2026 — a 175-guest rooftop reception for the international law firm NautaDutilh, steps from Rockefeller Center with St. Patrick's Cathedral as the backdrop.
           </p>
 
@@ -443,7 +443,7 @@ export default function Corporate() {
           [SAKS CASE STUDY: fill in once permission is confirmed] */}
 
       {/* ── VENUES & INDUSTRIES ── */}
-      <section style={{ padding: '80px 24px', background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
+      <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
@@ -453,12 +453,12 @@ export default function Corporate() {
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
             Where DJ DX <span>Performs</span>
           </h2>
-          <p style={{ textAlign: 'center', color: 'rgba(242,242,242,0.62)', maxWidth: '720px', margin: '0 auto 56px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '720px', margin: '0 auto 56px', fontSize: '1rem', lineHeight: 1.7 }}>
             Two decades of corporate work across the tri-state means familiarity with the venues, AV teams, and production cadences planners already know.
             The venue lists below are rooms planners ask about most. For venues DJ DX has played, with dates, photos and video, see <Link to="/venues" style={{ color: 'var(--gold)' }}>venues played</Link>.
           </p>
 
-          <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px', textAlign: 'center' }}>
+          <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px', textAlign: 'center' }}>
             Service Areas
           </h3>
           <ul className="lp-list" style={{ marginBottom: '24px' }}>
@@ -476,10 +476,10 @@ export default function Corporate() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '32px', marginBottom: '48px' }}>
             <div>
-              <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
                 Popular Manhattan Venues
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(242,242,242,0.72)', fontSize: '0.95rem', lineHeight: 2 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '0.95rem', lineHeight: 2 }}>
                 <li>Pier Sixty &amp; Pier 61 (Chelsea Piers)</li>
                 <li>Cipriani — Wall Street, 25 Broadway, 42nd</li>
                 <li>Tribeca Rooftop</li>
@@ -490,10 +490,10 @@ export default function Corporate() {
               </ul>
             </div>
             <div>
-              <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
                 Popular NJ &amp; CT Venues
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(242,242,242,0.72)', fontSize: '0.95rem', lineHeight: 2 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '0.95rem', lineHeight: 2 }}>
                 <li>Maritime Parc — Jersey City</li>
                 <li>Liberty House — Jersey City</li>
                 <li>The Newark Club</li>
@@ -504,10 +504,10 @@ export default function Corporate() {
               </ul>
             </div>
             <div>
-              <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
                 Industries Served
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'rgba(242,242,242,0.72)', fontSize: '0.95rem', lineHeight: 2 }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: 'color-mix(in srgb, var(--white) 72%, transparent)', fontSize: '0.95rem', lineHeight: 2 }}>
                 <li>Finance &amp; investment banking</li>
                 <li>Tech &amp; SaaS product launches</li>
                 <li>Fashion &amp; lifestyle activations</li>
@@ -519,7 +519,7 @@ export default function Corporate() {
             </div>
           </div>
 
-          <div style={{ textAlign: 'center', padding: '32px', background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.22)', borderRadius: '10px' }}>
+          <div style={{ textAlign: 'center', padding: '32px', background: 'color-mix(in srgb, var(--gold) 6%, transparent)', border: '1px solid rgba(201,168,76,0.22)', borderRadius: '10px' }}>
             <div style={{ fontSize: '11px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '14px', fontWeight: 700 }}>
               What's Included
             </div>
@@ -534,7 +534,7 @@ export default function Corporate() {
               ].map(item => (
                 <div key={item.label}>
                   <div style={{ color: 'var(--white)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '4px' }}>{item.label}</div>
-                  <div style={{ color: 'rgba(242,242,242,0.55)', fontSize: '0.85rem', lineHeight: 1.6 }}>{item.desc}</div>
+                  <div style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', fontSize: '0.85rem', lineHeight: 1.6 }}>{item.desc}</div>
                 </div>
               ))}
             </div>
@@ -552,7 +552,7 @@ export default function Corporate() {
             {CORP_FAQ.map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
-                <p style={{ fontSize: '0.92rem', color: 'rgba(242,242,242,0.58)', lineHeight: 1.7 }}>{a}</p>
+                <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 58%, transparent)', lineHeight: 1.7 }}>{a}</p>
               </div>
             ))}
           </div>
@@ -577,7 +577,7 @@ export default function Corporate() {
                 Secure Your Date<br />in the <span>Tri-State</span>
               </h2>
               <p className="booking-blurb">
-                Whether you're planning a massive product launch in Manhattan, an executive retreat in Connecticut, or a holiday gala in New Jersey, fill out the form and you will hear back within 24 hours with availability and pricing.
+                Planning a product launch in Manhattan, an executive retreat in Connecticut, or a holiday gala in New Jersey? Fill out the form and you will hear back within 24 hours with availability and pricing.
               </p>
               <p className="booking-blurb"><a href="#quote-calculator" style={{ color: 'var(--gold)' }}>Want a number first? Get an instant starting price</a></p>
             </div>

@@ -125,7 +125,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
                     <span className="bb-track-artists">
                       {track.artists}
                       {track.album && <span style={{ opacity: 0.6 }}> • {track.album}</span>}
-                      {track.year && <span style={{ color: 'rgba(201,168,76,0.6)', marginLeft: 6 }}>· {track.year}</span>}
+                      {track.year && <span style={{ color: 'color-mix(in srgb, var(--gold) 60%, transparent)', marginLeft: 6 }}>· {track.year}</span>}
                     </span>
                   </div>
 

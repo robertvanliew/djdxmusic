@@ -374,7 +374,7 @@ export default function SoulShades() {
         <section className="ss-section">
           <div className="ss-section-label">Recent Booking</div>
           <h2 className="ss-section-title">NautaDutilh Reception — <span>620 Loft &amp; Garden</span></h2>
-          <p style={{ color: 'rgba(242,242,242,0.62)', maxWidth: '680px', margin: '0 0 40px', fontSize: '1rem', lineHeight: 1.7 }}>
+          <p style={{ color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 0 40px', fontSize: '1rem', lineHeight: 1.7 }}>
             June 2026 — Julie Schatz on live violin over DJ DX's set for a 175-guest corporate rooftop reception,
             steps from Rockefeller Center with St. Patrick's Cathedral as the backdrop.
           </p>

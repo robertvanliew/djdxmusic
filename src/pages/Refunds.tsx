@@ -23,7 +23,7 @@ export default function Refunds() {
           ← Back
         </button>
 
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: '#fff', marginBottom: '8px', lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: 'var(--white)', marginBottom: '8px', lineHeight: 1.1 }}>
           Refund Policy
         </h1>
         <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '56px', opacity: 0.7 }}>
@@ -31,13 +31,13 @@ export default function Refunds() {
         </p>
 
         <div style={{
-          background: 'rgba(201,168,76,0.08)',
+          background: 'color-mix(in srgb, var(--gold) 8%, transparent)',
           border: '1px solid rgba(201,168,76,0.25)',
           borderRadius: '12px',
           padding: '24px 28px',
           marginBottom: '48px',
         }}>
-          <p style={{ fontSize: '15px', lineHeight: 1.8, color: 'rgba(255,255,255,0.85)', margin: 0 }}>
+          <p style={{ fontSize: '15px', lineHeight: 1.8, color: 'color-mix(in srgb, var(--white) 85%, transparent)', margin: 0 }}>
             <strong style={{ color: 'var(--gold)' }}>Important:</strong> All sales of digital audio files are final. Because our products are high-resolution audio files that are delivered instantly upon payment, we are unable to offer refunds once the download link has been sent. However, we stand fully behind the quality of every file we deliver.
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function Refunds() {
             <li>Significantly different from what was described or previewed</li>
             <li>Incomplete or truncated</li>
           </ul>
-          <p style={{ marginTop: '16px' }}>We will replace the defective file at no additional cost. To request a replacement, please contact us at <a href="mailto:support@djdxmusic.com" style={{ color: 'var(--gold)' }}>support@djdxmusic.com</a> within <strong style={{ color: 'rgba(255,255,255,0.9)' }}>14 days</strong> of your purchase with:</p>
+          <p style={{ marginTop: '16px' }}>We will replace the defective file at no additional cost. To request a replacement, please contact us at <a href="mailto:support@djdxmusic.com" style={{ color: 'var(--gold)' }}>support@djdxmusic.com</a> within <strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>14 days</strong> of your purchase with:</p>
           <ul style={{ paddingLeft: '24px', marginTop: '8px', lineHeight: 2 }}>
             <li>Your order confirmation or transaction ID</li>
             <li>The email address used at checkout</li>
@@ -87,7 +87,7 @@ export default function Refunds() {
         <LegalSection title="7. Contact Us">
           <p>For all refund requests, file replacements, or questions about this policy, please reach out to:</p>
           <p style={{ marginTop: '16px' }}>
-            <strong style={{ color: 'rgba(255,255,255,0.9)' }}>FRANKPELLA LLC</strong><br />
+            <strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>FRANKPELLA LLC</strong><br />
             <a href="mailto:support@djdxmusic.com" style={{ color: 'var(--gold)' }}>support@djdxmusic.com</a>
           </p>
           <p style={{ marginTop: '16px' }}>We aim to respond to all support requests within 2 business days.</p>
@@ -113,10 +113,10 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
       }}>
         {title}
       </h2>
-      <div style={{ fontSize: '15px', lineHeight: 1.8, color: 'rgba(255,255,255,0.75)' }}>
+      <div style={{ fontSize: '15px', lineHeight: 1.8, color: 'color-mix(in srgb, var(--white) 75%, transparent)' }}>
         {children}
       </div>
-      <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', marginTop: '40px' }} />
+      <div style={{ height: '1px', background: 'color-mix(in srgb, var(--white) 6%, transparent)', marginTop: '40px' }} />
     </div>
   )
 }

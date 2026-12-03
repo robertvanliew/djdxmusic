@@ -136,7 +136,7 @@ function PhoneScene({ reduce }: { reduce: boolean }) {
           <motion.div className="ls-phone" style={reduce ? undefined : { rotateY: rotY, rotateX: rotX }}
             initial={reduce ? { opacity: 0, rotateX: 18, y: 30 } : false} whileInView={reduce ? { opacity: 1, rotateX: 0, y: 0 } : undefined} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6, ease: EASE }}>
             <div className="ls-phone-notch" />
-            <p className="ls-phone-title">Acme Holiday Party</p>
+            <p className="ls-phone-title">Company Holiday Party</p>
             <ul>
               {TIMELINE.map(r => {
                 const moved = r.moved && step >= 1;
