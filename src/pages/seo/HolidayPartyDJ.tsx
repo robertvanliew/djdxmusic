@@ -377,6 +377,7 @@ export default function HolidayPartyDJ() {
             Planning something outside the holidays too? See <Link to="/corporate-event-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>corporate event DJ in NYC</Link> for
             client events, galas, launches, and summer parties. Office in Hudson County? See{' '}
             <Link to="/corporate-event-dj-jersey-city-nj" style={{ color: 'var(--gold)' }}>holiday party and corporate event DJ in Jersey City, NJ</Link>.
+            Planning for warmer weather? See <Link to="/summer-party-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>company summer parties and socials</Link>.
           </p>
           <div className="lp-cta">
             <a href="#booking" className="btn-gold">Check My December Date</a>

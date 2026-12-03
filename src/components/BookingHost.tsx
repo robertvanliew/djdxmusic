@@ -17,7 +17,7 @@ export type BookOpts = { source?: string; eventType?: string; date?: string };
 // Pre-select the event type from the page the visitor is on.
 export function typeForPath(path: string): string | undefined {
   if (/wedding|violin|piano|destination|hamptons/.test(path)) return /violin/.test(path) ? 'DJ + Live Violin (Soul Shades)' : 'Wedding';
-  if (/corporate|holiday|law-firm|store-opening|office-party/.test(path)) return 'Corporate Event / Holiday Party';
+  if (/corporate|holiday|summer|law-firm|store-opening|office-party/.test(path)) return 'Corporate Event / Holiday Party';
   if (/sweet-16|prom/.test(path)) return 'Sweet 16 / Quinceañera / Mitzvah';
   if (/birthday|private-party|dj-for-hire|rooftop|throwback|new-years/.test(path)) return 'Private Party / Birthday';
   return undefined;

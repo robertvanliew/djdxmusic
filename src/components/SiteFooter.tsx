@@ -34,6 +34,7 @@ const GROUPS: { title: string; links: L[] }[] = [
       { to: '/corporate-event-dj-jersey-city-nj', label: 'Corporate DJ Jersey City' },
       { to: '/corporate-event-dj-brooklyn-ny', label: 'Corporate DJ Brooklyn' },
       { to: '/holiday-party-dj-nyc-nj-ct', label: 'Office Holiday Party DJ' },
+      { to: '/summer-party-dj-nyc-nj-ct', label: 'Company Summer Party DJ' },
       { to: '/law-firm-finance-event-dj-nyc', label: 'Law Firm & Finance Events' },
       { to: '/how-to-hire-corporate-event-dj-nyc', label: 'How to Hire a Corporate DJ' },
     ],

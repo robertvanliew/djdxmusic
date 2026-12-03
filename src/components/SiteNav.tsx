@@ -26,6 +26,7 @@ type Item = { label: string; to?: string; hash?: string; external?: string };
 const EVENTS: Item[] = [
   { label: 'Corporate Events', to: '/corporate-event-dj-nyc-nj-ct' },
   { label: 'Holiday Parties', to: '/holiday-party-dj-nyc-nj-ct' },
+  { label: 'Summer Socials', to: '/summer-party-dj-nyc-nj-ct' },
   { label: "New Year's Eve", to: '/new-years-eve-dj-nyc' },
 ];
 const MUSIC: Item[] = [
@@ -145,6 +146,7 @@ export default function SiteNav() {
               <li><Link to="/wedding-dj-nyc-nj" onClick={toTop}>Weddings</Link></li>
               <li><Link to="/corporate-event-dj-nyc-nj-ct" onClick={toTop}>Corporate</Link></li>
               <li><Link to="/holiday-party-dj-nyc-nj-ct" onClick={toTop}>Holiday Parties</Link></li>
+              <li><Link to="/summer-party-dj-nyc-nj-ct" onClick={toTop}>Summer Socials</Link></li>
               <li><Link to="/event-dj-cost-nyc-nj-ct#quote-calculator" onClick={close}>Pricing</Link></li>
               <li><Link to="/office-party-music-poll" onClick={toTop}>Music Poll <span className="nav-drawer-tag">Free</span></Link></li>
               <li><a href={href('#booking')} onClick={close} className="nav-drawer-book">Book Now</a></li>

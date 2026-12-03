@@ -42,7 +42,10 @@ const CORP_FAQ = [
   { q: 'Does DJ DX provide clean, work-appropriate playlists for corporate events?', a: 'Yes. Corporate sets use radio edits only, at a volume people can talk over during the reception, then build to a dance floor for the social part of the night. You can also send a do-not-play list, and it will be followed.' },
   { q: 'Are you insured?', a: 'Yes. A certificate of insurance (COI) is available for your venue and your risk team. Send the venue\'s requirements and the COI is issued to match.' },
   { q: 'How does billing work for companies?', a: 'Every booking has a written contract. A 50% deposit holds the date and the balance is due 14 days before the event. A W-9 is available on request so accounts payable can set DJ DX up as a vendor, and invoices go to whoever handles payment on your side.' },
-  { q: 'What types of corporate events does DJ DX perform at?', a: 'Holiday parties, client events, galas, product launches, summer parties, retreats, and award nights across NYC, NJ, and CT. The Soul Shades violin and DJ duo is a popular upgrade for gala dinners and brand events.' },
+  { q: 'What types of corporate events does DJ DX perform at?', a: 'Holiday parties, conference receptions, client events, galas, product launches, summer socials, retreats, and award nights across NYC, NJ, and CT. The Soul Shades violin and DJ duo is a popular upgrade for gala dinners and brand events.' },
+  { q: 'Do you DJ conference receptions and after-parties?', a: "Yes. DJ DX plays welcome receptions, networking socials and closing parties for conferences in NYC, New Jersey and Connecticut. The music stays at conversation level while guests network and builds later in the evening. Recent work includes the evening reception at Contentsquare's CX Circle NYC 2026 at The Glasshouse, for 1,000+ guests, with live violin from Soul Shades." },
+  { q: 'Can you work with our AV company and run of show?', a: 'Yes. Send the run of show ahead of time. DJ DX can plug into house sound or bring a full system, and will coordinate cues for speakers, awards and sponsor moments.' },
+  { q: 'Do you play summer socials and company picnics?', a: 'Yes. DJ DX plays rooftop summer socials, company picnics and outdoor team days across NYC, New Jersey and Connecticut, with battery backup power for outdoor spots. See the company summer party DJ page for details.' },
   { q: 'Do you DJ corporate events in Brooklyn?', a: 'Yes. DJ DX is based in Brooklyn and plays corporate events across the borough, including DUMBO loft spaces, Brooklyn Navy Yard venues, Williamsburg rooftops, and Industry City. Load-in is planned ahead so there are no day-of surprises with freight elevators or load-in windows.' },
   { q: 'Do you DJ corporate events in Jersey City and Hoboken?', a: 'Yes. DJ DX was born and raised in Jersey City, and Jersey City and Hoboken are core service areas. Travel outside NYC is quoted up front as its own line, so the total is clear before you sign.' },
   { q: 'Do you travel to New Jersey and Connecticut?', a: 'Yes. DJ DX plays corporate events across New Jersey, Westchester, Long Island, and Connecticut, including Stamford and Greenwich. Travel outside NYC is quoted up front as its own line on your quote.' },
@@ -56,7 +59,7 @@ const CORP_SCHEMA = [
     name: 'Corporate Event DJ NYC, Brooklyn & Jersey City',
     serviceType: 'Corporate event DJ',
     url: 'https://djdxmusic.com/corporate-event-dj-nyc-nj-ct',
-    description: 'Corporate event and office party DJ for holiday parties, client events, galas, product launches, summer parties, retreats, and award nights in NYC, Brooklyn, Jersey City, and the NY/NJ/CT region. Corporate events start at $2,800.',
+    description: 'Corporate event and office party DJ for holiday parties, conference receptions, client events, galas, product launches, summer socials, retreats, and award nights in NYC, Brooklyn, Jersey City, and the NY/NJ/CT region. Corporate events start at $2,800.',
     provider: { '@id': 'https://djdxmusic.com/#djdx' },
     areaServed: [
       { '@type': 'City', name: 'New York City' },
@@ -126,7 +129,8 @@ const EVENT_TYPES: { name: string; key: string; desc: string }[] = [
   { key: 'client', name: 'Client events', desc: 'Receptions and appreciation nights where the music stays under the conversation.' },
   { key: 'gala', name: 'Galas', desc: 'Dinner sets, award walk-ups, and a dance floor after the program.' },
   { key: 'launch', name: 'Product launches', desc: 'Music timed to reveals and speakers, with a sound check before doors.' },
-  { key: 'summer', name: 'Summer parties', desc: 'Rooftops, terraces, and outdoor company days.' },
+  { key: 'conference', name: 'Conferences', desc: 'Welcome receptions, evening socials and after-parties for conferences and summits.' },
+  { key: 'summer', name: 'Summer socials and company parties', desc: 'Rooftops, terraces, company picnics and outdoor team days.' },
   { key: 'retreat', name: 'Retreats', desc: 'Off-site evenings in Westchester, Connecticut, and beyond.' },
   { key: 'awards', name: 'Award nights', desc: 'Walk-up music, MC calls for each winner, and a clean run of show.' },
 ];
@@ -260,10 +264,37 @@ export default function Corporate() {
                 <strong>{t.name}</strong>{' '}
                 {t.key === 'holiday'
                   ? <>December office parties and year-end celebrations. See the <Link to="/holiday-party-dj-nyc-nj-ct">office holiday party DJ</Link> page for dates and details.</>
+                  : t.key === 'summer'
+                  ? <>Rooftops, terraces, company picnics and outdoor team days. <Link to="/summer-party-dj-nyc-nj-ct">See summer events</Link>.</>
                   : t.desc}
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ── CONFERENCES ── (Contentsquare named with the owner's OK, see src/data/showcase.ts) */}
+      <section style={{ padding: '72px 24px' }} id="conferences">
+        <div className="section-inner co-conf" style={{ maxWidth: '1000px' }}>
+          <figure className="co-conf-photo">
+            <img src="/venues/glasshouse-dj-dx-contentsquare-cx-circle-hells-kitchen.jpg" alt="DJ DX at the decks during the Contentsquare CX Circle NYC 2026 conference reception at The Glasshouse, the Hudson River at sunset behind him" width="1200" height="1600" loading="lazy" decoding="async" />
+            <figcaption>Contentsquare CX Circle NYC, The Glasshouse, October 2026</figcaption>
+          </figure>
+          <div>
+            <h2 className="sec-title" style={{ marginBottom: '20px' }}>Conference Receptions <span>and After-Parties</span></h2>
+            <p className="co-conf-p">A conference day is long. The reception is where people finally relax, and the music decides whether they stay for one drink or for the night.</p>
+            <p className="co-conf-p">DJ DX plays conference welcome receptions, evening socials and closing parties across New York, New Jersey and Connecticut. The set starts as background while people network, so nobody has to shout over it, and builds when the room is ready to dance.</p>
+            <p className="co-conf-p">Most recently: the evening reception at Contentsquare&rsquo;s CX Circle NYC 2026 at The Glasshouse, for 1,000+ guests, with violinist Julie Schatz as Soul Shades.</p>
+            <ul className="lp-list" style={{ marginTop: '20px' }}>
+              <li>Clean, brand-safe music for a mixed professional crowd</li>
+              <li>A wireless microphone for sponsor mentions, announcements and awards</li>
+              <li>Coordination with your AV team and run of show</li>
+              <li>COI and W-9 on request</li>
+              <li>The option to add live violin with Soul Shades for the reception hour</li>
+            </ul>
+            <p className="co-conf-p" style={{ marginTop: '20px' }}>Conference events start at $2,800.</p>
+            <a href="#booking" className="btn-gold" style={{ marginTop: '8px' }}>Check Your Date</a>
+          </div>
         </div>
       </section>
 

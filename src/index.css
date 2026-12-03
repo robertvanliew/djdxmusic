@@ -9268,3 +9268,47 @@ h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 .stat-num, .hero-stat-num, .bf-price, .qc-price { font-variant-numeric: tabular-nums; }
 ::selection { background: color-mix(in srgb, var(--gold) 35%, transparent); color: var(--white); }
+
+/* ── Summer party page (src/pages/seo/SummerPartyDJ.tsx) ── */
+.sm-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+.sm-proof-card { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--edge); border-radius: 16px; background: var(--surface-2); color: inherit; text-decoration: none; transition: border-color 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.sm-proof-card img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.sm-proof-body { display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; min-width: 0; }
+.sm-proof-body h3 { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; color: var(--white); overflow-wrap: break-word; }
+.sm-proof-body p { margin: 0; font-size: 0.95rem; line-height: 1.65; color: color-mix(in srgb, var(--white) 66%, transparent); }
+.sm-proof-when { font-size: 0.85rem !important; color: var(--gold) !important; font-weight: 600; }
+.sm-proof-link { margin-top: auto; font-size: 0.9rem; font-weight: 600; color: var(--gold); }
+.sm-proof-credit { font-size: 0.75rem; color: color-mix(in srgb, var(--white) 45%, transparent); }
+.sm-proof-card:active { transform: scale(0.99); }
+.sm-proof-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sm-steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: none; }
+.sm-steps li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: 1px solid var(--edge); border-radius: 14px; font-size: 1rem; line-height: 1.7; color: color-mix(in srgb, var(--white) 70%, transparent); }
+.sm-steps strong { color: var(--white); }
+.sm-step-n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--gold-line); color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.sm-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start; }
+@media (hover: hover) and (pointer: fine) {
+  .sm-proof-card:hover { border-color: var(--gold-line); }
+}
+@media (max-width: 860px) {
+  .sm-proof, .sm-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .sm-proof-card { grid-template-columns: minmax(0, 1fr); }
+  .sm-proof-card img { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-proof-card { transition: none; }
+}
+
+/* ── Corporate page: conferences section ── */
+.co-conf { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.co-conf-photo { margin: 0; }
+.co-conf-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; border: 1px solid var(--edge); }
+.co-conf-photo figcaption { margin-top: 10px; font-size: 0.85rem; color: color-mix(in srgb, var(--white) 50%, transparent); }
+.co-conf-p { margin: 0 0 14px; font-size: 1rem; line-height: 1.8; color: color-mix(in srgb, var(--white) 68%, transparent); max-width: 62ch; }
+@media (max-width: 860px) {
+  .co-conf { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .co-conf-photo img { aspect-ratio: 4 / 3; }
+}
+/* Heads in half-width columns stay at a column-sized scale */
+.co-conf .sec-title, .sm-split .sec-title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.08; overflow-wrap: break-word; min-width: 0; }

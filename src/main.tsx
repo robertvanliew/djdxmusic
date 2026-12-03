@@ -62,6 +62,7 @@ const RBHipHopDJ  = lazy(() => import('./pages/seo/RBHipHopDJ.tsx'))
 const DJForHireNYC = lazy(() => import('./pages/seo/DJForHireNYC.tsx'))
 const NewYearsEveDJ = lazy(() => import('./pages/seo/NewYearsEveDJ.tsx'))
 const HolidayPartyDJ = lazy(() => import('./pages/seo/HolidayPartyDJ.tsx'))
+const SummerPartyDJ = lazy(() => import('./pages/seo/SummerPartyDJ.tsx'))
 const CorporateJerseyCity = lazy(() => import('./pages/seo/CorporateJerseyCity.tsx'))
 const CorporateBrooklyn = lazy(() => import('./pages/seo/CorporateBrooklyn.tsx'))
 const BirthdayPartyDJ = lazy(() => import('./pages/seo/BirthdayPartyDJ.tsx'))
@@ -210,6 +211,7 @@ createRoot(rootEl).render(
             <Route path="/dj-for-hire-nyc" element={<DJForHireNYC />} />
             <Route path="/new-years-eve-dj-nyc" element={<NewYearsEveDJ />} />
             <Route path="/holiday-party-dj-nyc-nj-ct" element={<HolidayPartyDJ />} />
+            <Route path="/summer-party-dj-nyc-nj-ct" element={<SummerPartyDJ />} />
             <Route path="/corporate-event-dj-jersey-city-nj" element={<CorporateJerseyCity />} />
             <Route path="/corporate-event-dj-brooklyn-ny" element={<CorporateBrooklyn />} />
             <Route path="/birthday-party-dj-nyc-nj" element={<BirthdayPartyDJ />} />

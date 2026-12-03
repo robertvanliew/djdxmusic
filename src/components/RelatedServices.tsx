@@ -12,6 +12,7 @@ const ALL: Record<string, Item> = {
   'wedding-entertainment-package-nyc-nj': { slug: 'wedding-entertainment-package-nyc-nj', title: 'Full Entertainment Package', desc: 'DJ, live music, and videography — one team, one price.' },
   'wedding-dj-cost-nyc':           { slug: 'wedding-dj-cost-nyc',           title: 'Wedding DJ Cost Guide',        desc: 'Real NYC pricing — what a wedding DJ costs and why.' },
   'event-dj-cost-nyc-nj-ct':       { slug: 'event-dj-cost-nyc-nj-ct',       title: '2026 Event DJ Pricing Report', desc: 'What event DJs charge across NYC, NJ, and CT — rates, drivers, and ranges.' },
+  'summer-party-dj-nyc-nj-ct':     { slug: 'summer-party-dj-nyc-nj-ct',     title: 'Company Summer Party DJ',     desc: 'Rooftop socials and company picnics in NYC, NJ, and CT. From $2,800.' },
   'holiday-party-dj-nyc-nj-ct':    { slug: 'holiday-party-dj-nyc-nj-ct',    title: 'Office Holiday Party DJ',     desc: 'Office and private holiday parties in NYC, NJ, and CT. From $2,800.' },
   'wedding-dj-manhattan-nyc':      { slug: 'wedding-dj-manhattan-nyc',      title: 'Wedding DJ Manhattan',         desc: 'Cipriani, Tribeca Rooftop, Pier Sixty, and beyond.' },
   'wedding-dj-long-island-ny':     { slug: 'wedding-dj-long-island-ny',     title: 'Wedding DJ Long Island',       desc: 'Nassau, Suffolk, and the Hamptons.' },
@@ -44,7 +45,8 @@ const ALL: Record<string, Item> = {
 };
 
 const RELATED: Record<string, string[]> = {
-  'corporate-event-dj-nyc-nj-ct':  ['holiday-party-dj-nyc-nj-ct', 'law-firm-finance-event-dj-nyc', 'corporate-event-dj-jersey-city-nj', 'how-to-hire-corporate-event-dj-nyc'],
+  'corporate-event-dj-nyc-nj-ct':  ['holiday-party-dj-nyc-nj-ct', 'summer-party-dj-nyc-nj-ct', 'law-firm-finance-event-dj-nyc', 'how-to-hire-corporate-event-dj-nyc'],
+  'summer-party-dj-nyc-nj-ct':     ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'violin-dj-duo-nyc-nj', 'event-dj-cost-nyc-nj-ct'],
   'corporate-event-dj-jersey-city-nj': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'corporate-event-dj-brooklyn-ny', 'law-firm-finance-event-dj-nyc'],
   'corporate-event-dj-brooklyn-ny': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'corporate-event-dj-jersey-city-nj', 'store-opening-retail-event-dj-nyc'],
   'birthday-party-dj-nyc-nj':      ['private-party-dj-nyc-nj', 'sweet-16-dj-nyc-nj', 'rb-hip-hop-dj-nyc-nj', 'event-dj-cost-nyc-nj-ct'],

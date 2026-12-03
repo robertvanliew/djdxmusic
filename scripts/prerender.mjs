@@ -105,6 +105,7 @@ const STATIC_ROUTES = [
   '/dj-for-hire-nyc',
   '/new-years-eve-dj-nyc',
   '/holiday-party-dj-nyc-nj-ct',
+  '/summer-party-dj-nyc-nj-ct',
   '/corporate-event-dj-jersey-city-nj',
   '/corporate-event-dj-brooklyn-ny',
   '/birthday-party-dj-nyc-nj',
