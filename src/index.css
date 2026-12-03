@@ -7853,26 +7853,26 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .bf-more[open] { padding-bottom: 6px; }
 
 /* ── Booking policy page ── */
-.bp { padding: 120px 24px 100px; }
-.bp-inner { max-width: 760px; margin: 0 auto; }
-.bp-title { font-size: clamp(2.1rem, 5.5vw, 3.4rem); margin: 10px 0 18px; }
-.bp-lead { font-size: 1.02rem; line-height: 1.75; color: color-mix(in srgb, var(--white) 66%, transparent); margin-bottom: 40px; }
-.bp-lead a, .bp-section a { color: var(--gold); }
-.bp-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 56px; }
-.bp-sum-item { padding: 16px; border-radius: 10px; background: var(--gold-dim); border: 1px solid var(--gold-line); display: flex; flex-direction: column; gap: 4px; }
-.bp-sum-item strong { color: var(--white); font-size: 0.95rem; font-weight: 700; }
-.bp-sum-item span { color: color-mix(in srgb, var(--white) 58%, transparent); font-size: 0.82rem; line-height: 1.4; }
-.bp-section { padding: 26px 0; border-top: 1px solid var(--dim3); }
-.bp-section h2 { font-family: var(--font-body); font-size: 1.35rem; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; margin: 0 0 10px; }
-.bp-section p { font-size: 0.97rem; line-height: 1.8; color: color-mix(in srgb, var(--white) 72%, transparent); margin: 0 0 12px; }
-.bp-section p:last-child { margin-bottom: 0; }
-.bp-section strong { color: var(--white); }
-.bp-cta { margin-top: 48px; padding: 28px; border-radius: 12px; background: var(--panel); border: 1px solid var(--edge); text-align: center; }
-.bp-cta p { color: var(--white); font-weight: 600; margin: 0 0 16px; font-size: 1.05rem; }
-.bp-updated { margin-top: 28px; font-size: 0.78rem; color: color-mix(in srgb, var(--white) 38%, transparent); text-align: center; }
+.pol { padding: 120px 24px 100px; }
+.pol-inner { max-width: 760px; margin: 0 auto; }
+.pol-title { font-size: clamp(2.1rem, 5.5vw, 3.4rem); margin: 10px 0 18px; }
+.pol-lead { font-size: 1.02rem; line-height: 1.75; color: color-mix(in srgb, var(--white) 66%, transparent); margin-bottom: 40px; }
+.pol-lead a, .pol-section a { color: var(--gold); }
+.pol-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 56px; }
+.pol-sum-item { padding: 16px; border-radius: 10px; background: var(--gold-dim); border: 1px solid var(--gold-line); display: flex; flex-direction: column; gap: 4px; }
+.pol-sum-item strong { color: var(--white); font-size: 0.95rem; font-weight: 700; }
+.pol-sum-item span { color: color-mix(in srgb, var(--white) 58%, transparent); font-size: 0.82rem; line-height: 1.4; }
+.pol-section { padding: 26px 0; border-top: 1px solid var(--dim3); }
+.pol-section h2 { font-family: var(--font-body); font-size: 1.35rem; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; margin: 0 0 10px; }
+.pol-section p { font-size: 0.97rem; line-height: 1.8; color: color-mix(in srgb, var(--white) 72%, transparent); margin: 0 0 12px; }
+.pol-section p:last-child { margin-bottom: 0; }
+.pol-section strong { color: var(--white); }
+.pol-cta { margin-top: 48px; padding: 28px; border-radius: 12px; background: var(--panel); border: 1px solid var(--edge); text-align: center; }
+.pol-cta p { color: var(--white); font-weight: 600; margin: 0 0 16px; font-size: 1.05rem; }
+.pol-updated { margin-top: 28px; font-size: 0.78rem; color: color-mix(in srgb, var(--white) 38%, transparent); text-align: center; }
 @media (max-width: 720px) {
-  .bp { padding: 96px 16px 72px; }
-  .bp-summary { grid-template-columns: 1fr 1fr; }
+  .pol { padding: 96px 16px 72px; }
+  .pol-summary { grid-template-columns: 1fr 1fr; }
 }
 
 /* ── Procurement note (corporate pages) ── */

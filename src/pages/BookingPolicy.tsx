@@ -113,18 +113,18 @@ export default function BookingPolicy() {
 
       <SiteNav />
 
-      <section className="bp">
-        <div className="bp-inner">
+      <section className="pol">
+        <div className="pol-inner">
           <div className="sec-overline"><span className="sec-label">Booking Policy</span></div>
-          <h1 className="sec-title bp-title">How Booking <span>DJ DX Works</span></h1>
-          <p className="bp-lead">
+          <h1 className="sec-title pol-title">How Booking <span>DJ DX Works</span></h1>
+          <p className="pol-lead">
             Plain terms, written down before you pay anything. If a term here isn't clear,
             email <a href="mailto:bookings@djdxmusic.com">bookings@djdxmusic.com</a> and you'll get a straight answer within 24 hours.
           </p>
 
-          <div className="bp-summary">
+          <div className="pol-summary">
             {SUMMARY.map(s => (
-              <div key={s.k} className="bp-sum-item">
+              <div key={s.k} className="pol-sum-item">
                 <strong>{s.k}</strong>
                 <span>{s.v}</span>
               </div>
@@ -132,18 +132,18 @@ export default function BookingPolicy() {
           </div>
 
           {SECTIONS.map(s => (
-            <div key={s.h} className="bp-section">
+            <div key={s.h} className="pol-section">
               <h2>{s.h}</h2>
               {s.body}
             </div>
           ))}
 
-          <div className="bp-cta">
+          <div className="pol-cta">
             <p>Ready to check your date?</p>
             <Link to="/#booking" className="btn-gold">Check Availability</Link>
           </div>
 
-          <p className="bp-updated">Last updated September 24, 2026 · FRANKPELLA LLC</p>
+          <p className="pol-updated">Last updated September 24, 2026 · FRANKPELLA LLC</p>
         </div>
       </section>
 
