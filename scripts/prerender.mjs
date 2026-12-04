@@ -225,7 +225,8 @@ async function prerender() {
     page.on('request', r => {
       const u = r.url();
       if (u.includes('googletagmanager.com') || u.includes('google-analytics.com') ||
-          u.includes('youtube.com') || u.includes('youtube-nocookie.com') || u.includes('tiktok.com')) {
+          u.includes('youtube.com') || u.includes('youtube-nocookie.com') || u.includes('tiktok.com') ||
+          u.includes('clarity.ms')) {
         return r.abort();
       }
       r.continue();
@@ -240,7 +241,11 @@ async function prerender() {
           () => (document.querySelector('#root')?.textContent?.length ?? 0) > 200,
           { timeout: 20000 },
         );
-        const html = await page.evaluate(() => '<!doctype html>\n' + document.documentElement.outerHTML);
+        // Drop the Clarity tag the inline snippet injected, or each page would load Clarity twice.
+        const html = await page.evaluate(() => {
+          document.querySelectorAll('script[src*="clarity.ms/tag"]').forEach(n => n.remove());
+          return '<!doctype html>\n' + document.documentElement.outerHTML;
+        });
         results.set(route, html);
         console.log(`prerendered ${route} (${(html.length / 1024).toFixed(0)} KB)`);
       } catch (err) {

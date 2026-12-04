@@ -86,6 +86,7 @@ export default function Privacy() {
 
         <LegalSection title="6. Cookies and Tracking">
           <p>Our Site may use cookies and similar tracking technologies to enhance your browsing experience. Essential cookies are required for core functionality. You can control non-essential cookies through your browser settings. We do not currently use third-party advertising cookies.</p>
+          <p>We use Microsoft Clarity to understand how visitors use the Site, through anonymized usage data such as clicks, scrolling and page heatmaps, and session replays. Text typed into forms is masked and is not recorded. Clarity uses cookies and similar technologies; Microsoft processes this data as described in the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</p>
         </LegalSection>
 
         <LegalSection title="7. Security">

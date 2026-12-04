@@ -15,6 +15,9 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
     page_path: window.location.pathname,
     ...params,
   });
+  // Mirror every event into Microsoft Clarity so recordings can be filtered by
+  // what the visitor did (form_start, generate_lead, text_click, ...).
+  (window as unknown as { clarity?: (...a: unknown[]) => void }).clarity?.('event', name);
 }
 
 // GA4 enhanced measurement's automatic form_submit listener only fires on a
