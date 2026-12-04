@@ -209,6 +209,24 @@ export default function WeddingDJCost() {
         </div>
       </section>
 
+      {/* ── QUICK ANSWERS: the exact cost questions people search ── */}
+      <section className="wc-quick" aria-label="Quick answers on wedding DJ cost">
+        <div className="section-inner wc-quick-grid">
+          <article>
+            <h2>How much does a wedding DJ cost?</h2>
+            <p>Established wedding DJs in New York City and New Jersey charge <strong>$2,000 to $4,000</strong> for a full reception, against a national average of $1,800. DJ DX weddings start at <strong>$2,800</strong> for up to five hours.</p>
+          </article>
+          <article>
+            <h2>How much is a DJ for 4 hours?</h2>
+            <p>A four-hour wedding with DJ DX starts at <strong>$2,800</strong>, the same as five hours, because the starting rate covers up to five hours of performance. Setup and breakdown are not billed as extra time.</p>
+          </article>
+          <article>
+            <h2>How much does a wedding DJ cost on Long Island?</h2>
+            <p>DJ DX weddings on Long Island start at <strong>$2,800</strong>, with travel quoted up front as its own line. Hamptons and East End weddings start at <strong>$3,000</strong>.</p>
+          </article>
+        </div>
+      </section>
+
       <BookingPrompt />
 
       {/* ── PRICE TABLE ── */}

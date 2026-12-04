@@ -184,6 +184,9 @@ export default function Corporate() {
             Manhattan, Brooklyn, New Jersey, and Connecticut. Clean sets, a clear MC voice, and paperwork your finance
             team can approve. Corporate events start at $2,800.
           </p>
+          <p className="hire-contact">
+            Booking contact: <a href="mailto:bookings@djdxmusic.com">bookings@djdxmusic.com</a> · text <a href="sms:+16464703469">646-470-3469</a>
+          </p>
           <div style={{ marginTop: '2rem' }}>
             <a href="#booking" className="btn-gold">Request Quote</a>
           </div>

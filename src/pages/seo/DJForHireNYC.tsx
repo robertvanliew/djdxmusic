@@ -161,7 +161,11 @@ export default function DJForHireNYC() {
           </h1>
           <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Birthdays, private parties, rooftop events, and weddings across NYC and NJ. DJ DX has played
-            500+ events over 25+ years, and private parties start at $2,800.
+            500+ events over 25+ years, and private parties start at $2,800. Booking a school dance or a wedding? See{' '}
+            <Link className="hire-inline" to="/prom-dj-nyc-nj">prom DJs for hire</Link> and <Link className="hire-inline" to="/wedding-dj-nyc-nj">wedding DJs in New York City</Link>.
+          </p>
+          <p className="hire-contact">
+            Booking contact: <a href="mailto:bookings@djdxmusic.com">bookings@djdxmusic.com</a> · text <a href="sms:+16464703469">646-470-3469</a>
           </p>
           <a href="#booking" className="btn-gold">Request a Quote</a>
         </div>

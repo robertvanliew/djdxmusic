@@ -9312,3 +9312,22 @@ p { text-wrap: pretty; }
 }
 /* Heads in half-width columns stay at a column-sized scale */
 .co-conf .sec-title, .sm-split .sec-title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.08; overflow-wrap: break-word; min-width: 0; }
+
+/* ── Wedding cost quick answers + hero booking contact (long-search fixes, Dec 2026) ── */
+.wc-quick { padding: 56px 24px; background: var(--surface); border-top: 1px solid color-mix(in srgb, var(--gold) 22%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--white) 8%, transparent); }
+.wc-quick-grid { max-width: 1100px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.wc-quick article { padding: 6px 28px; border-left: 1px solid color-mix(in srgb, var(--white) 10%, transparent); }
+.wc-quick article:first-child { border-left: 0; padding-left: 0; }
+.wc-quick h2 { font-family: var(--font-display); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.25; color: var(--white); margin: 0 0 12px; text-wrap: balance; }
+.wc-quick p { font-size: 0.98rem; line-height: 1.7; color: color-mix(in srgb, var(--white) 72%, transparent); margin: 0; text-wrap: pretty; }
+.wc-quick strong { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) {
+  .wc-quick-grid { grid-template-columns: 1fr; }
+  .wc-quick article { border-left: 0; padding: 22px 0; border-top: 1px solid color-mix(in srgb, var(--white) 10%, transparent); }
+  .wc-quick article:first-child { border-top: 0; padding-top: 0; }
+}
+.hire-contact { margin: 1rem auto 1.75rem; font-size: 0.95rem; color: color-mix(in srgb, var(--white) 62%, transparent); }
+.hire-contact a { color: var(--gold); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent); text-underline-offset: 3px; }
+.hire-contact a:hover { text-decoration-color: var(--gold); }
+.hire-inline, .hire-contact a { color: var(--gold); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent); text-underline-offset: 3px; }
+.hire-inline:hover { text-decoration-color: var(--gold); }

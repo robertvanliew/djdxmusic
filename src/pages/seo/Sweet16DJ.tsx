@@ -155,7 +155,9 @@ export default function Sweet16DJ() {
           </h1>
           <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Hip-hop, pop, Afrobeats, and all the songs she's actually listening to right now —
-            custom-built for her night, her style, her energy.
+            custom-built for her night, her style, her energy. Sweet 16 DJs for hire in New York City and New Jersey
+            start at $1,500, planned together with parents. Celebrating upstate? See the{' '}
+            <Link className="hire-inline" to="/sweet-16-dj-hudson-valley-ny">Sweet 16 DJ for Red Hook, Kingston and New Paltz</Link>.
           </p>
           <a href="#booking" className="btn-gold">Request a Quote</a>
         </div>

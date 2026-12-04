@@ -183,6 +183,7 @@ export default function Sweet16HudsonValley() {
                 <p>DJ DX travels to the Hudson Valley regularly for private events, bringing 25+ years and 500+ events across weddings, corporate galas, and private parties to every booking. The setlist is engineered in zones — an opening sequence that builds energy, a mid-point peak for the dance floor, a dedicated moment for the birthday highlight, and a closing hour that keeps the party going.</p>
                 <p>Today's teen crowd moves between hip-hop, pop, Afrobeats, Amapiano, Latin reggaeton, and TikTok-viral sounds without hesitation — and DJ DX moves with them. Parents in the room get moments too: a crowd-pleasing throwback sequence that signals the DJ understands the full room, not just the birthday girl.</p>
                 <p>Birthday parties work the same way. DJ DX plays birthday parties and private celebrations in Red Hook, Kingston, New Paltz, Saugerties, Millbrook, Wappingers Falls and Catskill, for any age, with the music built around the person being celebrated and the guests in the room. Send the date and the town for a quote within 24 hours.</p>
+                <p>Planning a wedding in Red Hook or elsewhere in the Hudson Valley? DJ DX plays Hudson Valley and Catskills weddings as destination weddings, starting at $3,000 with travel coordinated in advance. See <a href="/destination-wedding-dj">destination wedding DJ</a> and <a href="/wedding-dj-cost-nyc">wedding DJ pricing</a>.</p>
               </div>
             </div>
             <div className="about-aside">
