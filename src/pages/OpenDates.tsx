@@ -5,6 +5,7 @@ import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import BookingForm from '../components/BookingForm';
 import { nightsBetween, useHolds } from '../lib/nights';
+import { useNow } from '../lib/useNow';
 
 // /open-dates: Thursdays, Fridays and Saturdays through the end of the year,
 // marked from src/data/availability.ts. A date that is not booked is shown as
@@ -15,7 +16,8 @@ const URL = 'https://djdxmusic.com/open-dates';
 export default function OpenDates() {
   const [sp] = useSearchParams();
   // Party nights (Thu-Sat) from tomorrow through December 31 of this year
-  const nights = useMemo(() => { const now = new Date(); return nightsBetween(now, new Date(now.getFullYear(), 11, 31)); }, []);
+  const now = useNow();
+  const nights = useMemo(() => nightsBetween(now, new Date(now.getFullYear(), 11, 31)), [now]);
   const months = useMemo(() => [...new Set(nights.map(n => n.month))], [nights]);
   // A date strip on a service page links here as /open-dates?date=YYYY-MM-DD
   const fromLink = /^\d{4}-\d{2}-\d{2}$/.test(sp.get('date') || '') ? sp.get('date')! : '';
@@ -31,7 +33,7 @@ export default function OpenDates() {
     setPicked(d);
     requestAnimationFrame(() => document.getElementById('od-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   };
-  const year = new Date().getFullYear();
+  const year = now.getFullYear();
 
   return (
     <>

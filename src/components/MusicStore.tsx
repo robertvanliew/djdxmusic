@@ -59,6 +59,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
     if (!limit) return;
     const id = window.location.hash.replace('#track-', '');
     const i = catalog.findIndex(t => String(t.id) === id);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads location.hash, browser-only
     if (i >= limit) setShowAll(true);
   }, [catalog, limit]);
   const [shareTrack, setShareTrack] = useState<Track | null>(null);

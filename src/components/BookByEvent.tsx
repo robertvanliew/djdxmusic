@@ -1,5 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useNow } from '../lib/useNow';
 
 /* Homepage "Book by Event": one editorial index instead of card grids.
    Each row is a single big link (name, one line, starting price, arrow) with
@@ -24,12 +25,13 @@ type Row = {
   season?: string;
 };
 
-function inSeason(d = new Date()) {
+function inSeason(d: Date) {
   return d.getMonth() >= 8; // Sep .. Dec
 }
 
 export default function BookByEvent() {
-  const year = new Date().getFullYear();
+  const now = useNow();
+  const year = now.getFullYear();
   const rows: Row[] = [
     {
       id: 'weddings', name: 'Weddings', line: 'Ceremony through after-party, with live violin or piano if you want it.',
@@ -46,7 +48,7 @@ export default function BookByEvent() {
       price: 'From $2,800', to: '/birthday-party-dj-nyc-nj', img: '/home/book-private.webp', alt: 'DJ DX booth set up for a private event at Hutong NYC',
       tags: [{ label: 'Sweet 16s', to: '/sweet-16-dj-nyc-nj' }, { label: 'Sweet 16s in the Hudson Valley', to: '/sweet-16-dj-hudson-valley-ny' }],
     },
-    ...(inSeason() ? [{
+    ...(inSeason(now) ? [{
       id: 'holiday', name: `Holidays & New Year's ${year}`, line: "Office holiday parties all December, and one New Year's Eve booking.",
       price: 'From $2,800', to: '/holiday-party-dj-nyc-nj-ct', img: '/home/book-holiday.webp', alt: 'An office holiday party in a Manhattan event space',
       tags: [{ label: "New Year's Eve", to: '/new-years-eve-dj-nyc' }, { label: 'Holiday party budget calculator', to: '/office-holiday-party-budget-calculator' }],

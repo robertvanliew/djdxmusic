@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { heroSrcSet } from '../lib/heroSrcSet';
 
 export interface HeroPhoto {
   src: string;
@@ -14,21 +15,36 @@ interface Props {
 // homepage marquee slideshow, but as a standalone component so any landing
 // page's hero can drop in a growing set of real event photos instead of one
 // static image. Add more photos to the array passed in; no other changes needed.
+// Every photo needs /name-900.webp and /name.webp beside its JPG (heroSrcSet).
 export default function HeroPhotoSlideshow({ photos, intervalMs = 6000 }: Props) {
   const [index, setIndex] = useState(0);
+  // Later slides get no src until the page has finished loading, so on a phone
+  // the first photo (the LCP) has the connection to itself. The prerendered
+  // snapshot leaves them empty too, which keeps hydration matched.
+  const [rest, setRest] = useState(false);
 
   useEffect(() => {
-    if (photos.length <= 1) return;
+    if (photos.length <= 1 || (window as Window & { __PRERENDER?: boolean }).__PRERENDER) return;
+    const go = () => setRest(true);
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => window.removeEventListener('load', go);
+  }, [photos.length]);
+
+  useEffect(() => {
+    if (photos.length <= 1 || !rest) return;
     const id = setInterval(() => setIndex(i => (i + 1) % photos.length), intervalMs);
     return () => clearInterval(id);
-  }, [photos.length, intervalMs]);
+  }, [photos.length, intervalMs, rest]);
 
   return (
     <>
       {photos.map((photo, i) => (
         <img
           key={photo.src}
-          src={photo.src}
+          src={i === 0 || rest ? photo.src : undefined}
+          srcSet={i === 0 || rest ? heroSrcSet(photo.src) : undefined}
+          sizes="100vw"
           alt={i === index ? photo.alt : ''}
           width="1920"
           height="720"

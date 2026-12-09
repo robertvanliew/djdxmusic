@@ -124,8 +124,8 @@ export const GIGS: GigEntry[] = [
 const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 export const isLive = (g: GigEntry) => DATE_RE.test(g.date);
 
-export function gigsForPage(path: string): { recent: GigEntry[]; upcoming: GigEntry[] } {
-  const today = new Date().toISOString().slice(0, 10);
+export function gigsForPage(path: string, now: Date): { recent: GigEntry[]; upcoming: GigEntry[] } {
+  const today = now.toISOString().slice(0, 10);
   const list = GIGS.filter(g => isLive(g) && g.pages.includes(path));
   // a month-only date counts as upcoming for that whole month
   const end = (d: string) => (d.length === 7 ? `${d}-31` : d);

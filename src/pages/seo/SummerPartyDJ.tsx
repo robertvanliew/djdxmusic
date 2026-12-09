@@ -12,6 +12,7 @@ import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import { CORP_PACKAGES } from '../../data/packages';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../../lib/textLink';
+import { heroSrcSet } from '../../lib/heroSrcSet';
 
 // Company summer parties, summer socials and company picnics. Added December
 // 2026 from the conferences and summer socials brief: "summer social" and
@@ -134,7 +135,7 @@ export default function SummerPartyDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '65svh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', inset: 0 }}>
-          <img src={HERO_IMG} alt="DJ DX at the booth on the 620 Loft & Garden rooftop at Rockefeller Center for a June company reception, St. Patrick's Cathedral and the Manhattan skyline behind" width="1920" height="720" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
+          <img src={HERO_IMG} srcSet={heroSrcSet(HERO_IMG)} sizes="100vw" alt="DJ DX at the booth on the 620 Loft & Garden rooftop at Rockefeller Center for a June company reception, St. Patrick's Cathedral and the Manhattan skyline behind" width="1920" height="720" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
         </div>
         <div className="epk-hero-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, color-mix(in srgb, var(--surface) 30%, transparent) 0%, color-mix(in srgb, var(--surface) 93%, transparent) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>

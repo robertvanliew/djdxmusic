@@ -4,6 +4,7 @@ import { nightsBetween, useHolds, isoDate } from '../lib/nights';
 import { BOOKED_DATES } from '../data/availability';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../lib/textLink';
 import { trackEvent } from '../lib/analytics';
+import { useNow } from '../lib/useNow';
 
 // Date strips for service pages, fed by the same data as /open-dates
 // (src/data/availability.ts + live holds). Tapping a date opens /open-dates
@@ -19,7 +20,7 @@ type Mode = 'december' | 'soon';
 
 export default function OpenDatesStrip({ mode, source, heading }: { mode: Mode; source: string; heading?: string }) {
   const held = useHolds();
-  const now = useMemo(() => new Date(), []);
+  const now = useNow();
   const nights = useMemo(() => {
     if (mode === 'soon') return nightsBetween(now, new Date(now.getFullYear(), now.getMonth(), now.getDate() + 21), [0, 1, 2, 3, 4, 5, 6]);
     if (now.getMonth() < 8) return []; // December planning season only
@@ -63,7 +64,7 @@ export default function OpenDatesStrip({ mode, source, heading }: { mode: Mode; 
 // One line for the New Year's Eve page: is December 31 taken?
 export function NyeStatus({ source }: { source: string }) {
   const held = useHolds();
-  const now = useMemo(() => new Date(), []);
+  const now = useNow();
   // After New Year's Eve has passed there is nothing to show until next season
   const nye = new Date(now.getFullYear(), 11, 31);
   if (now.getMonth() < 8 || now >= nye) return null;

@@ -22,6 +22,7 @@ export default function ClientQuotes() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value, read after hydration
     setReduce(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const el = ref.current;
     if (!el) return;

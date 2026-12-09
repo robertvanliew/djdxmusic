@@ -102,6 +102,7 @@ export default function BookingHost() {
   }, [open, msgOpen]);
 
   // Close on route change so the dialog never follows the visitor to a new page.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- reset on navigation
   useEffect(() => { setOpen(false); setMsgOpen(false); }, [pathname]);
 
   if (!mounted && !msgMounted) return null;

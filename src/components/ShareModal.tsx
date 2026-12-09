@@ -172,8 +172,8 @@ export default function ShareModal({ track, shareType, onClose }: ShareModalProp
           });
           onClose();
           return;
-        } catch (e: any) {
-          if (e.name === 'AbortError') return;
+        } catch (e) {
+          if ((e as Error).name === 'AbortError') return;
           // Fall through to URL-only share if file share failed
         }
       }

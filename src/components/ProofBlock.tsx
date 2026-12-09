@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { gigsForPage, namedClients, type GigEntry } from '../data/events';
+import { useNow } from '../lib/useNow';
 import { venuesForPage } from '../data/venues';
 
 // "Recent and upcoming events" for service pages, driven by src/data/events.ts.
@@ -35,7 +36,7 @@ function Row({ g }: { g: GigEntry }) {
 }
 
 function EventsBlock({ pathname }: { pathname: string }) {
-  const { recent, upcoming } = gigsForPage(pathname);
+  const { recent, upcoming } = gigsForPage(pathname, useNow());
   if (!recent.length && !upcoming.length) return null;
   return (
     <div className="pb" role="region" aria-label="Recent and upcoming events">

@@ -185,6 +185,8 @@ function Booth({ show, changed, reduce, id, t, onUpdate }: { show: Show; changed
     } catch { setMsg('No connection.'); }
     setBusy('');
   };
+  // Re-read on every poll render on purpose: "changed recently" is relative to now.
+  // eslint-disable-next-line react-hooks/purity
   const recent = Date.now() - 10 * 60 * 1000;
   return (
     <>

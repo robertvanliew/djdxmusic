@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import SiteNav from '../components/SiteNav';
@@ -87,7 +87,7 @@ function VoteForm({ poll, heading, onDone }: { poll: PublicPoll; heading: string
   const [hp, setHp] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [error, setError] = useState('');
-  const mountedAt = useRef(Date.now());
+  const [mountedAt] = useState(() => Date.now());
 
   const toggleGenre = (g: string) =>
     setGenres(gs => (gs.includes(g) ? gs.filter(x => x !== g) : gs.length < 3 ? [...gs, g] : gs));
@@ -101,7 +101,7 @@ function VoteForm({ poll, heading, onDone }: { poll: PublicPoll; heading: string
     try {
       await pollApi('vote', {
         method: 'POST',
-        body: { id: poll.id, genres, eras, energy, songs: poll.allowSongs ? songs : [], dnp: poll.allowDnp ? dnp : null, honeypot: hp, elapsedMs: Date.now() - mountedAt.current },
+        body: { id: poll.id, genres, eras, energy, songs: poll.allowSongs ? songs : [], dnp: poll.allowDnp ? dnp : null, honeypot: hp, elapsedMs: Date.now() - mountedAt },
       });
       markVoted(poll.id);
       trackEvent('vote_cast', { poll_id: poll.id });

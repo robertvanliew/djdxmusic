@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import SiteNav from '../components/SiteNav';
@@ -185,7 +185,7 @@ function CreatePollForm({ onCreated }: { onCreated: (c: Created) => void }) {
   const [genres, setGenres] = useState<string[]>([...GENRES]);
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [error, setError] = useState('');
-  const mountedAt = useRef(Date.now());
+  const [mountedAt] = useState(() => Date.now());
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF(x => ({ ...x, [k]: v }));
   const toggleGenre = (g: string) => setGenres(gs => (gs.includes(g) ? gs.filter(x => x !== g) : [...gs, g]));
 
@@ -196,7 +196,7 @@ function CreatePollForm({ onCreated }: { onCreated: (c: Created) => void }) {
     try {
       const r = await pollApi<{ pollId: string; adminKey: string }>('create', {
         method: 'POST',
-        body: { ...f, genres, elapsedMs: Date.now() - mountedAt.current },
+        body: { ...f, genres, elapsedMs: Date.now() - mountedAt },
       });
       trackEvent('poll_created', { event_type: f.eventType, headcount: f.headcount || 'unknown' });
       trackLead({ form: 'music_poll', event_type: f.eventType });

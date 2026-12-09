@@ -147,7 +147,7 @@ export default function Planners() {
 
       <section className="epk-hero" style={{ minHeight: '56vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', inset: 0 }}>
-          <img src="/corporate-event-dj-booth-manhattan-nyc.jpg" alt="DJ DX booth set up for a corporate event in Manhattan" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
+          <img src="/corporate-event-dj-booth-manhattan-nyc.jpg" srcSet="/corporate-event-dj-booth-manhattan-nyc-900.webp 900w, /corporate-event-dj-booth-manhattan-nyc.webp 1920w" sizes="100vw" alt="DJ DX booth set up for a corporate event in Manhattan" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
         </div>
         <div className="epk-hero-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12,12,12,0.35) 0%, rgba(12,12,12,0.95) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>

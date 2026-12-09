@@ -19,7 +19,8 @@ import ViralMomentsSection from './components/ViralMomentsSection';
 import { PlayedForStrip } from './components/ProofBlock';
 // Recent events with photo/video galleries; its own chunk so motion and the
 // gallery code stay off the critical path of the first paint.
-const WherePlayed = React.lazy(() => import('./components/WherePlayed'));
+// Loaded with the homepage (it was already preloaded at startup) so the page can hydrate without a Suspense boundary here.
+import WherePlayed from './components/WherePlayed';
 
 // Catalog is managed via /admin — loaded from catalog.ts + localStorage
 
@@ -952,9 +953,7 @@ function App() {
       </section>
 
       {/* ── WHERE I'VE PLAYED: recent events; any photo or clip opens full screen ── */}
-      <React.Suspense fallback={<div style={{ minHeight: '900px' }} aria-hidden="true" />}>
-        <WherePlayed />
-      </React.Suspense>
+      <WherePlayed />
 
       {/* ── SERVICES ── */}
       <section className="services">
@@ -1189,6 +1188,7 @@ function App() {
 
       {/* ── REVIEWS ── */}
       <ClientQuotes />
+
 
       {/* ── BOOKING ── */}
       <QuoteCalculator formName="home_quote" />

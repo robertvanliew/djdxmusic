@@ -316,7 +316,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             Hey ${safeName.split(' ')[0]}, your message about <strong style="color:#fff;">${safeLabel}</strong> has been received.
           </p>
           <p style="color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.7; margin: 0 0 32px;">
-            You'll hear back within <strong style="color:#C9A84C;">24–48 hours</strong>.
+            You'll hear back within <strong style="color:#C9A84C;">24 hours</strong>.
           </p>
           <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; color: rgba(255,255,255,0.4); font-size: 13px;">
             DJ DX · djdxmusic.com · New York / New Jersey

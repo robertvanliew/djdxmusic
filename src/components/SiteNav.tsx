@@ -65,6 +65,7 @@ export default function SiteNav() {
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
   }, []);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- reset on navigation
   useEffect(() => { setDd(null); }, [pathname]);
   // While the phone menu is open, hide the sticky "Check My Date" bar and the
   // pricing card underneath it - they'd sit on top of the menu.

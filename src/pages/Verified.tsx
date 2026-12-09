@@ -38,7 +38,9 @@ export default function Verified() {
   const p = buildPassport();
   const [check, setCheck] = useState<Check>('checking');
   const [attest, setAttest] = useState<Attestation[]>([]);
-  useEffect(() => { window.scrollTo(0, 0); verifyPassport().then(setCheck); }, []);
+  // The saved snapshot keeps the 'Checking' state so the visitor's browser runs
+  // the real check itself (and the page hydrates against the same text).
+  useEffect(() => { window.scrollTo(0, 0); if (!(window as Window & { __PRERENDER?: boolean }).__PRERENDER) verifyPassport().then(setCheck); }, []);
   useEffect(() => { fetch('/api/attest').then(r => r.ok ? r.json() : { attestations: [] }).then(d => setAttest(d.attestations || [])).catch(() => {}); }, []);
 
   const money = (n: number) => `$${n.toLocaleString('en-US')}`;

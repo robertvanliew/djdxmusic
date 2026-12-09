@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { LazyMotion, MotionConfig } from 'motion/react';
 import * as m from 'motion/react-m';
 import { BOOKED_DATES } from '../data/availability';
@@ -19,9 +19,19 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 
 export default function BookingPrompt() {
   const held = useHolds();
+  // "Today" is read after mount, never during prerender: the saved HTML can be
+  // days old, and a build-day date in it made the homepage fail hydration (and
+  // redraw) on every later visit. Until then, same-size invisible chips hold the
+  // space so nothing shifts when the real dates appear.
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- today is read after hydration so it matches the snapshot
+    if (!(window as Window & { __PRERENDER?: boolean }).__PRERENDER) setToday(new Date());
+  }, []);
   const nights = useMemo(() => {
     const out: { iso: string; label: string }[] = [];
-    const d = new Date();
+    if (!today) return out;
+    const d = new Date(today);
     d.setHours(12, 0, 0, 0);
     for (let i = 1; i < 120 && out.length < 2; i++) {
       d.setDate(d.getDate() + 1);
@@ -32,7 +42,7 @@ export default function BookingPrompt() {
       out.push({ iso, label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) });
     }
     return out;
-  }, [held]);
+  }, [held, today]);
 
   return (
     <LazyMotion features={loadFeatures} strict>
@@ -55,6 +65,13 @@ export default function BookingPrompt() {
             transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
           />
           <p className="bp-text"><span className="bp-dot" aria-hidden="true" />Now Booking 2027 and 2028</p>
+          {!today && (
+            <div className="bp-nights" aria-hidden="true" style={{ visibility: 'hidden' }}>
+              <span className="bp-nights-label">Next open</span>
+              <span className="bp-chip">Fri, Dec 11</span>
+              <span className="bp-chip">Sat, Dec 12</span>
+            </div>
+          )}
           {nights.length > 0 && (
             <div className="bp-nights">
               <span className="bp-nights-label">Next open</span>

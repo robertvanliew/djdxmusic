@@ -9,6 +9,7 @@ import StickyMobileCTA from '../../components/StickyMobileCTA';
 import QuoteCalculator from '../../components/QuoteCalculator';
 import BookingForm from '../../components/BookingForm';
 import HeroPhotoSlideshow from '../../components/HeroPhotoSlideshow';
+import { useNow } from '../../lib/useNow';
 import { Link } from 'react-router-dom';
 import ProofBlock, { ClientNames } from '../../components/ProofBlock';
 import { CORP_PACKAGES } from '../../data/packages';
@@ -136,6 +137,7 @@ const EVENT_TYPES: { name: string; key: string; desc: string }[] = [
 ];
 
 export default function Corporate() {
+  const year = useNow().getFullYear();
   // Always start at top on load
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -399,7 +401,7 @@ export default function Corporate() {
           </div>
 
           <h3 style={{ textAlign: 'center', fontFamily: 'var(--font-body)', fontSize: '1.45rem', fontWeight: 800, color: 'var(--white)', margin: '56px 0 12px' }}>
-            Booking a Corporate Holiday Party DJ in NYC for {new Date().getFullYear()}
+            Booking a Corporate Holiday Party DJ in NYC for {year}
           </h3>
           <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '720px', margin: '0 auto', fontSize: '0.98rem', lineHeight: 1.75 }}>
             Most corporate planners lock in holiday party entertainment 90 to 120 days out, which means December dates in Manhattan get claimed through September and October. If you are planning an office holiday party, a year-end client reception, or a company celebration anywhere in NYC, New Jersey, or Connecticut, the earlier you reach out the more likely your date is still open. Full details, pricing, and December availability are on the <a href="/holiday-party-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>holiday party DJ page</a>.

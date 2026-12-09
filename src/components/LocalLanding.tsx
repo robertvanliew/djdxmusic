@@ -9,6 +9,7 @@ import QuoteCalculator from './QuoteCalculator';
 import BookingForm from './BookingForm';
 import ProofBlock from './ProofBlock';
 import AuthorBio from './AuthorBio';
+import { heroSrcSet } from '../lib/heroSrcSet';
 
 // Shared layout for the local landing pages (corporate Jersey City, corporate
 // Brooklyn, birthday). Each page supplies its own copy; this file only owns
@@ -101,7 +102,7 @@ export default function LocalLanding(p: Props) {
       {/* ── HERO + DIRECT ANSWER ── */}
       <section className="epk-hero" style={{ minHeight: '72vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', inset: 0 }}>
-          <img src={p.heroImage} alt={p.heroAlt} width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%' }} />
+          <img src={p.heroImage} srcSet={heroSrcSet(p.heroImage)} sizes="100vw" alt={p.heroAlt} width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%' }} />
         </div>
         <div className="epk-hero-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12,12,12,0.3) 0%, rgba(12,12,12,0.94) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>

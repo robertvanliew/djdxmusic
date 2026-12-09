@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import { newsPosts } from '../news';
+import { useNow } from '../lib/useNow';
 
 const categoryColors: Record<string, string> = {
   'Release':           'news-tag--release',
@@ -11,12 +12,13 @@ const categoryColors: Record<string, string> = {
   'Behind The Scenes': 'news-tag--bts',
 };
 
-function isNew(datePublished: string) {
-  const days = (Date.now() - new Date(datePublished).getTime()) / (1000 * 60 * 60 * 24);
+function isNew(datePublished: string, now: Date) {
+  const days = (now.getTime() - new Date(datePublished).getTime()) / (1000 * 60 * 60 * 24);
   return days <= 30;
 }
 
 export default function News() {
+  const now = useNow();
   const sorted = [...newsPosts].sort(
     (a, b) => new Date(b.datePublished).getTime() - new Date(a.datePublished).getTime()
   );
@@ -67,7 +69,7 @@ export default function News() {
             <p className="news-masthead-sub">Music · Events · Culture</p>
           </div>
           <div className="news-masthead-right">
-            <span className="news-masthead-label">{new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+            <span className="news-masthead-label">{now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
           </div>
         </div>
         <div className="news-masthead-rule" />
@@ -122,7 +124,7 @@ export default function News() {
                   <div className="news-lead-kicker">
                     <span className="news-kicker-line" />
                     <span className="news-kicker-text">Featured Story</span>
-                    {isNew(featured.datePublished) && <span className="news-badge-new">New</span>}
+                    {isNew(featured.datePublished, now) && <span className="news-badge-new">New</span>}
                     <span className="news-kicker-line" />
                   </div>
                   <h2 className="news-lead-headline">{featured.headline}</h2>
@@ -156,7 +158,7 @@ export default function News() {
                     <div className="news-card-body">
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <span className={`news-tag ${categoryColors[post.category] ?? ''}`}>{post.category}</span>
-                        {isNew(post.datePublished) && <span className="news-badge-new">New</span>}
+                        {isNew(post.datePublished, now) && <span className="news-badge-new">New</span>}
                       </div>
                       <h3 className="news-card-headline">{post.headline}</h3>
                       <p className="news-card-excerpt">{post.excerpt}</p>

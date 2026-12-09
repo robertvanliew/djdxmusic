@@ -17,7 +17,7 @@ const r2 = new S3Client({
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: '2025-02-24.acacia' as any,
+  apiVersion: '2025-02-24.acacia' as unknown as NonNullable<ConstructorParameters<typeof Stripe>[1]>['apiVersion'],
 });
 
 const BUCKET = process.env.R2_BUCKET_NAME || 'djdx-masters'
@@ -320,8 +320,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!
     );
-  } catch (err: any) {
-    console.error(`⚠️ Webhook signature verification failed.`, err.message);
+  } catch (err) {
+    console.error(`⚠️ Webhook signature verification failed.`, (err as Error).message);
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
 
@@ -351,7 +351,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ received: true })
   }
 
-  const customerEmail = escapeHtml(customerEmailRaw ?? '')
   const customerName = escapeHtml(customerNameRaw ?? '')
   const amount = session.amount_total ? (session.amount_total / 100).toFixed(2) : '0';
 

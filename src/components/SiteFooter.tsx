@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../lib/textLink';
+import { useNow } from '../lib/useNow';
 
 /* Site footer. Three layers:
    1. A closing call to action (date check, text, email with one-tap copy).
@@ -146,6 +147,7 @@ function CopyEmail({ email }: { email: string }) {
 }
 
 export default function SiteFooter({ email = 'bookings@djdxmusic.com', bookLabel = 'Check Your Date', bookHref = '/#booking' }: { email?: string; bookLabel?: string; bookHref?: string }) {
+  const year = useNow().getFullYear();
   const wide = useWide();
   const toTop = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -232,7 +234,7 @@ export default function SiteFooter({ email = 'bookings@djdxmusic.com', bookLabel
 
         {/* Bottom bar */}
         <div className="ft-bottom">
-          <p className="ft-copyright">© {new Date().getFullYear()} FRANKPELLA LLC</p>
+          <p className="ft-copyright">© {year} FRANKPELLA LLC</p>
           <ul className="ft-legal">
             {LEGAL.map(l => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}
             <li><a href="mailto:support@djdxmusic.com">Support</a></li>

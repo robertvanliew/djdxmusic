@@ -1,6 +1,6 @@
-import { StrictMode, lazy, Suspense } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { StrictMode, lazy as reactLazy, Suspense, useState, type ComponentType } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter, Routes, Route, useLocation, createRoutesFromChildren, matchRoutes } from 'react-router-dom'
 import { useEffect } from 'react'
 import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
@@ -32,7 +32,25 @@ if (isPlan && window.location.search) {
 if (!isPlan && !(window as Window & { __PRERENDER?: boolean }).__PRERENDER) initTrackingPixelsDeferred()
 captureAiReferral()
 
-// Lazy load all non-home routes — they only download when first visited
+// Lazy load all non-home routes — they only download when first visited.
+// Each lazy page carries its own Suspense boundary (it used to be one boundary
+// around <Routes>), so the homepage sits outside any boundary and can hydrate
+// the prerendered HTML instead of throwing it away and redrawing it.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function lazy<P extends Record<string, any>>(factory: () => Promise<{ default: ComponentType<P> }>) {
+  // Once preloaded, the page renders directly, so hydration never suspends on it.
+  let loaded: ComponentType<P> | null = null
+  const load = () => factory().then(m => { loaded = m.default; return m })
+  const Page = reactLazy(load)
+  function LazyPage(props: P) {
+    // Chosen once per mount, so a chunk that finishes loading later never
+    // swaps the component type (which would remount the page).
+    const [C] = useState<ComponentType<P>>(() => loaded || Page)
+    return <Suspense fallback={<FirstLoadFallback />}><C {...props} /></Suspense>
+  }
+  LazyPage.preload = load
+  return LazyPage
+}
 const EPK        = lazy(() => import('./pages/EPK.tsx'))
 const Admin      = lazy(() => import('./pages/Admin.tsx'))
 const Terms      = lazy(() => import('./pages/Terms.tsx'))
@@ -158,16 +176,7 @@ function ExternalRedirect({ to }: { to: string }) {
   return null
 }
 
-createRoot(rootEl).render(
-  <StrictMode>
-    <HelmetProvider>
-    <BrowserRouter>
-      <CartProvider>
-        <ToastProvider>
-        <PlayerProvider>
-        <ScrollManager />
-        <BookingHost />
-        <Suspense fallback={<FirstLoadFallback />}>
+const routes = (
           <Routes>
             <Route path="/"           element={<App />} />
             <Route path="/epk"        element={<EPK />} />
@@ -247,11 +256,46 @@ createRoot(rootEl).render(
             <Route path="/contact"        element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </Suspense>
+)
+
+const tree = (
+  <StrictMode>
+    <HelmetProvider>
+    <BrowserRouter>
+      <CartProvider>
+        <ToastProvider>
+        <PlayerProvider>
+        <ScrollManager />
+        <BookingHost />
+        {routes}
         </PlayerProvider>
         </ToastProvider>
       </CartProvider>
     </BrowserRouter>
     </HelmetProvider>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Adopt the prerendered DOM instead of throwing it away and redrawing it
+// (the redraw moved the homepage headline's paint about 1 s later on a
+// throttled phone). Only when the snapshot is of this exact path: Vercel can
+// serve another page's HTML as a fallback. If anything differs, React renders
+// that part fresh, which is what every page did before.
+if (prerendered && rootEl.dataset.prerendered === initialPath) {
+  // A lazy page must be loaded before hydrating: if a provider update lands
+  // while React waits on the chunk, React drops the HTML and redraws. The
+  // prerendered page stays on screen while the chunk downloads.
+  const match = matchRoutes(createRoutesFromChildren(routes.props.children), initialPath)
+  const page = match?.[match.length - 1]?.route.element as { type?: { preload?: () => Promise<unknown> } } | undefined
+  const ready = page?.type?.preload ? page.type.preload().catch(() => undefined) : Promise.resolve()
+  ready.then(() => hydrateRoot(rootEl, tree, {
+    // Kept on window (not the console) so a recovered mismatch is inspectable
+    // without counting as a page error.
+    onRecoverableError: (err, info) => {
+      const w = window as Window & { __hydrationErrors?: string[] }
+      w.__hydrationErrors = [...(w.__hydrationErrors || []), String(err).slice(0, 200) + (info?.componentStack || '').slice(0, 600)]
+    },
+  }))
+} else {
+  createRoot(rootEl).render(tree)
+}

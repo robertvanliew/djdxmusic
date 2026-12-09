@@ -27,7 +27,10 @@ const FAQ = [
 export default function LiveRunOfShow() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const reduceMotion = !!useReducedMotion();
-  const [small, setSmall] = useState(false);
+  // Starts as the still version, which is what the prerendered snapshot holds
+  // (it is captured with reduced motion), so hydration matches; the effect
+  // then switches desktop visitors to the scroll scenes.
+  const [small, setSmall] = useState(true);
   useEffect(() => { const m = window.matchMedia('(max-width: 900px)'); const f = () => setSmall(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   // Scroll-linked 3D only where the scenes pin (desktop) and motion is allowed
   const reduce = reduceMotion || small;

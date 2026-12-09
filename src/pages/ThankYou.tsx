@@ -12,6 +12,7 @@ export default function ThankYou() {
     // Try to grab the email from the URL if Stripe added it
     const params = new URLSearchParams(window.location.search);
     const sessionEmail = params.get('email');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL, browser-only
     if (sessionEmail) setEmail(sessionEmail);
   }, []);
 

@@ -284,7 +284,7 @@ export default function EventDJCost() {
               <div className="sec-overline"><span className="sec-label">Get a Real Number</span></div>
               <h2 className="booking-big-title">Request an<br /><span>Itemised</span> Quote</h2>
               <p className="booking-blurb">
-                Send your date, venue, and rough guest count and you will get an itemised quote within 24&ndash;48 hours — hours, coverage, equipment, and add-ons listed separately, so you can compare it against anything else you have been sent.
+                Send your date, venue, and rough guest count and you will get an itemised quote within 24 hours — hours, coverage, equipment, and add-ons listed separately, so you can compare it against anything else you have been sent.
               </p>
             </div>
             <div className="booking-right sr" data-sr-delay="0.15s">

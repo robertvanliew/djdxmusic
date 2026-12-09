@@ -130,7 +130,7 @@ export default function Contact() {
             Contact <span>DJ DX</span>
           </h1>
           <p style={{ maxWidth: '620px', margin: '0 auto', fontSize: '1.05rem', color: 'color-mix(in srgb, var(--white) 70%, transparent)', lineHeight: 1.7 }}>
-            Pick a topic and your message lands in the right inbox automatically. Most replies within 24&ndash;48 hours.
+            Pick a topic and your message lands in the right inbox automatically. Replies within 24 hours.
           </p>
         </div>
       </section>
@@ -145,7 +145,7 @@ export default function Contact() {
               <div className="booking-success">
                 <div className="booking-success-icon">✓</div>
                 <h3>Message sent!</h3>
-                <p>Your message went to the right inbox. You&apos;ll get a reply within 24&ndash;48 hours. Check your email for a confirmation.</p>
+                <p>Your message went to the right inbox. You&apos;ll get a reply within 24 hours. Check your email for a confirmation.</p>
                 <button
                   onClick={() => { setStatus('idle'); setErrorMsg(''); }}
                   className="btn-gold"

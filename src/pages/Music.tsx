@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Check } from 'lucide-react';
 import SiteNav from '../components/SiteNav';
@@ -162,24 +162,24 @@ export default function Music() {
   }
 
   // Stable track objects per session (ids fixed after first render)
-  const albumTrackObjects = useRef<Map<string, Track>>(new Map());
-  const singleTrackObjects = useRef<Map<string, Track>>(new Map());
+  const [albumTrackObjects] = useState(() => new Map<string, Track>());
+  const [singleTrackObjects] = useState(() => new Map<string, Track>());
 
   function getAlbumTrack(albumTitle: string, track: ReleaseTrack): Track {
     const key = `${albumTitle}::${track.title}`;
-    if (!albumTrackObjects.current.has(key)) {
+    if (!albumTrackObjects.has(key)) {
       const artists = track.featuring ? `DJ DX ft. ${track.featuring}` : 'DJ DX';
-      albumTrackObjects.current.set(key, makeTrack(`${track.title} (${albumTitle})`, artists, track.preview));
+      albumTrackObjects.set(key, makeTrack(`${track.title} (${albumTitle})`, artists, track.preview));
     }
-    return albumTrackObjects.current.get(key)!;
+    return albumTrackObjects.get(key)!;
   }
 
   function getSingleTrack(track: ReleaseTrack): Track {
-    if (!singleTrackObjects.current.has(track.preview)) {
+    if (!singleTrackObjects.has(track.preview)) {
       const artists = track.featuring ? `DJ DX ft. ${track.featuring}` : 'DJ DX';
-      singleTrackObjects.current.set(track.preview, makeTrack(track.title, artists, track.preview));
+      singleTrackObjects.set(track.preview, makeTrack(track.title, artists, track.preview));
     }
-    return singleTrackObjects.current.get(track.preview)!;
+    return singleTrackObjects.get(track.preview)!;
   }
 
   function playPreview(e: React.MouseEvent, trackObj: Track) {

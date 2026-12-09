@@ -245,6 +245,34 @@ async function prerender() {
         const html = await page.evaluate(() => {
           document.querySelectorAll('script[src*="clarity.ms/tag"], script[src*="facebook.net"], script[src*="tiktok.com"]').forEach(n => n.remove());
           document.querySelectorAll('noscript').forEach(n => { if (n.innerHTML.includes('facebook.com/tr')) n.remove(); });
+          // React renders `Hey {name}` as two adjacent text nodes. Serialized HTML
+          // merges them into one, and hydration then fails with a text mismatch.
+          // React's own server output separates them with <!-- -->; do the same.
+          const root = document.getElementById('root');
+          if (root) {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const pairs = [];
+            for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+              if (/^(SCRIPT|STYLE|TEXTAREA|TITLE)$/.test(n.parentNode.nodeName)) continue;
+              if (n.nextSibling && n.nextSibling.nodeType === Node.TEXT_NODE) pairs.push(n);
+            }
+            for (const n of pairs) n.parentNode.insertBefore(document.createComment(' '), n.nextSibling);
+            // Stamp the path so the app only hydrates a snapshot of the page it is on.
+            root.setAttribute('data-prerendered', location.pathname);
+            // The moment this snapshot was taken: date-driven parts (open
+            // dates, years, "New" badges) hydrate against it. See src/lib/useNow.ts.
+            root.setAttribute('data-now', String(Date.now()));
+            // Every page except the homepage renders inside its own Suspense
+            // boundary (lazy chunk). React's server markers let hydration keep
+            // this HTML on screen until the chunk arrives, then adopt it.
+            if (location.pathname !== '/') {
+              root.insertBefore(document.createComment('$'), root.firstChild);
+              // The boundary closes where the page ends: ToastProvider renders
+              // its container after the routes, outside the page's boundary.
+              const after = [...root.children].find(el => el.classList.contains('toast-container'));
+              root.insertBefore(document.createComment('/$'), after || null);
+            }
+          }
           return '<!doctype html>\n' + document.documentElement.outerHTML;
         });
         results.set(route, html);
