@@ -103,29 +103,25 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
               <div key={track.id} id={`track-${track.id}`} className={`sr${limit && idx >= limit ? (showAll ? ' bb-extra is-shown' : ' bb-extra') : ''}`} data-sr-delay={`${Math.min(idx, 8) * 0.03}s`}>
                 <div
                   className={`bb-row group${playingId === track.id ? ' bb-row--playing' : ''}`}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Play preview of ${track.title}`}
                   onClick={(e) => handlePreviewPlay(e, track)}
-                  onKeyDown={(e) => e.key === 'Enter' && handlePreviewPlay(e as unknown as React.MouseEvent, track)}
                   style={{ cursor: 'pointer' }}
                 >
                   <div className="bb-col-rank">
-                    <span className="bb-play-circle" aria-hidden="true">
+                    <button type="button" className="bb-play-circle" aria-label={`${playingId === track.id && isPlaying ? 'Pause' : 'Play'} preview of ${track.title}`} onClick={(e) => handlePreviewPlay(e, track)}>
                       {playingId === track.id && isPlaying ? (
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                       ) : (
                         <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><polygon points="4,2 13,8 4,14" /></svg>
                       )}
-                    </span>
+                    </button>
                   </div>
 
                   <div className="bb-col-title">
                     <span className="bb-track-title">{track.title}</span>
                     <span className="bb-track-artists">
                       {track.artists}
-                      {track.album && <span style={{ opacity: 0.6 }}> • {track.album}</span>}
-                      {track.year && <span style={{ color: 'color-mix(in srgb, var(--gold) 60%, transparent)', marginLeft: 6 }}>· {track.year}</span>}
+                      {track.album && <span> • {track.album}</span>}
+                      {track.year && <span style={{ color: 'var(--gold)', marginLeft: 6 }}>· {track.year}</span>}
                     </span>
                   </div>
 
@@ -147,7 +143,7 @@ export default function MusicStore({ catalog, title = "Music Store", subTitle = 
                     <button
                       className={`bb-buy-btn${cart.some(t => t.id === track.id) ? ' bb-buy-btn--added' : ''}`}
                       onClick={(e) => addToCart(e, track)}
-                      aria-label={`Add ${track.title} to cart`}
+                      aria-label={`${cart.some(t => t.id === track.id) ? 'Added' : 'Buy'} ${track.title}`}
                     >
                       {cart.some(t => t.id === track.id) ? (
                         <>

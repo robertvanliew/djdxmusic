@@ -61,7 +61,7 @@ export default function WherePlayed() {
 
           <div className="wp-stage">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.article
+              <motion.div
                 key={g.id}
                 id={`wp-panel-${g.id}`}
                 role="tabpanel"
@@ -90,7 +90,7 @@ export default function WherePlayed() {
                   </dl>
                 </header>
                 <EventMedia items={g.media} label={`${g.title} at ${g.venue}: photos and video`} />
-              </motion.article>
+              </motion.div>
             </AnimatePresence>
           </div>
         </div>

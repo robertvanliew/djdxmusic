@@ -74,7 +74,7 @@ export default function BookByEvent() {
       <ol className="bx-list">
         {rows.map((r, i) => (
           <li key={r.id} className={`bx-row${r.season ? ' bx-row--season' : ''}${hover === i ? ' is-active' : ''}`} onPointerEnter={e => { if (e.pointerType === 'mouse') setHover(i); }}>
-            <Link to={r.to} className="bx-link" aria-label={`${r.name}, ${r.price.toLowerCase()}`}>
+            <Link to={r.to} className="bx-link">
               <span className="bx-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <img className="bx-thumb" src={r.img} alt="" width="480" height="600" loading="lazy" decoding="async" />
               <span className="bx-text">

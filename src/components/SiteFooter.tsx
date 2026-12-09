@@ -209,24 +209,24 @@ export default function SiteFooter({ email = 'bookings@djdxmusic.com', bookLabel
 
         <div className="footer-recognized" aria-label="Recognized by">
           <span className="footer-recognized-label">As Seen In &amp; Recognized By</span>
-          <div className="footer-recognized-strip" role="list">
-            <a href="https://www.ted.com/talks/dj_dx_finally_moving" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="TED" role="listitem">
+          <div className="footer-recognized-strip">
+            <a href="https://www.ted.com/talks/dj_dx_finally_moving" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="TED">
               <svg viewBox="0 0 24 24" className="footer-logo-svg" aria-hidden="true"><path d="M0 7.664v2.223h2.43v6.449H5.1v-6.45h2.43V7.665zm7.945 0v8.672h7.31v-2.223h-4.638v-1.08h4.637v-2.066h-4.637v-1.08h4.637V7.664zm7.759 0v8.672h3.863c3.024 0 4.433-1.688 4.433-4.349 0-2.185-1.021-4.323-3.912-4.323zm2.672 2.223h.85c1.931 0 2.102 1.518 2.102 2.063 0 .815-.243 2.163-1.907 2.163h-1.045z"/></svg>
             </a>
-            <a href="https://www.ted.com/tedx/events/52176" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="TEDx" role="listitem">TEDx</a>
-            <a href="https://www.wikidata.org/wiki/Q17579958" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="Wikidata" role="listitem">
+            <a href="https://www.ted.com/tedx/events/52176" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="TEDx">TEDx</a>
+            <a href="https://www.wikidata.org/wiki/Q17579958" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="Wikidata">
               <svg viewBox="0 0 24 24" className="footer-logo-svg" aria-hidden="true"><path d="M0 4.583v14.833h.865V4.583zm1.788 0v14.833h2.653V4.583zm3.518 0v14.832H7.96V4.583zm3.547 0v14.834h.866V4.583zm1.789 0v14.833h.865V4.583zm1.759 0v14.834h2.653V4.583zm3.518 0v14.834h.923V4.583zm1.788 0v14.833h2.653V4.583zm3.64 0v14.834h.865V4.583zm1.788 0v14.834H24V4.583Z"/></svg>
               <span>Wikidata</span>
             </a>
-            <a href="https://musicbrainz.org/artist/8a6ee50a-8713-4828-a42f-8aa8f9579d6b" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="MusicBrainz" role="listitem">
-              <img src="https://simpleicons.org/icons/musicbrainz.svg" className="footer-logo-img" alt="MusicBrainz" />
+            <a href="https://musicbrainz.org/artist/8a6ee50a-8713-4828-a42f-8aa8f9579d6b" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="MusicBrainz">
+              <img src="https://simpleicons.org/icons/musicbrainz.svg" className="footer-logo-img" alt="" />
               <span>MusicBrainz</span>
             </a>
-            <a href="https://disruptmagazine.com/dj-dx-leads-the-music-industry-into-the-metaverse/" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="Disrupt Magazine" role="listitem">Disrupt Mag</a>
-            <a href="https://www.nj.com/hudson/2014/07/jersey_city_rapper_dj_dx_shares_stories_through_old_new_school_sounds.html" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="NJ.com" role="listitem">NJ.com</a>
-            <a href="https://rvamag.com/music/keeping-it-real-in-the-south-an-interview-with-dj-dx.html" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="RVA Magazine" role="listitem">RVA Mag</a>
-            <a href="https://www.youtube.com/watch?v=V2uWYlWhv64" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="HearRVA" role="listitem">HearRVA</a>
-            <a href="https://www.hourglasssessions.com/" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="Hourglass Sessions" role="listitem">Hourglass Sessions</a>
+            <a href="https://disruptmagazine.com/dj-dx-leads-the-music-industry-into-the-metaverse/" target="_blank" rel="noopener noreferrer" className="footer-partner">Disrupt Magazine</a>
+            <a href="https://www.nj.com/hudson/2014/07/jersey_city_rapper_dj_dx_shares_stories_through_old_new_school_sounds.html" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="NJ.com">NJ.com</a>
+            <a href="https://rvamag.com/music/keeping-it-real-in-the-south-an-interview-with-dj-dx.html" target="_blank" rel="noopener noreferrer" className="footer-partner">RVA Magazine</a>
+            <a href="https://www.youtube.com/watch?v=V2uWYlWhv64" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="HearRVA">HearRVA</a>
+            <a href="https://www.hourglasssessions.com/" target="_blank" rel="noopener noreferrer" className="footer-partner" aria-label="Hourglass Sessions">Hourglass Sessions</a>
           </div>
         </div>
 

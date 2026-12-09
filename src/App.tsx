@@ -875,6 +875,9 @@ function App() {
               />
             ))}
           </div>
+          <div className="slide-dots-mini" aria-hidden="true">
+            {marqueePhotos.map((_, i) => <span key={i} className={i === slide ? 'is-active' : ''} />)}
+          </div>
 
           {/* Photographer credit follows the active slide — required wherever
               Linsey Kromer's photos are used online. */}
@@ -1147,7 +1150,7 @@ function App() {
           </div>
 
           <div className="press-carousel-wrap">
-            <div className="press-carousel-track" ref={pressTrackRef} role="list">
+            <div className="press-carousel-track" ref={pressTrackRef}>
               {pressItems.map((item, i) => (
                 <a
                   key={i}
@@ -1155,12 +1158,10 @@ function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`press-card${i === pressSlide ? ' press-card--active' : ''}`}
-                  role="listitem"
-                  aria-label={item.label}
                   onClick={() => setPressSlide(i)}
                 >
                   <div className="press-logo-wrap">
-                    <span className={`press-wordmark ${item.wordmarkClass}`} aria-hidden="true">
+                    <span className={`press-wordmark ${item.wordmarkClass}`}>
                       {item.wordmark}
                     </span>
                   </div>
