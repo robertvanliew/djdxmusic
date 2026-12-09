@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { gigsForPage, namedClients, type GigEntry } from '../data/events';
 import { useNow } from '../lib/useNow';
+import { QUOTES } from '../data/quotes';
 import { venuesForPage } from '../data/venues';
 
 // "Recent and upcoming events" for service pages, driven by src/data/events.ts.
@@ -97,6 +98,23 @@ export function PlayedForStrip() {
       <span className="played-for-label">Played for</span>
       <ul>{names.map(n => <li key={n}>{n}</li>)}</ul>
     </section>
+  );
+}
+
+// Beside the homepage booking form: one client's own words and who DJ DX has
+// played for, at the moment a visitor decides whether to send the form.
+export function BookingProof() {
+  const q = QUOTES[1];
+  const names = [...new Set([...namedClients(), ...PUBLIC_CREDITS])];
+  return (
+    <div className="bk-proof">
+      <figure className="bk-proof-quote">
+        <blockquote>{q.text}</blockquote>
+        <figcaption><b>{q.name}</b>, {q.org}<span>{q.event}</span></figcaption>
+      </figure>
+      <p className="bk-proof-names"><span>Played for</span> {names.join(' · ')}</p>
+      <Link className="bk-proof-link" to="/work">See the events, with photos and video</Link>
+    </div>
   );
 }
 

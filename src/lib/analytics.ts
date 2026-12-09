@@ -42,6 +42,14 @@ export function trackFormError(formName: string, reason: string) {
 // deduplicates the browser + server report of the same lead instead of
 // double-counting it. Returns the id used, so callers can generate it up front
 // (before the API request) and pass it back in here after a successful submit.
+// The booking API marks an inquiry qualified (upcoming open date, event type,
+// location); counting these separately shows which pages and campaigns bring
+// real bookings rather than just form fills. qualify_lead is Google's recommended
+// lead-stage name and is a key event in GA4.
+export function trackQualifiedLead(params: Record<string, unknown> = {}) {
+  trackEvent('qualify_lead', params);
+}
+
 export function trackLead(params: Record<string, unknown> = {}, eventId?: string): string {
   const id = eventId || crypto.randomUUID();
   trackEvent('generate_lead', { ...params, event_id: id });

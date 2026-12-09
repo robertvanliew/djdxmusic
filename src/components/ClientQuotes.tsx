@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { QUOTES } from '../data/quotes';
 
 /* Homepage "What Clients Say": one large quote at a time on a stage, a thin
    gold progress line per quote (stories-style), and the client names as a
@@ -7,11 +8,6 @@ import { useEffect, useRef, useState } from 'react';
    Quotes are only ones the clients sent; no star ratings are shown because
    none were given. */
 
-const QUOTES = [
-  { text: 'The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.', name: 'Senior Office Manager', org: 'LS Power', event: 'In-office reception, Midtown Manhattan' },
-  { text: "Your performance set the tone for our event, and the addition of the violin amplified our guests' experience and made the evening memorable.", name: 'Anna Naraine', org: 'NautaDutilh New York P.C.', event: 'Rooftop reception with live violin, 620 Loft & Garden' },
-  { text: "The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing. I don't think there are a lot of DJs who come with this built into the duo.", name: 'Sue Krebs', org: 'NautaDutilh New York P.C.', event: 'Rooftop reception with live violin, 620 Loft & Garden' },
-];
 const DWELL = 7000;
 
 export default function ClientQuotes() {

@@ -1,4 +1,4 @@
-import { trackLead, trackFormSubmit, trackFormError } from './analytics';
+import { trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from './analytics';
 import { getAiReferral } from './aiReferral';
 
 // One quick inquiry to /api/booking (quick: true). Shared by the sticky-bar
@@ -34,6 +34,7 @@ export async function submitQuickInquiry(fields: QuickFields, formName: string, 
     if (!res.ok) throw new Error(`http_${res.status}`);
     const body = await res.json().catch(() => ({}));
     trackLead({ form: formName, event_type: fields.eventType }, metaEventId);
+    if (body?.qualified) trackQualifiedLead({ form: formName, event_type: fields.eventType });
     return { heldUntil: body?.hold?.status === 'held' ? body.hold.expiresAt : null };
   } catch (err) {
     trackFormError(formName, err instanceof Error ? err.message : 'network_error');

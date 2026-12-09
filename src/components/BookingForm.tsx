@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { trackEvent, trackLead, trackFormSubmit, trackFormError } from '../lib/analytics';
+import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from '../lib/analytics';
 import AddressAutocomplete from './AddressAutocomplete';
 import { getAiReferral } from '../lib/aiReferral';
 import { STARTING_PRICES, FORM_TYPE_TO_PRICE } from '../lib/pricing';
@@ -103,6 +103,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
       const body = await res.json().catch(() => ({}));
       setHold(body && body.hold ? body.hold : null);
       trackLead({ form: formName, event_type: fields.eventType, ...(pollId ? { poll_id: pollId } : {}) }, metaEventId);
+      if (body?.qualified) trackQualifiedLead({ form: formName, event_type: fields.eventType, budget: fields.budget || 'not_given' });
       if (pollId) trackEvent('booking_submitted_from_poll', { poll_id: pollId });
       const key = FORM_TYPE_TO_PRICE[fields.eventType];
       const st = (fields.locationState || '').toUpperCase();

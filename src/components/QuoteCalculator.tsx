@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
-import { trackEvent, trackLead, trackFormSubmit, trackFormError } from '../lib/analytics';
+import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from '../lib/analytics';
 
 // Instant estimate + lead capture, embedded on the pages that already rank for
 // cost queries rather than living at its own URL. Those pages sit at position
@@ -176,6 +176,8 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
       });
       if (!res.ok) throw new Error(`http_${res.status}`);
       trackLead({ form: formName, event_type: selected.label, value: quote.total }, metaEventId);
+      const body = await res.json().catch(() => ({}));
+      if (body?.qualified) trackQualifiedLead({ form: formName, event_type: selected.label, value: quote.total });
       setStatus('sent');
     } catch (err) {
       trackFormError(formName, err instanceof Error ? err.message : 'network_error');

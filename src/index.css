@@ -645,6 +645,29 @@ section { padding: 120px 40px; }
   padding-left: 20px;
 }
 
+/* Proof beside the booking form: a client's words, who DJ DX has played for */
+.bk-proof { display: flex; flex-direction: column; gap: 18px; padding-top: 6px; }
+.bk-proof-quote { margin: 0; position: relative; padding: 26px 26px 22px; background: color-mix(in srgb, var(--white) 3%, transparent); border: 1px solid color-mix(in srgb, var(--white) 8%, transparent); border-radius: 14px; }
+.bk-proof-quote::before { content: '\201C'; position: absolute; top: -18px; left: 20px; font-family: var(--font-display); font-size: 4rem; line-height: 1; color: var(--gold); }
+.bk-proof-quote blockquote { margin: 0; font-family: var(--font-body); font-size: 1.02rem; line-height: 1.7; color: color-mix(in srgb, var(--white) 86%, transparent); text-wrap: pretty; }
+.bk-proof-quote figcaption { margin-top: 14px; font-size: 0.85rem; color: color-mix(in srgb, var(--white) 62%, transparent); }
+.bk-proof-quote figcaption b { color: var(--white); font-weight: 600; }
+.bk-proof-quote figcaption span { display: block; margin-top: 2px; color: var(--gold); font-size: 0.8rem; }
+.bk-proof-names { margin: 0; font-size: 0.9rem; line-height: 1.7; color: color-mix(in srgb, var(--white) 72%, transparent); }
+.bk-proof-names span { color: var(--gold); font-weight: 700; margin-right: 6px; }
+.bk-proof-link { align-self: flex-start; font-size: 0.88rem; font-weight: 600; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent); transition: text-decoration-color 160ms ease; }
+.bk-proof-link:hover { text-decoration-color: var(--gold); }
+/* Desktop: the proof stays in view beside the long form. Phones: it moves
+   below the form so the first fields stay near the top of the section. */
+@media (min-width: 901px) { .booking-left { position: sticky; top: 110px; } }
+@media (max-width: 900px) {
+  .booking-layout { display: flex; flex-direction: column; }
+  .booking-left { display: contents; }
+  .booking-left > * { order: 1; }
+  .booking-right { order: 2; }
+  .booking-left > .bk-proof { order: 3; }
+}
+
 .booking-right {
   background: transparent;
   padding: 0;

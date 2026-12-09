@@ -227,10 +227,10 @@ async function handleGet(req: VercelRequest, res: VercelResponse) {
     const leads = (list || []).map(s => { try { return JSON.parse(s) as Record<string, unknown>; } catch { return null; } }).filter(Boolean) as Record<string, unknown>[];
     const cell = (v: unknown) => escapeHtml(v == null ? '' : String(v));
     const when = (iso: unknown) => new Date(String(iso)).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    const rows = leads.map(l => `<tr${l.emailed === false ? ' class="bad"' : ''}><td>${cell(when(l.at))}</td><td>${cell(l.source)}</td><td><b>${cell(l.name)}</b><br>${l.email ? `<a href="mailto:${cell(l.email)}">${cell(l.email)}</a>` : ''}${l.phone ? `<br><a href="tel:${cell(l.phone)}">${cell(l.phone)}</a>` : ''}</td><td>${cell(l.eventType)}<br>${cell(l.eventDate)}</td><td>${cell(l.location)}</td><td>${cell(l.message)}</td><td>${l.emailed === false ? `NOT emailed<br><small>${cell(l.emailError)}</small>` : 'emailed'}</td></tr>`).join('');
+    const rows = leads.map(l => `<tr${l.emailed === false ? ' class="bad"' : ''}><td>${cell(when(l.at))}</td><td>${cell(l.source)}${l.qualified ? '<br><span class="q">Qualified</span>' : ''}</td><td><b>${cell(l.name)}</b><br>${l.email ? `<a href="mailto:${cell(l.email)}">${cell(l.email)}</a>` : ''}${l.phone ? `<br><a href="tel:${cell(l.phone)}">${cell(l.phone)}</a>` : ''}</td><td>${cell(l.eventType)}<br>${cell(l.eventDate)}</td><td>${cell(l.location)}</td><td>${cell(l.message)}</td><td>${l.emailed === false ? `NOT emailed<br><small>${cell(l.emailError)}</small>` : 'emailed'}</td></tr>`).join('');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.status(200).send(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Leads | DJ DX</title><style>body{font-family:Arial,sans-serif;background:#0c0c0c;color:#eee;padding:24px}h1{color:#C9A84C}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #333;padding:10px 8px;text-align:left;vertical-align:top}th{color:#999;font-weight:400}a{color:#C9A84C}tr.bad td{background:#3a1512}</style><h1>Leads (${leads.length})</h1><p>Newest first. Rows in red never reached your inbox.</p><table><tr><th>When (ET)</th><th>Form</th><th>Who</th><th>Event</th><th>Where</th><th>Message</th><th>Alert</th></tr>${rows || '<tr><td colspan="7">No leads stored yet.</td></tr>'}</table>`);
+    return res.status(200).send(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Leads | DJ DX</title><style>body{font-family:Arial,sans-serif;background:#0c0c0c;color:#eee;padding:24px}h1{color:#C9A84C}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #333;padding:10px 8px;text-align:left;vertical-align:top}th{color:#999;font-weight:400}a{color:#C9A84C}tr.bad td{background:#3a1512}.q{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;background:#C9A84C;color:#111;font-size:12px;font-weight:700}</style><h1>Leads (${leads.length})</h1><p>Newest first. Rows in red never reached your inbox. Qualified = an upcoming date that isn't booked, an event type, and a location (${leads.filter(l => l.qualified).length} of ${leads.length}).</p><table><tr><th>When (ET)</th><th>Form</th><th>Who</th><th>Event</th><th>Where</th><th>Message</th><th>Alert</th></tr>${rows || '<tr><td colspan="7">No leads stored yet.</td></tr>'}</table>`);
   }
   if (req.query.holds) {
     res.setHeader('Cache-Control', 'no-store');
@@ -343,6 +343,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Free 72-hour hold (needs an email to confirm it to the client)
   const hold: HoldResult | null = req.body.hold === true && email ? await placeHold(String(eventDate), email, String(name)).catch(() => ({ status: 'unavailable' as const })) : null;
+  // A qualified inquiry: a specific upcoming date that isn't already booked,
+  // an event type, and where the event is. Quick inquiries without a place
+  // still count as leads, just not qualified ones. GA4 gets qualify_lead
+  // from the browser when the response says so.
+  const todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const qualified = /^\d{4}-\d{2}-\d{2}$/.test(eventDate) && eventDate >= todayET && !!eventType
+    && !!location && !/^Not provided/.test(location) && hold?.status !== 'booked';
   const holdTag = hold?.status === 'held' ? '[HELD 72h] ' : hold?.status === 'taken' ? '[DATE ON HOLD FOR SOMEONE ELSE] ' : hold?.status === 'booked' ? '[DATE ALREADY BOOKED] ' : '';
 
   // Escape all fields before HTML interpolation
@@ -356,7 +363,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const safeLocation = escapeHtml(location);
   const safeMessage = escapeHtml(message);
 
-  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
+  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', qualified, name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
   let leadSaved = false;
 
   try {
@@ -490,7 +497,7 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
       sendTikTokLeadEvent({ email, phone, eventSourceUrl, eventId, clientIp, userAgent }),
     ]);
 
-    return res.status(200).json({ success: true, ...(hold && hold.status !== 'unavailable' ? { hold: { status: hold.status, expiresAt: hold.expiresAt } } : {}) });
+    return res.status(200).json({ success: true, qualified, ...(hold && hold.status !== 'unavailable' ? { hold: { status: hold.status, expiresAt: hold.expiresAt } } : {}) });
   } catch (err) {
     console.error('Booking email error:', err);
     if (!leadSaved && await saveLead({ ...leadRecord, emailed: false, emailError: String(err) })) {

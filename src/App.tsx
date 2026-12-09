@@ -16,7 +16,7 @@ import { fetchCatalog, defaultCatalog, type Track } from './catalog';
 import BookingForm from './components/BookingForm';
 import { useToast } from './components/Toast';
 import ViralMomentsSection from './components/ViralMomentsSection';
-import { PlayedForStrip } from './components/ProofBlock';
+import { PlayedForStrip, BookingProof } from './components/ProofBlock';
 // Recent events with photo/video galleries; its own chunk so motion and the
 // gallery code stay off the critical path of the first paint.
 // Loaded with the homepage (it was already preloaded at startup) so the page can hydrate without a Suspense boundary here.
@@ -1208,6 +1208,7 @@ function App() {
                 to discuss availability, packages, and pricing. All events
                 welcome — from intimate to large-scale.
               </p>
+              <BookingProof />
             </div>
 
             <div className="booking-right sr" data-sr-delay="0.15s">
