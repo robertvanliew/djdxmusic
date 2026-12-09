@@ -17,8 +17,8 @@ import { CORP_PACKAGES } from '../data/packages';
 // or 404s, update the number and its note together.
 
 const URL = 'https://djdxmusic.com/office-holiday-party-budget-calculator';
-const TITLE = 'Office Holiday Party Budget Calculator: Cost Per Person NYC';
-const DESC = 'What an NYC office holiday party costs per person in 2026, and a free calculator: food, open bar, service charge, 8.875% tax, DJ and photos. Printable.';
+const TITLE = 'NYC Office Holiday Party Cost: $65-$200 Per Person (2026 Calculator)';
+const DESC = 'An NYC office holiday party runs $65 to $200 per person in 2026. Enter guests, venue and bar to see your real total with service charge, 8.875% tax, DJ and photos. Free and printable.';
 
 const SOURCES = {
   tagvenue: { name: 'Tagvenue, How Much Does a Holiday Party Cost in NYC? (Oct 2026)', url: 'https://www.tagvenue.com/blog/how-much-does-a-holiday-party-cost-in-nyc/' },
@@ -174,7 +174,7 @@ export default function HolidayBudget() {
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />
         <link rel="canonical" href={URL} />
-        <meta property="og:title" content="NYC Office Holiday Party Budget Calculator | DJ DX" />
+        <meta property="og:title" content={TITLE} />
         <meta property="og:description" content={DESC} />
         <meta property="og:url" content={URL} />
         <meta property="og:type" content="website" />

@@ -7,6 +7,9 @@ import StickyMobileCTA from '../components/StickyMobileCTA';
 import PollPromo from '../components/PollPromo';
 import AuthorBio from '../components/AuthorBio';
 import { STARTING_PRICES } from '../lib/pricing';
+import OpenDatesStrip from '../components/OpenDatesStrip';
+import BookingForm from '../components/BookingForm';
+import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../lib/textLink';
 
 // /office-holiday-party-playlist: a clean, non-religious office holiday
 // playlist in the order the night runs. Song picks are DJ DX's (approved by
@@ -124,6 +127,19 @@ const URL = 'https://djdxmusic.com/office-holiday-party-playlist';
 const COUNT = PARTS.reduce((n, p) => n + p.songs.length, 0);
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
+function part(p: Part) {
+  return (
+    <section className="vn-sec" id={p.id} key={p.id}>
+      <h2 className="vn-h2">{p.h2}</h2>
+      <p className="pl-when">{p.when}</p>
+      <p className="vn-p">{p.note}</p>
+      <ol className="pl-list">
+        {p.songs.map(s => <li key={s.artist + s.title}><strong>{s.title}</strong><span>{s.artist}</span></li>)}
+      </ol>
+    </section>
+  );
+}
+
 export default function HolidayPlaylist() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const schema = [
@@ -172,16 +188,13 @@ export default function HolidayPlaylist() {
             {PARTS.map(p => <li key={p.id}><a href={`#${p.id}`}>{p.h2}</a></li>)}
           </ul>
 
-          {PARTS.map(p => (
-            <section className="vn-sec" id={p.id} key={p.id}>
-              <h2 className="vn-h2">{p.h2}</h2>
-              <p className="pl-when">{p.when}</p>
-              <p className="vn-p">{p.note}</p>
-              <ol className="pl-list">
-                {p.songs.map(s => <li key={s.artist + s.title}><strong>{s.title}</strong><span>{s.artist}</span></li>)}
-              </ol>
-            </section>
-          ))}
+          {PARTS.slice(0, 2).map(part)}
+        </div>
+        {/* Most visitors are planning a party right now: show the real open
+            nights mid-page, while they are reading, not only at the end. */}
+        <OpenDatesStrip mode="soon" source="playlist" heading="Planning your party now? The next three weeks" />
+        <div className="vn-inner">
+          {PARTS.slice(2).map(part)}
 
           <section className="vn-sec" id="faq">
             <h2 className="vn-h2">Office party music questions</h2>
@@ -200,8 +213,17 @@ export default function HolidayPlaylist() {
               when the toast is about to start. DJ DX mixes this kind of set live, keeps the volume at conversation level until people
               are ready to dance, takes requests, and runs the microphones for speeches. Office holiday parties start
               at {money(STARTING_PRICES.corporate)} for up to five hours in NYC.
-              See <Link to="/holiday-party-dj-nyc-nj-ct">office holiday party DJ</Link> or <a href="/#booking">check your date</a>.
+              See <Link to="/holiday-party-dj-nyc-nj-ct">office holiday party DJ</Link> for packages and past events.
             </p>
+          </section>
+
+          <section className="vn-sec pl-book" id="book" aria-labelledby="pl-book-h">
+            <h2 className="vn-h2" id="pl-book-h">Want this played live at your party?</h2>
+            <p className="vn-p">
+              Send your date and venue and DJ DX replies within 24 hours with availability and a quote. Planning a January
+              party or next December? Ask now; the date can be held free for 72 hours. Faster: text <a href={textHref()} onClick={() => trackTextClick('holiday_playlist')}>{TEXT_NUMBER_DISPLAY}</a>.
+            </p>
+            <BookingForm initial={{ eventType: 'Corporate Event / Holiday Party' }} formName="holiday_playlist_form" />
           </section>
         </div>
       </main>

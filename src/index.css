@@ -9377,3 +9377,12 @@ p { text-wrap: pretty; }
 .hire-contact a:hover { text-decoration-color: var(--gold); }
 .hire-inline, .hire-contact a { color: var(--gold); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent); text-underline-offset: 3px; }
 .hire-inline:hover { text-decoration-color: var(--gold); }
+
+/* Private party page: hero CTA pair, and the "also" row under the Hutong gallery. */
+.pp-hero-ctas { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.pp-hero-text { color: color-mix(in srgb, var(--white) 78%, transparent); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding-bottom: 2px; transition: color 200ms ease, border-color 200ms ease; }
+.pp-hero-text:hover { color: var(--white); border-color: var(--gold); }
+.pp-also { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: baseline; margin-top: 40px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--white) 8%, transparent); }
+.pp-also-text { margin: 0; max-width: 72ch; color: color-mix(in srgb, var(--white) 70%, transparent); line-height: 1.75; }
+.pp-also-text strong { color: var(--white); }
+@media (max-width: 640px) { .pp-also { grid-template-columns: 1fr; gap: 8px; } }

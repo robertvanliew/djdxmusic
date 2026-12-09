@@ -14,17 +14,18 @@ export default function CorporateBrooklyn() {
   return (
     <LocalLanding
       path="/corporate-event-dj-brooklyn-ny"
-      title="Corporate Event DJ Brooklyn, NY | Office Parties & Events"
-      description="Brooklyn-based corporate event DJ for office parties, client events and holiday parties in DUMBO, Williamsburg, Navy Yard and beyond. Quote in 24 hours."
+      title="Brooklyn Corporate Event DJ | Loft, Rooftop & Navy Yard Parties"
+      description="DJ for Brooklyn company parties in DUMBO lofts, Williamsburg rooftops, Navy Yard and Industry City venues. Load-in and sound cutoffs planned. From $2,800, borough travel included."
       heroImage="/corporate-event-dj-booth-manhattan-nyc.jpg"
       heroAlt="Corporate event DJ booth set up for a company party"
       overline="Brooklyn, NY"
       h1={<>Corporate Event DJ <span>in Brooklyn</span></>}
       answer={<>
-        DJ DX is a Brooklyn-based corporate event DJ for office parties, client events, and holiday parties across the borough.
-        Corporate events start at $2,800, with sound, a wireless mic, and MC announcements included and travel inside NYC
-        already in the price. You get a quote within 24 hours. Planning in Manhattan or elsewhere in the city? See{' '}
-        <Link to="/corporate-event-dj-nyc-nj-ct">corporate event DJ in NYC</Link>.
+        DJ DX is based in Brooklyn and plays company parties in the borough's lofts, rooftops, and converted warehouses, from
+        DUMBO and Williamsburg to the Navy Yard and Industry City. Pricing starts at $2,800, with sound, a wireless mic, and
+        MC announcements included and borough travel already in the price. You get a quote within 24 hours. For the full
+        corporate service, client list, and packages, see the{' '}
+        <Link to="/corporate-event-dj-nyc-nj-ct">corporate event DJ</Link> page.
       </>}
       afterHero={<OpenDatesStrip mode="december" source="brooklyn" />}
       localHeading={<>Based in <span>Brooklyn</span></>}
@@ -79,7 +80,7 @@ export default function CorporateBrooklyn() {
       ]}
       faq={FAQ}
       links={<>
-        More: <Link to="/corporate-event-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>corporate event DJ in NYC</Link>
+        More: <Link to="/corporate-event-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>corporate event DJ</Link>
         {' · '}<Link to="/holiday-party-dj-nyc-nj-ct" style={{ color: 'var(--gold)' }}>office holiday party DJ</Link>
         {' · '}<Link to="/corporate-event-dj-jersey-city-nj" style={{ color: 'var(--gold)' }}>corporate event DJ in Jersey City</Link>
       </>}
@@ -89,8 +90,6 @@ export default function CorporateBrooklyn() {
       serviceType="Corporate event DJ"
       areaServed={[
         { '@type': 'City', name: 'Brooklyn' },
-        { '@type': 'City', name: 'New York City' },
-        { '@type': 'State', name: 'New York' },
       ]}
       breadcrumb={[
         { name: 'Corporate Event DJ', path: '/corporate-event-dj-nyc-nj-ct' },

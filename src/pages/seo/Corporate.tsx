@@ -16,6 +16,12 @@ import { CORP_PACKAGES } from '../../data/packages';
 import AuthorBio from '../../components/AuthorBio';
 import OpenDatesStrip from '../../components/OpenDatesStrip';
 import BookingPrompt from '../../components/BookingPrompt';
+import EventMedia from '../../components/EventMedia';
+import { SHOWCASE } from '../../data/showcase';
+
+// Lead proof: the largest confirmed corporate booking (Contentsquare, 1,000+
+// guests). Pulled from the homepage showcase so the facts never drift.
+const CSQ = SHOWCASE.find(s => s.id === 'contentsquare')!;
 
 // Client name for the most recent booking. Kept as a single constant so the
 // showcase can be anonymised ("a national energy company") in one edit if the
@@ -47,8 +53,6 @@ const CORP_FAQ = [
   { q: 'Do you DJ conference receptions and after-parties?', a: "Yes. DJ DX plays welcome receptions, networking socials and closing parties for conferences in NYC, New Jersey and Connecticut. The music stays at conversation level while guests network and builds later in the evening. Recent work includes the evening reception at Contentsquare's CX Circle NYC 2026 at The Glasshouse, for 1,000+ guests, with live violin from Soul Shades." },
   { q: 'Can you work with our AV company and run of show?', a: 'Yes. Send the run of show ahead of time. DJ DX can plug into house sound or bring a full system, and will coordinate cues for speakers, awards and sponsor moments.' },
   { q: 'Do you play summer socials and company picnics?', a: 'Yes. DJ DX plays rooftop summer socials, company picnics and outdoor team days across NYC, New Jersey and Connecticut, with battery backup power for outdoor spots. See the company summer party DJ page for details.' },
-  { q: 'Do you DJ corporate events in Brooklyn?', a: 'Yes. DJ DX is based in Brooklyn and plays corporate events across the borough, including DUMBO loft spaces, Brooklyn Navy Yard venues, Williamsburg rooftops, and Industry City. Load-in is planned ahead so there are no day-of surprises with freight elevators or load-in windows.' },
-  { q: 'Do you DJ corporate events in Jersey City and Hoboken?', a: 'Yes. DJ DX was born and raised in Jersey City, and Jersey City and Hoboken are core service areas. Travel outside NYC is quoted up front as its own line, so the total is clear before you sign.' },
   { q: 'Do you travel to New Jersey and Connecticut?', a: 'Yes. DJ DX plays corporate events across New Jersey, Westchester, Long Island, and Connecticut, including Stamford and Greenwich. Travel outside NYC is quoted up front as its own line on your quote.' },
 ];
 
@@ -146,17 +150,17 @@ export default function Corporate() {
   return (
     <>
       <Helmet>
-        <title>Corporate Event DJ NYC | Office Party DJ From $2,800 | DJ DX</title>
+        <title>Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800</title>
         <meta name="description" content="Corporate DJ for NYC office parties, galas and client events. Clients include Contentsquare, Saks Fifth Avenue and LS Power. From $2,800. COI and W-9 ready." />
         <link rel="canonical" href="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
-        <meta property="og:title" content="Corporate Event DJ NYC | Office Party DJ From $2,800 | DJ DX" />
+        <meta property="og:title" content="Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800" />
         <meta property="og:description" content="Corporate DJ for NYC office parties, galas and client events. Clients include Contentsquare, Saks Fifth Avenue and LS Power. From $2,800. COI and W-9 ready." />
         <meta property="og:url" content="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
         <meta property="og:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Corporate Event DJ NYC | Office Party DJ From $2,800 | DJ DX" />
+        <meta name="twitter:title" content="Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800" />
         <meta name="twitter:description" content="Corporate event and office party DJ for NYC, Brooklyn, Jersey City and the Tri-State. COI and W-9 ready. Quote in 24 hours." />
         <meta name="twitter:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
         <script type="application/ld+json">{JSON.stringify(CORP_SCHEMA)}</script>
@@ -208,7 +212,7 @@ export default function Corporate() {
                 <div className="sec-overline">
                   <span className="sec-label">Why DJ DX / Soul Shades?</span>
                 </div>
-                <h2 className="sec-title">The Corporate <span>Standard</span></h2>
+                <h2 className="sec-title">Why Companies <span>Book DJ DX</span></h2>
               </div>
               <div className="about-body sr" data-sr-delay="0.12s">
                 <p>
@@ -261,7 +265,7 @@ export default function Corporate() {
             <span className="sec-overline-line" /><span className="sec-label">Event Types</span><span className="sec-overline-line" />
           </div>
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '28px' }}>
-            Corporate Events <span>DJ DX Plays</span>
+            Corporate Event DJ <span>Services</span>
           </h2>
           <ul className="lp-list">
             {EVENT_TYPES.map(t => (
@@ -310,7 +314,7 @@ export default function Corporate() {
             <span className="sec-overline-line" /><span className="sec-label">Packages</span><span className="sec-overline-line" />
           </div>
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
-            Corporate DJ <span>Packages</span>
+            Corporate Event DJ <span>Packages</span>
           </h2>
           <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '680px', margin: '0 auto 40px', fontSize: '1rem', lineHeight: 1.7 }}>
             Starting prices for New York City. Travel outside NYC is quoted up front as its own line. Every package comes with a written contract.
@@ -334,13 +338,44 @@ export default function Corporate() {
         </div>
       </section>
 
+      {/* ── LEAD PROOF: CONTENTSQUARE ── */}
+      <section className="wp" aria-labelledby="corp-latest-title">
+        <div className="section-inner wp-inner">
+          <div className="sec-overline"><span className="sec-overline-line" /><span className="sec-label">Recent Corporate Booking</span></div>
+          <div className="wp-top">
+            <h2 className="sec-title" id="corp-latest-title">1,000+ Guests <span>Over the Hudson</span></h2>
+            <p className="wp-lead">The evening reception of Contentsquare's customer-experience conference, CX Circle NYC. Tap any photo or clip to see it full screen.</p>
+          </div>
+          <header className="wp-head">
+            <div>
+              <p className="wp-meta">{CSQ.date}</p>
+              <h3 className="wp-title">{CSQ.title} <span>at {CSQ.venue}</span></h3>
+              <p className="wp-sub">{CSQ.sub}</p>
+              <Link to={CSQ.href} className="wp-more">{CSQ.hrefLabel} <span aria-hidden="true">→</span></Link>
+            </div>
+            <dl className="wp-specs">
+              {CSQ.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </header>
+          <EventMedia items={CSQ.media} label={`${CSQ.title} at ${CSQ.venue}: photos and video`} />
+          <div className="pp-also">
+            <p className="wp-meta">Private events</p>
+            <p className="pp-also-text">
+              <strong>Hosting a private event instead?</strong> The same setup plays milestone birthdays, anniversaries,
+              and private dinners, most recently a private event at Hutong in Bloomberg Tower.{' '}
+              <Link to="/private-party-dj-nyc-nj" className="wp-more">See the private event DJ page <span aria-hidden="true">→</span></Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── RECENT BOOKING SHOWCASE ── */}
       {/* ── MOST RECENT BOOKING — Manhattan corporate office reception ── */}
       <section style={{ padding: '80px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '1100px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
-            <span className="sec-label">Most Recent Booking</span>
+            <span className="sec-label">In-Office Booking</span>
             <span className="sec-overline-line" />
           </div>
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
@@ -487,7 +522,7 @@ export default function Corporate() {
             <span className="sec-overline-line" />
           </div>
           <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
-            Where DJ DX <span>Performs</span>
+            Corporate Events Across <span>NYC, NJ and CT</span>
           </h2>
           <p style={{ textAlign: 'center', color: 'color-mix(in srgb, var(--white) 62%, transparent)', maxWidth: '720px', margin: '0 auto 56px', fontSize: '1rem', lineHeight: 1.7 }}>
             Two decades of corporate work across the tri-state means familiarity with the venues, AV teams, and production cadences planners already know.
@@ -503,9 +538,9 @@ export default function Corporate() {
             <li><strong>Queens:</strong> Long Island City and waterfront event spaces.</li>
             <li><strong><Link to="/corporate-event-dj-jersey-city-nj">Jersey City</Link>:</strong> Downtown, Newport, and Exchange Place. DJ DX was born and raised here.</li>
             <li><strong>Hoboken:</strong> waterfront and hotel event spaces.</li>
-            <li><strong>Westchester:</strong> offices, hotels, and retreat venues.</li>
+            <li><strong>Westchester:</strong> White Plains, Purchase, Tarrytown, and Rye: headquarters, hotels, and retreat venues. Travel quoted up front as its own line.</li>
             <li><strong>Long Island:</strong> corporate campuses, hotels, and summer events.</li>
-            <li><strong>Connecticut:</strong> Stamford, Greenwich, and the Gold Coast.</li>
+            <li><strong>Connecticut:</strong> Stamford, Greenwich, Norwalk, and Westport, the Gold Coast headquarters corridor. Travel quoted up front as its own line.</li>
           </ul>
           <ClientNames />
           <div style={{ marginBottom: '48px' }} />
@@ -582,7 +617,7 @@ export default function Corporate() {
       <section style={{ padding: '80px 40px' }}>
         <div className="section-inner" style={{ maxWidth: '760px' }}>
           <div className="sec-header center sr">
-            <h2 className="sec-title">Corporate DJ <span>FAQ</span></h2>
+            <h2 className="sec-title">Corporate Event DJ <span>FAQ</span></h2>
           </div>
           <div style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {CORP_FAQ.map(({ q, a }) => (

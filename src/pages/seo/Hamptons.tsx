@@ -99,18 +99,18 @@ export default function Hamptons() {
   return (
     <>
       <Helmet>
-        <title>Luxury DJ in the Hamptons | Estates & Summer Events | DJ DX</title>
-        <meta name="description" content="Looking for an exclusive DJ for your Hamptons estate party, summer event, or luxury wedding? DJ DX provides premium entertainment from Southampton to Montauk." />
+        <title>Hamptons DJ | Estate Parties, Brand Events & Weddings | DJ DX</title>
+        <meta name="description" content="The DJ Saks Fifth Avenue booked for its Water Mill estate event. Estate parties, brand events and weddings from Southampton to Montauk. From $3,000, sound and MC included." />
         <link rel="canonical" href="https://djdxmusic.com/hamptons-luxury-dj" />
-        <meta property="og:title" content="Luxury DJ in The Hamptons — DJ DX" />
-        <meta property="og:description" content="Exclusive DJ services for Hamptons estate parties, private summer galas, and luxury events from Southampton to Montauk. DJ DX — the NYC standard, delivered in the Hamptons." />
+        <meta property="og:title" content="Hamptons DJ | Estate Parties, Brand Events & Weddings | DJ DX" />
+        <meta property="og:description" content="The DJ Saks Fifth Avenue booked for its Water Mill estate event. Estate parties, brand events and weddings from Southampton to Montauk. From $3,000, sound and MC included." />
         <meta property="og:url" content="https://djdxmusic.com/hamptons-luxury-dj" />
         <meta property="og:image" content="https://djdxmusic.com/hero-hamptons.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Luxury DJ in The Hamptons — DJ DX" />
-        <meta name="twitter:description" content="Exclusive DJ services for Hamptons estate parties, private summer galas, and luxury events from Southampton to Montauk." />
+        <meta name="twitter:title" content="Hamptons DJ | Estate Parties, Brand Events & Weddings | DJ DX" />
+        <meta name="twitter:description" content="The DJ Saks Fifth Avenue booked for its Water Mill estate event. Estate parties, brand events and weddings from Southampton to Montauk. From $3,000, sound and MC included." />
         <meta name="twitter:image" content="https://djdxmusic.com/hero-hamptons.jpg" />
         <link rel="preload" as="image" href="/hero-hamptons-1600.webp" fetchPriority="high" imageSrcSet="/hero-hamptons-800.webp 800w, /hero-hamptons-1600.webp 1600w, /hero-hamptons-2560.webp 2560w" imageSizes="100vw" />
         <script type="application/ld+json">

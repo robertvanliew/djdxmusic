@@ -9,25 +9,35 @@ import { Link } from 'react-router-dom';
 import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import StickyMobileCTA from '../../components/StickyMobileCTA';
+import OpenDatesStrip from '../../components/OpenDatesStrip';
+import EventMedia from '../../components/EventMedia';
+import { BookingProof } from '../../components/ProofBlock';
+import { SHOWCASE } from '../../data/showcase';
+import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../../lib/textLink';
+
+// Private-event proof comes from the homepage showcase so the two never drift.
+// The Hutong client is not named (no OK yet); Saks is approved.
+const HUTONG = SHOWCASE.find(s => s.id === 'hutong')!;
+const SAKS = SHOWCASE.find(s => s.id === 'saks')!;
 export default function PrivatePartyDJ() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <>
       <Helmet>
-        <title>Private Party DJ NYC & NJ | Birthdays & Milestones | DJ DX</title>
-        <meta name="description" content="Private party DJ in NYC and NJ for birthdays, anniversaries, launch events and milestones. Custom sets, 500+ events, from $2,800. Book DJ DX." />
+        <title>Private Party DJ NYC | Milestone Birthdays & Private Events | DJ DX</title>
+        <meta name="description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Recent: a private event at Hutong in Bloomberg Tower. Sound, mic and MC included. From $2,800." />
         <link rel="canonical" href="https://djdxmusic.com/private-party-dj-nyc-nj" />
-        <meta property="og:title" content="Private Party DJ NYC & NJ — DJ DX" />
-        <meta property="og:description" content="Professional private party DJ in New York and New Jersey. DJ DX delivers custom sets for birthday parties, anniversaries, and milestone events. 500+ events performed." />
+        <meta property="og:title" content="Private Party DJ NYC | Milestone Birthdays & Private Events | DJ DX" />
+        <meta property="og:description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Recent: a private event at Hutong in Bloomberg Tower. Sound, mic and MC included. From $2,800." />
         <meta property="og:url" content="https://djdxmusic.com/private-party-dj-nyc-nj" />
-        <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
+        <meta property="og:image" content="https://djdxmusic.com/venues/hutong-nyc-dj-dx-booth-private-event.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Private Party DJ NYC & NJ — DJ DX" />
-        <meta name="twitter:description" content="Professional private party DJ in NYC and NJ. Birthday parties, anniversaries, milestones. Custom sets, 500+ events." />
-        <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
+        <meta name="twitter:title" content="Private Party DJ NYC | Milestone Birthdays & Private Events | DJ DX" />
+        <meta name="twitter:description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Recent: a private event at Hutong in Bloomberg Tower. Sound, mic and MC included. From $2,800." />
+        <meta name="twitter:image" content="https://djdxmusic.com/venues/hutong-nyc-dj-dx-booth-private-event.jpg" />
         <script type="application/ld+json">
           {`[
             {
@@ -145,10 +155,13 @@ export default function PrivatePartyDJ() {
             NYC's Private <span>Party DJ</span>
           </h1>
           <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
-            Birthdays, anniversaries, milestones, and launch parties — DJ DX makes
-            your private event the one your guests never stop talking about.
+            For the 40th, the 50th, and the anniversary dinner. DJ DX plays private events across NYC and NJ,
+            most recently inside Bloomberg Tower. Sound, mic, and MC included, from $2,800.
           </p>
-          <a href="#booking" className="btn-gold">Request a Quote</a>
+          <div className="pp-hero-ctas">
+            <a href="#booking" className="btn-gold">Check My Date</a>
+            <a href={textHref("Hi DJ DX, I'd like to check a date for a private party: ")} className="pp-hero-text" onClick={() => trackTextClick('private_party_hero')}>or text {TEXT_NUMBER_DISPLAY}</a>
+          </div>
         </div>
       </section>
 
@@ -185,6 +198,39 @@ export default function PrivatePartyDJ() {
           </div>
         </div>
       </section>
+
+      {/* ── RECENT PRIVATE EVENTS ── */}
+      <section className="wp pp-recent" aria-labelledby="pp-recent-title">
+        <div className="section-inner wp-inner">
+          <div className="sec-overline"><span className="sec-overline-line" /><span className="sec-label">Recent Private Events</span></div>
+          <div className="wp-top">
+            <h2 className="sec-title" id="pp-recent-title">Speeches First, <span>Then the Floor</span></h2>
+            <p className="wp-lead">A private night usually has two halves: the toasts, then the dancing. Here is what that looked like in November. Tap any clip to see it full screen.</p>
+          </div>
+          <header className="wp-head">
+            <div>
+              <p className="wp-meta">{HUTONG.date}</p>
+              <h3 className="wp-title">{HUTONG.title} <span>at {HUTONG.venue}</span></h3>
+              <p className="wp-sub">{HUTONG.sub}</p>
+              <Link to={HUTONG.href} className="wp-more">{HUTONG.hrefLabel} <span aria-hidden="true">→</span></Link>
+            </div>
+            <dl className="wp-specs">
+              {HUTONG.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </header>
+          <EventMedia items={HUTONG.media} label={`${HUTONG.title} at ${HUTONG.venue}: photos and video`} />
+          <div className="pp-also">
+            <p className="wp-meta">{SAKS.date}</p>
+            <p className="pp-also-text">
+              <strong>{SAKS.title}, private estate in Water Mill.</strong> A golden-hour set under a sailcloth tent that
+              became a dance floor after dark.{' '}
+              <Link to={SAKS.href} className="wp-more">{SAKS.hrefLabel} <span aria-hidden="true">→</span></Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <OpenDatesStrip mode="soon" source="private_party" heading="Planning a party soon? The next three weeks" />
 
       {/* ── SERVICES ── */}
       <section className="services">
@@ -248,13 +294,14 @@ export default function PrivatePartyDJ() {
           <div className="booking-layout">
             <div className="booking-left">
               <div className="sec-overline"><span className="sec-label">Book Your Date</span></div>
-              <h2 className="sec-title">Make Your Party <span>Unforgettable</span></h2>
+              <h2 className="sec-title">Tell Me About <span>the Night</span></h2>
               <p style={{ color: 'color-mix(in srgb, var(--white) 55%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>
-                Ready to book a private party DJ in New York or New Jersey? Fill out the form with your event details and we'll respond within 24 hours.
+                Send the date, the venue, and who the night is for. You will have a quote within 24 hours. Prefer to talk it through? Text {TEXT_NUMBER_DISPLAY}.
               </p>
+              <BookingProof />
             </div>
             <div className="booking-right">
-              <BookingForm />
+              <BookingForm initial={{ eventType: 'Private Party / Birthday' }} formName="private_party_form" />
             </div>
           </div>
         </div>
