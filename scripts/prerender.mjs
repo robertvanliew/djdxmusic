@@ -226,7 +226,7 @@ async function prerender() {
       const u = r.url();
       if (u.includes('googletagmanager.com') || u.includes('google-analytics.com') ||
           u.includes('youtube.com') || u.includes('youtube-nocookie.com') || u.includes('tiktok.com') ||
-          u.includes('clarity.ms')) {
+          u.includes('clarity.ms') || u.includes('facebook.net') || u.includes('facebook.com')) {
         return r.abort();
       }
       r.continue();
@@ -243,7 +243,8 @@ async function prerender() {
         );
         // Drop the Clarity tag the inline snippet injected, or each page would load Clarity twice.
         const html = await page.evaluate(() => {
-          document.querySelectorAll('script[src*="clarity.ms/tag"]').forEach(n => n.remove());
+          document.querySelectorAll('script[src*="clarity.ms/tag"], script[src*="facebook.net"], script[src*="tiktok.com"]').forEach(n => n.remove());
+          document.querySelectorAll('noscript').forEach(n => { if (n.innerHTML.includes('facebook.com/tr')) n.remove(); });
           return '<!doctype html>\n' + document.documentElement.outerHTML;
         });
         results.set(route, html);

@@ -345,9 +345,11 @@ function App() {
   }, []);
   const slideLoaded = (i: number) => loadAll || i === slide || i === (slide + 1) % total;
 
-  // Auto-advance every 6 seconds unless paused
+  // Auto-advance every 6 seconds unless paused. Never during prerender: the
+  // snapshot once caught slide 2 (lazy-loaded) with slide 1 missing, so phones
+  // painted a late photo and then swapped it, pushing LCP to ~7 s.
   useEffect(() => {
-    if (paused) return;
+    if (paused || (window as Window & { __PRERENDER?: boolean }).__PRERENDER) return;
     const id = setTimeout(next, 6000);
     return () => clearTimeout(id);
   }, [slide, paused, next]);

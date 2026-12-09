@@ -27,7 +27,9 @@ if (isPlan && window.location.search) {
   ;(window as unknown as { __planQuery?: string }).__planQuery = window.location.search
   window.history.replaceState(window.history.state, '', window.location.pathname)
 }
-if (!isPlan) initTrackingPixelsDeferred()
+// Not during prerender: Meta's tags were being baked into the saved HTML with
+// domain=localhost, loading at page start and throwing console errors.
+if (!isPlan && !(window as Window & { __PRERENDER?: boolean }).__PRERENDER) initTrackingPixelsDeferred()
 captureAiReferral()
 
 // Lazy load all non-home routes — they only download when first visited

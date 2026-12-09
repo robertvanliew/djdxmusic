@@ -2687,8 +2687,9 @@ section { padding: 120px 40px; }
   color: var(--white);
   white-space: nowrap;
   margin-bottom: 20px;
-  animation: rise 0.9s cubic-bezier(0.22,1,0.36,1) both;
-  animation-delay: 0.2s;
+  /* Rises without fading: an element that starts at opacity 0 never counts as
+     the page's main content in Chrome, so phones scored LCP on the sticky bar. */
+  animation: hero-title-rise 0.9s cubic-bezier(0.22,1,0.36,1) both;
   text-shadow: 0 4px 60px color-mix(in srgb, var(--black) 70%, transparent);
 }
 
@@ -3513,6 +3514,11 @@ section { padding: 120px 40px; }
 }
 
 /* ─── ANIMATIONS ───────────────────────────────────── */
+@keyframes hero-title-rise {
+  from { transform: translateY(28px); }
+  to   { transform: translateY(0); }
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
