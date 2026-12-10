@@ -115,8 +115,11 @@ const Arrow = () => (
 );
 
 // Desktop shows every group open; phones start closed. Links are in the DOM either way.
+// Starts false to match the prerendered HTML (puppeteer's 800px viewport renders the
+// groups closed). Hydration keeps server attributes, so starting true left desktop
+// footers stuck closed; starting false lets the effect below flip them open.
 function useWide() {
-  const [wide, setWide] = useState(true);
+  const [wide, setWide] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 901px)');
     const on = () => setWide(mq.matches);
