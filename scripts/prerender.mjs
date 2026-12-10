@@ -257,6 +257,11 @@ async function prerender() {
               if (n.nextSibling && n.nextSibling.nodeType === Node.TEXT_NODE) pairs.push(n);
             }
             for (const n of pairs) n.parentNode.insertBefore(document.createComment(' '), n.nextSibling);
+            // React sets `muted` as a DOM property, never an attribute, so the
+            // snapshot loses it and hydration does not put it back. An unmuted
+            // video is blocked from autoplaying, so the gallery loops sat on
+            // their posters. Write the attribute so the HTML keeps it.
+            root.querySelectorAll('video').forEach(v => { if (v.muted) v.setAttribute('muted', ''); });
             // Stamp the path so the app only hydrates a snapshot of the page it is on.
             root.setAttribute('data-prerendered', location.pathname);
             // The moment this snapshot was taken: date-driven parts (open

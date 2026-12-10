@@ -34,7 +34,9 @@ function InViewVideo({ m }: { m: Media }) {
     const v = ref.current;
     if (!v || reduce || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); }
+      // Muted is re-asserted here: browsers only autoplay muted video, and a
+      // hydrated page can arrive without the property set.
+      if (e.isIntersecting) { v.muted = true; v.preload = 'auto'; v.play().catch(() => {}); }
       else v.pause();
     }, { rootMargin: '200px 0px', threshold: 0.25 });
     io.observe(v);
