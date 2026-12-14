@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.djdxmusic/dj-dx",
+  "title": "DJ DX",
+  "description": "NYC event DJ: verified facts, price estimates, date checks and booking inquiries for DJ DX.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://djdxmusic.com/api/mcp"
+    }
+  ]
+}
