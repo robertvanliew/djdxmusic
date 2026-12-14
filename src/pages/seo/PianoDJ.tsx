@@ -23,13 +23,13 @@ export default function PianoDJ() {
         <meta property="og:title" content="Piano & DJ Duo NYC — DJ DX" />
         <meta property="og:description" content="Live piano and DJ duo for luxury weddings and corporate galas in NYC, NJ, and CT. The ultimate hybrid of live keys and club DJ energy." />
         <meta property="og:url" content="https://djdxmusic.com/piano-dj-duo-nyc-nj" />
-        <meta property="og:image" content="https://djdxmusic.com/piano-dj-hero.jpg" />
+        <meta property="og:image" content="https://djdxmusic.com/nautadutilh-dj-dx-620-loft-garden-nyc.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
         <meta name="twitter:title" content="Piano & DJ Duo NYC — DJ DX" />
         <meta name="twitter:description" content="Live piano and DJ duo for luxury weddings and corporate galas in NYC, NJ, and CT. The ultimate hybrid of live keys and club DJ energy." />
-        <meta name="twitter:image" content="https://djdxmusic.com/piano-dj-hero.jpg" />
+        <meta name="twitter:image" content="https://djdxmusic.com/nautadutilh-dj-dx-620-loft-garden-nyc.jpg" />
         <script type="application/ld+json">
           {`[
             {
@@ -108,7 +108,7 @@ export default function PianoDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-          <img src="/piano-dj-hero.jpg" srcSet="/piano-dj-hero-900.webp 900w, /piano-dj-hero.webp 1920w" sizes="100vw" alt="Live Piano and DJ Duo New York City — DJ DX luxury event entertainment" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
+          <img src="/nautadutilh-dj-dx-620-loft-garden-nyc.jpg" srcSet="/nautadutilh-dj-dx-620-loft-garden-nyc-900.webp 900w, /nautadutilh-dj-dx-620-loft-garden-nyc.webp 1600w" sizes="100vw" alt="DJ DX at his booth with live keys on the 620 Loft &amp; Garden rooftop, St. Patrick&#39;s Cathedral behind" width="1600" height="2133" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 70%', filter: 'contrast(1.05) saturate(1.1)' }} />
         </div>
         <div className="epk-hero-overlay" style={{ 
           position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
