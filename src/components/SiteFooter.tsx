@@ -101,6 +101,7 @@ const SOCIAL = [
   { href: 'https://www.youtube.com/c/djdxmusic', label: 'YouTube' },
   { href: 'https://twitter.com/djdxmusic', label: 'X' },
   { href: 'https://facebook.com/djdxmusic', label: 'Facebook' },
+  { href: 'https://www.partyslate.com/vendors/dj-dx', label: 'PartySlate' },
 ];
 
 const LEGAL: L[] = [
