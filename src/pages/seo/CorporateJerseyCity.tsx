@@ -48,8 +48,16 @@ export default function CorporateJerseyCity() {
           nights. <strong>Liberty State Park</strong> works for summer outings and outdoor company days, and
           nearby <strong>Hoboken</strong> adds hotel and waterfront rooms a few minutes north.
         </p>
+        <p style={{ marginBottom: '16px' }}>
+          Jersey City has seen DJ DX on its own stages. In August 2014 he headlined{' '}
+          <Link to="/news/groove-on-grove-jersey-journal" style={{ color: 'var(--gold)' }}>Groove on Grove</Link> at the
+          Grove Street PATH Plaza, and the Jersey Journal put him on the cover of its weekend section. In May 2015 he played
+          the <Link to="/venues/santacruzan-festival-jersey-city" style={{ color: 'var(--gold)' }}>Santacruzan Festival</Link> on
+          Manila Avenue in Downtown Jersey City.
+        </p>
         <p>
-          See also <a href="https://jerseycitysound.com" target="_blank" rel="noopener" style={{ color: 'var(--gold)' }}>Jersey City Sound</a>.
+          More on his Jersey City roots in the{' '}
+          <a href="https://jerseycitysound.com/entry-dj-dx.html" target="_blank" rel="noopener" style={{ color: 'var(--gold)' }}>Jersey City Sound archive</a>.
         </p>
       </>}
       planning={{

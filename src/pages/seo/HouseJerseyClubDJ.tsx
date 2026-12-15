@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import SiteNav from '../../components/SiteNav';
 import SiteFooter from '../../components/SiteFooter';
 import RelatedServices from '../../components/RelatedServices';
@@ -61,7 +62,6 @@ export default function HouseJerseyClubDJ() {
                 {"@type": "City", "name": "Manhattan"},
                 {"@type": "City", "name": "Brooklyn"},
                 {"@type": "City", "name": "Queens"},
-                {"@type": "City", "name": "Jersey City"},
                 {"@type": "City", "name": "Hoboken"},
                 {"@type": "City", "name": "Newark"},
                 {"@type": "City", "name": "Stamford"},
@@ -168,7 +168,7 @@ export default function HouseJerseyClubDJ() {
               </div>
               <div className="about-body sr" data-sr-delay="0.1s">
                 <p>House music is the heartbeat of New York City's nightlife — and Jersey Club is the tri-state area's own genre invention, a sound born in Newark that has crossed over to global dancefloors. DJ DX has been mixing house music for over 25 years, from the deep soulful house that defined late-night New York to the afro house movement (Black Coffee, Enoo Napa, Themba) that has become the dominant sound for upscale events and boutique clubs.</p>
-                <p>Jersey Club is more than a regional novelty — it's a genre with specific technical demands: fast BPMs, complex kick patterns, chopped vocal samples, and a crowd that knows exactly what authentic Jersey Club sounds like. DJ DX brings that authenticity, integrating it with Afrobeats and hip-hop in ways that feel natural rather than jarring. For events in Newark, Jersey City, and Brooklyn's club scene, Jersey Club is the expectation — DJ DX delivers it with 25+ years of experience behind the decks.</p>
+                <p>Jersey Club is more than a regional novelty — it's a genre with specific technical demands: fast BPMs, complex kick patterns, chopped vocal samples, and a crowd that knows exactly what authentic Jersey Club sounds like. DJ DX brings that authenticity, integrating it with Afrobeats and hip-hop in ways that feel natural rather than jarring. For club nights in Newark and Brooklyn, Jersey Club is the expectation — DJ DX delivers it with 25+ years of experience behind the decks. Planning a company party in Hudson County? See <Link to="/corporate-event-dj-jersey-city-nj" style={{ color: 'var(--gold)' }}>corporate event DJ in Jersey City</Link>.</p>
                 <p>Whether the event calls for a sophisticated deep house cocktail set or a peak-hour club experience, DJ DX reads the room and adapts. House music is not one sound — it's a spectrum, and knowing where to go on that spectrum at any given moment is the skill that separates a DJ from a playlist.</p>
               </div>
             </div>
