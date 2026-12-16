@@ -11,7 +11,7 @@ const ALL: Record<string, Item> = {
   'wedding-dj-nyc-nj':             { slug: 'wedding-dj-nyc-nj',             title: 'Wedding DJ NYC & NJ',          desc: 'R&B, Hip-Hop, and Afrobeats wedding sets.' },
   'wedding-entertainment-package-nyc-nj': { slug: 'wedding-entertainment-package-nyc-nj', title: 'Full Entertainment Package', desc: 'DJ, live music, and videography — one team, one price.' },
   'wedding-dj-cost-nyc':           { slug: 'wedding-dj-cost-nyc',           title: 'Wedding DJ Cost Guide',        desc: 'Real NYC pricing — what a wedding DJ costs and why.' },
-  'event-dj-cost-nyc-nj-ct':       { slug: 'event-dj-cost-nyc-nj-ct',       title: '2026 Event DJ Pricing Report', desc: 'What event DJs charge across NYC, NJ, and CT — rates, drivers, and ranges.' },
+  'event-dj-cost-nyc-nj-ct':       { slug: 'event-dj-cost-nyc-nj-ct',       title: '2027 Event DJ Pricing Guide', desc: 'What event DJs charge across NYC, NJ, and CT — rates, drivers, and ranges.' },
   'summer-party-dj-nyc-nj-ct':     { slug: 'summer-party-dj-nyc-nj-ct',     title: 'Company Summer Party DJ',     desc: 'Rooftop socials and company picnics in NYC, NJ, and CT. From $2,800.' },
   'holiday-party-dj-nyc-nj-ct':    { slug: 'holiday-party-dj-nyc-nj-ct',    title: 'Office Holiday Party DJ',     desc: 'Office and private holiday parties in NYC, NJ, and CT. From $2,800.' },
   'wedding-dj-manhattan-nyc':      { slug: 'wedding-dj-manhattan-nyc',      title: 'Wedding DJ Manhattan',         desc: 'Cipriani, Tribeca Rooftop, Pier Sixty, and beyond.' },

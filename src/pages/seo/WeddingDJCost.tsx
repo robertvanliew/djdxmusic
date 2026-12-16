@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is the average wedding DJ cost in NJ?',
-    a: 'Our 2026 event DJ pricing report puts typical wedding DJ quotes across NYC, New Jersey, and Connecticut at $2,000 to $4,000. DJ DX weddings in New Jersey start at $2,800, the same starting rate as New York City, with travel quoted up front as its own line item instead of built into a higher base price.',
+    a: 'Our event DJ pricing report puts typical wedding DJ quotes across NYC, New Jersey, and Connecticut at $2,000 to $4,000. DJ DX weddings in New Jersey start at $2,800, the same starting rate as New York City, with travel quoted up front as its own line item instead of built into a higher base price.',
   },
   {
     q: 'How much does a wedding DJ cost on Long Island?',

@@ -58,7 +58,7 @@ const TIMELINE: [string, string][] = [
 const FAQ_ITEMS = [
   {
     q: 'How much does a corporate event DJ cost in NYC?',
-    a: 'Our 2026 event DJ pricing report puts corporate event and holiday party DJ quotes across NYC, New Jersey and Connecticut at $1,500 to $5,000. DJ DX corporate events start at $2,800 for up to five hours with sound sized to the room, two wireless mics, MC announcements and a planning call. Signature packages with lighting and a second sound zone start at $4,500, and Production packages with live violin or piano, videography and full lighting design start at $8,000.',
+    a: 'Our event DJ pricing report puts corporate event and holiday party DJ quotes across NYC, New Jersey and Connecticut at $1,500 to $5,000. DJ DX corporate events start at $2,800 for up to five hours with sound sized to the room, two wireless mics, MC announcements and a planning call. Signature packages with lighting and a second sound zone start at $4,500, and Production packages with live violin or piano, videography and full lighting design start at $8,000.',
   },
   {
     q: 'Which New York DJs specialize in high-end corporate functions?',
@@ -165,7 +165,7 @@ export default function HireCorporateDJGuide() {
         <div className="section-inner" style={{ maxWidth: '860px' }}>
           <h2 className="sec-title" style={{ marginBottom: '14px' }}>What It <span>Costs</span></h2>
           <p style={{ ...body, marginBottom: '28px' }}>
-            Our <Link to="/event-dj-cost-nyc-nj-ct" style={gold}>2026 event DJ pricing report</Link> puts corporate event and holiday party
+            Our <Link to="/event-dj-cost-nyc-nj-ct" style={gold}>event DJ pricing report</Link> puts corporate event and holiday party
             quotes across the tri-state area at $1,500 to $5,000. Where a quote lands depends on the date, hours on site, how many
             rooms need sound, building access, and add-ons like lighting or live musicians. For comparison, these are DJ DX's
             published corporate packages:

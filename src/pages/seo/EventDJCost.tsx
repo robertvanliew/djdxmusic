@@ -158,7 +158,7 @@ export default function EventDJCost() {
         <div className="section-inner" style={{ textAlign: 'center', maxWidth: '860px' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-overline-line" />
-            <span className="sec-label">2026 Pricing Report</span>
+            <span className="sec-label">2027 Pricing Guide</span>
             <span className="sec-overline-line" />
           </div>
           <h1 className="sec-title" style={{ fontSize: 'clamp(1.9rem, 4.6vw, 3.2rem)', marginBottom: '1.25rem' }}>

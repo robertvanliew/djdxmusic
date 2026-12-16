@@ -10,7 +10,7 @@ import LocalLanding, { type FaqItem } from '../../components/LocalLanding';
 // rate in public/pricing.txt, confirmed for proms by the user.
 
 const FAQ: FaqItem[] = [
-  { q: 'How much does a prom DJ cost in NYC?', a: 'DJ DX proms start at $1,500, the same starting rate as Sweet 16s and other teen events, with sound sized to the venue, wireless mics and announcements included. Our 2026 pricing report puts teen event DJ quotes across NYC, New Jersey and Connecticut at $1,000 to $3,000. Send the date, venue, headcount and hours for an itemized quote within 24 hours.' },
+  { q: 'How much does a prom DJ cost in NYC?', a: 'DJ DX proms start at $1,500, the same starting rate as Sweet 16s and other teen events, with sound sized to the venue, wireless mics and announcements included. Our event DJ pricing report puts teen event DJ quotes across NYC, New Jersey and Connecticut at $1,000 to $3,000. Send the date, venue, headcount and hours for an itemized quote within 24 hours.' },
   { q: 'Is the music clean?', a: 'Yes. Prom sets use radio edits only, every song. The school or host can send a do-not-play list, and requests that are not appropriate for the room are skipped without a scene.' },
   { q: 'Can you work with our school\'s paperwork?', a: 'Yes. A written contract, an itemized invoice the school can pay, a W-9, and a certificate of insurance issued to match the venue or the district\'s wording.' },
   { q: 'Can students request songs?', a: 'Yes. Students can send requests before the night through the planning form, and on the night a song request QR code on each table lets them see what is playing and ask for the next one. Every request is screened for clean versions.' },
