@@ -74,25 +74,25 @@ export default function WeddingDJCost() {
   return (
     <>
       <Helmet>
-        <title>How Much Is a Wedding DJ in NYC? 2027 Prices From $2,800</title>
-        <meta name="description" content="DJ DX weddings start at $2,800 for up to 5 hours. Hours, guest count and add-ons like live violin change the price. Get an instant quote on this page." />
+        <title>Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC</title>
+        <meta name="description" content="Wedding DJs average $1,800 nationally (The Knot) and $2,000–$4,000 in NYC and NJ. What changes the price, what 4 hours costs, and an instant quote." />
         <link rel="canonical" href="https://djdxmusic.com/wedding-dj-cost-nyc" />
-        <meta property="og:title" content="How Much Is a Wedding DJ in NYC? 2027 Prices From $2,800" />
-        <meta property="og:description" content="DJ DX weddings start at $2,800 for up to 5 hours. Hours, guest count and add-ons like live violin change the price. Get an instant quote on this page." />
+        <meta property="og:title" content="Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC" />
+        <meta property="og:description" content="Wedding DJs average $1,800 nationally (The Knot) and $2,000–$4,000 in NYC and NJ. What changes the price, what 4 hours costs, and an instant quote." />
         <meta property="og:url" content="https://djdxmusic.com/wedding-dj-cost-nyc" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="How Much Is a Wedding DJ in NYC? 2027 Prices From $2,800" />
-        <meta name="twitter:description" content="DJ DX weddings start at $2,800 for up to 5 hours. Hours, guest count and add-ons like live violin change the price. Get an instant quote on this page." />
+        <meta name="twitter:title" content="Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC" />
+        <meta name="twitter:description" content="Wedding DJs average $1,800 nationally (The Knot) and $2,000–$4,000 in NYC and NJ. What changes the price, what 4 hours costs, and an instant quote." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[
             {
               "@context": "https://schema.org",
               "@type": "Article",
-              "headline": "How Much Is a Wedding DJ in NYC? 2027 Prices From $2,800",
+              "headline": "Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC",
               "url": "https://djdxmusic.com/wedding-dj-cost-nyc",
               "mainEntityOfPage": "https://djdxmusic.com/wedding-dj-cost-nyc",
               "image": "https://djdxmusic.com/epk-hero.jpg",
