@@ -985,6 +985,16 @@
   </url>
 
   <url>
+    <loc>https://djdxmusic.com/news/get-up-soul-shades-new-single</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://djdxmusic.com/releases/get-up.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://djdxmusic.com/news/buzz-in-london-soul-shades</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>

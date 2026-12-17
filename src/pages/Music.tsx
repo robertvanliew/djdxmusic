@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter';
 import { useCart, CartFab, CartPanel } from '../components/CartContext';
 import { usePlayer } from '../components/PlayerContext';
 import type { Track } from '../catalog';
+import NewRelease from '../components/NewRelease';
 
 /* ── Types ── */
 interface ReleaseTrack {
@@ -320,6 +321,8 @@ export default function Music() {
       </nav>
 
       {/* ── ALBUMS ── */}
+      <NewRelease where="music" />
+
       <section id="rl-albums" className="rl-section">
         <div className="rl-section-label">
           <span className="rl-section-num">01</span>

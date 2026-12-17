@@ -9411,3 +9411,38 @@ p { text-wrap: pretty; }
 .pp-also-text { margin: 0; max-width: 72ch; color: color-mix(in srgb, var(--white) 70%, transparent); line-height: 1.75; }
 .pp-also-text strong { color: var(--white); }
 @media (max-width: 640px) { .pp-also { grid-template-columns: 1fr; gap: 8px; } }
+
+/* ── New release: "Get Up" by Soul Shades (src/components/NewRelease.tsx) ── */
+.gr { position: relative; isolation: isolate; overflow: hidden; padding: 96px 40px; border-block: 1px solid var(--gold-line); background: var(--black); }
+.gr-ambient { position: absolute; inset: -30%; z-index: -1; width: 160%; height: 160%; object-fit: cover; filter: blur(90px) saturate(1.25); opacity: 0.34; pointer-events: none; }
+.gr-inner { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1140px; margin: 0 auto; }
+.gr-art { position: relative; aspect-ratio: 1; }
+.gr-cover { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 34px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06); }
+.gr-motion { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1); }
+.gr-motion.is-on { opacity: 1; }
+.gr-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.gr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.gr-dot--live { box-shadow: 0 0 0 0 rgba(201,168,76,0.6); animation: gr-pulse 2s ease-out infinite; }
+@keyframes gr-pulse { to { box-shadow: 0 0 0 10px rgba(201,168,76,0); } }
+.gr-title { margin: 14px 0 16px; font-family: var(--font-display); font-size: clamp(64px, 9vw, 128px); font-weight: 800; line-height: 0.88; letter-spacing: -0.03em; color: var(--white); }
+.gr-sub { max-width: 48ch; margin: 0; font-size: 17px; line-height: 1.65; color: color-mix(in srgb, var(--white) 72%, transparent); text-wrap: pretty; }
+.gr-count { display: grid; grid-template-columns: repeat(3, minmax(0, 108px)); gap: 10px; margin: 30px 0 10px; }
+.gr-count > div { display: flex; flex-direction: column-reverse; gap: 6px; padding: 14px 16px; border: 1px solid var(--gold-line); border-radius: 12px; background: rgba(10,8,5,0.55); }
+.gr-count dd { margin: 0; font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--white); }
+.gr-count dt { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--white) 45%, transparent); }
+.gr-note { margin: 0 0 6px; font-size: 13px; color: color-mix(in srgb, var(--white) 50%, transparent); }
+.gr-facts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 22px 0 28px; font-size: 13px; }
+.gr-facts > div { display: flex; gap: 8px; }
+.gr-facts dt { color: color-mix(in srgb, var(--white) 42%, transparent); text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; padding-top: 2px; }
+.gr-facts dd { margin: 0; color: color-mix(in srgb, var(--white) 82%, transparent); }
+.gr-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.gr-more { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.gr-more:hover { color: var(--gold2); }
+@media (max-width: 900px) {
+  .gr { padding: 64px 20px; }
+  .gr-inner { grid-template-columns: 1fr; gap: 32px; }
+  .gr-art { max-width: 420px; }
+  .gr-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gr-actions > a { flex: 1 1 auto; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .gr-dot--live { animation: none; } }

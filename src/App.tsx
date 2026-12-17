@@ -62,6 +62,7 @@ const marqueePhotos: { src: string; alt: string; credit?: string }[] = [
 ];
 
 import MusicStore from './components/MusicStore';
+import NewRelease from './components/NewRelease';
 
 // ── FAQ Section ──────────────────────────────────────────────────────────────
 const FAQ_ITEMS = [
@@ -971,6 +972,9 @@ function App() {
           <BookByEvent />
         </div>
       </section>
+
+      {/* ── NEW RELEASE: Get Up by Soul Shades (countdown, then out now) ── */}
+      <NewRelease where="home" />
 
       {/* ── CATALOG — Billboard-style ── */}
       <MusicStore catalog={catalog} title={<>Music <span>Store</span></>} subTitle="Music" limit={8} />

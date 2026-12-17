@@ -21,6 +21,38 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'get-up-soul-shades-new-single',
+    headline: 'Get Up: The New Soul Shades Single, Out December 18',
+    seoTitle: 'Get Up by Soul Shades | New Single, December 18, 2026',
+    subheadline: 'A soul house duet written and sung by Julie Schatz and DJ DX, out Friday, December 18, 2026.',
+    datePublished: '2026-12-17T18:00:00-05:00',
+    dateModified: '2026-12-17T18:00:00-05:00',
+    displayDate: 'December 17, 2026',
+    category: 'Release',
+    excerpt: 'Get Up, the new single from Soul Shades, is a soul house duet written and sung by Julie Schatz and DJ DX. It is out on Friday, December 18, 2026.',
+    metaDescription: 'Get Up, the new Soul Shades single: a soul house duet written and sung by Julie Schatz and DJ DX. Out Friday, December 18, 2026. Pre-save and teaser.',
+    image: '/releases/get-up.jpg',
+    imageAlt: 'Get Up by Soul Shades, cover art: a blue New York skyline under a burst of orange light',
+    tags: ['Soul Shades', 'Get Up', 'New Release', 'Soul House', 'Deep House'],
+    body: `
+<p class="news-lede"><strong>Get Up</strong> is the new single from <strong>Soul Shades</strong>, the duo of violinist and singer Julie Schatz and DJ DX. It is out on <strong>Friday, December 18, 2026</strong>, on Spotify, Apple Music, YouTube and the other streaming platforms.</p>
+
+<h2>A soul house duet</h2>
+
+<p>Get Up is soul house: a deep house groove with soul vocals on top. Julie and DJ DX wrote it together and sing it as a duet. The track runs 3 minutes and 3 seconds and is released on Soul Shades Music.</p>
+
+<h2>Listen, pre-save and watch</h2>
+
+<p>Before release day, <a href="https://too.fm/wjy0w4" target="_blank" rel="noopener">pre-save Get Up on Spotify or pre-add it on Apple Music</a> and it lands in your library the moment it drops. The <a href="https://www.youtube.com/watch?v=Bu575Z1D1o8" target="_blank" rel="noopener">official teaser</a> is on YouTube now, and the official visualizer premieres on the Soul Shades YouTube channel.</p>
+
+<p>More about the release, including the track details and a reminder sign-up, is on <a href="https://soulshadesmusic.com/get-up" target="_blank" rel="noopener">soulshadesmusic.com/get-up</a>.</p>
+
+<h2>Soul Shades live</h2>
+
+<p>The same duo plays events as a DJ and live violin act: this month, Baron Capital's holiday party in the Charles Engelhard Court at <a href="/venues/the-met-engelhard-court">The Metropolitan Museum of Art</a>. See <a href="/violin-dj-duo-nyc-nj">DJ and live violin duo</a> to book Soul Shades for an event.</p>
+`,
+  },
+  {
     slug: 'groove-on-grove-jersey-journal',
     headline: 'DJ DX Headlines Groove on Grove and Makes the Jersey Journal Weekend Cover',
     seoTitle: 'DJ DX at Groove on Grove | Jersey Journal Cover (2014)',
