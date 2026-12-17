@@ -76,6 +76,16 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
   const [holdDate, setHoldDate] = useState(true);
   const [hold, setHold] = useState<{ status: string; expiresAt?: number } | null>(null);
   const mountedAt = useRef(Date.now());
+  // Prerendered HTML can arrive with no option marked selected, and hydration
+  // does not fix a <select>'s shown value: the browser then shows "Wedding"
+  // while state holds the page's type (or nothing, which the API rejects).
+  // Put the shown value back in step with state once, on mount.
+  const typeRef = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    const el = typeRef.current;
+    if (el && el.value !== fields.eventType) el.value = fields.eventType;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const set = (k: string, v: string) => setFields(f => ({ ...f, [k]: v }));
 
@@ -172,7 +182,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="bf-event-type">Event Type</label>
-          <select id="bf-event-type" required value={fields.eventType} onChange={e => set('eventType', e.target.value)}>
+          <select id="bf-event-type" ref={typeRef} required value={fields.eventType} onChange={e => set('eventType', e.target.value)}>
             <option value="" disabled>Select type…</option>
             <option>Wedding</option>
             <option>Corporate Event / Holiday Party</option>

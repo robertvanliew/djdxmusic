@@ -114,6 +114,7 @@ const STATIC_ROUTES = [
   '/office-holiday-party-run-of-show',
   '/last-minute-dj-nyc',
   '/law-firm-finance-event-dj-nyc',
+  '/museum-landmark-event-dj-nyc',
   '/store-opening-retail-event-dj-nyc',
   '/wedding-welcome-party-after-party-dj-nyc-nj',
   '/private-party-dj-nyc-nj',
@@ -264,6 +265,13 @@ async function prerender() {
             // video is blocked from autoplaying, so the gallery loops sat on
             // their posters. Write the attribute so the HTML keeps it.
             root.querySelectorAll('video').forEach(v => { if (v.muted) v.setAttribute('muted', ''); });
+            // Same for <select>: React sets `value` as a property, so the
+            // snapshot had no `selected` option and browsers fell back to the
+            // first enabled one ("Wedding"), even on corporate pages and while
+            // React held a different value. Mark the chosen option.
+            root.querySelectorAll('select').forEach(s => {
+              [...s.options].forEach(o => o.toggleAttribute('selected', o.selected));
+            });
             // Stamp the path so the app only hydrates a snapshot of the page it is on.
             root.setAttribute('data-prerendered', location.pathname);
             // The moment this snapshot was taken: date-driven parts (open
