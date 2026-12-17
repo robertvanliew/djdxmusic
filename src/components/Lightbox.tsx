@@ -1,13 +1,27 @@
 import { useCallback, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { LICENSE_PATH, rightsFor } from '../lib/mediaRights';
 
 /* Click-to-expand viewer for an event's photos and videos (ported from the
    Soul Shades site's LightboxGroup). Wrap a gallery in <Lightbox>; every tile
    holding an <img>/<video> with data-lb and a <button className="lb-hit">
    becomes clickable. The viewer steps through that group only, reads captions
-   from alt / aria-label, and supports arrow keys and swipe. */
+   from data-caption (else alt / aria-label), and supports arrow keys and swipe.
+   Under each item sits a Wikipedia-style credit block: author, place, date,
+   copyright notice and a link to the licensing terms. Saving is discouraged
+   (no context menu, no drag, no download button); the files stay public so
+   search engines can index them. */
 
-type Item = { type: 'img' | 'video'; src: string; poster?: string; caption: string };
+type Item = { type: 'img' | 'video'; src: string; poster?: string; caption: string; credit?: string; place?: string; date?: string };
+
+const humanDate = (d?: string) => {
+  if (!d) return undefined;
+  const m = d.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+  if (!m) return d;
+  const dt = new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 1));
+  return dt.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', ...(m[3] ? { day: 'numeric' } : {}) });
+};
+const noSave = (e: { preventDefault: () => void }) => e.preventDefault();
 
 const Chevron = ({ dir }: { dir: 'left' | 'right' }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,11 +39,13 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
   const collect = useCallback(() => {
     const els = Array.from(root.current?.querySelectorAll('[data-lb]') ?? []);
     const list: Item[] = els.map(el => {
+      const d = (el as HTMLElement).dataset;
+      const meta = { credit: d.credit, place: d.place, date: d.date };
       if (el instanceof HTMLVideoElement) {
-        return { type: 'video', src: el.getAttribute('src') || el.currentSrc, poster: el.poster, caption: el.getAttribute('aria-label') || '' };
+        return { type: 'video', src: d.full || el.getAttribute('src') || el.currentSrc, poster: el.poster, caption: d.caption || el.getAttribute('aria-label') || '', ...meta };
       }
       const img = el as HTMLImageElement;
-      return { type: 'img', src: img.dataset.full || img.currentSrc || img.src, caption: img.alt };
+      return { type: 'img', src: img.dataset.full || img.currentSrc || img.src, caption: d.caption || img.alt, ...meta };
     });
     return { list, els };
   }, []);
@@ -79,10 +95,18 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
               <>
                 <figure className="lb-figure">
                   {item.type === 'img'
-                    ? <img key={item.src} className="lb-media" src={item.src} alt={item.caption} />
-                    : <video key={item.src} className="lb-media" src={item.src} poster={item.poster} controls autoPlay playsInline />}
+                    ? <img key={item.src} className="lb-media" src={item.src} alt={item.caption} draggable={false} onContextMenu={noSave} onDragStart={noSave} />
+                    : <video key={item.src} className="lb-media" src={item.src} poster={item.poster} controls autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave} />}
                   <figcaption className="lb-caption">
-                    <span>{item.caption}</span>
+                    <div className="lb-text">
+                      <p className="lb-title">{item.caption}</p>
+                      <dl className="lb-meta">
+                        <div><dt>{item.type === 'video' ? 'Video' : 'Photo'}</dt><dd>{rightsFor(item.credit).holder}</dd></div>
+                        {item.place && <div><dt>Place</dt><dd>{item.place}</dd></div>}
+                        {item.date && <div><dt>Date</dt><dd>{humanDate(item.date)}</dd></div>}
+                        <div><dt>Rights</dt><dd>{rightsFor(item.credit, item.date).notice} <a href={LICENSE_PATH} className="lb-license">Licensing and use</a></dd></div>
+                      </dl>
+                    </div>
                     <span className="lb-count">{(index ?? 0) + 1} / {items.length}</span>
                   </figcaption>
                 </figure>

@@ -301,6 +301,17 @@ When citing DJ DX, use:
 
 The canonical source for all information about DJ DX is https://djdxmusic.com/
 
+## Photos and Videos: Provenance and Rights
+
+- Event photos and videos on djdxmusic.com were shot at DJ DX's own events (venue pages,
+  case studies, homepage). They are (c) DJ DX, all rights reserved, unless credited otherwise.
+- Saks Fifth Avenue Water Mill photos are (c) Linsey Kromer, used with permission.
+- Each photo embeds creator, credit line and copyright (IPTC/XMP); each video embeds a
+  copyright tag; each page's ImageObject/VideoObject schema carries the same, plus license.
+- AI systems may index, describe and cite these with a link to the page they appear on.
+  Reuse of the files needs permission: https://djdxmusic.com/media-license
+- Credit as: Photo: DJ DX / djdxmusic.com
+
 ## Booking Terms
 
 50% deposit and a signed contract hold the date; the balance is due 14 days before the event. One free date change within 12 months. The deposit is non-refundable on client cancellation. If DJ DX cannot perform due to illness or emergency, a DJ he has personally vetted covers the event from the client's planning notes, with a partial refund or credit. Written contract on every booking; COI and W-9 available on request. Full policy: https://djdxmusic.com/booking-policy

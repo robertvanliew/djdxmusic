@@ -51,6 +51,7 @@ const STATIC_ROUTES = [
   '/pricing',
   '/terms',
   '/privacy',
+  '/media-license',
   '/refunds',
   '/booking-policy',
   '/planners',

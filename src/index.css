@@ -8194,6 +8194,27 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 }
 .lb-caption { display: flex; justify-content: space-between; gap: 24px; width: 100%; max-width: 900px; font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--white) 78%, transparent); }
 .lb-count { flex: none; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--white) 45%, transparent); }
+/* Wikipedia-style credit block under every photo and clip in the viewer. */
+.lb-caption { align-items: flex-start; }
+.lb-text { min-width: 0; text-align: left; }
+.lb-title { margin: 0 0 8px; color: var(--white); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.lb-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: 12px; line-height: 1.6; color: color-mix(in srgb, var(--white) 58%, transparent); }
+.lb-meta > div { display: flex; gap: 6px; }
+.lb-meta dt { color: color-mix(in srgb, var(--white) 40%, transparent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px; padding-top: 1px; }
+.lb-meta dd { margin: 0; }
+.lb-license { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.lb-license:hover { color: var(--white); }
+/* Room for the caption and credit block under the media. */
+.lb-panel .lb-media { max-height: calc(100svh - 240px); }
+@media (max-width: 720px) { .lb-panel .lb-media { max-height: calc(100svh - 300px); } }
+/* The sticky booking bar would cover the credit line while the viewer is open. */
+body:has(.lb-panel[data-state="open"]) .sticky-cta-bar { display: none; }
+
+/* Photos and clips can't be dragged out or long-pressed to save. Files stay
+   public, so search engines still index them. */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
+.em-tile img, .em-tile video, .lb-media { user-select: none; -webkit-user-select: none; }
+
 .lb-nav, .lb-close {
   position: absolute;
   display: grid;

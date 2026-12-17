@@ -55,6 +55,7 @@ const EPK        = lazy(() => import('./pages/EPK.tsx'))
 const Admin      = lazy(() => import('./pages/Admin.tsx'))
 const Terms      = lazy(() => import('./pages/Terms.tsx'))
 const Privacy    = lazy(() => import('./pages/Privacy.tsx'))
+const MediaLicense = lazy(() => import('./pages/MediaLicense.tsx'))
 const Planners   = lazy(() => import('./pages/Planners.tsx'))
 const HolidayPlaylist = lazy(() => import('./pages/HolidayPlaylist.tsx'))
 const SongFinder = lazy(() => import('./pages/SongFinder.tsx'))
@@ -183,6 +184,7 @@ const routes = (
             <Route path="/admin"      element={<Admin />} />
             <Route path="/terms"      element={<Terms />} />
             <Route path="/privacy"    element={<Privacy />} />
+            <Route path="/media-license" element={<MediaLicense />} />
             <Route path="/refunds"    element={<Refunds />} />
             <Route path="/booking-policy" element={<BookingPolicy />} />
             <Route path="/planners" element={<Planners />} />
@@ -298,4 +300,19 @@ if (prerendered && rootEl.dataset.prerendered === initialPath) {
   }))
 } else {
   createRoot(rootEl).render(tree)
+}
+
+// Photos and videos are (c) DJ DX (see /media-license): no right-click "Save",
+// no dragging them out, no download button on any player. Files stay public
+// so search engines and AI crawlers can still index them. Delegated at the
+// document so it covers every page and every later-rendered player.
+if (typeof document !== 'undefined') {
+  const isMedia = (t: EventTarget | null) => t instanceof HTMLImageElement || t instanceof HTMLVideoElement || t instanceof HTMLPictureElement
+  document.addEventListener('contextmenu', e => { if (isMedia(e.target)) e.preventDefault() })
+  document.addEventListener('dragstart', e => { if (isMedia(e.target)) e.preventDefault() })
+  const harden = (v: HTMLVideoElement) => { v.setAttribute('controlslist', 'nodownload'); v.disablePictureInPicture = true }
+  const scan = (root: ParentNode) => root.querySelectorAll('video').forEach(harden)
+  new MutationObserver(muts => { for (const m of muts) m.addedNodes.forEach(n => { if (n instanceof HTMLVideoElement) harden(n); else if (n instanceof Element) scan(n) }) })
+    .observe(document.documentElement, { childList: true, subtree: true })
+  scan(document)
 }

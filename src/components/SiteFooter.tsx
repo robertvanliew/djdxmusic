@@ -109,6 +109,7 @@ const LEGAL: L[] = [
   { to: '/pricing', label: 'Music Store Pricing' },
   { to: '/terms', label: 'Terms' },
   { to: '/privacy', label: 'Privacy' },
+  { to: '/media-license', label: 'Photo licensing' },
   { to: '/refunds', label: 'Refunds' },
 ];
 

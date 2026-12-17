@@ -18,6 +18,7 @@ import OpenDatesStrip from '../../components/OpenDatesStrip';
 import BookingPrompt from '../../components/BookingPrompt';
 import EventMedia from '../../components/EventMedia';
 import { SHOWCASE } from '../../data/showcase';
+import { imageSchema, videoRights } from '../../lib/mediaRights';
 
 // Lead proof: the largest confirmed corporate booking (Contentsquare, 1,000+
 // guests). Pulled from the homepage showcase so the facts never drift.
@@ -107,16 +108,14 @@ const CORP_SCHEMA = [
     uploadDate: '2026-09-14T12:00:00-04:00',
     duration: 'PT29S',
     contentUrl: 'https://djdxmusic.com/videos/corporate-dj-manhattan-office-party-nyc.mp4',
+    ...videoRights(undefined, '2026-09'),
   },
   ...[
     ['Corporate Event DJ Manhattan: DJ DX at an in-office company party, Midtown NYC', 'corporate-dj-manhattan-office-party-nyc.jpg'],
     ['Corporate Event DJ Booth Setup: Manhattan Office Party, Midtown NYC', 'corporate-event-dj-booth-manhattan-nyc.jpg'],
     ['Manhattan Corporate Event Space with Skyline Views: Company Party, Midtown NYC', 'corporate-event-venue-manhattan-skyline-nyc.jpg'],
   ].map(([name, file]) => ({
-    '@context': 'https://schema.org',
-    '@type': 'ImageObject',
-    name,
-    contentUrl: `https://djdxmusic.com/${file}`,
+    ...imageSchema({ src: `/${file}`, alt: name, date: '2026-09', place: { name: 'Midtown Manhattan, New York' } }),
     uploadDate: '2026-09-14T12:00:00-04:00',
   })),
   {

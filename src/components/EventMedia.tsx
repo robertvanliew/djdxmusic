@@ -2,6 +2,14 @@ import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Lightbox from './Lightbox';
 
+// Rights data the viewer reads to print its credit line (see Lightbox.tsx).
+const rightsAttrs = (m: Media) => ({
+  'data-caption': m.caption || m.alt,
+  ...(m.credit ? { 'data-credit': m.credit } : {}),
+  ...(m.place ? { 'data-place': m.place } : {}),
+  ...(m.date ? { 'data-date': m.date } : {}),
+});
+
 /* Photo and video tiles for past events: a bento grid where the first tile is
    the hero, every tile carries a caption and an expand badge, and a click
    opens the full-screen viewer (Lightbox). Videos are muted loops that only
@@ -14,9 +22,13 @@ export type Media = {
   src: string;           // image: full path incl. extension; video: mp4 path
   webp?: string;         // optional WebP copy of an image
   poster?: string;       // video poster
-  alt: string;           // screen-reader text, also the viewer caption
+  preview?: string;      // light, silent loop for the tile; src (HD) plays in the viewer
+  alt: string;           // screen-reader text: what is in the frame
   cap: string;           // short label printed on the tile
-  credit?: string;       // photographer credit, added to the caption
+  caption?: string;      // editorial caption in the full-screen viewer (falls back to alt)
+  credit?: string;       // photographer, when not DJ DX (e.g. Linsey Kromer)
+  place?: string;        // where it was taken, shown in the viewer's credit line
+  date?: string;         // "2026-12-16" or "December 16, 2026"
   w?: number;
   h?: number;
 };
@@ -46,13 +58,18 @@ function InViewVideo({ m }: { m: Media }) {
     <video
       ref={ref}
       data-lb
-      src={m.src}
+      data-full={m.src}
+      src={m.preview || m.src}
       poster={m.poster}
       muted
       loop
       playsInline
       preload="none"
+      controlsList="nodownload"
+      disablePictureInPicture
+      draggable={false}
       aria-label={m.credit ? `${m.alt}. Video: ${m.credit}` : m.alt}
+      {...rightsAttrs(m)}
     />
   );
 }
@@ -74,7 +91,7 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
       ) : (
         <picture>
           {m.webp && <source type="image/webp" srcSet={m.webp} />}
-          <img data-lb data-full={m.src} src={m.src} alt={caption} width={m.w} height={m.h} loading={lead ? 'eager' : 'lazy'} decoding="async" />
+          <img data-lb data-full={m.src} src={m.src} alt={caption} width={m.w} height={m.h} loading={lead ? 'eager' : 'lazy'} decoding="async" draggable={false} {...rightsAttrs(m)} />
         </picture>
       )}
       {m.kind === 'video' && <span className="em-badge"><PlayGlyph /> Video</span>}

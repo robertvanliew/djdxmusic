@@ -8,6 +8,7 @@ import AuthorBio from '../components/AuthorBio';
 import StickyMobileCTA from '../components/StickyMobileCTA';
 import RichText from '../components/RichText';
 import { caseStudyBySlug, CASE_STUDIES } from '../data/caseStudies';
+import { imageSchema } from '../lib/mediaRights';
 
 // One template for every /work/<slug> case study. Content lives in
 // src/data/caseStudies.ts. Uses the venue page styles (vn-*) in service.css.
@@ -60,12 +61,7 @@ export default function CaseStudy() {
         { '@type': 'ListItem', position: 3, name: c.client, item: url },
       ],
     },
-    ...c.photos.map(ph => ({
-      '@context': 'https://schema.org', '@type': 'ImageObject', contentUrl: `https://djdxmusic.com${ph.src}`, caption: ph.alt,
-      ...(ph.credit
-        ? { creator: { '@type': 'Person', name: ph.credit }, creditText: ph.credit, copyrightNotice: `© ${ph.credit}. Used by DJ DX with permission.` }
-        : { creator: { '@id': 'https://djdxmusic.com/#djdx' }, copyrightHolder: { '@id': 'https://djdxmusic.com/#djdx' } }),
-    })),
+    ...c.photos.map(ph => imageSchema({ src: ph.src, alt: ph.alt, caption: ph.caption, credit: ph.credit, date: c.date, pageUrl: url })),
   ];
   const credit = [...new Set(c.photos.map(p => p.credit).filter(Boolean))];
   const others = CASE_STUDIES.filter(o => o.slug !== c.slug);

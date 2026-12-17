@@ -26,7 +26,7 @@ export interface CaseStudy {
   intro: string[];
   sections: { h2: string; paras?: string[]; bullets?: string[] }[];
   quotes?: { quote: string; name: string; company: string }[];
-  photos: { src: string; alt: string; w: number; h: number; credit?: string }[];
+  photos: { src: string; alt: string; caption?: string; w: number; h: number; credit?: string }[];
   videos?: { src: string; poster: string; w: number; h: number; label: string }[];
   soulShades?: boolean;
   bookingEventType: string;
@@ -87,12 +87,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       { quote: "The music was just perfect and the vibe was great. I love the uniqueness of keyboard and violin together with DJing. I don't think there are a lot of DJs who come with this built into the duo.", name: 'Sue Krebs', company: 'NautaDutilh New York P.C.' },
     ],
     photos: [
-      { src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: "DJ DX performing on the 620 Loft & Garden rooftop at Rockefeller Center, with St. Patrick's Cathedral behind", w: 1600, h: 2133 },
-      { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: "Live violin over the DJ set with the Manhattan skyline and St. Patrick's Cathedral, 620 Loft & Garden rooftop", w: 1600, h: 2133 },
-      { src: '/nautadutilh-soul-shades-violin-nyc.jpg', alt: 'Soul Shades violin and DJ performance at the NautaDutilh rooftop reception, 620 Loft & Garden', w: 1600, h: 2133 },
-      { src: '/nautadutilh-dj-booth-cathedral-nyc.jpg', alt: "DJ DX at the booth during the NautaDutilh reception, with St. Patrick's Cathedral and the Manhattan skyline behind", w: 1920, h: 720 },
-      { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: "Julie Schatz performing live violin at the NautaDutilh rooftop reception, St. Patrick's Cathedral behind", w: 1920, h: 720 },
-      { src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: "NautaDutilh reception guests in the rooftop garden with St. Patrick's Cathedral and the Manhattan skyline", w: 1920, h: 720 },
+      { src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: "DJ DX in a cream shirt and sunglasses beside a white booth with a keyboard on a rooftop garden, St. Patrick's spires and Midtown towers behind", caption: "DJ DX at the NautaDutilh reception on the 620 Loft & Garden rooftop, Rockefeller Center.", w: 1600, h: 2133 },
+      { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: "Julie Schatz in a black-and-white zebra-print dress plays violin beside a white DJ booth and keyboard, St. Patrick's Gothic spires rising behind", caption: "Live violin over the DJ set on the 620 Loft & Garden rooftop, NautaDutilh reception.", w: 1600, h: 2133 },
+      { src: '/nautadutilh-soul-shades-violin-nyc.jpg', alt: "Full-length view of Julie Schatz playing violin on the garden's stone path beside the DJ booth, cathedral spires and Midtown towers above", caption: "Soul Shades at the NautaDutilh reception, 620 Loft & Garden.", w: 1600, h: 2133 },
+      { src: '/nautadutilh-dj-booth-cathedral-nyc.jpg', alt: "DJ DX, headphones pressed to one ear, at a laptop on the booth while suited guests gather on the rooftop steps beside a white tent", caption: "DJ DX at the booth during the NautaDutilh rooftop reception, Rockefeller Center.", w: 1920, h: 720 },
+      { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: "Julie Schatz smiles mid-performance on violin beside the DJ booth, guests in the garden and St. Patrick's Cathedral behind", caption: "Julie Schatz on live violin at the NautaDutilh rooftop reception.", w: 1920, h: 720 },
+      { src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: "St. Patrick's Cathedral's white Gothic spires seen from a rooftop garden, the edge of a reception tent and Midtown towers in frame", caption: "St. Patrick's Cathedral from the 620 Loft & Garden rooftop during the NautaDutilh reception.", w: 1920, h: 720 },
     ],
     videos: [
       { src: '/videos/nautadutilh-rooftop-night-nyc.mp4', poster: '/nautadutilh-rooftop-night-poster.jpg', w: 540, h: 960, label: 'DJ DX rooftop setup at night, NautaDutilh reception at 620 Loft & Garden' },
@@ -151,14 +151,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     photos: [
-      { src: '/saks-dj-dx-dancefloor-water-mill-hamptons.jpg', alt: 'Guests dancing as DJ DX performs at a Saks Fifth Avenue private estate event in Water Mill, New York', w: 1400, h: 2099, credit: 'Linsey Kromer' },
-      { src: '/saks-golden-hour-tent-water-mill-hamptons.jpg', alt: 'Golden-hour sailcloth tent reception at a Saks Fifth Avenue private estate event in Water Mill, New York', w: 1400, h: 933, credit: 'Linsey Kromer' },
-      { src: '/saks-jared-lehr-showcase-water-mill-hamptons.jpg', alt: 'Jared Lehr jewelry showcase and guests at a Saks Fifth Avenue private estate event in Water Mill, New York', w: 1400, h: 934, credit: 'Linsey Kromer' },
-      { src: '/saks-dj-dx-booth-setup-water-mill-hamptons.jpg', alt: 'DJ DX and the full DJ booth setup with speakers under the sailcloth tent at a Saks Fifth Avenue private estate event in Water Mill, New York', w: 1400, h: 2099, credit: 'Linsey Kromer' },
-      { src: '/saks-estate-poolside-water-mill-hamptons.jpg', alt: 'Poolside lounge and sailcloth tent at a Saks Fifth Avenue private estate event in Water Mill, New York', w: 1400, h: 933, credit: 'Linsey Kromer' },
-      { src: '/saks-tent-night-water-mill-hamptons.jpg', alt: 'Sailcloth tent lit up at night during a Saks Fifth Avenue private estate event in Water Mill, New York', w: 1400, h: 934, credit: 'Linsey Kromer' },
-      { src: '/saks-jared-lehr-place-card-water-mill-hamptons.jpg', alt: 'Saks Fifth Avenue and Jared Lehr co-branded place card beside florals at a private estate event in Water Mill, New York', w: 1400, h: 2099, credit: 'Linsey Kromer' },
-      { src: '/saks-dj-dx-mixing-water-mill-hamptons.jpg', alt: 'DJ DX mixing during a Saks Fifth Avenue private estate reception in Water Mill, New York', w: 900, h: 1200, credit: 'Linsey Kromer' },
+      { src: '/saks-dj-dx-dancefloor-water-mill-hamptons.jpg', alt: "A woman in a white gown dances with a little girl in a pink tutu under a white tent, DJ DX at the lit booth behind them", caption: "Dancing under the tent at a Saks Fifth Avenue private estate event, Water Mill.", w: 1400, h: 2099, credit: 'Linsey Kromer' },
+      { src: '/saks-golden-hour-tent-water-mill-hamptons.jpg', alt: "A peaked sailcloth tent glowing at dusk on a striped lawn, pastel lounge seating beside it and dark trees against a violet sky", caption: "Golden hour at a Saks Fifth Avenue private estate event, Water Mill.", w: 1400, h: 933, credit: 'Linsey Kromer' },
+      { src: '/saks-jared-lehr-showcase-water-mill-hamptons.jpg', alt: "Guests browse jewelry on white pedestals beneath a sailcloth tent, tall floral arrangements and string lights overhead", caption: "The Jared Lehr jewelry showcase at a Saks Fifth Avenue private estate event, Water Mill.", w: 1400, h: 934, credit: 'Linsey Kromer' },
+      { src: '/saks-dj-dx-booth-setup-water-mill-hamptons.jpg', alt: "DJ DX in headphones at a laptop on a white booth branded Saks Fifth Avenue, speakers on tripods and red flowers at each side, under a tent", caption: "DJ DX's full setup under the tent at a Saks Fifth Avenue private estate event, Water Mill.", w: 1400, h: 2099, credit: 'Linsey Kromer' },
+      { src: '/saks-estate-poolside-water-mill-hamptons.jpg', alt: "Pastel pink and mint lounge sofas on the lawn beside the pool, guests in white under a peaked sailcloth tent", caption: "Poolside lounge at a Saks Fifth Avenue private estate event, Water Mill.", w: 1400, h: 933, credit: 'Linsey Kromer' },
+      { src: '/saks-tent-night-water-mill-hamptons.jpg', alt: "The sailcloth tent lit warm against a deep blue night sky, a modern glass house and striped lawn beside it", caption: "The tent after dark at a Saks Fifth Avenue private estate event, Water Mill.", w: 1400, h: 934, credit: 'Linsey Kromer' },
+      { src: '/saks-jared-lehr-place-card-water-mill-hamptons.jpg', alt: "Close-up of a cream place card printed with Saks Fifth Avenue and Jared Lehr, orange roses and red blooms spilling across the table", caption: "The Saks Fifth Avenue and Jared Lehr place card, Water Mill.", w: 1400, h: 2099, credit: 'Linsey Kromer' },
+      { src: '/saks-dj-dx-mixing-water-mill-hamptons.jpg', alt: "DJ DX mixing behind a white booth with a soft purple glow, red roses on top, speakers on stands and a garden behind the tent", caption: "DJ DX mixing at a Saks Fifth Avenue private estate reception, Water Mill.", w: 900, h: 1200, credit: 'Linsey Kromer' },
     ],
     videos: [
       { src: '/videos/saks-watermill-djing-clip.mp4', poster: '/saks-watermill-video-poster.jpg', w: 1080, h: 1920, label: 'DJ DX djing under a sailcloth tent at a Saks Fifth Avenue private estate event in Water Mill, New York' },

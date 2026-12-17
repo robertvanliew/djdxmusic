@@ -9,6 +9,7 @@ import StickyMobileCTA from '../components/StickyMobileCTA';
 import RichText from '../components/RichText';
 import EventMedia, { type Media } from '../components/EventMedia';
 import { venueBySlug, VENUES } from '../data/venues';
+import { imageSchema, videoRights } from '../lib/mediaRights';
 
 // One template for every /venues/<slug> page. Content lives in
 // src/data/venues.ts.
@@ -52,9 +53,9 @@ export default function Venue() {
     },
   ];
   if (v.photos?.length) {
-    schema.push(...v.photos.map(ph => ({
-      '@context': 'https://schema.org', '@type': 'ImageObject', contentUrl: `https://djdxmusic.com${ph.src}.jpg`,
-      caption: ph.alt, creator: { '@id': 'https://djdxmusic.com/#djdx' }, copyrightHolder: { '@id': 'https://djdxmusic.com/#djdx' },
+    schema.push(...v.photos.map(ph => imageSchema({
+      src: `${ph.src}.jpg`, alt: ph.alt, caption: ph.caption, credit: ph.credit, date: v.event?.startDate,
+      place, w: ph.w, h: ph.h, pageUrl: url,
     })));
   }
   const allVideos = [...(v.video ? [v.video] : []), ...(v.videos ?? [])];
@@ -62,14 +63,16 @@ export default function Venue() {
     schema.push({
       '@context': 'https://schema.org', '@type': 'VideoObject', name: vid.name, description: vid.description,
       thumbnailUrl: `https://djdxmusic.com${vid.poster}`, contentUrl: `https://djdxmusic.com${vid.src}`,
-      uploadDate: vid.uploadDate, duration: vid.duration, creator: { '@id': 'https://djdxmusic.com/#djdx' },
-      contentLocation: place,
+      uploadDate: vid.uploadDate, duration: vid.duration, contentLocation: place,
+      ...videoRights(undefined, v.event?.startDate ?? vid.uploadDate),
     });
   }
   // Gallery order: the lead clip, the first photo, then clips and photos alternating.
   const firstClause = (s: string) => s.split(/,| with /)[0];
-  const photoTiles: Media[] = (v.photos ?? []).map(ph => ({ kind: 'img', src: `${ph.src}.jpg`, webp: `${ph.src}.webp`, alt: ph.alt, cap: ph.cap || firstClause(ph.alt), w: ph.w, h: ph.h }));
-  const videoTiles: Media[] = allVideos.map(vid => ({ kind: 'video', src: vid.src, poster: vid.poster, alt: vid.name, cap: vid.cap || firstClause(vid.name) }));
+  const where = `${v.name}, ${v.area}`;
+  const when = v.event?.startDate;
+  const photoTiles: Media[] = (v.photos ?? []).map(ph => ({ kind: 'img', src: `${ph.src}.jpg`, webp: `${ph.src}.webp`, alt: ph.alt, caption: ph.caption, credit: ph.credit, place: where, date: when, cap: ph.cap || firstClause(ph.alt), w: ph.w, h: ph.h }));
+  const videoTiles: Media[] = allVideos.map(vid => ({ kind: 'video', src: vid.src, preview: vid.preview, poster: vid.poster, alt: vid.name, caption: vid.description, place: where, date: when ?? vid.uploadDate.slice(0, 10), cap: vid.cap || firstClause(vid.name) }));
   const gallery: Media[] = [];
   if (videoTiles[0]) gallery.push(videoTiles[0]);
   const restV = videoTiles.slice(1), restP = [...photoTiles];
