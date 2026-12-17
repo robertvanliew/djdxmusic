@@ -21,6 +21,10 @@ export type Showcase = {
   hrefLabel: string;
   quote?: { text: string; by: string };
   media: Media[];
+  /** 176px square crop for the event picker: public/showcase/<id>-thumb.webp
+      (made from the event's first photo or poster; no rights metadata, since
+      the Saks frame is Linsey Kromer's). */
+  thumb?: string;
 };
 
 const V = (name: string) => `/videos/${name}.mp4`;
@@ -164,5 +168,9 @@ const RAW: Showcase[] = [
 // credit line (Lightbox) and the rights data (src/lib/mediaRights.ts).
 export const SHOWCASE: Showcase[] = RAW.map(s => {
   const venue = s.specs.find(([k]) => k === 'Venue')?.[1] ?? s.venue;
-  return { ...s, media: s.media.map(m => ({ ...m, place: m.place ?? venue, date: m.date ?? s.date })) };
+  return {
+    ...s,
+    thumb: s.thumb ?? `/showcase/${s.id}-thumb.webp`,
+    media: s.media.map(m => ({ ...m, place: m.place ?? venue, date: m.date ?? s.date })),
+  };
 });

@@ -7663,7 +7663,7 @@ body { padding-bottom: env(safe-area-inset-bottom); }
   .videos-header, .viral-header { flex-direction: column; align-items: flex-start; gap: 16px; }
 
   /* Videos */
-  .videos { padding: 64px 16px 80px !important; }
+  .videos { padding: 60px 16px !important; }
   .video-gold-frame { padding: 2px; border-radius: 10px; }
   .video-thumb-btn { flex: 0 0 calc((100% - 20px) / 3); min-width: 90px; border-radius: 6px; }
   .videos-nav { width: 100%; justify-content: center; margin-top: 20px; }
@@ -7681,7 +7681,7 @@ body { padding-bottom: env(safe-area-inset-bottom); }
     gap: 10px;
   }
   .bb-col-tag { display: none; }
-  section.catalog { padding-bottom: 140px !important; }
+  section.catalog { padding-bottom: 96px !important; }
 
   /* Discography page — hero/subnav handled by 768px block */
 
@@ -8248,12 +8248,14 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
 .wp-top .sec-title { margin: 0; }
 .wp-lead { max-width: 42ch; margin: 0; color: color-mix(in srgb, var(--white) 62%, transparent); line-height: 1.7; }
 .wp-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
-.wp-rail { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 100px; }
+.wp-picker { position: sticky; top: 100px; min-width: 0; }
+.wp-picker-bar, .wp-track, .wp-tab-thumb, .wp-pager { display: none; }
+.wp-rail { display: flex; flex-direction: column; gap: 6px; }
 .wp-tab {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: center;
+  gap: 14px;
   padding: 16px 18px 16px 20px;
   border: 1px solid transparent;
   border-radius: 14px;
@@ -8264,6 +8266,7 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
   transition: background-color 200ms ease, border-color 200ms ease;
   isolation: isolate;
 }
+.wp-tab-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .wp-tab-date { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--white) 45%, transparent); transition: color 200ms ease; }
 .wp-tab-title { font-family: var(--font-body); font-size: 1.3rem; font-weight: 700; line-height: 1.15; color: color-mix(in srgb, var(--white) 70%, transparent); transition: color 200ms ease; }
 .wp-tab-venue { font-size: 13px; color: color-mix(in srgb, var(--white) 45%, transparent); }
@@ -8312,19 +8315,108 @@ img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 @media (max-width: 980px) {
   .wp-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* Event picker: counter + arrows, swipeable thumbnail cards, progress track */
+  .wp { --wp-gutter: 24px; }
+  .wp-top { gap: 16px; margin-bottom: 30px; }
+  .wp-picker { position: relative; top: auto; }
+  .wp-picker-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .wp-count { margin: 0; font-size: 13px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--white) 58%, transparent); font-variant-numeric: tabular-nums; }
+  .wp-count strong { color: var(--white); font-weight: 700; }
+  .wp-step { display: flex; gap: 8px; }
+  .wp-step-btn {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid color-mix(in srgb, var(--white) 16%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--white) 3%, transparent);
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 140ms ease-out;
+  }
+  .wp-step-btn:active:not(:disabled) { transform: scale(0.94); }
+  .wp-step-btn:disabled { opacity: 0.3; cursor: default; }
+  .wp-step-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .wp-rail {
-    position: static;
+    position: relative;
     flex-direction: row;
+    gap: 10px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    margin: 0 -24px;
-    padding: 2px 24px 8px;
+    scroll-padding-inline: var(--wp-gutter);
+    margin: 0 calc(var(--wp-gutter) * -1);
+    padding: 2px var(--wp-gutter);
     scrollbar-width: none;
   }
   .wp-rail::-webkit-scrollbar { display: none; }
-  .wp-tab { flex: 0 0 auto; min-width: 200px; scroll-snap-align: start; border-color: color-mix(in srgb, var(--white) 7%, transparent); }
-  .wp-tab-glow { box-shadow: inset 0 -3px 0 var(--gold); }
+  .wp-picker[data-end="true"] .wp-rail { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  .wp-picker[data-start="true"] .wp-rail { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
+  .wp-picker[data-start="true"][data-end="true"] .wp-rail { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 56px), transparent); }
+  .wp-tab {
+    flex: 0 0 min(78%, 320px);
+    gap: 12px;
+    min-height: 80px;
+    padding: 10px 14px 10px 10px;
+    scroll-snap-align: start;
+    border-color: color-mix(in srgb, var(--white) 8%, transparent);
+    background: color-mix(in srgb, var(--white) 2.5%, transparent);
+    transition: background-color 200ms ease, border-color 200ms ease, transform 140ms ease-out;
+  }
+  .wp-tab:active { transform: scale(0.98); }
+  .wp-tab-thumb {
+    display: block; flex: none;
+    width: 58px; height: 58px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: color-mix(in srgb, var(--white) 6%, transparent);
+    filter: saturate(0.6) brightness(0.8);
+    transition: filter 250ms ease;
+  }
+  .wp-tab[aria-selected="true"] .wp-tab-thumb { filter: none; }
+  .wp-tab-date { font-size: 10.5px; }
+  .wp-tab-title { font-size: 1.02rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wp-tab-venue { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wp-tab-glow { box-shadow: none; border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+  .wp-track { display: block; height: 2px; margin-top: 16px; border-radius: 2px; background: color-mix(in srgb, var(--white) 10%, transparent); overflow: hidden; }
+  .wp-track-fill { display: block; height: 100%; border-radius: 2px; background: var(--gold); transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+  /* End of each event: go straight to the next one */
+  .wp-pager { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 28px; }
+  .wp-next {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; align-items: center; gap: 14px;
+    padding: 12px 12px 12px 12px;
+    border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+    border-radius: 16px;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 11%, transparent), color-mix(in srgb, var(--gold) 2%, transparent));
+    color: inherit; text-align: left; cursor: pointer;
+    transition: border-color 200ms ease, transform 140ms ease-out;
+  }
+  .wp-next:active { transform: scale(0.98); }
+  .wp-next:focus-visible, .wp-prev:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .wp-next-thumb { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: color-mix(in srgb, var(--white) 6%, transparent); }
+  .wp-next-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .wp-next-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .wp-next-title { font-size: 1.06rem; font-weight: 700; line-height: 1.2; color: var(--white); }
+  .wp-next-venue { font-size: 13px; color: color-mix(in srgb, var(--white) 58%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wp-next-go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--black); }
+  .wp-prev {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    min-height: 44px; padding: 0 4px;
+    border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 14px; color: color-mix(in srgb, var(--white) 62%, transparent);
+  }
   .wp-head { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 900px) {
+  .wp { --wp-gutter: 20px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .wp-step-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .wp-next:hover { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+  .wp-prev:hover { color: var(--white); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-track-fill, .wp-tab, .wp-next, .wp-step-btn { transition: none; }
 }
 @media (max-width: 700px) {
   .wp { padding: 80px 20px 72px; }
@@ -9082,7 +9174,7 @@ body.bk-open .sticky-cta-bar { display: none; }
 @media (hover: hover) and (pointer: fine) { .cq-pick:hover .cq-pick-name { color: var(--white); } }
 @media (max-width: 700px) {
   .cq { padding: 80px 20px 72px; }
-  .cq-stage { min-height: 360px; padding-left: 0; padding-top: 40px; }
+  .cq-stage { min-height: 360px; padding-left: 0; padding-top: 40px; display: flex; flex-direction: column; justify-content: flex-end; }
   .cq-mark { top: -20px; }
   .cq-picker { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 32px; }
   .cq-pick { min-height: 52px; }
@@ -9446,3 +9538,42 @@ p { text-wrap: pretty; }
   .gr-actions > a { flex: 1 1 auto; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-dot--live { animation: none; } }
+
+/* ── Phone rhythm pass (Dec 2026) ────────────────────────────────────────────
+   One spacing scale on phones: a section label hugs its heading (14px), a
+   heading sits 28-36px above what it introduces, cards breathe at 24px, and
+   no hero tucks its first line under the fixed nav. Desktop is untouched. */
+@media (max-width: 900px) {
+  /* Section labels: tighter tracking so long venue labels wrap cleanly, and
+     brighter so 10px gold text stays readable on black. */
+  .sec-label { font-size: 0.64rem; letter-spacing: 0.3em; line-height: 1.7; opacity: 0.9; }
+  .sec-overline { margin-bottom: 14px; }
+
+  /* Heading to content: was 64px (48px under the services title) */
+  .sec-header { margin-bottom: 32px; }
+  .services-grid { margin-top: 32px; }
+
+  /* Landing-page heroes: the global phone section padding (60px) let the
+     first line slide under the 73px fixed nav. */
+  section.epk-hero { padding: 112px 20px 56px !important; }
+
+  /* Booking block: its column is display:contents on phones so the form can
+     sit between the intro and the proof; space the pieces by hand instead of
+     the 40px flex gap that pushed the label away from its heading. */
+  .booking-layout { gap: 0; }
+  .booking-left > .sec-overline { margin-bottom: 14px; }
+  .booking-left > h2 { margin-bottom: 20px; }
+  .booking-left > p { margin-bottom: 32px; }
+  .booking-left > .bk-proof { margin-top: 48px; }
+
+  /* Service cards: 44px padding made two lines of copy a 176px box */
+  .service-cell { padding: 26px 22px; margin-bottom: 14px; }
+
+  /* Stats (25+ / 500+ / 100+): one row of three instead of a 560px stack */
+  .about-aside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--edge); }
+  .about-aside .stat-row { flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 10px 20px 0; border-bottom: 0; }
+  .about-aside .stat-row + .stat-row { padding-left: 14px; border-left: 1px solid var(--edge); }
+  .about-aside .stat-num { font-size: clamp(2rem, 9.5vw, 2.7rem); min-width: 0; }
+  .about-aside .stat-label { font-size: 0.6rem; letter-spacing: 0.14em; line-height: 1.5; }
+  .about-aside .stat-sub { font-size: 0.72rem; line-height: 1.45; }
+}
