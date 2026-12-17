@@ -20,6 +20,8 @@ const RATES = [
   ['Sweet 16, quinceañera, mitzvah', 'From $1,500', 'Often shorter runtimes'],
   ['Soul Shades: DJ + live violin', 'From $3,500', 'Live violin or piano over the DJ set'],
   ['Live violin add-on', 'From $150/hour', 'Added to any DJ package'],
+  ['Uplighting add-on', 'From $650', '12 wireless uplights, with a DJ booking in NYC'],
+  ['Photo booth add-on', 'From $850', 'With a DJ booking in NYC; travel outside NYC quoted'],
   ['Hamptons and destination (US and Puerto Rico)', 'From $3,000', 'Travel and riders coordinated by DJ DX'],
 ];
 
@@ -29,7 +31,7 @@ const PLOT = [
   ['Sound', 'Self-contained: DJ DX brings a professional PA sized to the room and headcount, with subwoofer. No house system needed. Can also feed the house system (see input list).'],
   ['Power', 'Two dedicated 15-amp circuits within 25 feet of the DJ position. DJ DX brings surge protection and cabling.'],
   ['Microphones', 'Two wireless handheld mics and one stand, brought by DJ DX. Extra mics available on request.'],
-  ['Lighting', 'Uplighting and dance-floor lighting available as an add-on (Signature and Production). Keep direct spotlights off the booth.'],
+  ['Lighting', 'Uplighting is an add-on from $650 (12 wireless uplights), included in Signature and Production. Dance-floor lighting is quoted. Keep direct spotlights off the booth.'],
   ['Load-in', '60 minutes minimum before guests arrive for a standard setup; 90 minutes with lighting or a second sound zone. Loading dock or parking access, and the freight elevator booked if the building needs it.'],
   ['Outdoor', 'A covered, dry position for all equipment. Rooftops and terraces: please share the music cutoff time in advance.'],
   ['Live musicians', 'For Soul Shades bookings: one DI box, one outlet and a monitor mix per musician, plus a 4 by 4 foot space beside the booth.'],

@@ -11,6 +11,10 @@ export const STARTING_PRICES = {
 export type PriceKey = keyof typeof STARTING_PRICES;
 export const HAMPTONS_FLOOR = 3000;
 export const VIOLIN_HOURLY = 150;
+// Flat-rate add-ons, approved by DJ DX on 2026-12-17. Keep in sync with
+// public/pricing.txt (Add-Ons) and llms.txt.
+export const UPLIGHTING_ADDON = 650;   // 12 wireless uplights in the client's colors
+export const PHOTO_BOOTH_ADDON = 850;  // iPad photo booth with a large display
 
 // Booking form event types -> price keys. Club nights and "Other" have no
 // published rate, so no instant estimate is shown for them.

@@ -15,7 +15,7 @@ import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormEr
 // also turns the add-on list into demand research: the submitted quote says
 // exactly which extras the client wanted.
 
-import { STARTING_PRICES, HAMPTONS_FLOOR as HAMPTONS_MIN, VIOLIN_HOURLY as VIOLIN_RATE } from '../lib/pricing';
+import { STARTING_PRICES, HAMPTONS_FLOOR as HAMPTONS_MIN, VIOLIN_HOURLY as VIOLIN_RATE, UPLIGHTING_ADDON, PHOTO_BOOTH_ADDON } from '../lib/pricing';
 
 type EventKey = 'wedding' | 'corporate' | 'private' | 'sweet16' | 'duo';
 
@@ -49,8 +49,14 @@ const QUOTED_EXTRAS = [
   { key: 'custom-edit',    label: 'Custom intro or edit produced for your event', hint: 'A bespoke first-dance edit, walk-in track, or company anthem, produced from scratch' },
   { key: 'highlight-reel', label: 'Highlight reel from the night',                hint: 'Edited video from your event, cut and delivered after' },
   { key: 'ceremony-sound', label: 'Separate ceremony or second-zone sound',       hint: 'A second system for an outdoor ceremony or terrace cocktail hour' },
-  { key: 'uplighting',     label: 'Uplighting and dance-floor lighting',          hint: 'Room uplighting in your colors, plus floor lighting' },
+  { key: 'floor-lighting', label: 'Dance-floor lighting',                         hint: 'Moving lights and effects over the dance floor' },
   { key: 'extra-mics',     label: 'Extra wireless mics for speeches or awards',   hint: 'Beyond the wireless mics already included' },
+];
+
+// Flat-rate add-ons (public/pricing.txt, Add-Ons). These add to the total.
+const PRICED_EXTRAS = [
+  { key: 'uplighting',  label: 'Uplighting',  price: UPLIGHTING_ADDON,  hint: '12 wireless uplights washing the room in your colors' },
+  { key: 'photo-booth', label: 'Photo booth', price: PHOTO_BOOTH_ADDON, hint: 'iPad photo booth with a large display for guests' },
 ];
 
 const money = (n: number) => '$' + n.toLocaleString('en-US');
@@ -124,6 +130,11 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
     if (region === 'tristate') {
       lines.push({ label: 'Travel outside NYC', value: 'quoted' });
     }
+    for (const p of PRICED_EXTRAS) {
+      if (!extras.includes(p.key)) continue;
+      total += p.price;
+      lines.push({ label: p.label, value: 'starting at ' + money(p.price) });
+    }
     for (const k of extras) {
       const x = QUOTED_EXTRAS.find(e => e.key === k);
       if (x) lines.push({ label: x.label, value: 'quoted' });
@@ -142,7 +153,7 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
       `Region: ${REGIONS.find(r => r.key === region)!.label}`,
       `Hours on site: ${hours}`,
       violinHours > 0 ? `Live violin: ${violinHours} hour(s)` : null,
-      extras.length ? `Extras requested: ${extras.map(k => QUOTED_EXTRAS.find(e => e.key === k)?.label).join('; ')}` : null,
+      extras.length ? `Extras requested: ${extras.map(k => PRICED_EXTRAS.find(e => e.key === k)?.label ?? QUOTED_EXTRAS.find(e => e.key === k)?.label).join('; ')}` : null,
       ``,
       `Starting price shown: ${money(quote.total)}+${quote.hasQuoted ? ' plus items marked quoted' : ''} (not a final quote)`,
     ].filter(Boolean);
@@ -232,6 +243,22 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
                 <p className="qc-hint">Live violin played over the DJ set, from {money(VIOLIN_HOURLY)}/hour. Most couples add it for the ceremony and cocktail hour.</p>
               </div>
             )}
+
+            <div className="qc-field">
+              <span className="qc-label">Add-ons</span>
+              <p className="qc-hint">With your DJ booking in NYC: delivery, setup and breakdown included.{region !== 'nyc' ? ' Outside NYC, travel and labor for add-ons are quoted.' : ''}</p>
+              <div className="qc-extras">
+                {PRICED_EXTRAS.map(x => (
+                  <label key={x.key} className={`qc-extra${extras.includes(x.key) ? ' is-on' : ''}`}>
+                    <input type="checkbox" checked={extras.includes(x.key)} onChange={() => { toggleExtra(x.key); trackEvent('quote_addon', { addon: x.key, on: !extras.includes(x.key) }); }} />
+                    <span>
+                      <strong>{x.label} <span className="qc-extra-price">+{money(x.price)}</span></strong>
+                      <em>{x.hint}</em>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
 
             <div className="qc-field">
               <span className="qc-label">Anything else? (quoted with your estimate)</span>

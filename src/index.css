@@ -7833,6 +7833,7 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .qc-extra input { margin-top: 3px; accent-color: var(--gold); flex-shrink: 0; }
 .qc-extra span { display: flex; flex-direction: column; gap: 3px; }
 .qc-extra strong { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+.qc-extra .qc-extra-price { display: inline; color: var(--gold); font-weight: 600; margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qc-extra em { font-style: normal; font-size: 0.78rem; color: color-mix(in srgb, var(--white) 58%, transparent); line-height: 1.5; }
 
 .qc-result {
