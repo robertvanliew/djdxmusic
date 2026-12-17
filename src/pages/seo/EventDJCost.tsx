@@ -106,7 +106,6 @@ export default function EventDJCost() {
                 "url": "https://djdxmusic.com/",
                 "sameAs": [
                   "https://www.ted.com/talks/dj_dx_finally_moving",
-                  "https://voyageatl.com/interview/life-work-with-robert-van-liew-of-national/",
                   "https://www.wikidata.org/wiki/Q17579958",
                   "https://musicbrainz.org/artist/8a6ee50a-8713-4828-a42f-8aa8f9579d6b"
                 ]
