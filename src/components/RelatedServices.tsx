@@ -37,6 +37,7 @@ const ALL: Record<string, Item> = {
   'song-request-qr-code':          { slug: 'song-request-qr-code',          title: 'Song Request QR Code',         desc: 'Free QR card: guests see what is playing and request songs.' },
   'office-holiday-party-run-of-show': { slug: 'office-holiday-party-run-of-show', title: 'Holiday Party Run of Show', desc: 'Free sample timelines for 2, 3 and 4 hour office parties.' },
   'last-minute-dj-nyc':            { slug: 'last-minute-dj-nyc',            title: 'Last-Minute DJ NYC',           desc: 'Dates in the next three weeks, live from the calendar.' },
+  'museum-landmark-event-dj-nyc': { slug: 'museum-landmark-event-dj-nyc', title: 'Museum & Landmark Events', desc: 'Galas and holiday parties in museum and landmark rooms. Played The Met.' },
   'law-firm-finance-event-dj-nyc': { slug: 'law-firm-finance-event-dj-nyc', title: 'Law Firm & Finance Events',    desc: 'Holiday parties, client receptions and in-office events.' },
   'store-opening-retail-event-dj-nyc': { slug: 'store-opening-retail-event-dj-nyc', title: 'Store Openings & Retail Events', desc: 'Pop-ups, trunk shows and in-store brand events.' },
   'wedding-welcome-party-after-party-dj-nyc-nj': { slug: 'wedding-welcome-party-after-party-dj-nyc-nj', title: 'Welcome Party & After-Party DJ', desc: 'The events around the wedding, one DJ for the weekend.' },
@@ -45,7 +46,7 @@ const ALL: Record<string, Item> = {
 };
 
 const RELATED: Record<string, string[]> = {
-  'corporate-event-dj-nyc-nj-ct':  ['holiday-party-dj-nyc-nj-ct', 'summer-party-dj-nyc-nj-ct', 'law-firm-finance-event-dj-nyc', 'how-to-hire-corporate-event-dj-nyc'],
+  'corporate-event-dj-nyc-nj-ct':  ['holiday-party-dj-nyc-nj-ct', 'museum-landmark-event-dj-nyc', 'law-firm-finance-event-dj-nyc', 'how-to-hire-corporate-event-dj-nyc'],
   'summer-party-dj-nyc-nj-ct':     ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'violin-dj-duo-nyc-nj', 'event-dj-cost-nyc-nj-ct'],
   'corporate-event-dj-jersey-city-nj': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'corporate-event-dj-brooklyn-ny', 'law-firm-finance-event-dj-nyc'],
   'corporate-event-dj-brooklyn-ny': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'corporate-event-dj-jersey-city-nj', 'store-opening-retail-event-dj-nyc'],
@@ -76,7 +77,8 @@ const RELATED: Record<string, string[]> = {
   'rb-dj-nyc-nj':                  ['rb-hip-hop-dj-nyc-nj', 'hip-hop-dj-nyc-nj', 'wedding-dj-nyc-nj', 'afrobeats-amapiano-dj-nyc-nj'],
   'house-jersey-club-dj-nyc-nj':   ['rooftop-party-dj-nyc', 'hip-hop-dj-nyc-nj', 'afrobeats-amapiano-dj-nyc-nj', 'dj-for-hire-nyc'],
   'last-minute-dj-nyc':            ['dj-for-hire-nyc', 'holiday-party-dj-nyc-nj-ct', 'private-party-dj-nyc-nj', 'corporate-event-dj-nyc-nj-ct'],
-  'law-firm-finance-event-dj-nyc': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'violin-dj-duo-nyc-nj', 'office-holiday-party-budget-calculator'],
+  'law-firm-finance-event-dj-nyc': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'museum-landmark-event-dj-nyc', 'violin-dj-duo-nyc-nj'],
+  'museum-landmark-event-dj-nyc': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'law-firm-finance-event-dj-nyc', 'violin-dj-duo-nyc-nj'],
   'store-opening-retail-event-dj-nyc': ['corporate-event-dj-nyc-nj-ct', 'hamptons-luxury-dj', 'corporate-event-dj-brooklyn-ny', 'violin-dj-duo-nyc-nj'],
   'wedding-welcome-party-after-party-dj-nyc-nj': ['wedding-dj-nyc-nj', 'rb-hip-hop-dj-nyc-nj', 'violin-dj-duo-nyc-nj', 'wedding-dj-cost-nyc'],
   'how-to-hire-corporate-event-dj-nyc': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'law-firm-finance-event-dj-nyc', 'office-holiday-party-budget-calculator'],

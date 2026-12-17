@@ -9577,3 +9577,30 @@ p { text-wrap: pretty; }
   .about-aside .stat-label { font-size: 0.6rem; letter-spacing: 0.14em; line-height: 1.5; }
   .about-aside .stat-sub { font-size: 0.72rem; line-height: 1.45; }
 }
+
+/* ── Museum & landmark page: "Every room has its own problem" ────────────────
+   src/pages/seo/MuseumLandmarkDJ.tsx. An editorial list: each room's photo,
+   what the room asked for, and how the music answered it. */
+.ml { padding: 100px 24px; border-top: 1px solid color-mix(in srgb, var(--gold) 12%, transparent); }
+.ml-inner { max-width: 1040px; }
+.ml-lead { max-width: 56ch; margin: 14px 0 40px; color: color-mix(in srgb, var(--white) 66%, transparent); line-height: 1.7; }
+.ml-rooms { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid color-mix(in srgb, var(--white) 9%, transparent); }
+.ml-room { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-top: 1px solid color-mix(in srgb, var(--white) 9%, transparent); }
+.ml-room-img { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; background: color-mix(in srgb, var(--white) 6%, transparent); }
+.ml-room-kind { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.ml-room-name { margin: 0 0 18px; font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.15; color: var(--white); }
+.ml-room-name a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ml-room-name a:hover, .ml-room-name a:focus-visible { background-size: 100% 1px; }
+.ml-room-name a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+.ml-room-name span { display: block; margin-top: 4px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 400; color: color-mix(in srgb, var(--white) 55%, transparent); }
+.ml-room-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 0; }
+.ml-room-dl dt { margin-bottom: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--white) 50%, transparent); }
+.ml-room-dl dd { margin: 0; font-size: 0.98rem; line-height: 1.65; color: color-mix(in srgb, var(--white) 82%, transparent); text-wrap: pretty; }
+@media (max-width: 900px) {
+  .ml-lead { margin-bottom: 28px; }
+  .ml-room { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .ml-room-img { width: 64px; height: 64px; border-radius: 10px; }
+  .ml-room-name { margin-bottom: 14px; }
+  .ml-room-dl { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ml-room-name a { transition: none; } }

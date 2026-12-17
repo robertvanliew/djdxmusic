@@ -98,6 +98,7 @@ const HolidayBudget = lazy(() => import('./pages/HolidayBudget.tsx'))
 const HolidayRunOfShow = lazy(() => import('./pages/HolidayRunOfShow.tsx'))
 const LastMinuteDJ = lazy(() => import('./pages/seo/LastMinuteDJ.tsx'))
 const LawFirmFinanceDJ = lazy(() => import('./pages/seo/LawFirmFinanceDJ.tsx'))
+const MuseumLandmarkDJ = lazy(() => import('./pages/seo/MuseumLandmarkDJ.tsx'))
 const RetailEventDJ = lazy(() => import('./pages/seo/RetailEventDJ.tsx'))
 const WeddingWeekendDJ = lazy(() => import('./pages/seo/WeddingWeekendDJ.tsx'))
 const PlannerProposal = lazy(() => import('./pages/PlannerProposal.tsx'))
@@ -239,6 +240,7 @@ const routes = (
             <Route path="/office-holiday-party-run-of-show" element={<HolidayRunOfShow />} />
             <Route path="/last-minute-dj-nyc" element={<LastMinuteDJ />} />
             <Route path="/law-firm-finance-event-dj-nyc" element={<LawFirmFinanceDJ />} />
+            <Route path="/museum-landmark-event-dj-nyc" element={<MuseumLandmarkDJ />} />
             <Route path="/store-opening-retail-event-dj-nyc" element={<RetailEventDJ />} />
             <Route path="/wedding-welcome-party-after-party-dj-nyc-nj" element={<WeddingWeekendDJ />} />
             <Route path="/dj-proposal-for-planners" element={<PlannerProposal />} />

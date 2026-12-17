@@ -221,6 +221,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://djdxmusic.com/museum-landmark-event-dj-nyc</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://djdxmusic.com/store-opening-retail-event-dj-nyc</loc>
