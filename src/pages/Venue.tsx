@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
+import { CLIENTS, VENUE_ENTITY, VENUE_ORGANIZER, VENUE_ROOM, orgNode, placeNode } from '../lib/entities';
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import BookingForm from '../components/BookingForm';
@@ -36,11 +37,17 @@ export default function Venue() {
   }
 
   const url = `https://djdxmusic.com/venues/${v.slug}`;
+  // One venue entity per page (stable @id), tied to Wikidata/Wikipedia and to
+  // the building and neighborhood it sits in (src/lib/entities.ts).
+  const placeId = `${url}#place`;
   const place = {
-    '@type': 'Place',
-    name: v.name,
+    ...placeNode({ name: v.name, ...(VENUE_ENTITY[v.slug] ?? {}) }),
+    '@id': placeId,
     ...(v.address ? { address: { '@type': 'PostalAddress', streetAddress: v.address.street, addressLocality: v.address.locality, addressRegion: v.address.region, postalCode: v.address.postalCode, addressCountry: 'US' } } : {}),
   };
+  const placeRef = { '@id': placeId, name: v.name };
+  const room = VENUE_ROOM[v.slug];
+  const organizer = VENUE_ORGANIZER[v.slug] ? CLIENTS[VENUE_ORGANIZER[v.slug]] : undefined;
   const schema: object[] = [
     { '@context': 'https://schema.org', '@type': 'WebPage', name: v.h1, url, description: v.description, about: place, mentions: v.soulShades ? [{ '@id': 'https://djdxmusic.com/#djdx' }, { '@id': 'https://soulshadesmusic.com/#soulshades' }] : { '@id': 'https://djdxmusic.com/#djdx' } },
     {
@@ -55,7 +62,7 @@ export default function Venue() {
   if (v.photos?.length) {
     schema.push(...v.photos.map(ph => imageSchema({
       src: `${ph.src}.jpg`, alt: ph.alt, caption: ph.caption, credit: ph.credit, date: v.event?.startDate,
-      place, w: ph.w, h: ph.h, pageUrl: url,
+      place: placeRef, w: ph.w, h: ph.h, pageUrl: url,
     })));
   }
   const allVideos = [...(v.video ? [v.video] : []), ...(v.videos ?? [])];
@@ -63,7 +70,7 @@ export default function Venue() {
     schema.push({
       '@context': 'https://schema.org', '@type': 'VideoObject', name: vid.name, description: vid.description,
       thumbnailUrl: `https://djdxmusic.com${vid.poster}`, contentUrl: `https://djdxmusic.com${vid.src}`,
-      uploadDate: vid.uploadDate, duration: vid.duration, contentLocation: place,
+      uploadDate: vid.uploadDate, duration: vid.duration, contentLocation: placeRef,
       ...videoRights(undefined, v.event?.startDate ?? vid.uploadDate),
     });
   }
@@ -83,9 +90,12 @@ export default function Venue() {
   }
   if (v.event) {
     schema.push({
-      '@context': 'https://schema.org', '@type': 'MusicEvent', name: v.event.name, startDate: v.event.startDate,
+      '@context': 'https://schema.org', '@type': 'MusicEvent', '@id': `${url}#event`, url, name: v.event.name, startDate: v.event.startDate,
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: place, performer: v.soulShades
+      location: room ? { '@type': 'Place', name: room, containedInPlace: place } : place,
+      ...(organizer ? { organizer: orgNode(organizer) } : {}),
+      ...(v.photos?.[0] ? { image: `https://djdxmusic.com${v.photos[0].src}.jpg` } : {}),
+      performer: v.soulShades
         ? [{ '@id': 'https://djdxmusic.com/#djdx' }, { '@type': 'MusicGroup', '@id': 'https://soulshadesmusic.com/#soulshades', name: 'Soul Shades', url: 'https://soulshadesmusic.com/' }]
         : { '@id': 'https://djdxmusic.com/#djdx' },
     });

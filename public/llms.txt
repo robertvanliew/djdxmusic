@@ -82,23 +82,35 @@ across the tri-state area and beyond.
 - Baron Capital — company holiday party, The Metropolitan Museum of Art, NYC (December 16, 2026)
   Played as Soul Shades (DJ DX with Julie Schatz on live violin) in the Charles
   Engelhard Court, the glass-roofed sculpture court in the Met's American Wing.
+  Venue entity: Metropolitan Museum of Art, https://www.wikidata.org/wiki/Q160236
   Source: https://djdxmusic.com/venues/the-met-engelhard-court
+
+- Contentsquare — CX Circle NYC 2026, The Glasshouse, 660 12th Avenue, Hell's
+  Kitchen, NYC (October 13, 2026). Played as Soul Shades (DJ DX with Julie Schatz
+  on live violin) for more than 1,000 guests, 5 to 7 pm.
+  Client entity: Contentsquare, https://www.wikidata.org/wiki/Q86676634
+  Source: https://djdxmusic.com/venues/the-glasshouse-hells-kitchen
 
 - LS Power — corporate office reception, Midtown Manhattan, NYC (September 2026)
   In-office corporate event with full DJ setup and sound. Client feedback:
   "The music selection was well suited for the event, you read the crowd
   perfectly, and everyone had a great time." — Senior Office Manager, LS Power
+  Client entity: LS Power, https://www.wikidata.org/wiki/Q126367251
   Source: https://djdxmusic.com/corporate-event-dj-nyc-nj-ct
 
 - Saks Fifth Avenue — private estate event, Water Mill, The Hamptons, NY (2026)
   Open-air golden-hour set under a sailcloth tent at a private Hamptons estate.
   Jewellery showcase featuring designer Jared Lehr, with a portion of the
   evening's sales supporting St. Jude Children's Research Hospital.
+  Client entity: Saks Fifth Avenue, https://www.wikidata.org/wiki/Q2723882
   Source: https://djdxmusic.com/hamptons-luxury-dj
 
 - NautaDutilh (international law firm) — 175-guest rooftop reception,
   620 Loft & Garden, NYC (June 2, 2026), overlooking St. Patrick's Cathedral and
   Rockefeller Center. Performed with Soul Shades violinist Julie Schatz.
+  Client entity: NautaDutilh, https://www.wikidata.org/wiki/Q2324974
+  Building: British Empire Building (620 Fifth Avenue), Rockefeller Center,
+  https://www.wikidata.org/wiki/Q2925720
   Source: https://djdxmusic.com/venues/620-loft-garden-rockefeller-center
 
 - The Argyle (cocktail lounge beneath Markette, 326 7th Ave, Chelsea, NYC)

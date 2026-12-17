@@ -9,6 +9,8 @@ import StickyMobileCTA from '../components/StickyMobileCTA';
 import RichText from '../components/RichText';
 import { caseStudyBySlug, CASE_STUDIES } from '../data/caseStudies';
 import { imageSchema } from '../lib/mediaRights';
+import { VENUES } from '../data/venues';
+import { CLIENTS, VENUE_ENTITY, orgNode, placeNode } from '../lib/entities';
 
 // One template for every /work/<slug> case study. Content lives in
 // src/data/caseStudies.ts. Uses the venue page styles (vn-*) in service.css.
@@ -30,9 +32,14 @@ export default function CaseStudy() {
   }
 
   const url = `https://djdxmusic.com/work/${c.slug}`;
+  // When the same event also has a venue page, share its entities (@id) so the
+  // case study and the venue page describe one event at one place, not two.
+  const venue = VENUES.find(v => v.event?.startDate === c.date);
+  const venueUrl = venue ? `https://djdxmusic.com/venues/${venue.slug}` : undefined;
+  const client = CLIENTS[c.client] ?? { name: c.client };
   const place = {
-    '@type': 'Place',
-    name: c.venueName || c.venueArea,
+    ...placeNode({ name: c.venueName || c.venueArea, ...(venue ? VENUE_ENTITY[venue.slug] ?? {} : {}) }),
+    ...(venueUrl ? { '@id': `${venueUrl}#place` } : {}),
     ...(c.venueAddress
       ? { address: { '@type': 'PostalAddress', streetAddress: c.venueAddress.street, addressLocality: c.venueAddress.locality, addressRegion: c.venueAddress.region, postalCode: c.venueAddress.postalCode, addressCountry: 'US' } }
       : { address: { '@type': 'PostalAddress', addressLocality: c.venueArea.split(',')[0], addressRegion: 'NY', addressCountry: 'US' } }),
@@ -43,10 +50,12 @@ export default function CaseStudy() {
       mainEntityOfPage: url, image: `https://djdxmusic.com${c.photos[0].src}`,
       author: { '@id': 'https://djdxmusic.com/#djdx' }, publisher: { '@id': 'https://djdxmusic.com/#service' },
       datePublished: '2026-11-23', isPartOf: { '@id': 'https://djdxmusic.com/#website' },
-      about: { '@type': 'Organization', name: c.client },
+      about: [orgNode(client), ...(venueUrl ? [{ '@id': `${venueUrl}#event` }] : [])],
     },
     {
-      '@context': 'https://schema.org', '@type': 'MusicEvent', name: `${c.client} event${c.venueName ? ` at ${c.venueName}` : ''}`,
+      '@context': 'https://schema.org', '@type': 'MusicEvent', name: venue?.event?.name ?? `${c.client} event${c.venueName ? ` at ${c.venueName}` : ''}`,
+      ...(venueUrl ? { '@id': `${venueUrl}#event` } : {}),
+      organizer: orgNode(client),
       startDate: c.date, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: place,
       performer: c.soulShades
