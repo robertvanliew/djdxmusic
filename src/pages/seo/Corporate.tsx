@@ -151,10 +151,10 @@ export default function Corporate() {
     <>
       <Helmet>
         <title>Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800</title>
-        <meta name="description" content="Corporate DJ for NYC office parties, galas and client events. Clients include Contentsquare, Saks Fifth Avenue and LS Power. From $2,800. COI and W-9 ready." />
+        <meta name="description" content="Corporate DJ for NYC office parties, galas and client events. Recent: Baron Capital at The Met, Contentsquare, Saks Fifth Avenue. From $2,800. COI ready." />
         <link rel="canonical" href="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
         <meta property="og:title" content="Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800" />
-        <meta property="og:description" content="Corporate DJ for NYC office parties, galas and client events. Clients include Contentsquare, Saks Fifth Avenue and LS Power. From $2,800. COI and W-9 ready." />
+        <meta property="og:description" content="Corporate DJ for NYC office parties, galas and client events. Recent: Baron Capital at The Met, Contentsquare, Saks Fifth Avenue. From $2,800. COI ready." />
         <meta property="og:url" content="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
         <meta property="og:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
         <meta property="og:type" content="website" />

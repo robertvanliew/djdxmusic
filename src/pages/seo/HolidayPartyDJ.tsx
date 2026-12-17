@@ -15,11 +15,17 @@ import { useNow } from '../../lib/useNow';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../../lib/textLink';
 
 import ProofBlock from '../../components/ProofBlock';
+import EventMedia from '../../components/EventMedia';
+import { SHOWCASE } from '../../data/showcase';
 import AuthorBio from '../../components/AuthorBio';
 // Client name for the most recent corporate booking shown on this page. Kept as
 // a single constant so the showcase can be anonymised ("a national energy
 // company") in one edit, matching the pattern used on the corporate page.
 const RECENT_CLIENT = 'LS Power';
+
+// Lead holiday proof: Baron Capital's holiday party at The Met, Dec 16 2026
+// (client cleared naming; never link their site). Data in src/data/showcase.ts.
+const MET = SHOWCASE.find(s => s.id === 'the-met')!;
 
 // This page exists because Search Console shows real, unserved demand that the
 // corporate page was never going to capture: "holiday party dj" (170
@@ -259,6 +265,29 @@ export default function HolidayPartyDJ() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── LEAD PROOF: THE MET ── */}
+      <section className="wp" aria-labelledby="holiday-met-title">
+        <div className="section-inner wp-inner">
+          <div className="sec-overline"><span className="sec-overline-line" /><span className="sec-label">This Season</span></div>
+          <div className="wp-top">
+            <h2 className="sec-title" id="holiday-met-title">A Holiday Party <span>at The Met</span></h2>
+            <p className="wp-lead">Baron Capital's 2026 holiday party in the Charles Engelhard Court, with live violin. Tap any photo or clip to see it full screen.</p>
+          </div>
+          <header className="wp-head">
+            <div>
+              <p className="wp-meta">{MET.date}</p>
+              <h3 className="wp-title">{MET.title} <span>at {MET.venue}</span></h3>
+              <p className="wp-sub">{MET.sub}</p>
+              <Link to={MET.href} className="wp-more">{MET.hrefLabel} <span aria-hidden="true">→</span></Link>
+            </div>
+            <dl className="wp-specs">
+              {MET.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </header>
+          <EventMedia items={MET.media} label={`${MET.title} at ${MET.venue}: photos and video`} />
         </div>
       </section>
 

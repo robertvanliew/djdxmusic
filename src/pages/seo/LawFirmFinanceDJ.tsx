@@ -23,14 +23,14 @@ export default function LawFirmFinanceDJ() {
     <LocalLanding
       path="/law-firm-finance-event-dj-nyc"
       title="Law Firm & Finance Event DJ NYC | Holiday Parties | DJ DX"
-      description="DJ for law firm and finance holiday parties, client receptions and in-office events in NYC. Played for NautaDutilh and LS Power. From $2,800. COI and W-9 ready."
+      description="DJ for law firm and finance holiday parties and client receptions in NYC. Played for Baron Capital at The Met, NautaDutilh and LS Power. From $2,800."
       heroImage="/nautadutilh-dj-dx-620-loft-garden-nyc.jpg"
       heroAlt="DJ DX performing at a law firm reception on the 620 Loft & Garden rooftop at Rockefeller Center, St. Patrick's Cathedral behind"
       overline="Law firms, finance and professional services"
       h1={<>Law Firm and Finance Event DJ <span>in New York City</span></>}
       answer={<>
         DJ DX plays holiday parties, client receptions and in-office events for law firms and financial firms in New York.
-        Recent clients include the law firm NautaDutilh and the energy investment firm LS Power. Packages start at $2,800, with a
+        Recent clients include the investment firm Baron Capital (its holiday party at The Met), the law firm NautaDutilh and the energy investment firm LS Power. Packages start at $2,800, with a
         contract, a certificate of insurance and a W-9 ready for your vendor file.
       </>}
       localHeading={<>A Room Full of Partners, Clients <span>and First-Years</span></>}

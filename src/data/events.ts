@@ -37,6 +37,18 @@ const JERSEY_CITY = '/corporate-event-dj-jersey-city-nj';
 const BROOKLYN = '/corporate-event-dj-brooklyn-ny';
 
 export const GIGS: GigEntry[] = [
+  // Baron Capital's holiday party at The Met (Charles Engelhard Court),
+  // 2026-12-16, as Soul Shades. Client cleared naming via Scarlett (2026-12-17).
+  {
+    eventType: 'Company holiday party with Soul Shades',
+    clientName: 'Baron Capital',
+    showClientName: true,
+    venueName: 'The Metropolitan Museum of Art',
+    showVenueName: true,
+    venueCity: 'Manhattan, NY',
+    date: '2026-12-16',
+    pages: [CORPORATE, HOLIDAY, '/violin-dj-duo-nyc-nj'],
+  },
   {
     eventType: 'Corporate and private event',
     venueName: 'Hutong New York',

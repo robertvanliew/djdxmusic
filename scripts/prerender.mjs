@@ -75,6 +75,7 @@ const STATIC_ROUTES = [
   '/song-request-qr-code',
   '/office-holiday-party-budget-calculator',
   '/dj-proposal-for-planners',
+  '/venues/the-met-engelhard-court',
   '/venues/hutong-nyc',
   '/venues/the-glasshouse-hells-kitchen',
   '/venues/the-argyle-chelsea',

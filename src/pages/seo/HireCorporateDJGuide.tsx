@@ -155,7 +155,7 @@ export default function HireCorporateDJGuide() {
             wording, and a written end time and overtime rate. The rest of this guide covers what to ask and what to watch for.
           </p>
           <p style={{ marginTop: '14px', fontSize: '12px', color: 'color-mix(in srgb, var(--white) 55%, transparent)', letterSpacing: '0.08em' }}>
-            Updated November 23, 2026 · Written by DJ DX · DJing since 1998 · Corporate clients include Contentsquare, Saks Fifth Avenue and LS Power
+            Updated November 23, 2026 · Written by DJ DX · DJing since 1998 · Corporate clients include Baron Capital, Contentsquare, Saks Fifth Avenue and LS Power
           </p>
         </div>
       </section>

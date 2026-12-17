@@ -5,7 +5,8 @@ import type { Media } from '../components/EventMedia';
 //
 // RULES (same as src/data/events.ts and src/data/venues.ts)
 // - Only confirmed facts. Clients named only with their OK (Contentsquare,
-//   NautaDutilh, Saks Fifth Avenue are approved; the Hutong client is not).
+//   NautaDutilh, Saks Fifth Avenue and Baron Capital are approved; the Hutong
+//   client is not). Baron Capital: name only, never link their site.
 // - Saks photos are (c) Linsey Kromer: keep `credit` on every one.
 // - Keep these in step with the venue and case study pages they link to.
 
@@ -26,6 +27,28 @@ const V = (name: string) => `/videos/${name}.mp4`;
 const P = (name: string) => `/videos/${name}-poster.jpg`;
 
 export const SHOWCASE: Showcase[] = [
+  {
+    id: 'the-met',
+    date: 'December 16, 2026',
+    title: 'Baron Capital Holiday Party',
+    venue: 'The Metropolitan Museum of Art',
+    sub: "DJ DX and violinist Julie Schatz played Baron Capital's holiday party in the Charles Engelhard Court, the Met's glass-roofed sculpture court, with the booth under the stained glass and the reflecting pool in front of it.",
+    specs: [
+      ['Client', 'Baron Capital'],
+      ['Venue', 'Charles Engelhard Court, The Met, 1000 Fifth Avenue'],
+      ['Event', 'Company holiday party'],
+      ['Set', 'DJ with live violin (Soul Shades)'],
+    ],
+    href: '/venues/the-met-engelhard-court',
+    hrefLabel: 'See every photo and clip from The Met',
+    media: [
+      { kind: 'img', src: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool.jpg', webp: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool.webp', alt: "DJ DX booth under the stained-glass windows of the Charles Engelhard Court at The Met, behind the reflecting pool", cap: 'The booth across the pool', w: 1200, h: 1600 },
+      { kind: 'video', src: V('met-engelhard-court-julie-schatz-violin'), poster: P('met-engelhard-court-julie-schatz-violin'), alt: 'Julie Schatz on live violin in the Engelhard Court at The Met', cap: 'Julie Schatz on violin' },
+      { kind: 'video', src: V('met-engelhard-court-party-under-diana'), poster: P('met-engelhard-court-party-under-diana'), alt: "Baron Capital's holiday party under the gilded Diana in the Engelhard Court at The Met", cap: 'Under the Diana' },
+      { kind: 'video', src: V('met-engelhard-court-dj-dx-baron-capital-holiday-party'), poster: P('met-engelhard-court-dj-dx-baron-capital-holiday-party'), alt: 'DJ DX at the booth in the Engelhard Court at The Met', cap: 'DJ DX at the booth' },
+      { kind: 'img', src: '/venues/met-engelhard-court-baron-capital-holiday-party-crowd.jpg', webp: '/venues/met-engelhard-court-baron-capital-holiday-party-crowd.webp', alt: "Guests at Baron Capital's holiday party in the Engelhard Court at The Met, seen from the DJ booth", cap: 'The party from the booth', w: 1200, h: 1600 },
+    ],
+  },
   {
     id: 'hutong',
     date: 'November 21, 2026',

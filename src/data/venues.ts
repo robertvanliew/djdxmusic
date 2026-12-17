@@ -44,6 +44,88 @@ const HOLIDAY = '/holiday-party-dj-nyc-nj-ct';
 const NYE = '/new-years-eve-dj-nyc';
 
 export const VENUES: Venue[] = [
+  // The Met, December 16, 2026. Confirmed by DJ DX: Baron Capital's holiday
+  // party in the Charles Engelhard Court (American Wing), played as Soul
+  // Shades with Julie Schatz. Booked through Scarlett; she and the client
+  // cleared naming Baron Capital (2026-12-17): name it, never link it.
+  // Room details (glass roof, pool, stained glass, gilded Diana) are only what
+  // the owner's photos show; the Diana is Saint-Gaudens'. Guest count, set
+  // times and music were not provided, so they are left off. Speech clips
+  // (guests and speakers up close) are deliberately not published.
+  {
+    slug: 'the-met-engelhard-court',
+    soulShades: true,
+    name: 'The Metropolitan Museum of Art',
+    area: 'Upper East Side, Manhattan',
+    summary: "Baron Capital's holiday party in the Engelhard Court, with live violin",
+    title: "DJ at The Met's Engelhard Court | Holiday Party | DJ DX",
+    description: "DJ DX and violinist Julie Schatz (Soul Shades) played Baron Capital's holiday party in the Engelhard Court at The Met on December 16, 2026.",
+    h1: 'DJ at The Met, Charles Engelhard Court',
+    overline: 'Venue: The Metropolitan Museum of Art, 1000 Fifth Avenue',
+    address: { street: '1000 Fifth Ave', locality: 'New York', region: 'NY', postalCode: '10028' },
+    intro: [
+      "The Charles Engelhard Court is the glass-roofed sculpture court in the American Wing of The Metropolitan Museum of Art. On December 16, 2026, DJ DX played Baron Capital's holiday party there, performing as Soul Shades, his DJ and live violin duo with Julie Schatz. The booth stood under the stained-glass windows at the end of the court, with the reflecting pool in front of it and Augustus Saint-Gaudens' gilded Diana above the crowd.",
+    ],
+    sections: [
+      {
+        h2: "Baron Capital's holiday party",
+        paras: [
+          "Guests filled the court between the sculptures and the lounge seating around the pool. Julie played live violin among them, walking the edge of the pool, while DJ DX ran the music from the booth across the water.",
+          "Planning a company holiday party in a landmark room? See [holiday party DJ in NYC](/holiday-party-dj-nyc-nj-ct), [corporate event DJ in NYC](/corporate-event-dj-nyc-nj-ct) and [DJ and live violin duo](/violin-dj-duo-nyc-nj).",
+        ],
+      },
+      {
+        h2: 'What a museum court needs from the DJ',
+        bullets: [
+          'Sound tuned for a tall room of stone, glass and water, so music carries without bouncing off every surface.',
+          'A clean, white booth that sits quietly in front of the art instead of looking like a nightclub rig.',
+          'Music that sits under conversation while guests walk the room, with live violin that can move through the crowd.',
+        ],
+      },
+    ],
+    cta: 'Planning a holiday party, gala or company event at The Met or another museum? Send your date and guest count, and you will hear back within 24 hours.',
+    bookingEventType: 'Corporate Event / Holiday Party',
+    photos: [
+      { src: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool', alt: "DJ DX booth under the stained-glass windows of the Charles Engelhard Court at The Met, behind the reflecting pool, at Baron Capital's holiday party", w: 1200, h: 1600, cap: 'The booth across the pool' },
+      { src: '/venues/met-engelhard-court-julie-schatz-violin-soul-shades', alt: 'Julie Schatz of Soul Shades playing live violin by the pool in the Engelhard Court at The Met', w: 1200, h: 1600, cap: 'Soul Shades in the court' },
+      { src: '/venues/met-engelhard-court-baron-capital-holiday-party-crowd', alt: "Guests at Baron Capital's holiday party in the Engelhard Court at The Met, seen from the DJ booth", w: 1200, h: 1600, cap: 'The party from the booth' },
+      { src: '/venues/met-engelhard-court-dj-dx-at-the-decks', alt: 'DJ DX at the decks in the Engelhard Court, The Metropolitan Museum of Art', w: 1200, h: 1600, cap: 'DJ DX at the decks' },
+      { src: '/venues/met-engelhard-court-dj-booth-stained-glass', alt: 'The white DJ DX booth beneath the columns and stained glass of the Engelhard Court at The Met', w: 1200, h: 1600, cap: 'Under the stained glass' },
+      { src: '/venues/met-engelhard-court-view-from-the-dj-booth', alt: 'The view from the DJ booth across the reflecting pool to the gilded Diana in the Engelhard Court at The Met', w: 1200, h: 1600, cap: 'View from the decks' },
+      { src: '/venues/metropolitan-museum-of-art-fifth-avenue-night', alt: 'The Metropolitan Museum of Art on Fifth Avenue lit up at night', w: 1200, h: 1600, cap: '1000 Fifth Avenue' },
+    ],
+    video: {
+      src: '/videos/met-engelhard-court-dj-dx-baron-capital-holiday-party.mp4',
+      poster: '/videos/met-engelhard-court-dj-dx-baron-capital-holiday-party-poster.jpg',
+      name: "DJ DX at the decks, Baron Capital's holiday party at The Met",
+      description: "DJ DX at the booth in the Charles Engelhard Court, The Metropolitan Museum of Art, for Baron Capital's holiday party, December 16, 2026.",
+      uploadDate: '2026-12-17T12:00:00-05:00',
+      duration: 'PT21S',
+      w: 720, h: 1280,
+      cap: 'DJ DX at the booth',
+    },
+    videos: [
+      ['met-engelhard-court-julie-schatz-violin', 'Julie Schatz on live violin in the Engelhard Court at The Met', 'Julie Schatz on violin', 'PT23S'],
+      ['met-engelhard-court-party-under-diana', "Baron Capital's holiday party under the gilded Diana in the Engelhard Court at The Met", 'Under the Diana', 'PT35S'],
+      ['met-engelhard-court-violin-by-the-pool', 'Live violin by the reflecting pool in the Engelhard Court at The Met', 'Violin by the pool', 'PT25S'],
+      ['met-engelhard-court-from-the-crowd-to-the-decks', 'From the crowd to the decks in the Engelhard Court at The Met', 'Crowd to the decks', 'PT15S'],
+      ['met-engelhard-court-party-by-the-fountain', 'Guests by the fountain at a holiday party in the Engelhard Court at The Met', 'By the fountain', 'PT14S'],
+      ['met-engelhard-court-the-booth-under-the-loggia', 'Across the reflecting pool to the DJ DX booth in the Engelhard Court at The Met', 'Across the pool to the booth', 'PT37S'],
+      ['met-engelhard-court-guests-among-the-sculptures', 'Guests among the sculptures in the Engelhard Court at The Met', 'Among the sculptures', 'PT14S'],
+      ['met-engelhard-court-room-filling-up', 'The Engelhard Court at The Met filling up for a holiday party', 'The court fills up', 'PT16S'],
+    ].map(([slug, name, cap, duration]) => ({
+      src: `/videos/${slug}.mp4`,
+      poster: `/videos/${slug}-poster.jpg`,
+      name,
+      description: `${name}, December 16, 2026.`,
+      uploadDate: '2026-12-17T12:00:00-05:00',
+      duration,
+      w: 540, h: 960,
+      cap,
+    })),
+    event: { name: "Baron Capital holiday party at The Met's Engelhard Court", startDate: '2026-12-16' },
+    pages: [CORPORATE, HOLIDAY, '/violin-dj-duo-nyc-nj'],
+  },
   // Hutong, November 21, 2026. Confirmed by DJ DX: venue, date, private event,
   // Bloomberg Tower (731 Lexington Avenue). Address, "Midtown" and room capacities are quoted from
   // Hutong's own site (hutong-nyc.com, read 2026-11-28). Event type, guest
