@@ -74,7 +74,9 @@ const GROUPS: { title: string; links: L[] }[] = [
       { to: '/live-run-of-show', label: 'Live Run of Show' },
       { to: '/office-party-music-poll', label: 'Office Party Music Poll' },
       { to: '/wedding-entrance-songs', label: 'Wedding Entrance Songs' },
-      { to: '/last-dance-songs-wedding', label: 'Last Dance Songs' },
+      { to: '/last-dance-songs-wedding', label: 'Last Dance & Exit Songs' },
+      { to: '/cake-cutting-songs', label: 'Cake Cutting Songs' },
+      { to: '/wedding-do-not-play-list', label: 'Do-Not-Play List' },
     ],
   },
 ];

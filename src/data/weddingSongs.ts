@@ -1,4 +1,5 @@
-// Song finder data for /wedding-entrance-songs and /last-dance-songs-wedding.
+// Song finder data for /wedding-entrance-songs, /last-dance-songs-wedding,
+// /cake-cutting-songs and /wedding-do-not-play-list.
 //
 // RULES
 // - Real songs only, with the credited artist and the original release year.
@@ -11,6 +12,9 @@ export interface WSong { id: string; title: string; artist: string; year: number
 
 export const ENTRANCE_VIBES = ['Hype', 'Feel-good', 'Classy', 'Romantic'] as const;
 export const LAST_VIBES = ['Sing-along', 'Slow dance', 'Upbeat send-off'] as const;
+export const CAKE_VIBES = ['Sweet pun', 'Playful', 'Romantic', 'Feel-good'] as const;
+// On the do-not-play list the "vibe" is the reason couples rule a song out.
+export const DNP_VIBES = ['Line dance', 'Overplayed', 'Breakup song', 'Wrong message', 'Too suggestive', 'Novelty'] as const;
 
 export const ENTRANCE: WSong[] = [
   { id: 'e01', title: 'Crazy in Love', artist: 'Beyoncé feat. Jay-Z', year: 2003, genre: 'R&B & Soul', vibe: 'Hype' },
@@ -90,4 +94,86 @@ export const LAST_DANCE: WSong[] = [
   { id: 'l30', title: 'Vivir Mi Vida', artist: 'Marc Anthony', year: 2013, genre: 'Latin', vibe: 'Upbeat send-off' },
   { id: 'l31', title: 'Calm Down', artist: 'Rema & Selena Gomez', year: 2022, genre: 'Afrobeats', vibe: 'Upbeat send-off' },
   { id: 'l32', title: 'Lovely Day', artist: 'Bill Withers', year: 1977, genre: 'R&B & Soul', vibe: 'Upbeat send-off' },
+  // Exit songs: the send-off as guests line up for a sparkler or bubble exit
+  { id: 'l33', title: 'Celebration', artist: 'Kool & the Gang', year: 1980, genre: 'R&B & Soul', vibe: 'Upbeat send-off' },
+  { id: 'l34', title: 'You Make My Dreams', artist: 'Daryl Hall & John Oates', year: 1980, genre: 'Pop', vibe: 'Upbeat send-off' },
+  { id: 'l35', title: 'Walking on Sunshine', artist: 'Katrina and the Waves', year: 1985, genre: 'Pop', vibe: 'Upbeat send-off' },
+  { id: 'l36', title: 'Home', artist: 'Edward Sharpe & the Magnetic Zeros', year: 2009, genre: 'Rock', vibe: 'Sing-along' },
+  { id: 'l37', title: 'This Will Be (An Everlasting Love)', artist: 'Natalie Cole', year: 1975, genre: 'R&B & Soul', vibe: 'Upbeat send-off' },
+  { id: 'l38', title: 'Ho Hey', artist: 'The Lumineers', year: 2012, genre: 'Rock', vibe: 'Sing-along' },
+  { id: 'l39', title: 'Best Day of My Life', artist: 'American Authors', year: 2013, genre: 'Pop', vibe: 'Upbeat send-off' },
+  { id: 'l40', title: 'Signed, Sealed, Delivered I\'m Yours', artist: 'Stevie Wonder', year: 1970, genre: 'R&B & Soul', vibe: 'Upbeat send-off' },
+];
+
+export const CAKE: WSong[] = [
+  { id: 'c01', title: 'Sugar, Sugar', artist: 'The Archies', year: 1969, genre: 'Classics', vibe: 'Sweet pun' },
+  { id: 'c02', title: 'Pour Some Sugar on Me', artist: 'Def Leppard', year: 1987, genre: 'Rock', vibe: 'Sweet pun' },
+  { id: 'c03', title: 'Sugar', artist: 'Maroon 5', year: 2014, genre: 'Pop', vibe: 'Sweet pun' },
+  { id: 'c04', title: 'How Sweet It Is (To Be Loved by You)', artist: 'Marvin Gaye', year: 1964, genre: 'R&B & Soul', vibe: 'Sweet pun' },
+  { id: 'c05', title: 'Cake by the Ocean', artist: 'DNCE', year: 2015, genre: 'Pop', vibe: 'Sweet pun' },
+  { id: 'c06', title: "I Can't Help Myself (Sugar Pie Honey Bunch)", artist: 'Four Tops', year: 1965, genre: 'R&B & Soul', vibe: 'Sweet pun' },
+  { id: 'c07', title: 'Candy', artist: 'Cameo', year: 1986, genre: 'R&B & Soul', vibe: 'Sweet pun' },
+  { id: 'c08', title: 'Honey', artist: 'Mariah Carey', year: 1997, genre: 'R&B & Soul', vibe: 'Sweet pun' },
+  { id: 'c09', title: 'I Want Candy', artist: 'Bow Wow Wow', year: 1982, genre: 'Rock', vibe: 'Sweet pun' },
+  { id: 'c10', title: 'Banana Pancakes', artist: 'Jack Johnson', year: 2005, genre: 'Pop', vibe: 'Sweet pun' },
+  { id: 'c11', title: 'Sugar', artist: 'Robin Schulz feat. Francesco Yates', year: 2015, genre: 'House & Dance', vibe: 'Sweet pun' },
+  { id: 'c12', title: 'Sweet Child o\' Mine', artist: "Guns N' Roses", year: 1987, genre: 'Rock', vibe: 'Playful' },
+  { id: 'c13', title: 'Happy Together', artist: 'The Turtles', year: 1967, genre: 'Classics', vibe: 'Playful' },
+  { id: 'c14', title: 'I Got You Babe', artist: 'Sonny & Cher', year: 1965, genre: 'Classics', vibe: 'Playful' },
+  { id: 'c15', title: 'You Make My Dreams', artist: 'Daryl Hall & John Oates', year: 1980, genre: 'Pop', vibe: 'Playful' },
+  { id: 'c16', title: 'Bidi Bidi Bom Bom', artist: 'Selena', year: 1994, genre: 'Latin', vibe: 'Playful' },
+  { id: 'c17', title: "Let's Stay Together", artist: 'Al Green', year: 1971, genre: 'R&B & Soul', vibe: 'Romantic' },
+  { id: 'c18', title: 'Sweet Thing', artist: 'Rufus & Chaka Khan', year: 1974, genre: 'R&B & Soul', vibe: 'Romantic' },
+  { id: 'c19', title: 'Sweet Love', artist: 'Anita Baker', year: 1986, genre: 'R&B & Soul', vibe: 'Romantic' },
+  { id: 'c20', title: 'You Are the Sunshine of My Life', artist: 'Stevie Wonder', year: 1972, genre: 'R&B & Soul', vibe: 'Romantic' },
+  { id: 'c21', title: 'Kiss Me', artist: 'Sixpence None the Richer', year: 1997, genre: 'Pop', vibe: 'Romantic' },
+  { id: 'c22', title: 'Better Together', artist: 'Jack Johnson', year: 2005, genre: 'Pop', vibe: 'Romantic' },
+  { id: 'c23', title: "I'm Yours", artist: 'Jason Mraz', year: 2008, genre: 'Pop', vibe: 'Romantic' },
+  { id: 'c24', title: 'Love Nwantiti (Ah Ah Ah)', artist: 'CKay', year: 2019, genre: 'Afrobeats', vibe: 'Romantic' },
+  { id: 'c25', title: 'Joro', artist: 'Wizkid', year: 2019, genre: 'Afrobeats', vibe: 'Romantic' },
+  { id: 'c26', title: 'Lovely Day', artist: 'Bill Withers', year: 1977, genre: 'R&B & Soul', vibe: 'Feel-good' },
+  { id: 'c27', title: "Ain't Nobody", artist: 'Rufus & Chaka Khan', year: 1983, genre: 'R&B & Soul', vibe: 'Feel-good' },
+  { id: 'c28', title: 'Suavemente', artist: 'Elvis Crespo', year: 1998, genre: 'Latin', vibe: 'Feel-good' },
+  { id: 'c29', title: 'Love and Happiness', artist: 'Al Green', year: 1972, genre: 'R&B & Soul', vibe: 'Feel-good' },
+  { id: 'c30', title: 'Sweet Disposition', artist: 'The Temper Trap', year: 2008, genre: 'Rock', vibe: 'Feel-good' },
+];
+
+// Songs couples most often rule out. Not a judgement on the songs: several are
+// dance floor favourites for other crowds, which is why the choice is theirs.
+export const DNP: WSong[] = [
+  { id: 'd01', title: 'Macarena (Bayside Boys Mix)', artist: 'Los del Río', year: 1995, genre: 'Latin', vibe: 'Line dance' },
+  { id: 'd02', title: 'Cha Cha Slide', artist: 'DJ Casper', year: 2000, genre: 'House & Dance', vibe: 'Line dance' },
+  { id: 'd03', title: 'Cupid Shuffle', artist: 'Cupid', year: 2007, genre: 'R&B & Soul', vibe: 'Line dance' },
+  { id: 'd04', title: 'Y.M.C.A.', artist: 'Village People', year: 1978, genre: 'Classics', vibe: 'Line dance' },
+  { id: 'd05', title: 'Electric Boogie (Electric Slide)', artist: 'Marcia Griffiths', year: 1983, genre: 'Classics', vibe: 'Line dance' },
+  { id: 'd06', title: 'Cotton Eye Joe', artist: 'Rednex', year: 1994, genre: 'House & Dance', vibe: 'Line dance' },
+  { id: 'd07', title: 'Achy Breaky Heart', artist: 'Billy Ray Cyrus', year: 1992, genre: 'Pop', vibe: 'Line dance' },
+  { id: 'd08', title: 'Wobble', artist: 'V.I.C.', year: 2008, genre: 'Hip-Hop', vibe: 'Line dance' },
+  { id: 'd09', title: 'Tootsee Roll', artist: '69 Boyz', year: 1994, genre: 'Hip-Hop', vibe: 'Line dance' },
+  { id: 'd10', title: 'Party Rock Anthem', artist: 'LMFAO feat. Lauren Bennett & GoonRock', year: 2011, genre: 'House & Dance', vibe: 'Overplayed' },
+  { id: 'd11', title: 'Sweet Caroline', artist: 'Neil Diamond', year: 1969, genre: 'Classics', vibe: 'Overplayed' },
+  { id: 'd12', title: 'Mr. Brightside', artist: 'The Killers', year: 2004, genre: 'Rock', vibe: 'Overplayed' },
+  { id: 'd13', title: 'Love Shack', artist: "The B-52's", year: 1989, genre: 'Rock', vibe: 'Overplayed' },
+  { id: 'd14', title: 'Wagon Wheel', artist: 'Darius Rucker', year: 2013, genre: 'Pop', vibe: 'Overplayed' },
+  { id: 'd15', title: 'Despacito', artist: 'Luis Fonsi feat. Daddy Yankee', year: 2017, genre: 'Latin', vibe: 'Overplayed' },
+  { id: 'd16', title: 'Single Ladies (Put a Ring on It)', artist: 'Beyoncé', year: 2008, genre: 'R&B & Soul', vibe: 'Overplayed' },
+  { id: 'd17', title: 'Uptown Funk', artist: 'Mark Ronson feat. Bruno Mars', year: 2014, genre: 'Pop', vibe: 'Overplayed' },
+  { id: 'd18', title: 'Happy', artist: 'Pharrell Williams', year: 2013, genre: 'Pop', vibe: 'Overplayed' },
+  { id: 'd19', title: 'Wonderwall', artist: 'Oasis', year: 1995, genre: 'Rock', vibe: 'Overplayed' },
+  { id: 'd20', title: 'Gasolina', artist: 'Daddy Yankee', year: 2004, genre: 'Latin', vibe: 'Overplayed' },
+  { id: 'd21', title: 'Irreplaceable', artist: 'Beyoncé', year: 2006, genre: 'R&B & Soul', vibe: 'Breakup song' },
+  { id: 'd22', title: 'Since U Been Gone', artist: 'Kelly Clarkson', year: 2004, genre: 'Pop', vibe: 'Breakup song' },
+  { id: 'd23', title: 'Before He Cheats', artist: 'Carrie Underwood', year: 2005, genre: 'Pop', vibe: 'Breakup song' },
+  { id: 'd24', title: 'We Are Never Ever Getting Back Together', artist: 'Taylor Swift', year: 2012, genre: 'Pop', vibe: 'Breakup song' },
+  { id: 'd25', title: 'Someone Like You', artist: 'Adele', year: 2011, genre: 'Pop', vibe: 'Breakup song' },
+  { id: 'd26', title: 'Total Eclipse of the Heart', artist: 'Bonnie Tyler', year: 1983, genre: 'Rock', vibe: 'Breakup song' },
+  { id: 'd27', title: 'Flowers', artist: 'Miley Cyrus', year: 2023, genre: 'Pop', vibe: 'Breakup song' },
+  { id: 'd28', title: 'Every Breath You Take', artist: 'The Police', year: 1983, genre: 'Rock', vibe: 'Wrong message' },
+  { id: 'd29', title: 'Blurred Lines', artist: 'Robin Thicke feat. T.I. & Pharrell', year: 2013, genre: 'Pop', vibe: 'Wrong message' },
+  { id: 'd30', title: 'Get Low', artist: 'Lil Jon & the East Side Boyz feat. Ying Yang Twins', year: 2002, genre: 'Hip-Hop', vibe: 'Too suggestive' },
+  { id: 'd31', title: 'Baby Got Back', artist: 'Sir Mix-a-Lot', year: 1992, genre: 'Hip-Hop', vibe: 'Too suggestive' },
+  { id: 'd32', title: 'Hot in Herre', artist: 'Nelly', year: 2002, genre: 'Hip-Hop', vibe: 'Too suggestive' },
+  { id: 'd33', title: 'Gangnam Style', artist: 'PSY', year: 2012, genre: 'Pop', vibe: 'Novelty' },
+  { id: 'd34', title: 'Who Let the Dogs Out', artist: 'Baha Men', year: 2000, genre: 'Pop', vibe: 'Novelty' },
+  { id: 'd35', title: 'Baby Shark', artist: 'Pinkfong', year: 2016, genre: 'Pop', vibe: 'Novelty' },
 ];
