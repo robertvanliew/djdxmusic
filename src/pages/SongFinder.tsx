@@ -7,13 +7,14 @@ import StickyMobileCTA from '../components/StickyMobileCTA';
 import AuthorBio from '../components/AuthorBio';
 import BookingForm from '../components/BookingForm';
 import { trackEvent } from '../lib/analytics';
-import { ENTRANCE, LAST_DANCE, CAKE, DNP, ENTRANCE_VIBES, LAST_VIBES, CAKE_VIBES, DNP_VIBES, type WSong, type Genre } from '../data/weddingSongs';
+import { ENTRANCE, LAST_DANCE, CAKE, DNP, SWEET16, ENTRANCE_VIBES, LAST_VIBES, CAKE_VIBES, DNP_VIBES, SWEET16_VIBES, type WSong, type Genre } from '../data/weddingSongs';
 
 // Four wedding song tools built from one component:
 //   /wedding-entrance-songs     (grand entrance + wedding party intros)
 //   /last-dance-songs-wedding   (the final song of the night and the exit)
 //   /cake-cutting-songs         (the cake cutting moment)
 //   /wedding-do-not-play-list   (songs the couple rules out; "ban" mode)
+//   /sweet-16-songs             (Sweet 16: entrance, candle lighting, father-daughter, dance floor)
 // The whole list is in the prerendered HTML so search engines read every song;
 // filters only hide rows. A couple's picks live in the URL (?list=e01,e14) so
 // they can send the list to a partner, the wedding party or their DJ.
@@ -22,14 +23,17 @@ import { ENTRANCE, LAST_DANCE, CAKE, DNP, ENTRANCE_VIBES, LAST_VIBES, CAKE_VIBES
 // underneath (Soul Shades). The "Make it live" option adds that request to the
 // inquiry message so the lead email shows it.
 
-type Kind = 'entrance' | 'last' | 'cake' | 'dnp';
+type Kind = 'entrance' | 'last' | 'cake' | 'dnp' | 'sweet16';
 interface Cfg {
   path: string; title: string; description: string; h1: [string, string]; over: string; lead: string;
   songs: WSong[]; vibes: readonly string[]; vibeLabel: string; others: { to: string; label: string }[];
   howH2: string; how: string[]; faq: { q: string; a: string }[]; event: string;
   listName: string; published: string; modified: string;
   ban?: boolean; live?: string;
+  // Non-wedding finders: breadcrumb parent, booking event type, FAQ heading
+  crumb?: { to: string; label: string }; eventType?: string; faqH2?: string;
 }
+const WEDDING_CRUMB = { to: '/wedding-dj-nyc-nj', label: 'Wedding DJ' };
 
 const CFG: Record<Kind, Cfg> = {
   entrance: {
@@ -139,6 +143,33 @@ const CFG: Record<Kind, Cfg> = {
     ],
     event: 'do_not_play',
   },
+  sweet16: {
+    path: '/sweet-16-songs',
+    title: 'Sweet 16 Songs: Entrance, Candle Lighting & Father-Daughter | DJ DX',
+    description: 'Find Sweet 16 songs for every moment: grand entrance, candle lighting ceremony, father-daughter dance and the dance floor. Save a list and send it to your DJ.',
+    h1: ['Sweet 16', 'Song Finder'],
+    over: 'Free song finder',
+    lead: 'A Sweet 16 has four music moments that matter: the grand entrance, the candle lighting, the father-daughter dance and the dance floor. Filter by moment, genre and decade, tap the songs you like, and send the list to your daughter, the family or your DJ. Songs with explicit originals are marked and played as clean edits.',
+    songs: SWEET16, vibes: SWEET16_VIBES, vibeLabel: 'Moment',
+    others: [{ to: '/sweet-16-dj-nyc-nj', label: 'Sweet 16 DJ in NYC & NJ' }, { to: '/birthday-party-dj-nyc-nj', label: 'Birthday party DJ' }, { to: '/wedding-do-not-play-list', label: 'Do-not-play list builder' }],
+    listName: 'Sweet 16', published: '2026-12-17', modified: '2026-12-17',
+    crumb: { to: '/sweet-16-dj-nyc-nj', label: 'Sweet 16 DJ' }, eventType: 'Sweet 16 / Quinceañera / Mitzvah', faqH2: 'Questions parents ask',
+    live: 'Make the father-daughter dance or the candle lighting live: Julie Schatz plays it on violin while DJ DX mixes underneath, so the room goes quiet for the moment and the party picks straight back up after.',
+    howH2: 'How to plan the music for a Sweet 16',
+    how: [
+      'Start with the entrance. It sets the tone for the whole night, so pick a song your daughter actually loves, not one the adults think is fun. The DJ starts at the hook and the emcee introduces her over it.',
+      'Plan the candle lighting as a list, not one song. Each candle honors a person or a group (grandparents, parents, siblings, best friends, someone being remembered) and each gets a short song. Most families use 16 candles; some add a 17th for good luck. Write the names in order with a song next to each and send it to your DJ a week before.',
+      'Keep the father-daughter dance short. About two minutes is enough. Many families start with a slow song and have the DJ switch to something upbeat halfway, which gets a laugh and brings everyone to the floor.',
+      'Build the dance floor for two crowds. Teens want what is on their phones right now; grandparents want songs they know. A good DJ plays the teens\' music for most of the night and drops in a few crossovers everyone sings.',
+    ],
+    faq: [
+      { q: 'How many songs do you need for a Sweet 16 candle lighting?', a: 'One per candle or per group. With 16 candles that can be 16 short songs, but many families group candles (all the cousins, all the friends from school) so there are 6 to 10 songs, each played for 30 to 60 seconds.' },
+      { q: 'What is a good father-daughter dance song for a Sweet 16?', a: 'Classics like My Girl and Isn\'t She Lovely work for every family. For something more personal, Never Grow Up by Taylor Swift and Daughters by John Mayer are written about growing up. A short slow song into an upbeat switch is a popular way to do it.' },
+      { q: 'Can the DJ play clean versions of the songs teens want?', a: 'Yes. Songs marked Clean edit here have explicit originals, and DJ DX plays the radio edit at Sweet 16s. Parents can also add any song or artist to a do-not-play list.' },
+      { q: 'Can a Sweet 16 have live violin?', a: 'Yes. Julie Schatz can play the father-daughter dance or part of the candle lighting on violin while DJ DX mixes underneath. It can be booked for one moment without a full set.' },
+    ],
+    event: 'sweet16',
+  },
 };
 
 const GENRES: Genre[] = ['R&B & Soul', 'Hip-Hop', 'Pop', 'Rock', 'Latin', 'Afrobeats', 'House & Dance', 'Classics'];
@@ -150,6 +181,7 @@ const keep = (k: string, v: string[]) => { try { localStorage.setItem(k, v.join(
 
 export default function SongFinder({ kind }: { kind: Kind }) {
   const c = CFG[kind];
+  const crumb = c.crumb ?? WEDDING_CRUMB;
   const URL = `https://djdxmusic.com${c.path}`;
   const KEY = `djdx-songs-${kind}`;
   const valid = useMemo(() => new Set(c.songs.map(s => s.id)), [c.songs]);
@@ -218,7 +250,7 @@ export default function SongFinder({ kind }: { kind: Kind }) {
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://djdxmusic.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Wedding DJ', item: 'https://djdxmusic.com/wedding-dj-nyc-nj' },
+        { '@type': 'ListItem', position: 2, name: crumb.label, item: `https://djdxmusic.com${crumb.to}` },
         { '@type': 'ListItem', position: 3, name: c.h1.join(' '), item: URL },
       ],
     },
@@ -245,7 +277,7 @@ export default function SongFinder({ kind }: { kind: Kind }) {
       <SiteNav />
       <main className="vn-main">
         <div className="vn-inner">
-          <nav className="vn-crumbs" aria-label="Breadcrumb"><Link to="/wedding-dj-nyc-nj">Wedding DJ</Link> / {c.h1.join(' ')}</nav>
+          <nav className="vn-crumbs" aria-label="Breadcrumb"><Link to={crumb.to}>{crumb.label}</Link> / {c.h1.join(' ')}</nav>
           <div className="sec-overline"><span className="sec-label">{c.over}</span></div>
           <h1 className="sec-title vn-h1">{keepWords(c.h1[0])} <span>{keepWords(c.h1[1])}</span></h1>
           <p className="vn-p vn-lead">{c.lead}</p>
@@ -325,12 +357,18 @@ export default function SongFinder({ kind }: { kind: Kind }) {
           </section>
 
           <section className="vn-sec" id="faq">
-            <h2 className="vn-h2">Questions couples ask</h2>
+            <h2 className="vn-h2">{c.faqH2 ?? 'Questions couples ask'}</h2>
             {c.faq.map(f => <div key={f.q} className="pl-faq"><h3>{f.q}</h3><p className="vn-p">{f.a}</p></div>)}
           </section>
 
           <section className="vn-sec">
             <h2 className="vn-h2">More for the music plan</h2>
+            {kind === 'sweet16' ? (
+              <p className="vn-p">
+                {c.others.map((o, n) => <span key={o.to}>{n ? ' · ' : ''}<Link to={o.to}>{o.label}</Link></span>)} ·{' '}
+                <Link to="/violin-dj-duo-nyc-nj">DJ and live violin</Link> · <Link to="/sweet-16-dj-hudson-valley-ny">Sweet 16 DJ in the Hudson Valley</Link>
+              </p>
+            ) : (<>
             <p className="vn-p">
               {c.others.map(o => <span key={o.to}><Link to={o.to}>{o.label}</Link> · </span>)}<Link to="/plan">Full wedding music plan</Link> ·{' '}
               <Link to="/wedding-entertainment-package-nyc-nj">Ceremony violin and reception DJ, one booking</Link> ·{' '}
@@ -340,6 +378,7 @@ export default function SongFinder({ kind }: { kind: Kind }) {
               Still choosing your first dance? Violinist Julie Schatz has a <a href="https://julieschatzmusic.com/first-dance-song-finder/">first dance song finder</a>, plus finders for the <a href="https://julieschatzmusic.com/walking-down-the-aisle-song-finder/">walk down the aisle</a> and <a href="https://julieschatzmusic.com/parent-dance-song-finder/">parent dances</a>.
               She and DJ DX perform together as <a href="https://soulshadesmusic.com/">Soul Shades</a>.
             </p>
+            </>)}
           </section>
         </div>
       </main>
@@ -357,7 +396,7 @@ export default function SongFinder({ kind }: { kind: Kind }) {
               </p>
             </div>
             <div className="booking-right">
-              <BookingForm key={formKey} formName={`song_finder_${c.event}`} initial={{ eventType: 'Wedding', message }} />
+              <BookingForm key={formKey} formName={`song_finder_${c.event}`} initial={{ eventType: c.eventType ?? 'Wedding', message }} />
             </div>
           </div>
         </div>

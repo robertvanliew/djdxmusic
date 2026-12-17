@@ -71,6 +71,7 @@ const STATIC_ROUTES = [
   '/last-dance-songs-wedding',
   '/cake-cutting-songs',
   '/wedding-do-not-play-list',
+  '/sweet-16-songs',
   '/80s-90s-throwback-party-dj-nyc-nj',
   '/bilingual-dj-emcee-nyc-nj',
   '/open-dates',

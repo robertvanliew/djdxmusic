@@ -196,6 +196,7 @@ const routes = (
             <Route path="/last-dance-songs-wedding" element={<SongFinder kind="last" />} />
             <Route path="/cake-cutting-songs" element={<SongFinder kind="cake" />} />
             <Route path="/wedding-do-not-play-list" element={<SongFinder kind="dnp" />} />
+            <Route path="/sweet-16-songs" element={<SongFinder kind="sweet16" />} />
             <Route path="/verified" element={<Verified />} />
             <Route path="/confirm" element={<Confirm />} />
             <Route path="/venues/:slug" element={<Venue />} />

@@ -1,5 +1,5 @@
 // Song finder data for /wedding-entrance-songs, /last-dance-songs-wedding,
-// /cake-cutting-songs and /wedding-do-not-play-list.
+// /cake-cutting-songs, /wedding-do-not-play-list and /sweet-16-songs.
 //
 // RULES
 // - Real songs only, with the credited artist and the original release year.
@@ -12,6 +12,8 @@ export interface WSong { id: string; title: string; artist: string; year: number
 
 export const ENTRANCE_VIBES = ['Hype', 'Feel-good', 'Classy', 'Romantic'] as const;
 export const LAST_VIBES = ['Sing-along', 'Slow dance', 'Upbeat send-off'] as const;
+// On the Sweet 16 finder the "vibe" is the moment of the party.
+export const SWEET16_VIBES = ['Grand entrance', 'Candle lighting', 'Father-daughter dance', 'Dance floor'] as const;
 export const CAKE_VIBES = ['Sweet pun', 'Playful', 'Romantic', 'Feel-good'] as const;
 // On the do-not-play list the "vibe" is the reason couples rule a song out.
 export const DNP_VIBES = ['Line dance', 'Overplayed', 'Breakup song', 'Wrong message', 'Too suggestive', 'Novelty'] as const;
@@ -176,4 +178,69 @@ export const DNP: WSong[] = [
   { id: 'd33', title: 'Gangnam Style', artist: 'PSY', year: 2012, genre: 'Pop', vibe: 'Novelty' },
   { id: 'd34', title: 'Who Let the Dogs Out', artist: 'Baha Men', year: 2000, genre: 'Pop', vibe: 'Novelty' },
   { id: 'd35', title: 'Baby Shark', artist: 'Pinkfong', year: 2016, genre: 'Pop', vibe: 'Novelty' },
+];
+
+// Sweet 16 songs by moment. Candle lighting picks are grouped by who the
+// candle is for (friends, family, parents, someone being remembered).
+export const SWEET16: WSong[] = [
+  { id: 's01', title: 'Birthday', artist: 'Katy Perry', year: 2013, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's02', title: 'Run the World (Girls)', artist: 'Beyoncé', year: 2011, genre: 'R&B & Soul', vibe: 'Grand entrance' },
+  { id: 's03', title: 'Confident', artist: 'Demi Lovato', year: 2015, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's04', title: 'Espresso', artist: 'Sabrina Carpenter', year: 2024, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's05', title: 'Good as Hell', artist: 'Lizzo', year: 2016, genre: 'Pop', vibe: 'Grand entrance', edit: true },
+  { id: 's06', title: 'Levitating', artist: 'Dua Lipa', year: 2020, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's07', title: 'Super Bass', artist: 'Nicki Minaj', year: 2010, genre: 'Hip-Hop', vibe: 'Grand entrance', edit: true },
+  { id: 's08', title: 'Crazy in Love', artist: 'Beyoncé feat. Jay-Z', year: 2003, genre: 'R&B & Soul', vibe: 'Grand entrance' },
+  { id: 's09', title: "Can't Hold Us", artist: 'Macklemore & Ryan Lewis feat. Ray Dalton', year: 2012, genre: 'Hip-Hop', vibe: 'Grand entrance', edit: true },
+  { id: 's10', title: 'Greedy', artist: 'Tate McRae', year: 2023, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's11', title: 'Pink Pony Club', artist: 'Chappell Roan', year: 2020, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's12', title: 'Water', artist: 'Tyla', year: 2023, genre: 'Afrobeats', vibe: 'Grand entrance' },
+  { id: 's13', title: 'Golden', artist: 'HUNTR/X', year: 2025, genre: 'Pop', vibe: 'Grand entrance' },
+  { id: 's14', title: 'Tití Me Preguntó', artist: 'Bad Bunny', year: 2022, genre: 'Latin', vibe: 'Grand entrance', edit: true },
+  { id: 's20', title: 'Count on Me', artist: 'Bruno Mars', year: 2010, genre: 'Pop', vibe: 'Candle lighting' },
+  { id: 's21', title: "You've Got a Friend in Me", artist: 'Randy Newman', year: 1995, genre: 'Classics', vibe: 'Candle lighting' },
+  { id: 's22', title: 'Lean on Me', artist: 'Bill Withers', year: 1972, genre: 'R&B & Soul', vibe: 'Candle lighting' },
+  { id: 's23', title: 'Thank You for Being a Friend', artist: 'Andrew Gold', year: 1978, genre: 'Classics', vibe: 'Candle lighting' },
+  { id: 's24', title: 'We Are Family', artist: 'Sister Sledge', year: 1979, genre: 'R&B & Soul', vibe: 'Candle lighting' },
+  { id: 's25', title: 'Wind Beneath My Wings', artist: 'Bette Midler', year: 1988, genre: 'Classics', vibe: 'Candle lighting' },
+  { id: 's26', title: 'A Thousand Years', artist: 'Christina Perri', year: 2011, genre: 'Pop', vibe: 'Candle lighting' },
+  { id: 's27', title: 'Dear Mama', artist: '2Pac', year: 1995, genre: 'Hip-Hop', vibe: 'Candle lighting', edit: true },
+  { id: 's28', title: 'The Best Day', artist: 'Taylor Swift', year: 2008, genre: 'Pop', vibe: 'Candle lighting' },
+  { id: 's29', title: 'Graduation (Friends Forever)', artist: 'Vitamin C', year: 2000, genre: 'Pop', vibe: 'Candle lighting' },
+  { id: 's30', title: 'See You Again', artist: 'Wiz Khalifa feat. Charlie Puth', year: 2015, genre: 'Hip-Hop', vibe: 'Candle lighting' },
+  { id: 's31', title: "Grandma's Hands", artist: 'Bill Withers', year: 1971, genre: 'R&B & Soul', vibe: 'Candle lighting' },
+  { id: 's32', title: "He Ain't Heavy, He's My Brother", artist: 'The Hollies', year: 1969, genre: 'Classics', vibe: 'Candle lighting' },
+  { id: 's33', title: "You're My Best Friend", artist: 'Queen', year: 1975, genre: 'Rock', vibe: 'Candle lighting' },
+  { id: 's34', title: "I'll Be There", artist: 'The Jackson 5', year: 1970, genre: 'R&B & Soul', vibe: 'Candle lighting' },
+  { id: 's35', title: 'Supermarket Flowers', artist: 'Ed Sheeran', year: 2017, genre: 'Pop', vibe: 'Candle lighting' },
+  { id: 's40', title: 'My Girl', artist: 'The Temptations', year: 1964, genre: 'Classics', vibe: 'Father-daughter dance' },
+  { id: 's41', title: "Isn't She Lovely", artist: 'Stevie Wonder', year: 1976, genre: 'R&B & Soul', vibe: 'Father-daughter dance' },
+  { id: 's42', title: 'Butterfly Kisses', artist: 'Bob Carlisle', year: 1996, genre: 'Pop', vibe: 'Father-daughter dance' },
+  { id: 's43', title: 'Daughters', artist: 'John Mayer', year: 2003, genre: 'Pop', vibe: 'Father-daughter dance' },
+  { id: 's44', title: 'Never Grow Up', artist: 'Taylor Swift', year: 2010, genre: 'Pop', vibe: 'Father-daughter dance' },
+  { id: 's45', title: 'Just the Way You Are', artist: 'Bruno Mars', year: 2010, genre: 'Pop', vibe: 'Father-daughter dance' },
+  { id: 's46', title: 'Dance with My Father', artist: 'Luther Vandross', year: 2003, genre: 'R&B & Soul', vibe: 'Father-daughter dance' },
+  { id: 's47', title: 'Unforgettable', artist: 'Nat King Cole', year: 1951, genre: 'Classics', vibe: 'Father-daughter dance' },
+  { id: 's48', title: 'You Are the Sunshine of My Life', artist: 'Stevie Wonder', year: 1972, genre: 'R&B & Soul', vibe: 'Father-daughter dance' },
+  { id: 's49', title: 'Forever Young', artist: 'Rod Stewart', year: 1988, genre: 'Rock', vibe: 'Father-daughter dance' },
+  { id: 's50', title: 'Landslide', artist: 'Fleetwood Mac', year: 1975, genre: 'Rock', vibe: 'Father-daughter dance' },
+  { id: 's51', title: 'First Man', artist: 'Camila Cabello', year: 2019, genre: 'Pop', vibe: 'Father-daughter dance' },
+  { id: 's52', title: 'Lullabye (Goodnight, My Angel)', artist: 'Billy Joel', year: 1993, genre: 'Rock', vibe: 'Father-daughter dance' },
+  { id: 's60', title: 'APT.', artist: 'Rosé & Bruno Mars', year: 2024, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's61', title: 'Birds of a Feather', artist: 'Billie Eilish', year: 2024, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's62', title: 'Cupid (Twin Version)', artist: 'FIFTY FIFTY', year: 2023, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's63', title: 'Party in the U.S.A.', artist: 'Miley Cyrus', year: 2009, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's64', title: 'Shake It Off', artist: 'Taylor Swift', year: 2014, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's65', title: 'Hot to Go!', artist: 'Chappell Roan', year: 2023, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's66', title: 'Cupid Shuffle', artist: 'Cupid', year: 2007, genre: 'R&B & Soul', vibe: 'Dance floor' },
+  { id: 's67', title: 'Calm Down', artist: 'Rema & Selena Gomez', year: 2022, genre: 'Afrobeats', vibe: 'Dance floor' },
+  { id: 's68', title: 'Gasolina', artist: 'Daddy Yankee', year: 2004, genre: 'Latin', vibe: 'Dance floor' },
+  { id: 's69', title: 'Low', artist: 'Flo Rida feat. T-Pain', year: 2007, genre: 'Hip-Hop', vibe: 'Dance floor', edit: true },
+  { id: 's70', title: 'Ella Baila Sola', artist: 'Eslabon Armado & Peso Pluma', year: 2023, genre: 'Latin', vibe: 'Dance floor' },
+  { id: 's71', title: 'Uptown Funk', artist: 'Mark Ronson feat. Bruno Mars', year: 2014, genre: 'Pop', vibe: 'Dance floor' },
+  { id: 's72', title: 'Juju on That Beat (TZ Anthem)', artist: 'Zay Hilfigerrr & Zayion McCall', year: 2016, genre: 'Hip-Hop', vibe: 'Dance floor' },
+  { id: 's73', title: 'Million Dollar Baby', artist: 'Tommy Richman', year: 2024, genre: 'Hip-Hop', vibe: 'Dance floor', edit: true },
+  { id: 's74', title: 'Single Ladies (Put a Ring on It)', artist: 'Beyoncé', year: 2008, genre: 'R&B & Soul', vibe: 'Dance floor' },
+  { id: 's75', title: 'Rush', artist: 'Ayra Starr', year: 2022, genre: 'Afrobeats', vibe: 'Dance floor' },
+  { id: 's76', title: 'Bad Romance', artist: 'Lady Gaga', year: 2009, genre: 'Pop', vibe: 'Dance floor' },
 ];

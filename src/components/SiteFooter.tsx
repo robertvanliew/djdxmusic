@@ -77,6 +77,7 @@ const GROUPS: { title: string; links: L[] }[] = [
       { to: '/last-dance-songs-wedding', label: 'Last Dance & Exit Songs' },
       { to: '/cake-cutting-songs', label: 'Cake Cutting Songs' },
       { to: '/wedding-do-not-play-list', label: 'Do-Not-Play List' },
+      { to: '/sweet-16-songs', label: 'Sweet 16 Songs' },
     ],
   },
 ];
