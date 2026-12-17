@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import { LICENSE_URL, SITE } from '../lib/mediaRights';
+import { recordLicenseVisit } from '../lib/proofTracking';
 
 // The licence page every photo and video points to: from the viewer's credit
 // line, from ImageObject/VideoObject schema (license, acquireLicensePage), and
@@ -15,7 +16,7 @@ const DESC = 'Who owns the photos and videos on djdxmusic.com, how to credit the
 const MAIL = 'mailto:bookings@djdxmusic.com?subject=Photo%20or%20video%20license%20request&body=Which%20photo%20or%20video%20(page%20link)%3A%0AWhere%20it%20will%20appear%3A%0ADates%3A%0AYour%20name%20and%20organization%3A';
 
 export default function MediaLicense() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => { window.scrollTo(0, 0); recordLicenseVisit(); }, []);
   const schema = {
     '@context': 'https://schema.org', '@type': 'WebPage', name: 'Photo and Video Licensing', url: LICENSE_URL, description: DESC,
     publisher: { '@id': `${SITE}/#djdx` }, about: { '@id': `${SITE}/#djdx` },

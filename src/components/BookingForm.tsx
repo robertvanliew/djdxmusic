@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from '../lib/analytics';
 import AddressAutocomplete from './AddressAutocomplete';
 import { getAiReferral } from '../lib/aiReferral';
+import { proofParams, proofSummary } from '../lib/proofTracking';
 import { STARTING_PRICES, FORM_TYPE_TO_PRICE } from '../lib/pricing';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../lib/textLink';
 
@@ -104,6 +105,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
           elapsedMs: Date.now() - mountedAt.current,
           metaEventId,
           pageUrl: window.location.href,
+          proof: proofSummary(),
           ...(aiRef ? { aiReferral: aiRef.source, aiLanding: aiRef.landing } : {}),
           ...(pollId ? { pollId } : {}),
           hold: holdDate,
@@ -112,8 +114,8 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
       if (!res.ok) throw new Error(`http_${res.status}`);
       const body = await res.json().catch(() => ({}));
       setHold(body && body.hold ? body.hold : null);
-      trackLead({ form: formName, event_type: fields.eventType, ...(pollId ? { poll_id: pollId } : {}) }, metaEventId);
-      if (body?.qualified) trackQualifiedLead({ form: formName, event_type: fields.eventType, budget: fields.budget || 'not_given' });
+      trackLead({ form: formName, event_type: fields.eventType, ...proofParams(), ...(pollId ? { poll_id: pollId } : {}) }, metaEventId);
+      if (body?.qualified) trackQualifiedLead({ form: formName, event_type: fields.eventType, budget: fields.budget || 'not_given', ...proofParams() });
       if (pollId) trackEvent('booking_submitted_from_poll', { poll_id: pollId });
       const key = FORM_TYPE_TO_PRICE[fields.eventType];
       const st = (fields.locationState || '').toUpperCase();

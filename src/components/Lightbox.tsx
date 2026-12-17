@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode, type SyntheticEvent, type TouchEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { LICENSE_PATH, rightsFor } from '../lib/mediaRights';
+import { recordMediaOpen, recordVideoHalf, recordVideoPlay } from '../lib/proofTracking';
 
 /* Click-to-expand viewer for an event's photos and videos (ported from the
    Soul Shades site's LightboxGroup). Wrap a gallery in <Lightbox>; every tile
@@ -65,6 +66,24 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
 
   const step = (d: number) => setIndex(i => (i === null ? i : (i + d + items.length) % items.length));
   const item = index === null ? null : items[index];
+  // Proof tracking (src/lib/proofTracking.ts): each item shown full screen,
+  // each video play, and each video watched past halfway (once per item shown;
+  // resuming after a pause is not a new play).
+  const halfDone = useRef(false);
+  const played = useRef(false);
+  useEffect(() => {
+    if (!item) return;
+    halfDone.current = false;
+    played.current = false;
+    recordMediaOpen(item.type === 'img' ? 'photo' : 'video', item.place, item.caption);
+  }, [item]);
+  const onTime = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const v = e.currentTarget;
+    if (!halfDone.current && v.duration && v.currentTime / v.duration >= 0.5) {
+      halfDone.current = true;
+      recordVideoHalf(item?.place, item?.caption);
+    }
+  };
   const onTouchStart = (e: TouchEvent) => { touchX.current = e.touches[0].clientX; };
   const onTouchEnd = (e: TouchEvent) => {
     if (touchX.current === null) return;
@@ -96,7 +115,7 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
                 <figure className="lb-figure">
                   {item.type === 'img'
                     ? <img key={item.src} className="lb-media" src={item.src} alt={item.caption} draggable={false} onContextMenu={noSave} onDragStart={noSave} />
-                    : <video key={item.src} className="lb-media" src={item.src} poster={item.poster} controls autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave} />}
+                    : <video key={item.src} className="lb-media" src={item.src} poster={item.poster} controls autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave} onPlay={() => { if (!played.current) { played.current = true; recordVideoPlay(item.place, item.caption); } }} onTimeUpdate={onTime} />}
                   <figcaption className="lb-caption">
                     <div className="lb-text">
                       <p className="lb-title">{item.caption}</p>

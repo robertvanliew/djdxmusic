@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import EventMedia from './EventMedia';
 import { SHOWCASE } from '../data/showcase';
 import { trackEvent } from '../lib/analytics';
+import { recordEventBrowse } from '../lib/proofTracking';
 
 /* Homepage "Where I've Played": recent events as switchable case studies.
    Desktop: a sticky vertical rail of events (tabs) beside one panel.
@@ -40,6 +41,7 @@ export default function WherePlayed() {
     const i = Math.max(0, Math.min(N - 1, n));
     setActive(i);
     trackEvent('showcase_select', { event: SHOWCASE[i].id, via });
+    recordEventBrowse(SHOWCASE[i].venue);
   }, []);
 
   // Edge fades: mark which ends of the horizontal picker still hide events.

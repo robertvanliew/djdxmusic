@@ -227,7 +227,7 @@ async function handleGet(req: VercelRequest, res: VercelResponse) {
     const leads = (list || []).map(s => { try { return JSON.parse(s) as Record<string, unknown>; } catch { return null; } }).filter(Boolean) as Record<string, unknown>[];
     const cell = (v: unknown) => escapeHtml(v == null ? '' : String(v));
     const when = (iso: unknown) => new Date(String(iso)).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    const rows = leads.map(l => `<tr${l.emailed === false ? ' class="bad"' : ''}><td>${cell(when(l.at))}</td><td>${cell(l.source)}${l.qualified ? '<br><span class="q">Qualified</span>' : ''}</td><td><b>${cell(l.name)}</b><br>${l.email ? `<a href="mailto:${cell(l.email)}">${cell(l.email)}</a>` : ''}${l.phone ? `<br><a href="tel:${cell(l.phone)}">${cell(l.phone)}</a>` : ''}</td><td>${cell(l.eventType)}<br>${cell(l.eventDate)}</td><td>${cell(l.location)}</td><td>${cell(l.message)}</td><td>${l.emailed === false ? `NOT emailed<br><small>${cell(l.emailError)}</small>` : 'emailed'}</td></tr>`).join('');
+    const rows = leads.map(l => `<tr${l.emailed === false ? ' class="bad"' : ''}><td>${cell(when(l.at))}</td><td>${cell(l.source)}${l.qualified ? '<br><span class="q">Qualified</span>' : ''}</td><td><b>${cell(l.name)}</b><br>${l.email ? `<a href="mailto:${cell(l.email)}">${cell(l.email)}</a>` : ''}${l.phone ? `<br><a href="tel:${cell(l.phone)}">${cell(l.phone)}</a>` : ''}</td><td>${cell(l.eventType)}<br>${cell(l.eventDate)}</td><td>${cell(l.location)}</td><td>${cell(l.message)}${l.proof ? `<br><small style="color:#C9A84C">Looked at: ${cell(l.proof)}</small>` : ''}</td><td>${l.emailed === false ? `NOT emailed<br><small>${cell(l.emailError)}</small>` : 'emailed'}</td></tr>`).join('');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(200).send(`<!doctype html><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Leads | DJ DX</title><style>body{font-family:Arial,sans-serif;background:#0c0c0c;color:#eee;padding:24px}h1{color:#C9A84C}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #333;padding:10px 8px;text-align:left;vertical-align:top}th{color:#999;font-weight:400}a{color:#C9A84C}tr.bad td{background:#3a1512}.q{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;background:#C9A84C;color:#111;font-size:12px;font-weight:700}</style><h1>Leads (${leads.length})</h1><p>Newest first. Rows in red never reached your inbox. Qualified = an upcoming date that isn't booked, an event type, and a location (${leads.filter(l => l.qualified).length} of ${leads.length}).</p><table><tr><th>When (ET)</th><th>Form</th><th>Who</th><th>Event</th><th>Where</th><th>Message</th><th>Alert</th></tr>${rows || '<tr><td colspan="7">No leads stored yet.</td></tr>'}</table>`);
@@ -285,6 +285,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const opt = (v: unknown, max = 80) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
   const guests = opt(req.body.guests), budget = opt(req.body.budget), heard = opt(req.body.heard);
   const aiReferral = opt(req.body.aiReferral, 40), aiLanding = opt(req.body.aiLanding, 200);
+  // Which photos/videos/events the visitor looked at first (src/lib/proofTracking.ts)
+  const proof = opt(req.body.proof, 300);
 
   if (quick) {
     if (!name || !eventType || !eventDate || (!email && !phone)) {
@@ -363,7 +365,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const safeLocation = escapeHtml(location);
   const safeMessage = escapeHtml(message);
 
-  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', qualified, name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
+  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', qualified, name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, proof, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
   let leadSaved = false;
 
   try {
@@ -429,6 +431,9 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
               </tr>` : '', aiReferral ? `              <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">AI referral</td>
                 <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(aiReferral) + (aiLanding ? ' → ' + escapeHtml(aiLanding) : '') + ' (auto-detected)'}</td>
+              </tr>` : '', proof ? `              <tr style="border-top: 1px solid #eee;">
+                <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">Looked at</td>
+                <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(proof)}</td>
               </tr>` : ''].join('')}
               <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">Message</td>

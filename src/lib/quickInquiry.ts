@@ -1,5 +1,6 @@
 import { trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from './analytics';
 import { getAiReferral } from './aiReferral';
+import { proofParams, proofSummary } from './proofTracking';
 
 // One quick inquiry to /api/booking (quick: true). Shared by the sticky-bar
 // form and the "Check your date" dialog so both send leads identically. An
@@ -28,13 +29,14 @@ export async function submitQuickInquiry(fields: QuickFields, formName: string, 
         elapsedMs: Date.now() - startedAt,
         metaEventId,
         pageUrl: window.location.href,
+        proof: proofSummary(),
         ...extra,
       }),
     });
     if (!res.ok) throw new Error(`http_${res.status}`);
     const body = await res.json().catch(() => ({}));
-    trackLead({ form: formName, event_type: fields.eventType }, metaEventId);
-    if (body?.qualified) trackQualifiedLead({ form: formName, event_type: fields.eventType });
+    trackLead({ form: formName, event_type: fields.eventType, ...proofParams() }, metaEventId);
+    if (body?.qualified) trackQualifiedLead({ form: formName, event_type: fields.eventType, ...proofParams() });
     return { heldUntil: body?.hold?.status === 'held' ? body.hold.expiresAt : null };
   } catch (err) {
     trackFormError(formName, err instanceof Error ? err.message : 'network_error');
