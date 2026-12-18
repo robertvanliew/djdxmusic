@@ -20,7 +20,7 @@ export default function ThrowbackDJ() {
       title="80s & 90s Throwback Party DJ NYC & NJ | DJ DX"
       description="80s and 90s throwback party DJ for NYC and NJ: old school hip-hop, R&B, freestyle, new jack swing and house classics, mixed live. Private parties from $2,800."
       heroImage="/epk-hero.jpg"
-      heroAlt="DJ DX mixing at a throwback party"
+      heroAlt="Throwback party DJ DX at the decks and mic, lit in violet"
       overline="NYC, NJ and the Tri-State"
       h1={<>80s &amp; 90s Throwback <span>Party DJ</span></>}
       answer={<>

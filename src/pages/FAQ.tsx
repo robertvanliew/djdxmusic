@@ -103,7 +103,7 @@ export default function FAQ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '40vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', paddingTop: '120px' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-          <img src="/epk-hero.jpg" alt="DJ DX FAQ" width="1920" height="1080" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', filter: 'contrast(1.05) saturate(1.05)' }} />
+          <img src="/epk-hero.jpg" alt="DJ DX smiling at the mic behind the decks, lit in violet" width="1920" height="1080" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%', filter: 'contrast(1.05) saturate(1.05)' }} />
         </div>
         <div className="epk-hero-overlay" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(12,12,12,0.5) 0%, rgba(12,12,12,0.95) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>

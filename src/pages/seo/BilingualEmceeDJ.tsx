@@ -20,7 +20,7 @@ export default function BilingualEmceeDJ() {
       title="Bilingual DJ & Emcee NYC & NJ: English and Spanish"
       description="Bilingual DJ and emcee in English and Spanish for weddings, quinceañeras and company events in NYC and NJ. Reggaeton to hip-hop. Published prices."
       heroImage="/epk-hero.jpg"
-      heroAlt="DJ DX, bilingual DJ and emcee, performing"
+      heroAlt="DJ DX, bilingual DJ and emcee, smiling at the mic behind the decks"
       overline="English · Español · NYC and NJ"
       h1={<>Bilingual DJ &amp; Emcee, <span>English and Spanish</span></>}
       answer={<>

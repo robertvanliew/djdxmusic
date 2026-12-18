@@ -387,7 +387,7 @@ export default function Corporate() {
           <div className="cb-hero-shot cb-hero-shot--tall sr" data-sr-delay="0s">
             <img
               src="/corporate-dj-manhattan-office-party-nyc.jpg"
-              alt="Corporate event DJ in Manhattan — DJ DX on the decks at an in-office company party in Midtown NYC, skyline windows behind the booth"
+              alt="Corporate event DJ DX on the decks at an in-office company reception in Midtown Manhattan, skyline windows behind the booth"
               loading="lazy"
             />
             <span className="cb-hero-tag">Midtown Manhattan — NYC</span>
@@ -407,14 +407,14 @@ export default function Corporate() {
             <div className="cb-shot sr" data-sr-delay="0.1s">
               <img
                 src="/corporate-event-dj-booth-manhattan-nyc.jpg"
-                alt="Corporate event DJ booth setup for a Manhattan office party — DJ DX behind the decks in a Midtown NYC corporate event space"
+                alt="DJ DX setting up behind a clear booth panel in a Midtown Manhattan office event space"
                 loading="lazy"
               />
             </div>
             <div className="cb-shot sr" data-sr-delay="0.15s">
               <img
                 src="/corporate-event-venue-manhattan-skyline-nyc.jpg"
-                alt="Manhattan corporate event space with skyline views set up for a company party with DJ sound and lighting, Midtown NYC"
+                alt="A Midtown Manhattan office event space with a curved candlelit bar and skyline windows, set for a company reception"
                 loading="lazy"
               />
             </div>

@@ -25,7 +25,7 @@ export default function WeddingWeekendDJ() {
       title="Wedding Welcome Party & After-Party DJ NYC & NJ | DJ DX"
       description="DJ for wedding welcome parties, rehearsal dinners and after-parties in NYC and NJ. One DJ for the whole weekend, or just one night. Private events from $2,800."
       heroImage="/epk-hero.jpg"
-      heroAlt="DJ DX performing at a private event in New York"
+      heroAlt="Wedding weekend DJ DX at the decks and mic, lit in violet"
       overline="Welcome party, rehearsal dinner, after-party"
       h1={<>Wedding Welcome Party and After-Party DJ <span>in NYC and NJ</span></>}
       answer={<>

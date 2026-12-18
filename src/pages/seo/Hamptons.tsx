@@ -9,6 +9,8 @@ import StickyMobileCTA from '../../components/StickyMobileCTA';
 
 import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
+import { ViewerDialog, type ViewerItem } from '../../components/PhotoViewer';
+import { photoFor } from '../../data/photos';
 // Real photos from the Saks Fifth Avenue private estate event, Water Mill NY.
 // Every photo from this event is shot by Linsey Kromer (@linseyslens_ on
 // Instagram; "Linsey Kromer" for press/online/print per her terms). Credit must
@@ -50,14 +52,6 @@ function CloseIcon() {
   );
 }
 
-function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: direction === 'left' ? 'rotate(180deg)' : undefined }}>
-      <polyline points="9 18 15 12 9 6" />
-    </svg>
-  );
-}
-
 export default function Hamptons() {
   // Always start at top on load
   useEffect(() => {
@@ -66,6 +60,10 @@ export default function Hamptons() {
 
   const [activeVideo, setActiveVideo] = useState<typeof SAKS_VIDEOS[number] | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const saksItems: ViewerItem[] = SAKS_GALLERY_PHOTOS.map(p => {
+    const r = photoFor(p.src);
+    return { type: 'img', src: r?.full ?? p.src, title: r?.title ?? p.caption, desc: r?.alt ?? p.alt, event: r?.event, place: r?.place, date: r?.date, credit: r?.credit ?? p.credit };
+  });
 
   useEffect(() => {
     if (!activeVideo) return;
@@ -78,23 +76,6 @@ export default function Hamptons() {
     };
   }, [activeVideo]);
 
-  // Full-size interactive photo lightbox — click any gallery photo to pop it
-  // out, arrow-key/swipe through the rest of the set, see the full frame
-  // instead of the cropped 9:16 thumbnail.
-  useEffect(() => {
-    if (activePhotoIndex === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActivePhotoIndex(null);
-      if (e.key === 'ArrowRight') setActivePhotoIndex(i => i === null ? null : (i + 1) % SAKS_GALLERY_PHOTOS.length);
-      if (e.key === 'ArrowLeft') setActivePhotoIndex(i => i === null ? null : (i - 1 + SAKS_GALLERY_PHOTOS.length) % SAKS_GALLERY_PHOTOS.length);
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [activePhotoIndex]);
 
   return (
     <>
@@ -494,46 +475,8 @@ export default function Hamptons() {
         </div>
       )}
 
-      {activePhotoIndex !== null && (
-        <div className="photo-lightbox-backdrop" onClick={() => setActivePhotoIndex(null)}>
-          <button type="button" className="event-modal-close photo-lightbox-close" onClick={() => setActivePhotoIndex(null)} aria-label="Close photo">
-            <CloseIcon />
-          </button>
-
-          <button
-            type="button"
-            className="photo-lightbox-nav photo-lightbox-nav--prev"
-            onClick={e => { e.stopPropagation(); setActivePhotoIndex(i => i === null ? null : (i - 1 + SAKS_GALLERY_PHOTOS.length) % SAKS_GALLERY_PHOTOS.length); }}
-            aria-label="Previous photo"
-          >
-            <ChevronIcon direction="left" />
-          </button>
-
-          <div className="photo-lightbox" onClick={e => e.stopPropagation()}>
-            <img
-              key={SAKS_GALLERY_PHOTOS[activePhotoIndex].src}
-              src={SAKS_GALLERY_PHOTOS[activePhotoIndex].src}
-              alt={SAKS_GALLERY_PHOTOS[activePhotoIndex].alt}
-            />
-            <div className="photo-lightbox-caption">
-              <span>{SAKS_GALLERY_PHOTOS[activePhotoIndex].caption}</span>
-              {SAKS_GALLERY_PHOTOS[activePhotoIndex].credit && (
-                <span className="photo-lightbox-credit">Photo: {SAKS_GALLERY_PHOTOS[activePhotoIndex].credit}</span>
-              )}
-              <span className="photo-lightbox-count">{activePhotoIndex + 1} / {SAKS_GALLERY_PHOTOS.length}</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="photo-lightbox-nav photo-lightbox-nav--next"
-            onClick={e => { e.stopPropagation(); setActivePhotoIndex(i => i === null ? null : (i + 1) % SAKS_GALLERY_PHOTOS.length); }}
-            aria-label="Next photo"
-          >
-            <ChevronIcon direction="right" />
-          </button>
-        </div>
-      )}
+      {/* Full-size photo with its info panel (src/components/PhotoViewer.tsx). */}
+      <ViewerDialog items={saksItems} index={activePhotoIndex} onIndex={setActivePhotoIndex} label="Saks Fifth Avenue estate event photos" />
 
       {/* ── FAQ ── */}
       <section style={{ padding: '80px 40px' }}>

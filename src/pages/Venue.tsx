@@ -78,8 +78,8 @@ export default function Venue() {
   const firstClause = (s: string) => s.split(/,| with /)[0];
   const where = `${v.name}, ${v.area}`;
   const when = v.event?.startDate;
-  const photoTiles: Media[] = (v.photos ?? []).map(ph => ({ kind: 'img', src: `${ph.src}.jpg`, webp: `${ph.src}.webp`, alt: ph.alt, caption: ph.caption, credit: ph.credit, place: where, date: when, cap: ph.cap || firstClause(ph.alt), w: ph.w, h: ph.h }));
-  const videoTiles: Media[] = allVideos.map(vid => ({ kind: 'video', src: vid.src, preview: vid.preview, poster: vid.poster, alt: vid.name, caption: vid.description, place: where, date: when ?? vid.uploadDate.slice(0, 10), cap: vid.cap || firstClause(vid.name) }));
+  const photoTiles: Media[] = (v.photos ?? []).map(ph => ({ kind: 'img', src: `${ph.src}.jpg`, webp: `${ph.src}.webp`, alt: ph.alt, caption: ph.caption, credit: ph.credit, event: v.event?.name, place: where, date: when, cap: ph.cap || firstClause(ph.alt), w: ph.w, h: ph.h }));
+  const videoTiles: Media[] = allVideos.map(vid => ({ kind: 'video', src: vid.src, preview: vid.preview, poster: vid.poster, alt: vid.name, caption: vid.description, event: v.event?.name, place: where, date: when ?? vid.uploadDate.slice(0, 10), cap: vid.cap || firstClause(vid.name) }));
   const gallery: Media[] = [];
   if (videoTiles[0]) gallery.push(videoTiles[0]);
   const restV = videoTiles.slice(1), restP = [...photoTiles];

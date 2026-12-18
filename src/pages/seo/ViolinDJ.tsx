@@ -128,7 +128,7 @@ export default function ViolinDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-          <img src="/violin-dj-hero.jpg" srcSet="/violin-dj-hero-900.webp 900w, /violin-dj-hero.webp 1920w" sizes="100vw" alt="Live Violin and DJ Duo New York City — Soul Shades featuring DJ DX" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
+          <img src="/violin-dj-hero.jpg" srcSet="/violin-dj-hero-900.webp 900w, /violin-dj-hero.webp 1920w" sizes="100vw" alt="DJ with live violin in New York: a violinist plays beside the keys while DJ DX mixes at a white booth" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
         </div>
         <div className="epk-hero-overlay" style={{ 
           position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',

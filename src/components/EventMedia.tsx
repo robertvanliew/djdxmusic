@@ -5,6 +5,8 @@ import Lightbox from './Lightbox';
 // Rights data the viewer reads to print its credit line (see Lightbox.tsx).
 const rightsAttrs = (m: Media) => ({
   'data-caption': m.caption || m.alt,
+  'data-title': m.cap,
+  ...(m.event ? { 'data-event': m.event } : {}),
   ...(m.credit ? { 'data-credit': m.credit } : {}),
   ...(m.place ? { 'data-place': m.place } : {}),
   ...(m.date ? { 'data-date': m.date } : {}),
@@ -28,6 +30,7 @@ export type Media = {
   caption?: string;      // editorial caption in the full-screen viewer (falls back to alt)
   credit?: string;       // photographer, when not DJ DX (e.g. Linsey Kromer)
   place?: string;        // where it was taken, shown in the viewer's credit line
+  event?: string;        // the event, shown in the viewer's info panel
   date?: string;         // "2026-12-16" or "December 16, 2026"
   w?: number;
   h?: number;

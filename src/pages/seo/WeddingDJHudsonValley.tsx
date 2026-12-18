@@ -10,6 +10,7 @@ import AuthorBio from '../../components/AuthorBio';
 import SongFinderPromo from '../../components/SongFinderPromo';
 import StickyMobileCTA from '../../components/StickyMobileCTA';
 import CostScenarios from '../../components/CostScenarios';
+import PhotoRecord from '../../components/PhotoRecord';
 import QuoteCalculator from '../../components/QuoteCalculator';
 
 /*
@@ -168,7 +169,7 @@ export default function WeddingDJHudsonValley() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '62vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', inset: 0 }}>
-          <img src="/epk-hero.jpg" srcSet="/epk-hero-900.webp 900w, /epk-hero.webp 1920w" sizes="100vw" alt="DJ DX performing at a wedding reception" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%' }} />
+          <img src="/epk-hero.jpg" srcSet="/epk-hero-900.webp 900w, /epk-hero.webp 1920w" sizes="100vw" alt="Hudson Valley wedding DJ DX at the decks and mic, lit in violet" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%' }} />
         </div>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12,12,12,0.35) 0%, rgba(12,12,12,0.95) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center', paddingTop: '110px', paddingBottom: '48px' }}>
@@ -229,6 +230,18 @@ export default function WeddingDJHudsonValley() {
           <p className="ct-coast-foot">
             Closer to the city? See the <Link to="/wedding-dj-westchester-ny" style={{ color: 'var(--gold)' }}>Westchester wedding DJ</Link> page.
           </p>
+        </div>
+      </section>
+
+      {/* ── PHOTO RECORD ── */}
+      <section className="prec-sec" aria-label="A photo from a recent event">
+        <div className="section-inner">
+          <PhotoRecord
+            src="/nautadutilh-soul-shades-violin-nyc.jpg"
+            eyebrow="Live violin, outdoors"
+            pageUrl={URL}
+            note={"Photographed on a Manhattan rooftop garden, not in the Hudson Valley. Live violin beside the DJ booth outdoors is how a Soul Shades ceremony or cocktail hour works on a lawn or terrace upstate."}
+          />
         </div>
       </section>
 

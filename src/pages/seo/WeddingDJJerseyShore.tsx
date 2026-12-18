@@ -10,6 +10,7 @@ import AuthorBio from '../../components/AuthorBio';
 import SongFinderPromo from '../../components/SongFinderPromo';
 import StickyMobileCTA from '../../components/StickyMobileCTA';
 import CostScenarios from '../../components/CostScenarios';
+import PhotoRecord from '../../components/PhotoRecord';
 import QuoteCalculator from '../../components/QuoteCalculator';
 
 /*
@@ -166,7 +167,7 @@ export default function WeddingDJJerseyShore() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '62vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', inset: 0 }}>
-          <img src="/epk-hero.jpg" srcSet="/epk-hero-900.webp 900w, /epk-hero.webp 1920w" sizes="100vw" alt="DJ DX performing at a wedding reception" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%' }} />
+          <img src="/epk-hero.jpg" srcSet="/epk-hero-900.webp 900w, /epk-hero.webp 1920w" sizes="100vw" alt="Jersey Shore wedding DJ DX at the decks and mic, lit in violet" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%' }} />
         </div>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12,12,12,0.35) 0%, rgba(12,12,12,0.95) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center', paddingTop: '110px', paddingBottom: '48px' }}>
@@ -227,6 +228,18 @@ export default function WeddingDJJerseyShore() {
           <p className="ct-coast-foot">
             Further south: Atlantic City and Cape May are available, with travel quoted.
           </p>
+        </div>
+      </section>
+
+      {/* ── PHOTO RECORD ── */}
+      <section className="prec-sec" aria-label="A photo from a recent event">
+        <div className="section-inner">
+          <PhotoRecord
+            src="/saks-dj-dx-dancefloor-water-mill-hamptons.jpg"
+            eyebrow="From a recent tented estate event"
+            pageUrl={URL}
+            note={"Photographed in Water Mill, on Long Island, not at the Shore. An open-sided tent on a lawn is a common setup for Monmouth County and Long Beach Island receptions, and the checks below (wind, power for the tent, the end time) apply to it."}
+          />
         </div>
       </section>
 

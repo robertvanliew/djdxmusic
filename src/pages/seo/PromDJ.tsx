@@ -27,7 +27,7 @@ export default function PromDJ() {
       title="Prom DJ for Hire NYC & NJ, From $1,500 | DJ DX"
       description="Prom DJ for New York and New Jersey schools and private after-proms. Clean edits only, current hits, COI and W-9 for the school. From $1,500."
       heroImage="/epk-hero.jpg"
-      heroAlt="DJ DX performing behind the decks"
+      heroAlt="Prom DJ DX at the decks and mic, lit in violet"
       overline="School proms and after-proms"
       h1={<>Prom DJ for Hire in <span>NYC and NJ</span></>}
       answer={<>

@@ -35,7 +35,7 @@ export default function BookByEvent() {
   const rows: Row[] = [
     {
       id: 'weddings', name: 'Weddings', line: 'Ceremony through after-party, with live violin or piano if you want it.',
-      price: 'From $2,800', to: '/wedding-dj-nyc-nj', img: '/home/book-weddings.webp', alt: 'DJ DX with live violin at a wedding reception',
+      price: 'From $2,800', to: '/wedding-dj-nyc-nj', img: '/home/book-weddings.webp', alt: 'DJ DX with live violin, a violinist at the keys beside his booth',
       tags: [{ label: 'What a wedding DJ costs', to: '/wedding-dj-cost-nyc' }, { label: 'Manhattan weddings', to: '/wedding-dj-manhattan-nyc' }],
     },
     {
@@ -50,7 +50,7 @@ export default function BookByEvent() {
     },
     ...(inSeason(now) ? [{
       id: 'holiday', name: `Holidays & New Year's ${year}`, line: "Office holiday parties all December, and one New Year's Eve booking.",
-      price: 'From $2,800', to: '/holiday-party-dj-nyc-nj-ct', img: '/home/book-holiday.webp', alt: 'An office holiday party in a Manhattan event space',
+      price: 'From $2,800', to: '/holiday-party-dj-nyc-nj-ct', img: '/home/book-holiday.webp', alt: 'Guests at an in-office company reception in a Midtown Manhattan event space',
       tags: [{ label: "New Year's Eve", to: '/new-years-eve-dj-nyc' }, { label: 'Holiday party budget calculator', to: '/office-holiday-party-budget-calculator' }],
       season: `Now booking December ${year}`,
     }] : []),

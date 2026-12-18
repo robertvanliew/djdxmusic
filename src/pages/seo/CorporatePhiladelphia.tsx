@@ -9,6 +9,7 @@ import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import StickyMobileCTA from '../../components/StickyMobileCTA';
 import CostScenarios from '../../components/CostScenarios';
+import PhotoRecord from '../../components/PhotoRecord';
 import QuoteCalculator from '../../components/QuoteCalculator';
 
 /*
@@ -232,6 +233,19 @@ export default function CorporatePhiladelphia() {
           <p className="ct-coast-foot">
             Also available: Princeton and the New Jersey suburbs of Philadelphia, with travel quoted.
           </p>
+        </div>
+      </section>
+
+      {/* ── PHOTO RECORD ── */}
+      <section className="prec-sec" aria-label="A photo from a recent event">
+        <div className="section-inner">
+          <PhotoRecord
+            src="/venues/glasshouse-dj-dx-contentsquare-cx-circle-hells-kitchen.jpg"
+            webp="/venues/glasshouse-dj-dx-contentsquare-cx-circle-hells-kitchen.webp"
+            eyebrow="From a recent corporate event"
+            pageUrl={URL}
+            note={"Photographed in Manhattan, at The Glasshouse on 12th Avenue, for Contentsquare's CX Circle NYC reception. A Philadelphia event gets the same preparation: a COI for the venue, a load-in plan and a run of show agreed in advance."}
+          />
         </div>
       </section>
 

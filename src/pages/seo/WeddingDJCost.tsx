@@ -184,7 +184,7 @@ export default function WeddingDJCost() {
       }}>
         <img
           src="/epk-hero.jpg"
-          alt="DJ DX performing at a New York wedding"
+          alt="New York wedding DJ DX at the decks and mic, lit in violet"
           width="1920"
           height="1080"
           loading="eager"

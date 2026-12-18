@@ -10,6 +10,7 @@ import ClientQuotes from './components/ClientQuotes';
 import GenreBand from './components/GenreBand';
 import BookingPrompt from './components/BookingPrompt';
 import SiteFooter from './components/SiteFooter';
+import { photoAlt } from './data/photos';
 import './index.css';
 
 import { fetchCatalog, defaultCatalog, type Track } from './catalog';
@@ -59,7 +60,7 @@ const marqueePhotos: { src: string; alt: string; credit?: string }[] = [
   { src: '/show-18.jpg', alt: 'DJ DX performance 2023' },
   { src: '/show-19.jpg', alt: 'DJ DX side profile' },
   { src: '/show-20.jpg', alt: 'DJ DX closeup performance' },
-];
+].map(p => ({ ...p, alt: photoAlt(p.src, p.alt) }));
 
 import MusicStore from './components/MusicStore';
 import NewRelease from './components/NewRelease';

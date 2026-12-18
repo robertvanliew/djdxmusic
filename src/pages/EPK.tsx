@@ -297,7 +297,7 @@ export default function EPK() {
               <div className="epkr-press-quote-mark">"</div>
               <div className="epkr-press-tile-quote">{pressItems[0].quote}</div>
               <div className="epkr-press-ted-photo">
-                <img src="/show-2.jpg" alt="DJ DX performing at TED" />
+                <img src="/show-2.jpg" alt="DJ DX with a live band on the TEDxYouth@RVA stage" />
               </div>
               <div className="epkr-press-tile-footer">
                 <span className="epkr-press-read">Watch on TED.com</span>

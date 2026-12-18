@@ -207,7 +207,7 @@ export default function HolidayPartyDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '65vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-          <img src="/corporate-dj-manhattan-office-party-nyc.jpg" srcSet="/corporate-dj-manhattan-office-party-nyc-900.webp 900w, /corporate-dj-manhattan-office-party-nyc.webp 1920w" sizes="100vw" alt="Holiday party DJ — DJ DX behind the decks at a corporate office party in Midtown Manhattan with skyline windows behind the booth" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
+          <img src="/corporate-dj-manhattan-office-party-nyc.jpg" srcSet="/corporate-dj-manhattan-office-party-nyc-900.webp 900w, /corporate-dj-manhattan-office-party-nyc.webp 1920w" sizes="100vw" alt="Holiday party DJ DX mixing at an in-office company reception in Midtown Manhattan, skyline windows behind the booth" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
         </div>
         <div className="epk-hero-overlay" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.93) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
@@ -312,7 +312,7 @@ export default function HolidayPartyDJ() {
           <div className="cb-hero-shot cb-hero-shot--tall sr" data-sr-delay="0s">
             <img
               src="/corporate-dj-manhattan-office-party-nyc.jpg"
-              alt="Corporate holiday party DJ setup in Manhattan — DJ DX on the decks at an in-office company reception in Midtown NYC"
+              alt="DJ DX on the decks at an in-office company reception in Midtown Manhattan, brass lamps above and skyline windows behind"
               loading="lazy"
             />
             <span className="cb-hero-tag">Midtown Manhattan — NYC</span>
@@ -332,14 +332,14 @@ export default function HolidayPartyDJ() {
             <div className="cb-shot sr" data-sr-delay="0.1s">
               <img
                 src="/corporate-event-dj-booth-manhattan-nyc.jpg"
-                alt="Holiday party DJ booth setup for a Manhattan office party — DJ DX behind the decks in a Midtown NYC corporate event space"
+                alt="DJ DX setting up behind a clear booth panel in a Midtown Manhattan office event space"
                 loading="lazy"
               />
             </div>
             <div className="cb-shot sr" data-sr-delay="0.15s">
               <img
                 src="/corporate-event-venue-manhattan-skyline-nyc.jpg"
-                alt="Manhattan office event space with skyline views set up for a company holiday party with DJ sound and lighting"
+                alt="A Midtown Manhattan office event space with a curved candlelit bar and skyline windows, set for a company reception"
                 loading="lazy"
               />
             </div>

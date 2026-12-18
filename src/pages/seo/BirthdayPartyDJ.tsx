@@ -16,7 +16,7 @@ export default function BirthdayPartyDJ() {
       title="Birthday Party DJ NYC & NJ: 30th, 40th, 50th & More"
       description="Birthday party DJ for milestone birthdays across NYC, NJ and the Tri-State. R&B, hip-hop, old school, Afrobeats. Published starting prices. Check your date."
       heroImage="/epk-hero.jpg"
-      heroAlt="Birthday party DJ DX performing"
+      heroAlt="Birthday party DJ DX at the decks and mic, lit in violet"
       overline="NYC, NJ and the Tri-State"
       h1={<>Birthday Party DJ <span>in NYC and NJ</span></>}
       answer={<>
