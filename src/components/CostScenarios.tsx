@@ -15,7 +15,8 @@ export type ScenarioKey =
   | 'party4' | 'party5' | 'holiday150' | 'holidayGlow' | 'corpSignature'
   | 'wedding5' | 'weddingViolin' | 'weddingFull' | 'weddingOutside' | 'hamptons'
   | 'sweet16' | 'duo' | 'boothParty'
-  | 'ctWedding' | 'ctViolin' | 'ctFull' | 'ctCorporate';
+  | 'ctWedding' | 'ctViolin' | 'ctFull' | 'ctCorporate'
+  | 'shoreWedding' | 'shoreViolin' | 'shoreFull' | 'shoreParty';
 
 const W = STARTING_PRICES.wedding;
 const P = STARTING_PRICES.private;
@@ -101,6 +102,26 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
     label: 'Holiday party or corporate event in Stamford or Greenwich',
     price: 'from ' + money(C) + ' + travel',
     detail: 'Corporate Essentials: up to 5 hours, sound sized to the room, two wireless mics, MC and a planning call. COI and W-9 on request.',
+  },
+  shoreWedding: {
+    label: 'Jersey Shore wedding reception, up to 5 hours',
+    price: 'from ' + money(W) + ' + travel',
+    detail: 'Same starting rate as NYC: sound, wireless mics for toasts, MC announcements, a planning call and backup gear. Travel is its own line on the quote.',
+  },
+  shoreViolin: {
+    label: 'Beach or garden ceremony with live violin, then the reception',
+    price: 'from ' + money(W + VIOLIN_HOURLY * 2) + ' + travel',
+    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour. If the ceremony is in a separate spot from the reception, the second sound setup is quoted.`,
+  },
+  shoreFull: {
+    label: 'Jersey Shore wedding with uplighting and a photo booth',
+    price: 'from ' + money(W + UPLIGHTING_ADDON + PHOTO_BOOTH_ADDON) + ' + travel',
+    detail: `${money(W)} DJ, ${money(UPLIGHTING_ADDON)} uplighting (12 wireless lights) and the ${money(PHOTO_BOOTH_ADDON)} photo booth. At the shore, travel and labor for add-ons are quoted.`,
+  },
+  shoreParty: {
+    label: 'Summer shore house party or wedding welcome party',
+    price: 'from ' + money(P) + ' + travel',
+    detail: 'Up to 5 hours with sound, wireless mics and MC announcements. Travel is its own line on the quote.',
   },
   duo: {
     label: 'DJ with live violin all night (Soul Shades)',

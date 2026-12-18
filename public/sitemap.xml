@@ -400,8 +400,20 @@
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://djdxmusic.com/epk-hero.jpg</image:loc>
-      <image:title>Wedding DJ Stamford CT — DJ DX</image:title>
-      <image:caption>DJ DX — Stamford Connecticut wedding DJ serving Fairfield County and the CT Gold Coast</image:caption>
+      <image:title>Connecticut Wedding DJ — DJ DX</image:title>
+      <image:caption>DJ DX, wedding DJ for Connecticut's Gold Coast: Greenwich, Stamford, Darien, New Canaan and Westport</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://djdxmusic.com/wedding-dj-jersey-shore</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://djdxmusic.com/epk-hero.jpg</image:loc>
+      <image:title>Jersey Shore Wedding DJ — DJ DX</image:title>
+      <image:caption>DJ DX, wedding DJ for the Jersey Shore: Rumson, Red Bank, Long Branch, Asbury Park and Spring Lake</image:caption>
     </image:image>
   </url>
 
