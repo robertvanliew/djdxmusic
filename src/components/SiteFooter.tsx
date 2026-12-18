@@ -90,6 +90,7 @@ const EXPLORE: L[] = [
   { to: '/venues', label: 'Venues' },
   { to: '/work', label: 'Case Studies' },
   { to: '/photos', label: 'Photo Archive' },
+  { to: '/videos', label: 'Video Archive' },
   { to: '/news', label: 'News' },
   { to: '/epk', label: 'Press Kit' },
   { to: '/verified', label: 'Verified Facts' },

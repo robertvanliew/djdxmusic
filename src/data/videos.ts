@@ -26,6 +26,8 @@ export interface VideoRecord {
   w: number;
   h: number;
   ctx?: string;
+  /** When it was first published (VideoObject uploadDate). Venue clips set it in venues.ts. */
+  uploadDate?: string;
 }
 
 const NAUTA = { ctx: 'show:nautadutilh', event: 'NautaDutilh reception, played as Soul Shades', place: '620 Loft & Garden, Rockefeller Center, New York', date: '2026-06-02' };
@@ -56,6 +58,7 @@ const MANUAL: Record<string, VideoRecord> = {
     ...LSP,
     full: '/videos/corporate-dj-manhattan-office-party-nyc.mp4', poster: '/corporate-dj-manhattan-office-party-nyc-poster.jpg', w: 1080, h: 1920,
     title: 'Office party highlights',
+    uploadDate: '2026-09-14T12:00:00-04:00',
     alt: 'Highlights from the LS Power office party in Midtown Manhattan',
   },
   '/videos/saks-watermill-djing-clip': {
@@ -100,7 +103,7 @@ for (const v of VENUES) {
       title: vid.cap || vid.name.split(/[,.]/)[0],
       alt: vid.description || vid.name,
       event: v.event?.name, place, date: v.event?.startDate ?? vid.uploadDate.slice(0, 10),
-      ctx: `venue:${v.slug}`,
+      ctx: `venue:${v.slug}`, uploadDate: vid.uploadDate,
     };
   }
 }

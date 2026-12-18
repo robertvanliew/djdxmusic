@@ -125,6 +125,8 @@ const Venues            = lazy(() => import('./pages/Venues.tsx'))
 const Venue             = lazy(() => import('./pages/Venue.tsx'))
 const PhotoArchive      = lazy(() => import('./pages/PhotoArchive.tsx'))
 const PhotoPage         = lazy(() => import('./pages/PhotoPage.tsx'))
+const VideoArchive      = lazy(() => import('./pages/VideoArchive.tsx'))
+const VideoPage         = lazy(() => import('./pages/VideoPage.tsx'))
 const Work              = lazy(() => import('./pages/Work.tsx'))
 const CaseStudy         = lazy(() => import('./pages/CaseStudy.tsx'))
 const HireCorporateDJGuide = lazy(() => import('./pages/seo/HireCorporateDJGuide.tsx'))
@@ -217,6 +219,8 @@ const routes = (
             <Route path="/venues/:slug" element={<Venue />} />
             <Route path="/photos" element={<PhotoArchive />} />
             <Route path="/photos/:slug" element={<PhotoPage />} />
+            <Route path="/videos" element={<VideoArchive />} />
+            <Route path="/videos/:slug" element={<VideoPage />} />
             <Route path="/work" element={<Work />} />
             <Route path="/work/:slug" element={<CaseStudy />} />
             <Route path="/how-to-hire-corporate-event-dj-nyc" element={<HireCorporateDJGuide />} />

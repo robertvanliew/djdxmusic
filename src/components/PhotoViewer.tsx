@@ -6,6 +6,7 @@ import { humanDate, photoFor, photoKey } from '../data/photos';
 import { contextFor, type PhotoContext } from '../data/photoContext';
 import { videoFor } from '../data/videos';
 import { pageForSrc } from '../data/photoPages';
+import { videoPageForSrc } from '../data/videoPages';
 import { openBooking } from './BookingHost';
 import { recordMediaOpen, recordVideoHalf, recordVideoPlay } from '../lib/proofTracking';
 import { trackEvent } from '../lib/analytics';
@@ -128,7 +129,10 @@ const Icon = {
 };
 
 /** The photo's archive page path, when it has one (src/data/photoPages.ts). */
-const pagePathFor = (src: string) => { const p = pageForSrc(src); return p ? `/photos/${p.slug}` : undefined; };
+const pagePathFor = (src: string) => {
+  if (/\.mp4($|\?)/i.test(src)) { const v = videoPageForSrc(src); return v ? `/videos/${v.slug}` : undefined; }
+  const p = pageForSrc(src); return p ? `/photos/${p.slug}` : undefined;
+};
 
 /** Shares the photo's own link (its archive page, else this page with #photo=): the phone's share sheet where there is one, else copies it. */
 async function sharePhoto(title: string, src: string): Promise<'shared' | 'copied' | 'none'> {
@@ -191,7 +195,7 @@ function Panel({ item, ctx, onLeave, onBook }: { item: ViewerItem; ctx: PhotoCon
         <p className="phv-kicker">{item.type === 'video' ? 'Video record' : 'Photo record'}</p>
         <Facts item={item} />
         <p className="phv-record-links">
-          {pagePathFor(item.src) && pagePathFor(item.src) !== location.pathname && <><Link to={pagePathFor(item.src)!} onClick={onLeave}>Open the photo page</Link><span aria-hidden="true"> · </span></>}
+          {pagePathFor(item.src) && pagePathFor(item.src) !== location.pathname && <><Link to={pagePathFor(item.src)!} onClick={onLeave}>Open the {item.type === 'video' ? 'video' : 'photo'} page</Link><span aria-hidden="true"> · </span></>}
           <a href={ACQUIRE_URL.replace(SITE, '')}>Request a license</a>
           <span aria-hidden="true"> · </span>
           <button type="button" onClick={copyCredit} className={copied ? 'is-copied' : undefined}>{copied ? 'Credit line copied' : 'Copy credit line'}</button>

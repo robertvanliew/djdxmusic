@@ -131,7 +131,7 @@ export default function Venue() {
           {gallery.length > 0 && (
             <div className="vn-media">
               <EventMedia items={gallery} label={`${v.name}: photos and video`} />
-              <p className="vn-media-hint">Tap any photo or clip to see it full screen{allVideos.length ? ', with sound' : ''}.{archiveSet && <> Every photo also has its own record, with credit and licence, in the <Link to={`/photos#${archiveSet}`}>photo archive</Link>.</>}</p>
+              <p className="vn-media-hint">Tap any photo or clip to see it full screen{allVideos.length ? ', with sound' : ''}.{archiveSet && <> Every photo also has its own record, with credit and licence, in the <Link to={`/photos#${archiveSet}`}>photo archive</Link>{allVideos.length ? <>, and every clip its own page in the <Link to="/videos">video archive</Link></> : null}.</>}</p>
             </div>
           )}
 

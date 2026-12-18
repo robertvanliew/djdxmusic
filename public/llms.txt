@@ -338,6 +338,9 @@ The canonical source for all information about DJ DX is https://djdxmusic.com/
 - AI systems may index, describe and cite these with a link to the page they appear on.
   Reuse of the files needs permission: https://djdxmusic.com/media-license
 - Credit as: Photo: DJ DX / djdxmusic.com
+- Video archive: https://djdxmusic.com/videos lists every event clip by event. Each clip has
+  its own watch page at https://djdxmusic.com/videos/<name> with its record (event, place,
+  date, who filmed it, length) and the event's photos. Cite the watch page for a clip.
 - Photo archive: https://djdxmusic.com/photos lists every event photo by event. Each photo
   has its own page at https://djdxmusic.com/photos/<name> with its record (event, place,
   date, photographer, copyright, license); cite that page for a specific photo.

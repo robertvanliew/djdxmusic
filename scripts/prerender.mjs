@@ -46,6 +46,7 @@ const PORT = 4173 + Math.floor(Math.random() * 500);
 // login-gated). /thank-you is included so its noindex tag ships statically.
 const STATIC_ROUTES = [
   '/photos', // first: its links add every /photos/<slug> page to the queue (see worker)
+  '/videos', // same for every /videos/<slug> watch page
   '/',
   '/music',
   '/epk',
@@ -222,6 +223,35 @@ async function writePhotoSitemap(results) {
   console.log(`prerender: wrote dist/sitemap-photos.xml (${urls.length} URLs)`);
 }
 
+// Video sitemap: one entry per watch page, read from its VideoObject.
+async function writeVideoSitemap(results) {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const urls = [...results.entries()].filter(([r]) => r.startsWith('/videos/')).sort(([a], [b]) => a.localeCompare(b));
+  const entries = [];
+  for (const [route, html] of urls) {
+    let v;
+    for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      try { const d = [JSON.parse(m[1])].flat(); v = v ?? d.find(x => x['@type'] === 'VideoObject'); } catch { /* skip */ }
+    }
+    if (!v) continue;
+    const secs = (v.duration || '').match(/PT(?:(\d+)M)?(?:(\d+)S)?/);
+    const dur = secs ? (Number(secs[1] || 0) * 60 + Number(secs[2] || 0)) : 0;
+    entries.push(`  <url>\n    <loc>https://djdxmusic.com${route}</loc>\n    <video:video>\n` +
+      `      <video:thumbnail_loc>${esc([v.thumbnailUrl].flat()[0])}</video:thumbnail_loc>\n` +
+      `      <video:title>${esc(v.name)}</video:title>\n` +
+      `      <video:description>${esc(v.description)}</video:description>\n` +
+      `      <video:content_loc>${esc(v.contentUrl)}</video:content_loc>\n` +
+      (dur ? `      <video:duration>${dur}</video:duration>\n` : '') +
+      (v.uploadDate ? `      <video:publication_date>${esc(v.uploadDate)}</video:publication_date>\n` : '') +
+      `      <video:family_friendly>yes</video:family_friendly>\n` +
+      `    </video:video>\n  </url>`);
+  }
+  if (!entries.length) return;
+  await writeFile(join(DIST, 'sitemap-videos.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${entries.join('\n')}\n</urlset>\n`);
+  console.log(`prerender: wrote dist/sitemap-videos.xml (${entries.length} videos)`);
+}
+
 async function prerender() {
   if (!existsSync(join(DIST, 'index.html'))) {
     console.error('prerender: dist/index.html not found — run vite build first');
@@ -236,6 +266,7 @@ async function prerender() {
 
   const results = new Map();
   const failures = [];
+  const retried = new Set();
   const CONCURRENCY = 4;
   const queue = [...routes];
 
@@ -316,13 +347,16 @@ async function prerender() {
         });
         results.set(route, html);
         // The photo archive lists every photo page; queue them (and count them as routes).
-        if (route === '/photos') {
-          for (const m of html.matchAll(/href="(\/photos\/[a-z0-9-]+)"/g)) {
+        if (route === '/photos' || route === '/videos') {
+          const re = route === '/photos' ? /href="(\/photos\/[a-z0-9-]+)"/g : /href="(\/videos\/[a-z0-9-]+)"/g;
+          for (const m of html.matchAll(re)) {
             if (!routes.includes(m[1])) { routes.push(m[1]); queue.push(m[1]); }
           }
         }
         console.log(`prerendered ${route} (${(html.length / 1024).toFixed(0)} KB)`);
       } catch (err) {
+        // A page that times out under load gets one more try at the end of the queue.
+        if (!retried.has(route)) { retried.add(route); queue.push(route); console.warn(`retrying ${route}: ${err.message}`); continue; }
         failures.push(route);
         console.error(`FAILED ${route}: ${err.message}`);
       }
@@ -344,6 +378,7 @@ async function prerender() {
 
   console.log(`\nprerender: ${results.size}/${routes.length} routes written`);
   await writePhotoSitemap(results);
+  await writeVideoSitemap(results);
   // Vercel serves dist/404.html, with a real 404 status, for any URL that has
   // no file (vercel.json has no catch-all rewrite). See src/pages/NotFound.tsx.
   if (existsSync(join(DIST, '404', 'index.html'))) {

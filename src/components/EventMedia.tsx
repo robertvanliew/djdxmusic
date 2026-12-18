@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox';
 import { pageForSrc } from '../data/photoPages';
+import { videoPageForSrc } from '../data/videoPages';
 
 // Rights data the viewer reads to print its credit line (see Lightbox.tsx).
 const rightsAttrs = (m: Media) => ({
@@ -21,7 +22,8 @@ const rightsAttrs = (m: Media) => ({
    play while on screen and never download until they are near the viewport,
    so a page with a dozen clips stays light. Used on the homepage ("Where I've
    Played") and every /venues/<slug> page. A photo with a page in the photo
-   archive (/photos/<slug>) gets a crawlable "Record" link on its tile. */
+   archive (/photos/<slug>) gets a crawlable "Record" link on its tile; a clip's
+   "Video" badge links to its watch page (/videos/<slug>). */
 
 export type Media = {
   kind: 'img' | 'video';
@@ -86,6 +88,7 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   const reduce = useReducedMotion();
   const caption = m.credit ? `${m.alt}. Photo: ${m.credit}` : m.alt;
   const page = m.kind === 'img' ? pageForSrc(m.src) : undefined;
+  const watch = m.kind === 'video' ? videoPageForSrc(m.src) : undefined;
   return (
     <motion.figure
       className={`em-tile${lead ? ' em-tile--lead' : ''}`}
@@ -103,7 +106,9 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
           <img data-lb data-full={m.src} src={m.src} alt={caption} width={m.w} height={m.h} loading={lead ? 'eager' : 'lazy'} decoding="async" draggable={false} {...rightsAttrs(m)} />
         </picture>
       )}
-      {m.kind === 'video' && <span className="em-badge"><PlayGlyph /> Video</span>}
+      {m.kind === 'video' && (watch
+        ? <Link className="em-badge em-badge--link" to={`/videos/${watch.slug}`} aria-label={`Watch page: ${watch.rec.title}`}><PlayGlyph /> Video</Link>
+        : <span className="em-badge"><PlayGlyph /> Video</span>)}
       {page && <Link className="em-rec" to={`/photos/${page.slug}`} aria-label={`Photo record: ${page.rec.title}`}>Record</Link>}
       <figcaption className="em-cap" aria-hidden="true">
         {m.cap}{m.credit && <span className="em-credit">Photo: {m.credit}</span>}
