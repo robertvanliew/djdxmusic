@@ -11,6 +11,7 @@ import BookingForm from '../../components/BookingForm';
 import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import BookingPrompt from '../../components/BookingPrompt';
+import CostScenarios from '../../components/CostScenarios';
 const FAQ_ITEMS = [
   {
     q: 'How much does a wedding DJ cost in NYC?',
@@ -49,6 +50,10 @@ const FAQ_ITEMS = [
     a: 'DJ DX weddings on Long Island start at $2,800, with travel quoted up front as its own line. Hamptons and East End weddings start at $3,000 because of the longer travel and setup day. The final number depends on hours, date, and add-ons, and you can see a starting estimate in about 30 seconds with the price calculator.',
   },
   {
+    q: 'Can we add a photo booth or uplighting to our wedding DJ package?',
+    a: 'Yes. With a DJ DX wedding in NYC, uplighting (12 wireless uplights in your colors) is $650 and an iPad photo booth with a large display is $850, with delivery, setup and breakdown included. A wedding with both starts at $4,300. Outside NYC, travel and labor for add-ons are quoted with the wedding.',
+  },
+  {
     q: 'Are there hidden fees?',
     a: 'No. Your quote is itemized and includes setup, breakdown, equipment, and travel for the NYC area. If the party is going too hard to stop, overtime is available and the rate is agreed before the wedding, not invented at 11pm.',
   },
@@ -74,30 +79,30 @@ export default function WeddingDJCost() {
   return (
     <>
       <Helmet>
-        <title>Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC</title>
-        <meta name="description" content="Wedding DJs average $1,800 nationally (The Knot) and $2,000–$4,000 in NYC and NJ. What changes the price, what 4 hours costs, and an instant quote." />
+        <title>Wedding DJ Cost in NYC (2027): Real Prices, From $2,800</title>
+        <meta name="description" content="NYC wedding DJs charge $2,000–$4,000 (national average $1,800). DJ DX starts at $2,800 for 5 hours. Real examples with violin, uplighting and photo booth." />
         <link rel="canonical" href="https://djdxmusic.com/wedding-dj-cost-nyc" />
-        <meta property="og:title" content="Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC" />
-        <meta property="og:description" content="Wedding DJs average $1,800 nationally (The Knot) and $2,000–$4,000 in NYC and NJ. What changes the price, what 4 hours costs, and an instant quote." />
+        <meta property="og:title" content="Wedding DJ Cost in NYC (2027): Real Prices, From $2,800" />
+        <meta property="og:description" content="NYC wedding DJs charge $2,000–$4,000 (national average $1,800). DJ DX starts at $2,800 for 5 hours. Real examples with violin, uplighting and photo booth." />
         <meta property="og:url" content="https://djdxmusic.com/wedding-dj-cost-nyc" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC" />
-        <meta name="twitter:description" content="Wedding DJs average $1,800 nationally (The Knot) and $2,000–$4,000 in NYC and NJ. What changes the price, what 4 hours costs, and an instant quote." />
+        <meta name="twitter:title" content="Wedding DJ Cost in NYC (2027): Real Prices, From $2,800" />
+        <meta name="twitter:description" content="NYC wedding DJs charge $2,000–$4,000 (national average $1,800). DJ DX starts at $2,800 for 5 hours. Real examples with violin, uplighting and photo booth." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[
             {
               "@context": "https://schema.org",
               "@type": "Article",
-              "headline": "Wedding DJ Cost 2027: $1,800 Average, $2,000–$4,000 in NYC",
+              "headline": "Wedding DJ Cost in NYC (2027): Real Prices, From $2,800",
               "url": "https://djdxmusic.com/wedding-dj-cost-nyc",
               "mainEntityOfPage": "https://djdxmusic.com/wedding-dj-cost-nyc",
               "image": "https://djdxmusic.com/epk-hero.jpg",
               "datePublished": "2026-07-01",
-              "dateModified": "2026-11-23",
+              "dateModified": "2026-12-17",
               "inLanguage": "en-US",
               "author": { "@type": "Person", "@id": "https://djdxmusic.com/#djdx", "name": "DJ DX", "url": "https://djdxmusic.com/" },
               "publisher": { "@id": "https://djdxmusic.com/#service" }
@@ -204,7 +209,7 @@ export default function WeddingDJCost() {
             <Link to="/event-dj-cost-nyc-nj-ct#quote-calculator" className="btn-gold">Get your exact starting price</Link>
           </p>
           <p style={{ marginTop: '14px', fontSize: '12px', color: 'color-mix(in srgb, var(--white) 55%, transparent)', letterSpacing: '0.08em' }}>
-            Last updated: November 23, 2026 · Rates good for 2027 weddings · Written by DJ DX · 25+ years, 500+ events, TED-featured
+            Last updated: December 17, 2026 · Rates good for 2027 weddings · Written by DJ DX · 25+ years, 500+ events, TED-featured
           </p>
         </div>
       </section>
@@ -254,6 +259,8 @@ export default function WeddingDJCost() {
                   ['Ceremony + reception', 'Quoted', 'Separate ceremony sound, processional cues, officiant mic'],
                   ['DJ + Live Violin Duo (Soul Shades)', '$3,500', 'Live violin over DJ sets — ceremony through reception'],
                   ['Live violin add-on', '$150/hr', 'Added to any DJ package for cocktail hour or ceremony'],
+                  ['Uplighting add-on', '$650', '12 wireless uplights in your colors, with your DJ booking in NYC'],
+                  ['Photo booth add-on', '$850', 'iPad photo booth with a large display, with your DJ booking in NYC'],
                   ['Destination wedding', '$3,000', 'The Hamptons, Catskills, anywhere in the US and Puerto Rico; travel coordinated'],
                 ].map(([pkg, price, desc]) => (
                   <tr key={pkg as string} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
@@ -271,6 +278,12 @@ export default function WeddingDJCost() {
         </div>
       </section>
 
+      <CostScenarios
+        keys={['wedding5', 'weddingViolin', 'weddingFull', 'weddingOutside', 'duo', 'hamptons']}
+        title={<>What Real Weddings <span>Actually Cost</span></>}
+        intro="Common wedding setups priced from the published rate card, from a reception-only night to the full room."
+      />
+
       {/* ── WHAT MOVES THE PRICE ── */}
       <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)', borderTop: '1px solid rgba(201,168,76,0.12)', borderBottom: '1px solid rgba(201,168,76,0.12)' }}>
         <div className="section-inner" style={{ maxWidth: '860px' }}>
@@ -281,7 +294,7 @@ export default function WeddingDJCost() {
               ['The date', 'Peak Saturdays from May through October carry the highest demand. Fridays, Sundays, and winter dates leave real room in the budget.'],
               ['Room and guest count', 'A 250-guest ballroom needs more sound than a 75-guest loft. Quotes size the system to the room so the dance floor hits without drowning dinner conversation.'],
               ['Travel', 'NYC is included. For New Jersey, Long Island, Westchester, and Connecticut, travel is quoted up front as its own line, so you see the full total before signing.'],
-              ['Add-ons', 'Uplighting, a second ceremony sound system, extended after-party hours, or live violin. Each is itemized — you approve every line before signing.'],
+              ['Add-ons', 'Uplighting from $650, a photo booth from $850 and live violin from $150/hour, priced for a DJ booking in NYC. A second ceremony sound system or extra hours are quoted. Each is itemized, and you approve every line before signing.'],
               ['Who shows up', 'Agencies quote one price and send whichever roster DJ is free. With DJ DX the quote and the performer are the same person. That is what the rate buys.'],
             ].map(([h, body]) => (
               <div key={h as string} style={{ padding: '24px', background: 'color-mix(in srgb, var(--white) 3%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
@@ -335,8 +348,8 @@ export default function WeddingDJCost() {
                 An Itemized Quote<br />Within <span>24 Hours</span>
               </h2>
               <p className="booking-blurb">
-                Date, venue, guest count, hours — that's all it takes. The quote is itemized, travel is included in the
-                total, and the DJ on the quote is the DJ at your wedding.
+                Date, venue, guest count, hours — that's all it takes. The quote is itemized, travel outside NYC is its own line,
+                and the DJ on the quote is the DJ at your wedding.
               </p>
             </div>
             <div className="booking-right sr" data-sr-delay="0.15s">

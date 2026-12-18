@@ -11,6 +11,7 @@ import BookingForm from '../../components/BookingForm';
 import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import BookingPrompt from '../../components/BookingPrompt';
+import CostScenarios from '../../components/CostScenarios';
 /*
  * Event DJ pricing report for the NYC tri-state market.
  *
@@ -24,7 +25,7 @@ import BookingPrompt from '../../components/BookingPrompt';
  * with an attributed source. Do not add unsourced market claims.
  */
 
-const LAST_UPDATED = 'September 15, 2026';
+const LAST_UPDATED = 'December 17, 2026';
 
 const RATE_TABLE = [
   { type: 'Corporate event / holiday party', djdx: '$2,800', market: '$1,500 – $5,000', note: 'Galas, office parties, brand activations, product launches' },
@@ -40,11 +41,27 @@ const COST_DRIVERS = [
   { h: 'Total hours on site', p: 'Most quotes assume four to five hours of performance. Ceremony coverage, an extended cocktail hour, or an after-party each add real time — and setup and breakdown are typically two to three hours on top of the hours you actually see.' },
   { h: 'Sound and coverage areas', p: 'One room needs one system. A ceremony outside, cocktails on a terrace, and dinner indoors is three zones, which means more speakers, more wiring, and often a second setup entirely.' },
   { h: 'Travel and load-in', p: 'Manhattan load-ins with no freight elevator, permit parking, or union venue rules cost more than a suburban ballroom with a loading dock. Distance matters less than access.' },
-  { h: 'Add-ons', p: 'Live musicians, uplighting, extra wireless mics, and dance-floor lighting are priced separately. Live violin, for example, runs from $150/hour on top of the DJ package.' },
+  { h: 'Add-ons', p: 'Live musicians, uplighting, extra wireless mics, and dance-floor lighting are priced separately. Published add-ons: uplighting (12 wireless lights) from $650, a photo booth from $850 and live violin from $150/hour, priced for a DJ booking in NYC. Dance-floor lighting and extra mics are quoted.' },
   { h: 'Who actually shows up', p: 'Agencies book the brand, then assign whichever DJ is free. Booking a DJ directly costs more per hour in some cases, but the person you heard and vetted is the person behind the decks.' },
 ];
 
 const FAQ_ITEMS = [
+  {
+    q: 'How much does a DJ cost per hour in NYC?',
+    a: 'DJ DX does not bill by the hour. Corporate and private events start at $2,800 for up to five hours, which works out to about $560 an hour at five hours or $700 an hour at four. Setup and breakdown are not billed as event hours, and any time past five hours is quoted with the event.',
+  },
+  {
+    q: 'How much is a DJ for a birthday party in NYC?',
+    a: 'A birthday or private party with DJ DX starts at $2,800 for up to five hours in New York City, with sound, wireless mics, MC announcements and NYC travel included. Adding a photo booth brings it to $3,650, and uplighting in your colors is $650 more.',
+  },
+  {
+    q: 'How much does a DJ cost for an office holiday party in Manhattan?',
+    a: 'For a typical 150-guest office party with speeches, the Corporate Essentials package starts at $2,800 for up to five hours, including two wireless mics, MC and a planning call, with a COI and W-9 on request. Uplighting in brand colors adds $650; the Signature package at $4,500 adds dance-floor lighting, a custom intro and a second sound zone.',
+  },
+  {
+    q: 'Do you offer DJ and photo booth packages in NYC?',
+    a: 'Yes. A photo booth can be added to any DJ booking in NYC from $850, delivered and set up with the DJ, so a party with DJ and photo booth starts at $3,650. Outside NYC, travel for the booth is quoted with the event.',
+  },
   {
     q: 'How much does an event DJ cost in NYC?',
     a: 'Professional event DJs in New York City generally range from $1,500 to $5,000 depending on event type, total hours, and the number of sound zones required. That sits well above The Knot\'s national average of $1,800 for a wedding DJ, because NYC carries higher labour, travel, insurance, and venue-access costs. DJ DX publishes fixed starting rates: corporate events from $2,800, private parties from $2,800, and Sweet 16s from $1,500.',
@@ -73,28 +90,28 @@ export default function EventDJCost() {
   return (
     <>
       <Helmet>
-        <title>How Much Is an Event DJ in NYC, NJ and CT? (2027 Guide)</title>
-        <meta name="description" content="Corporate and private events start at $2,800 for up to 5 hours. Hours, guest count and add-ons like live violin change the price. Instant quote here." />
+        <title>DJ Prices in NYC (2027): Party Rates, Per Hour &amp; Real Examples</title>
+        <meta name="description" content="NYC party and corporate DJs start at $2,800 for 5 hours, about $560 an hour. Real examples with uplighting, photo booth and violin, plus an instant quote." />
         <link rel="canonical" href="https://djdxmusic.com/event-dj-cost-nyc-nj-ct" />
-        <meta property="og:title" content="How Much Is an Event DJ in NYC, NJ and CT? (2027 Guide)" />
-        <meta property="og:description" content="Corporate and private events start at $2,800 for up to 5 hours. Hours, guest count and add-ons like live violin change the price. Instant quote here." />
+        <meta property="og:title" content="DJ Prices in NYC (2027): Party Rates, Per Hour &amp; Real Examples" />
+        <meta property="og:description" content="NYC party and corporate DJs start at $2,800 for 5 hours, about $560 an hour. Real examples with uplighting, photo booth and violin, plus an instant quote." />
         <meta property="og:url" content="https://djdxmusic.com/event-dj-cost-nyc-nj-ct" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="How Much Is an Event DJ in NYC, NJ and CT? (2027 Guide)" />
-        <meta name="twitter:description" content="Corporate and private events start at $2,800 for up to 5 hours. Hours, guest count and add-ons like live violin change the price. Instant quote here." />
+        <meta name="twitter:title" content="DJ Prices in NYC (2027): Party Rates, Per Hour &amp; Real Examples" />
+        <meta name="twitter:description" content="NYC party and corporate DJs start at $2,800 for 5 hours, about $560 an hour. Real examples with uplighting, photo booth and violin, plus an instant quote." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[
             {
               "@context": "https://schema.org",
               "@type": "Article",
-              "headline": "How Much Is an Event DJ in NYC, NJ and CT? (2027 Guide)",
+              "headline": "DJ Prices in NYC (2027): Party Rates, Per Hour & Real Examples",
               "description": "A pricing reference for event DJ services across New York City, New Jersey, and Connecticut — published starting rates by event type, the factors that move a quote, and how the New York market compares to the national average.",
               "datePublished": "2026-09-15",
-              "dateModified": "2026-09-15",
+              "dateModified": "2026-12-17",
               "url": "https://djdxmusic.com/event-dj-cost-nyc-nj-ct",
               "image": "https://djdxmusic.com/epk-hero.jpg",
               "author": {
@@ -216,6 +233,12 @@ export default function EventDJCost() {
           </p>
         </div>
       </section>
+
+      <CostScenarios
+        keys={['party4', 'party5', 'boothParty', 'holiday150', 'holidayGlow', 'corpSignature', 'sweet16', 'duo', 'hamptons']}
+        title={<>What Real Events <span>Actually Cost</span></>}
+        intro="Common NYC events priced from the published rate card, so you can find yours instead of guessing from a range."
+      />
 
       {/* ── NYC VS NATIONAL ── */}
       <section style={{ padding: '72px 24px', background: 'var(--dark)' }}>

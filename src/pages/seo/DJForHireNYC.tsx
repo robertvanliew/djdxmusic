@@ -9,24 +9,25 @@ import { Link } from 'react-router-dom';
 
 import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
+import CostScenarios from '../../components/CostScenarios';
 export default function DJForHireNYC() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <>
       <Helmet>
-        <title>DJ for Hire NYC: Parties, Birthdays &amp; Private Events | DJ DX</title>
-        <meta name="description" content="Hire DJ DX for birthdays, private parties and events across NYC and NJ. 25+ years, 500+ events, published starting prices. Check your date today." />
+        <title>DJ Services NYC: Hire a DJ for Parties &amp; Events | DJ DX</title>
+        <meta name="description" content="DJ services in NYC and NJ for birthdays, private parties, corporate events and weddings. From $2,800 for 5 hours, with photo booth and uplighting add-ons." />
         <link rel="canonical" href="https://djdxmusic.com/dj-for-hire-nyc" />
-        <meta property="og:title" content="DJ for Hire NYC: Parties, Birthdays &amp; Private Events | DJ DX" />
-        <meta property="og:description" content="Hire DJ DX for birthdays, private parties and events across NYC and NJ. 25+ years, 500+ events, published starting prices. Check your date today." />
+        <meta property="og:title" content="DJ Services NYC: Hire a DJ for Parties &amp; Events | DJ DX" />
+        <meta property="og:description" content="DJ services in NYC and NJ for birthdays, private parties, corporate events and weddings. From $2,800 for 5 hours, with photo booth and uplighting add-ons." />
         <meta property="og:url" content="https://djdxmusic.com/dj-for-hire-nyc" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="DJ for Hire NYC: Parties, Birthdays &amp; Private Events | DJ DX" />
-        <meta name="twitter:description" content="Hire DJ DX for birthdays, private parties and events across NYC and NJ. 25+ years, 500+ events, published starting prices. Check your date today." />
+        <meta name="twitter:title" content="DJ Services NYC: Hire a DJ for Parties &amp; Events | DJ DX" />
+        <meta name="twitter:description" content="DJ services in NYC and NJ for birthdays, private parties, corporate events and weddings. From $2,800 for 5 hours, with photo booth and uplighting add-ons." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[
@@ -126,7 +127,7 @@ export default function DJForHireNYC() {
                   "name": "How much does it cost to hire a DJ in New York City?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "DJ hire rates in NYC range based on event type, duration, equipment, and DJ experience. DJ DX rates typically range from $2,800 for private parties up to $5,000+ for full-day weddings. Custom quotes are provided for every inquiry. Email bookings@djdxmusic.com with your event details."
+                    "text": "Private parties, corporate events and weddings with DJ DX start at $2,800 for up to five hours in NYC, with sound, wireless mics and MC included. Sweet 16s start at $1,500 and the DJ + live violin duo at $3,500. Uplighting ($650) and a photo booth ($850) can be added to a DJ booking in NYC; travel outside NYC is quoted up front."
                   }
                 }
               ]
@@ -250,6 +251,13 @@ export default function DJForHireNYC() {
         </div>
       </section>
 
+      <CostScenarios
+        keys={['party4', 'boothParty', 'holiday150', 'wedding5', 'sweet16', 'duo']}
+        title={<>What Hiring a DJ in NYC <span>Actually Costs</span></>}
+        intro="Published starting prices for the events people hire DJ DX for most."
+        calcHref="/event-dj-cost-nyc-nj-ct#quote-calculator"
+      />
+
       {/* ── FAQ ── */}
       <section style={{ padding: '80px 40px' }}>
         <div className="section-inner" style={{ maxWidth: '760px' }}>
@@ -262,7 +270,7 @@ export default function DJForHireNYC() {
               { q: 'What events does DJ DX perform at in NYC and NJ?', a: 'DJ DX performs at private birthday parties, weddings, sweet sixteens, rooftop parties, nightclub residencies, New Year\'s Eve events, brand activations, destination weddings, and Hamptons luxury events across NYC, NJ, CT, and the rest of the United States.' },
               { q: 'What makes DJ DX different from other DJs for hire in NYC?', a: 'DJ DX is a TED-featured artist, a music producer with 100+ originals on Spotify, and a DJ with 25+ years and 500+ events performed. DJ DX plays R&B, Hip-Hop, Afrobeats, Amapiano, House, Jersey Club, Old School, Dancehall, and Soca — one of the broadest authentic genre ranges of any DJ in the NYC market.' },
               { q: 'Do you bring your own equipment, like a mobile DJ?', a: 'Yes. DJ DX brings a full professional sound system, a wireless microphone and lighting to your venue, home, rooftop or office anywhere in New York City and New Jersey. Tell us the space and the guest count and the setup is sized to fit.' },
-              { q: 'How much does it cost to hire a DJ in New York City?', a: 'DJ DX rates typically range from $2,800 for private parties up to $5,000+ for full-day weddings. Custom quotes are provided for every inquiry. Email bookings@djdxmusic.com with your event details for transparent pricing.' },
+              { q: 'How much does it cost to hire a DJ in New York City?', a: 'Private parties, corporate events and weddings with DJ DX start at $2,800 for up to five hours in NYC, with sound, wireless mics and MC included. Sweet 16s start at $1,500 and the DJ + live violin duo at $3,500. Uplighting ($650) and a photo booth ($850) can be added to a DJ booking in NYC; travel outside NYC is quoted up front.' },
             ].map(({ q, a }) => (
               <div key={q} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', paddingBottom: '20px' }}>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '8px' }}>{q}</h3>
