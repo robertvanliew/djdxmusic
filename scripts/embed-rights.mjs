@@ -34,6 +34,10 @@ const RULES = [
   [/^videos\/argyle-/, 'DJ DX', 2025],
   [/^videos\/culture-lab-/, 'DJ DX', 2024],
   [/^(hero-)?saks-(?!watermill-)/, 'Linsey Kromer', 2026],
+  // Hourglass Sessions studio set, shot by DJ DX on his phone (owner confirmed Dec 18 2026).
+  [/^(epk-hero|show-21|show-22)[.-]/, 'DJ DX', null],
+  // Soul Shades portrait, taken by the duo (owner confirmed Dec 18 2026).
+  [/^(ss-hero|destination-hero)[.-]/, 'Soul Shades', null],
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

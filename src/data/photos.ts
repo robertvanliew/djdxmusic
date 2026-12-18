@@ -38,8 +38,9 @@ export interface PhotoRecord {
 const SAKS = { ctx: 'show:saks', event: 'Saks Fifth Avenue private estate event, with Jared Lehr', place: 'Private estate, Water Mill, New York (the Hamptons)', date: '2026-08', credit: 'Linsey Kromer' };
 const NAUTA = { ctx: 'show:nautadutilh', event: 'NautaDutilh reception, played as Soul Shades', place: "620 Loft & Garden, Rockefeller Center, New York", date: '2026-06-02' };
 const LSP = { ctx: 'show:ls-power', event: 'LS Power in-office reception', place: "LS Power's event space, Midtown Manhattan, New York", date: '2026-09', credit: null };
-const TEDX = { event: 'TEDxYouth@RVA', place: 'Richmond, Virginia', credit: null };
-const STUDIO = { event: 'Studio performance', credit: null };
+const TEDX = { event: 'TEDxYouth@RVA', place: 'Richmond, Virginia', credit: 'TEDxYouth@RVA' };
+// Hourglass Sessions set, shot by DJ DX on his phone (owner, Dec 18 2026).
+const STUDIO = { event: 'Live set in the Metaverse with Hourglass Sessions' };
 const VIOLIN = { credit: null, ctx: 'soul-shades' };
 
 const MANUAL: Record<string, PhotoRecord> = {
@@ -81,7 +82,7 @@ const MANUAL: Record<string, PhotoRecord> = {
   // Hutong, November 21, 2026 (card crop of the venue photo)
   '/home/book-private': { ctx: 'show:hutong', full: '/venues/hutong-nyc-dj-dx-booth-private-event.jpg', w: 1200, h: 1600, event: 'Private event at Hutong NYC', place: 'Hutong, Bloomberg Tower, 731 Lexington Avenue, New York', date: '2026-11-21', title: 'The booth by the windows', alt: 'DJ DX behind a booth glowing violet, speakers on stands either side, tall windows of Midtown city lights behind, at a private event at Hutong NYC' },
 
-  // TEDxYouth@RVA (photographer not confirmed; year not confirmed)
+  // TEDxYouth@RVA (photos by TEDxYouth@RVA; year not confirmed)
   '/show-1': { ...TEDX, full: '/show-1.jpg', w: 1920, h: 1279, title: 'On the TEDxYouth@RVA stage', alt: 'DJ DX and a live band on the TEDxYouth@RVA stage, the audience in silhouette in front' },
   '/show-2': { ...TEDX, full: '/show-2.jpg', w: 1920, h: 1279, title: 'With the band at TEDxYouth@RVA', alt: 'DJ DX on the TEDxYouth@RVA stage beside guitar, bass and drums under blue light, the red TEDx letters across the front' },
   '/show-3': { ...TEDX, full: '/show-3.jpg', w: 1920, h: 1279, title: 'On the red circle', alt: 'DJ DX on the mic on the red circle in front of giant TEDxYouth letters' },
@@ -103,7 +104,7 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/show-16': { credit: null, full: '/show-16.jpg', w: 500, h: 750, title: 'On the mic', alt: 'DJ DX on the mic in a pinstriped jersey under warm stage light' },
   '/show-18': { credit: null, full: '/show-18.jpg', w: 720, h: 479, title: 'On the mic', alt: 'DJ DX in glasses performing on the mic against a pale backdrop' },
 
-  // Studio set (event not confirmed)
+  // Hourglass Sessions studio set (DJ DX's own phone photos)
   '/epk-hero': { ...STUDIO, full: '/epk-hero.jpg', w: 1920, h: 1440, title: 'DJ DX live in the studio', alt: 'DJ DX smiling at the mic behind the decks, lit in violet with a white geometric light wall behind him' },
   '/show-21': { ...STUDIO, full: '/show-21.jpg', w: 1920, h: 1280, title: 'At the controller', alt: 'DJ DX at a DJ controller on a violet-lit table, a mic on a boom arm and a geometric light wall behind him' },
   '/show-22': { ...STUDIO, full: '/show-22.jpg', w: 1920, h: 1280, title: 'At the mic', alt: 'DJ DX smiling at the mic, lit in violet with a white geometric light wall behind him' },
@@ -118,8 +119,8 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/home/book-weddings': { ...VIOLIN, full: '/violin-dj-hero.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard in a bright room with tall white windows, DJ DX at the booth beside her' },
 
   // Soul Shades portraits
-  '/ss-hero': { credit: null, ctx: 'soul-shades', full: '/ss-hero.jpg', w: 1792, h: 2390, title: 'Soul Shades', alt: 'Soul Shades portrait: DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
-  '/destination-hero': { credit: null, ctx: 'soul-shades', full: '/destination-hero.jpg', w: 767, h: 1024, title: 'Soul Shades', alt: 'DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
+  '/ss-hero': { credit: 'Soul Shades', ctx: 'soul-shades', full: '/ss-hero.jpg', w: 1792, h: 2390, title: 'Soul Shades', alt: 'Soul Shades portrait: DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
+  '/destination-hero': { credit: 'Soul Shades', ctx: 'soul-shades', full: '/destination-hero.jpg', w: 767, h: 1024, title: 'Soul Shades', alt: 'DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
 
   // Archive: Rebel NYC (Midtown)
   '/venues/rebel-nyc-dj-dx-cdjs-midtown': { credit: null, event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-cdjs-midtown.jpg', w: 1280, h: 853, title: 'On the CDJs at Rebel NYC', alt: 'DJ DX in a pinstriped jersey on the CDJs at Rebel NYC (Club Rebel), Midtown Manhattan, under blue light' },

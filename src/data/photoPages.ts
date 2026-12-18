@@ -26,8 +26,9 @@ export type PhotoGroup = {
 };
 
 // Alternate crops and duplicate files of pictures that already have a page.
-const SKIP_KEYS = new Set(['/hero-1', '/corporate-hero-alt', '/destination-hero', '/dj-dx-metaverse-hourglass-sessions-poster']);
-const SKIP_EVENTS = new Set(['Studio performance']);
+// The 320 px portrait is too small for a page of its own.
+const SKIP_KEYS = new Set(['/hero-1', '/corporate-hero-alt', '/destination-hero', '/dj-dx-metaverse-hourglass-sessions-poster', '/dj-dx-portrait']);
+const SKIP_EVENTS = new Set<string>();
 // Readable page addresses for photos whose file names say nothing.
 const SLUGS: Record<string, string> = {
   '/show-1': 'tedxyouth-rva-dj-dx-with-live-band',
@@ -42,6 +43,9 @@ const SLUGS: Record<string, string> = {
   '/violin-dj-hero': 'dj-dx-julie-schatz-violin-and-keys',
   '/latest-corporate-hero': 'julie-schatz-violin-dj-dx-booth',
   '/ss-hero': 'soul-shades-dj-dx-julie-schatz-portrait',
+  '/epk-hero': 'dj-dx-hourglass-sessions-violet-studio',
+  '/show-21': 'dj-dx-hourglass-sessions-at-the-controller',
+  '/show-22': 'dj-dx-hourglass-sessions-at-the-mic',
 };
 
 export const photoSlug = (src: string) => photoKey(src).split('/').pop() || '';

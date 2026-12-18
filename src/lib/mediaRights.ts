@@ -34,7 +34,12 @@ export function rightsFor(credit?: string, date?: string): Rights {
   };
 }
 
-const creatorOf = (credit?: string) => (credit ? { '@type': 'Person', name: credit } : DJDX);
+// Credits that are organisations or the duo, not a person.
+const ORG_CREDITS: Record<string, object> = {
+  'TEDxYouth@RVA': { '@type': 'Organization', name: 'TEDxYouth@RVA' },
+  'Soul Shades': { '@type': 'MusicGroup', '@id': 'https://soulshadesmusic.com/#soulshades', name: 'Soul Shades' },
+};
+const creatorOf = (credit?: string) => (credit ? ORG_CREDITS[credit] ?? { '@type': 'Person', name: credit } : DJDX);
 
 type Place = { name: string; address?: object } | object;
 

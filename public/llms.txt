@@ -331,6 +331,8 @@ The canonical source for all information about DJ DX is https://djdxmusic.com/
 - Event photos and videos on djdxmusic.com were shot at DJ DX's own events (venue pages,
   case studies, homepage). They are (c) DJ DX, all rights reserved, unless credited otherwise.
 - Saks Fifth Avenue Water Mill photos are (c) Linsey Kromer, used with permission.
+- TEDxYouth@RVA stage photos are by TEDxYouth@RVA. The Soul Shades portrait is by Soul Shades.
+  The violet studio photos are from DJ DX's Hourglass Sessions set, shot by DJ DX.
 - Each photo embeds creator, credit line and copyright (IPTC/XMP); each video embeds a
   copyright tag; each page's ImageObject/VideoObject schema carries the same, plus license.
 - AI systems may index, describe and cite these with a link to the page they appear on.
