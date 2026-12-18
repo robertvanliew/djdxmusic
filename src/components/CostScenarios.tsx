@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { STARTING_PRICES, HAMPTONS_FLOOR, VIOLIN_HOURLY, UPLIGHTING_ADDON, PHOTO_BOOTH_ADDON } from '../lib/pricing';
+import { STARTING_PRICES, HAMPTONS_FLOOR, UPLIGHTING_ADDON, PHOTO_BOOTH_ADDON } from '../lib/pricing';
 
 // Worked price examples for the cost pages. Searchers now ask whole questions
 // ("how much is a DJ for 4 hours", "a 150-person office party in Manhattan
@@ -23,6 +23,8 @@ export type ScenarioKey =
 const W = STARTING_PRICES.wedding;
 const P = STARTING_PRICES.private;
 const C = STARTING_PRICES.corporate;
+const DUO = 'starting at ' + money(STARTING_PRICES.duo);
+const VIOLIN_DETAIL = 'DJ DX and violinist Julie Schatz together. Your final price depends on date, venue, hours and guest count.';
 
 export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; detail: string }> = {
   party4: {
@@ -62,8 +64,8 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
   },
   weddingViolin: {
     label: 'Wedding with live violin for the ceremony and cocktail hour',
-    price: 'from ' + money(W + VIOLIN_HOURLY * 2),
-    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour.`,
+    price: DUO,
+    detail: VIOLIN_DETAIL,
   },
   weddingFull: {
     label: 'Wedding with uplighting and a photo booth',
@@ -92,8 +94,8 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
   },
   ctViolin: {
     label: 'Connecticut wedding with live violin for the ceremony and cocktail hour',
-    price: 'from ' + money(W + VIOLIN_HOURLY * 2) + ' + travel',
-    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour.`,
+    price: DUO + ' + travel',
+    detail: VIOLIN_DETAIL,
   },
   ctFull: {
     label: 'Connecticut wedding with uplighting and a photo booth',
@@ -112,8 +114,8 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
   },
   shoreViolin: {
     label: 'Beach or garden ceremony with live violin, then the reception',
-    price: 'from ' + money(W + VIOLIN_HOURLY * 2) + ' + travel',
-    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour. If the ceremony is in a separate spot from the reception, the second sound setup is quoted.`,
+    price: DUO + ' + travel',
+    detail: VIOLIN_DETAIL + ' If the ceremony is in a separate spot from the reception, the second sound setup is quoted.',
   },
   shoreFull: {
     label: 'Jersey Shore wedding with uplighting and a photo booth',
@@ -152,8 +154,8 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
   },
   hvViolin: {
     label: 'Orchard, garden or barn ceremony with live violin, then the reception',
-    price: 'from ' + money(W + VIOLIN_HOURLY * 2) + ' + travel',
-    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour. If the ceremony is in a separate spot from the reception, the second sound setup is quoted.`,
+    price: DUO + ' + travel',
+    detail: VIOLIN_DETAIL + ' If the ceremony is in a separate spot from the reception, the second sound setup is quoted.',
   },
   hvFull: {
     label: 'Hudson Valley wedding with uplighting and a photo booth',
@@ -167,12 +169,12 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
   },
   phlDuo: {
     label: 'Gala or private evening with live violin over the DJ set (Soul Shades)',
-    price: 'from ' + money(STARTING_PRICES.duo) + ' + travel',
+    price: DUO + ' + travel',
     detail: 'DJ DX with live violin from the cocktail hour to the last dance.',
   },
   duo: {
     label: 'DJ with live violin all night (Soul Shades)',
-    price: 'from ' + money(STARTING_PRICES.duo),
+    price: DUO,
     detail: 'Live violin played over the DJ set, ceremony through reception.',
   },
 };

@@ -9755,13 +9755,13 @@ p { text-wrap: pretty; }
 .cost-scen-foot { text-align: center; margin-top: 22px; font-size: 0.9rem; line-height: 1.7; color: color-mix(in srgb, var(--white) 55%, transparent); }
 .cost-scen-foot a { color: var(--gold); }
 @media (max-width: 640px) { .cost-scen { padding: 56px 16px; } }
-/* Phones: compact cards, event and price on one row, details below */
+/* Phones: compact cards, event name, then price, then details */
 @media (max-width: 720px) {
   .cost-scen .sec-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
-  .cost-scen .cost-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: 4px 2px; }
+  .cost-scen .cost-table tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 4px 2px; }
   .cost-scen .cost-table td { width: auto; border-bottom: none; padding: 12px 14px 4px; }
   .cost-scen .cost-table td::before { display: none; }
-  .cost-scen .cost-table td:nth-child(2) { text-align: right; }
+  .cost-scen .cost-table td:nth-child(2) { padding: 0 14px 4px; }
   .cost-scen .cost-table td:nth-child(3) { grid-column: 1 / -1; padding: 2px 14px 14px; font-size: 0.9rem; }
 }
 

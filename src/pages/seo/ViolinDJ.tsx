@@ -19,8 +19,8 @@ export default function ViolinDJ() {
   return (
     <>
       <Helmet>
-        <title>Violin & DJ Duo for Weddings NYC & NJ | From $3,500</title>
-        <meta name="description" content="Live violin and DJ duo for weddings and corporate events in NYC, NJ and CT: Julie Schatz on violin over a DJ DX set, ceremony to last dance. From $3,500." />
+        <title>Violin & DJ Duo for Weddings NYC & NJ | Starting at $3,500</title>
+        <meta name="description" content="Live violin and DJ duo for weddings and corporate events in NYC, NJ and CT: Julie Schatz on violin over a DJ DX set, ceremony to last dance. Starting at $3,500." />
         <link rel="canonical" href="https://djdxmusic.com/violin-dj-duo-nyc-nj" />
         <meta property="og:title" content="Violin & DJ Duo for Weddings NYC & NJ | Soul Shades" />
         <meta property="og:description" content="Live violin over DJ sets — Soul Shades is NYC's premier violin and DJ duo for luxury weddings and corporate events. Featuring DJ DX and Julie Schatz." />
@@ -90,7 +90,7 @@ export default function ViolinDJ() {
                   "name": "How much does a live violin and DJ duo cost in NYC?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Live violin and DJ duo pricing in New York City typically ranges from $3,500 to $10,000+ depending on event duration, venue, and performance scope. Soul Shades — DJ DX and violinist Julie Schatz — provides custom quotes for every inquiry. Contact bookings@djdxmusic.com with your event date, venue, and estimated guest count for transparent pricing within 24 hours."
+                    "text": "Live violin and DJ duo pricing in New York City typically ranges from $3,500 to $10,000+ depending on event duration, venue, and performance scope. Soul Shades, DJ DX and violinist Julie Schatz, starts at $3,500, and every event gets its own quote. Contact bookings@djdxmusic.com with your event date, venue, and estimated guest count for transparent pricing within 24 hours."
                   }
                 },
                 {
@@ -143,7 +143,7 @@ export default function ViolinDJ() {
             Violin and DJ Duo for Weddings and Events in NYC &amp; NJ
           </h1>
           <p className="epk-lead" style={{ maxWidth: '600px', margin: '0 auto', fontSize: 'var(--text-lg)' }}>
-            Soul Shades is violinist Julie Schatz playing live over a DJ DX set, for weddings and corporate events in New York, New Jersey and Connecticut. From $3,500.
+            Soul Shades is violinist Julie Schatz playing live over a DJ DX set, for weddings and corporate events in New York, New Jersey and Connecticut. Starting at $3,500.
           </p>
           <div style={{ marginTop: '2rem' }}>
             <a href="#booking" className="btn-gold">Request Quote</a>
@@ -213,7 +213,7 @@ export default function ViolinDJ() {
               <li><strong>One booking.</strong> One contract, one planning call and one sound system for both performers.</li>
             </ul>
             <p style={{ color: 'color-mix(in srgb, var(--white) 68%, transparent)', fontSize: '1rem', lineHeight: 1.8, marginTop: '18px' }}>
-              The duo starts at $3,500. Already booking DJ DX on his own? Live violin can be added to any DJ package from $150 an hour.
+              The duo starts at $3,500, DJ and violin together. Your final price depends on date, venue, hours and guest count. Already booking DJ DX on his own? Ask for a quote with live violin.
               The clip is from October 13, 2026: Soul Shades at Contentsquare's CX Circle NYC at <Link to="/venues/the-glasshouse-hells-kitchen" style={{ color: 'var(--gold)' }}>The Glasshouse</Link>, for more than 1,000 guests.
               Julie's ceremony and cocktail-hour work is on her own site, <a href="https://julieschatzmusic.com/" style={{ color: 'var(--gold)' }}>julieschatzmusic.com</a>.
             </p>
@@ -232,7 +232,7 @@ export default function ViolinDJ() {
           <div style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {[
               { q: 'What is a violin and DJ duo?', a: 'A violin and DJ duo combines live acoustic or electric violin performance with a professional DJ set. Soul Shades — featuring violinist Julie Schatz and DJ DX — layers live violin over DJ beats in real time, creating an experience that blends the sophistication of live music with the energy of a club DJ set. Guests at luxury weddings and corporate events consistently describe it as the highlight of the evening.' },
-              { q: 'How much does a live violin and DJ duo cost in NYC?', a: 'Live violin and DJ duo pricing in New York City typically ranges from $3,500 to $10,000+ depending on event duration, venue, and performance scope. Soul Shades provides custom quotes for every inquiry — contact bookings@djdxmusic.com with your event date, venue, and guest count for transparent pricing within 24 hours.' },
+              { q: 'How much does a live violin and DJ duo cost in NYC?', a: 'Live violin and DJ duo pricing in New York City typically ranges from $3,500 to $10,000+ depending on event duration, venue, and performance scope. Soul Shades starts at $3,500, and every event gets its own quote. Contact bookings@djdxmusic.com with your event date, venue, and guest count for transparent pricing within 24 hours.' },
               { q: 'What events are violin and DJ duos best suited for?', a: 'Violin and DJ duos are ideal for luxury weddings, corporate galas, brand activations, rooftop events, and upscale private parties. Soul Shades is particularly popular for wedding cocktail hours (live violin ambiance) transitioning into a high-energy reception DJ set — all delivered by the same duo without any changeover.' },
               { q: 'Who are Soul Shades?', a: 'Soul Shades is a New York-based live violin and DJ duo consisting of violinist Julie Schatz and TED-featured DJ, producer, and recording artist DJ DX. They perform a seamless blend of live strings and DJ sets for luxury events across NYC, NJ, CT, and the Hamptons. Available for destination bookings across the United States and Puerto Rico.' },
             ].map(({ q, a }) => (

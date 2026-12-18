@@ -86,20 +86,20 @@ namespace Mcp {
 
     server.registerTool('get_price_estimate', {
       title: 'DJ DX price estimate',
-      description: "DJ DX's published starting price for an event type, with region and live violin add-on. Starting prices cover up to 5 hours.",
+      description: "DJ DX's published starting price for an event type, with region and optional live violin. Starting prices cover up to 5 hours.",
       inputSchema: {
         event_type: z.enum(EVENT_TYPES).describe('Type of event'),
         region: z.enum(['nyc', 'nj_li_westchester_ct', 'hamptons_or_destination']).optional().describe('Where the event is'),
-        live_violin_hours: z.number().int().min(0).max(6).optional().describe('Hours of live violin to add'),
+        live_violin: z.boolean().optional().describe('True if live violin is wanted with the DJ'),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
-    }, async ({ event_type, region = 'nyc', live_violin_hours = 0 }) => {
+    }, async ({ event_type, region = 'nyc', live_violin = false }) => {
       const p = await passport();
       if (event_type === 'new_years_eve') return text(`New Year's Eve with DJ DX is ${p.pricing.newYearsEve.toLowerCase()}: he takes one New Year's Eve event a year. Published rates for other events start at ${money(p.pricing.startingPrices.corporate_event_or_holiday_party)}. Request a quote: ${SITE}/new-years-eve-dj-nyc`);
       let base = p.pricing.startingPrices[event_type] as number;
+      if (live_violin) base = Math.max(base, p.pricing.startingPrices.dj_and_live_violin_duo);
       if (region === 'hamptons_or_destination') base = Math.max(base, p.pricing.startingPrices.hamptons_or_destination);
-      const violin = live_violin_hours * p.pricing.startingPrices.live_violin_add_on_per_hour;
-      const lines = [`Starting price: ${money(base + violin)}${violin ? ` (${money(base)} DJ + ${money(violin)} for ${live_violin_hours}h live violin)` : ''}.`,
+      const lines = [`Starting at ${money(base)}${live_violin ? ' for DJ and live violin together' : ''}. This is a starting price, not the final price.`,
         region === 'nyc' ? 'Travel inside NYC is included.' : region === 'nj_li_westchester_ct' ? 'Travel outside NYC is quoted up front as its own line.' : 'Hamptons and destination travel and riders are coordinated separately.',
         p.pricing.note];
       if (event_type === 'corporate_event_or_holiday_party') lines.push(`Corporate packages: ${p.pricing.corporatePackages.map((x: { name: string; from: number }) => `${x.name} from ${money(x.from)}`).join(', ')}.`);
@@ -289,13 +289,14 @@ namespace A2a {
       return `${r.appliesTo} Key needs: ${r.sections.flatMap((x: { rows: { item: string; spec: string }[] }) => x.rows).filter((x: { item: string }) => /power|load-in|outdoor|microphones/i.test(x.item)).map((x: { item: string; spec: string }) => `${x.item}: ${x.spec}`).join(' ')} Full rider: ${r.page}`;
     }
     if (/(price|cost|charge|rate|how much|budget|fee)/.test(t)) {
+      // Before weddings and corporate: "a wedding with live violin" is the duo price.
+      if (/(violin|duo|soul shades)/.test(t)) return `DJ and live violin together (Soul Shades) start at ${money(sp.dj_and_live_violin_duo)}. The final price depends on date, venue, hours and guest count. ${SITE}/violin-dj-duo-nyc-nj`;
       if (/wedding/.test(t)) return `DJ DX weddings start at ${money(sp.wedding)} for up to 5 hours, with sound, wireless mics, MC and a planning call. ${SITE}/wedding-dj-cost-nyc`;
       if (/(corporate|holiday|office|company|gala)/.test(t)) return `DJ DX corporate events and office holiday parties start at ${money(sp.corporate_event_or_holiday_party)} for up to 5 hours. Packages: ${p.pricing.corporatePackages.map((x: { name: string; from: number }) => `${x.name} from ${money(x.from)}`).join(', ')}. ${SITE}/corporate-event-dj-nyc-nj-ct#packages`;
       if (/(sweet ?16|quince|mitzvah)/.test(t)) return `Sweet 16, quinceañera and mitzvah DJ from ${money(sp.sweet16_quinceanera_mitzvah)}. ${SITE}/sweet-16-dj-nyc-nj`;
-      if (/(violin|duo|soul shades)/.test(t)) return `DJ + live violin duo (Soul Shades) from ${money(sp.dj_and_live_violin_duo)}; live violin add-on ${money(sp.live_violin_add_on_per_hour)}/hour. ${SITE}/violin-dj-duo-nyc-nj`;
       if (/(hampton|destination)/.test(t)) return `Hamptons and destination events from ${money(sp.hamptons_or_destination)}. ${SITE}/hamptons-luxury-dj`;
       if (/(birthday|private|party)/.test(t)) return `Private parties and birthdays from ${money(sp.private_party_or_birthday)} for up to 5 hours. ${SITE}/birthday-party-dj-nyc-nj`;
-      return `DJ DX starting prices: weddings ${money(sp.wedding)}, corporate and holiday parties ${money(sp.corporate_event_or_holiday_party)}, private parties ${money(sp.private_party_or_birthday)}, Sweet 16 ${money(sp.sweet16_quinceanera_mitzvah)}, DJ + violin duo ${money(sp.dj_and_live_violin_duo)}, Hamptons ${money(sp.hamptons_or_destination)}. ${p.pricing.note} Estimate: ${SITE}/event-dj-cost-nyc-nj-ct#quote-calculator`;
+      return `DJ DX starting prices: weddings ${money(sp.wedding)}, corporate and holiday parties ${money(sp.corporate_event_or_holiday_party)}, private parties ${money(sp.private_party_or_birthday)}, Sweet 16 ${money(sp.sweet16_quinceanera_mitzvah)}, DJ + violin duo starting at ${money(sp.dj_and_live_violin_duo)}, Hamptons ${money(sp.hamptons_or_destination)}. ${p.pricing.note} Estimate: ${SITE}/event-dj-cost-nyc-nj-ct#quote-calculator`;
     }
     if (/(venue|played|argyle|loft|coral|culture lab|santacruzan|groove|hutong|glasshouse|rebel|litm)/.test(t)) {
       const all = [...p.venuesPlayed, ...(p.pastVenues || []).map((v: { period: string | null }) => ({ ...v, date: v.period ? v.period.replace('/', ' to ') : 'closed venue' }))];

@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Is a DJ cheaper than a live band for a NYC wedding?',
-    a: 'Significantly. A professional wedding band in NYC runs $8,000–$20,000+. A top-tier DJ is $2,000–$5,000 and can cover every genre and era your guest list spans. If you want live music without band pricing, DJ DX offers a live violin + DJ duo (Soul Shades) from $3,500 — live performance layered over a full DJ set.',
+    a: 'Significantly. A professional wedding band in NYC runs $8,000–$20,000+. A top-tier DJ is $2,000–$5,000 and can cover every genre and era your guest list spans. If you want live music without band pricing, DJ DX offers a live violin + DJ duo (Soul Shades) starting at $3,500 — live performance layered over a full DJ set.',
   },
   {
     q: 'Do you charge for travel?',
@@ -141,7 +141,7 @@ export default function WeddingDJCost() {
                   "@type": "Offer",
                   "name": "DJ + Live Violin Duo (Soul Shades)",
                   "priceSpecification": {"@type": "PriceSpecification", "minPrice": "3500", "priceCurrency": "USD"},
-                  "description": "Live violin over DJ sets for ceremony, cocktail hour, and reception — from $3,500."
+                  "description": "Live violin over DJ sets for ceremony, cocktail hour, and reception, starting at $3,500."
                 }
               ]
             },
@@ -258,7 +258,6 @@ export default function WeddingDJCost() {
                   ['Wedding DJ (reception)', '$2,800', 'Reception coverage, sound, mics, MC announcements'],
                   ['Ceremony + reception', 'Quoted', 'Separate ceremony sound, processional cues, officiant mic'],
                   ['DJ + Live Violin Duo (Soul Shades)', '$3,500', 'Live violin over DJ sets — ceremony through reception'],
-                  ['Live violin add-on', '$150/hr', 'Added to any DJ package for cocktail hour or ceremony'],
                   ['Uplighting add-on', '$650', '12 wireless uplights in your colors, with your DJ booking in NYC'],
                   ['Photo booth add-on', '$1,100', '3 hours with an attendant, prints, props and a backdrop, with your DJ booking in NYC'],
                   ['Destination wedding', '$3,000', 'The Hamptons, Catskills, anywhere in the US and Puerto Rico; travel coordinated'],
@@ -279,7 +278,7 @@ export default function WeddingDJCost() {
       </section>
 
       <CostScenarios
-        keys={['wedding5', 'weddingViolin', 'weddingFull', 'weddingOutside', 'duo', 'hamptons']}
+        keys={['wedding5', 'weddingViolin', 'weddingFull', 'weddingOutside', 'hamptons']}
         title={<>What Real Weddings <span>Actually Cost</span></>}
         intro="Common wedding setups priced from the published rate card, from a reception-only night to the full room."
       />
@@ -294,7 +293,7 @@ export default function WeddingDJCost() {
               ['The date', 'Peak Saturdays from May through October carry the highest demand. Fridays, Sundays, and winter dates leave real room in the budget.'],
               ['Room and guest count', 'A 250-guest ballroom needs more sound than a 75-guest loft. Quotes size the system to the room so the dance floor hits without drowning dinner conversation.'],
               ['Travel', 'NYC is included. For New Jersey, Long Island, Westchester, and Connecticut, travel is quoted up front as its own line, so you see the full total before signing.'],
-              ['Add-ons', 'Uplighting from $650, a photo booth from $1,100 and live violin from $150/hour, priced for a DJ booking in NYC. A second ceremony sound system or extra hours are quoted. Each is itemized, and you approve every line before signing.'],
+              ['Add-ons', 'Uplighting from $650 and a photo booth from $1,100, priced for a DJ booking in NYC. DJ and live violin together start at $3,500. A second ceremony sound system or extra hours are quoted. Each is itemized, and you approve every line before signing.'],
               ['Who shows up', 'Agencies quote one price and send whichever roster DJ is free. With DJ DX the quote and the performer are the same person. That is what the rate buys.'],
             ].map(([h, body]) => (
               <div key={h as string} style={{ padding: '24px', background: 'color-mix(in srgb, var(--white) 3%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>

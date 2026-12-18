@@ -32,7 +32,7 @@ const URL = 'https://djdxmusic.com/wedding-dj-hudson-valley-ny';
 const FAQ_ITEMS = [
   {
     q: 'How much does a wedding DJ cost in the Hudson Valley?',
-    a: 'DJ DX weddings in the Hudson Valley start at $2,800 for up to five hours, the same starting rate as New York City, with sound, wireless mics, MC announcements and a planning call included. Travel from NYC is quoted up front as its own line, so the full total is on the quote before you sign. Live violin adds from $150 an hour, uplighting from $650 and a photo booth from $1,100; in the Hudson Valley, travel and labor for add-ons are quoted with the wedding.',
+    a: 'DJ DX weddings in the Hudson Valley start at $2,800 for up to five hours, the same starting rate as New York City, with sound, wireless mics, MC announcements and a planning call included. Travel from NYC is quoted up front as its own line, so the full total is on the quote before you sign. DJ and live violin together start at $3,500. Uplighting adds from $650 and a photo booth from $1,100; in the Hudson Valley, travel and labor for add-ons are quoted with the wedding.',
   },
   {
     q: 'Do you travel to the Hudson Valley for weddings?',
@@ -52,7 +52,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What music do you play at Hudson Valley weddings?',
-    a: 'R&B, Hip-Hop, Afrobeats and Old School are the specialty, blended with the classics every generation in the room knows. Must-play and do-not-play lists are built with you on the planning call, and the DJ + live violin duo (Soul Shades) is available from $3,500.',
+    a: 'R&B, Hip-Hop, Afrobeats and Old School are the specialty, blended with the classics every generation in the room knows. Must-play and do-not-play lists are built with you on the planning call, and the DJ + live violin duo (Soul Shades) is available starting at $3,500.',
   },
   {
     q: 'Do Hudson Valley venues have a music end time?',
@@ -246,7 +246,7 @@ export default function WeddingDJHudsonValley() {
       </section>
 
       <CostScenarios
-        keys={['hvWedding', 'hvViolin', 'hvFull', 'duo', 'hvWeekend']}
+        keys={['hvWedding', 'hvViolin', 'hvFull', 'hvWeekend']}
         title={<>What a Hudson Valley Wedding <span>Actually Costs</span></>}
         intro="Starting prices from the published rate card. Travel from NYC, and labor for add-ons, is quoted as its own line."
       />

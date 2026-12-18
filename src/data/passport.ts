@@ -9,7 +9,7 @@ import { VENUES, PAST_VENUES } from './venues';
 import { RIDER, TRAVEL, WORK_AUTHORIZATION } from './rider';
 import { GIGS, isLive } from './events';
 import { CORP_PACKAGES } from './packages';
-import { STARTING_PRICES, HAMPTONS_FLOOR, VIOLIN_HOURLY } from '../lib/pricing';
+import { STARTING_PRICES, HAMPTONS_FLOOR } from '../lib/pricing';
 import { BOOKED_DATES } from './availability';
 
 const SITE = 'https://djdxmusic.com';
@@ -54,7 +54,6 @@ export function buildPassport() {
         sweet16_quinceanera_mitzvah: STARTING_PRICES.sweet16,
         dj_and_live_violin_duo: STARTING_PRICES.duo,
         hamptons_or_destination: HAMPTONS_FLOOR,
-        live_violin_add_on_per_hour: VIOLIN_HOURLY,
       },
       newYearsEve: 'Quoted individually',
       corporatePackages: CORP_PACKAGES.map(p => ({ name: p.name, from: p.price, hours: p.hours, includes: p.includes })),

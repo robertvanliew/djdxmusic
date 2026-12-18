@@ -10,7 +10,9 @@ export const STARTING_PRICES = {
 } as const;
 export type PriceKey = keyof typeof STARTING_PRICES;
 export const HAMPTONS_FLOOR = 3000;
-export const VIOLIN_HOURLY = 150;
+// Live violin has no hourly rate. Any booking with violin is the Soul Shades
+// duo and STARTS at STARTING_PRICES.duo, DJ and violin together (DJ DX, Dec 18
+// 2026). Always word it as "starting at": it is never the full price.
 // Flat-rate add-ons, approved by DJ DX on 2026-12-17. Keep in sync with
 // public/pricing.txt (Add-Ons) and llms.txt.
 export const UPLIGHTING_ADDON = 650;   // 12 wireless uplights in the client's colors

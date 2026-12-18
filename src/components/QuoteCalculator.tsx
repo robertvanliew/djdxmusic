@@ -15,7 +15,7 @@ import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormEr
 // also turns the add-on list into demand research: the submitted quote says
 // exactly which extras the client wanted.
 
-import { STARTING_PRICES, HAMPTONS_FLOOR as HAMPTONS_MIN, VIOLIN_HOURLY as VIOLIN_RATE, UPLIGHTING_ADDON, PHOTO_BOOTH_ADDON } from '../lib/pricing';
+import { STARTING_PRICES, HAMPTONS_FLOOR as HAMPTONS_MIN, UPLIGHTING_ADDON, PHOTO_BOOTH_ADDON } from '../lib/pricing';
 
 type EventKey = 'wedding' | 'corporate' | 'private' | 'sweet16' | 'duo';
 
@@ -38,7 +38,6 @@ const REGIONS: { key: RegionKey; label: string; note: string }[] = [
 ];
 
 const HAMPTONS_FLOOR = HAMPTONS_MIN;
-const VIOLIN_HOURLY = VIOLIN_RATE; // pricing.txt: "From $150/hour added to any DJ package"
 const INCLUDED_HOURS = 5;  // EventDJCost: "Most quotes assume four to five hours"
 
 // Extras DJ DX has not published a flat price for. Shown as interest
@@ -65,7 +64,7 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
   const [eventKey, setEventKey] = useState<EventKey>(defaultEvent);
   const [region, setRegion] = useState<RegionKey>(defaultRegion);
   const [hours, setHours] = useState(5);
-  const [violinHours, setViolinHours] = useState(0);
+  const [violin, setViolin] = useState(false);
   const [extras, setExtras] = useState<string[]>([]);
 
   const [name, setName] = useState('');
@@ -109,9 +108,12 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
     const lines: { label: string; value: string }[] = [];
 
     // The Hamptons / destination floor replaces the base rate when it is higher
-    const base = region === 'hamptons' ? Math.max(selected.base, HAMPTONS_FLOOR) : selected.base;
+    // Live violin makes it the Soul Shades duo: DJ and violin start at one price.
+    const withViolin = violin && eventKey !== 'duo';
+    const rate = withViolin ? Math.max(selected.base, STARTING_PRICES.duo) : selected.base;
+    const base = region === 'hamptons' ? Math.max(rate, HAMPTONS_FLOOR) : rate;
     lines.push({
-      label: region === 'hamptons' && base === HAMPTONS_FLOOR
+      label: withViolin ? `${selected.label} with DJ + live violin` : region === 'hamptons' && base === HAMPTONS_FLOOR
         ? `${selected.label} — Hamptons / destination rate`
         : selected.label,
       value: 'starting at ' + money(base),
@@ -119,11 +121,6 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
 
     let total = base;
 
-    if (violinHours > 0) {
-      const violin = violinHours * VIOLIN_HOURLY;
-      total += violin;
-      lines.push({ label: `Live violin — ${violinHours} hour${violinHours > 1 ? 's' : ''} × ${money(VIOLIN_HOURLY)}`, value: 'starting at ' + money(violin) });
-    }
     if (hours > INCLUDED_HOURS) {
       lines.push({ label: `Additional hours beyond ${INCLUDED_HOURS} (${hours - INCLUDED_HOURS})`, value: 'quoted' });
     }
@@ -140,7 +137,7 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
       if (x) lines.push({ label: x.label, value: 'quoted' });
     }
     return { total, lines, hasQuoted: lines.some(l => l.value === 'quoted') };
-  }, [selected, region, hours, violinHours, extras]);
+  }, [selected, eventKey, region, hours, violin, extras]);
 
   const toggleExtra = (k: string) =>
     setExtras(xs => (xs.includes(k) ? xs.filter(x => x !== k) : [...xs, k]));
@@ -152,7 +149,7 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
       `Event type: ${selected.label}`,
       `Region: ${REGIONS.find(r => r.key === region)!.label}`,
       `Hours on site: ${hours}`,
-      violinHours > 0 ? `Live violin: ${violinHours} hour(s)` : null,
+      violin || eventKey === 'duo' ? 'Live violin: yes' : null,
       extras.length ? `Extras requested: ${extras.map(k => PRICED_EXTRAS.find(e => e.key === k)?.label ?? QUOTED_EXTRAS.find(e => e.key === k)?.label).join('; ')}` : null,
       ``,
       `Starting price shown: ${money(quote.total)}+${quote.hasQuoted ? ' plus items marked quoted' : ''} (not a final quote)`,
@@ -238,9 +235,16 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
 
             {eventKey !== 'duo' && (
               <div className="qc-field">
-                <label className="qc-label" htmlFor="qc-violin">Live violin: <strong>{violinHours === 0 ? 'none' : `${violinHours} hr`}</strong></label>
-                <input id="qc-violin" className="qc-range" type="range" min={0} max={5} step={1} value={violinHours} onChange={e => setViolinHours(Number(e.target.value))} />
-                <p className="qc-hint">Live violin played over the DJ set, from {money(VIOLIN_HOURLY)}/hour. Most couples add it for the ceremony and cocktail hour.</p>
+                <span className="qc-label">Live violin</span>
+                <div className="qc-extras">
+                  <label className={`qc-extra${violin ? ' is-on' : ''}`}>
+                    <input id="qc-violin" type="checkbox" checked={violin} onChange={() => { setViolin(!violin); trackEvent('quote_addon', { addon: 'live-violin', on: !violin }); }} />
+                    <span>
+                      <strong>Add live violin</strong>
+                      <em>Julie Schatz plays over the DJ set. DJ and violin together, starting at {money(STARTING_PRICES.duo)}.</em>
+                    </span>
+                  </label>
+                </div>
               </div>
             )}
 

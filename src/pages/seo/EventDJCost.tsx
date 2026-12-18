@@ -41,7 +41,7 @@ const COST_DRIVERS = [
   { h: 'Total hours on site', p: 'Most quotes assume four to five hours of performance. Ceremony coverage, an extended cocktail hour, or an after-party each add real time — and setup and breakdown are typically two to three hours on top of the hours you actually see.' },
   { h: 'Sound and coverage areas', p: 'One room needs one system. A ceremony outside, cocktails on a terrace, and dinner indoors is three zones, which means more speakers, more wiring, and often a second setup entirely.' },
   { h: 'Travel and load-in', p: 'Manhattan load-ins with no freight elevator, permit parking, or union venue rules cost more than a suburban ballroom with a loading dock. Distance matters less than access.' },
-  { h: 'Add-ons', p: 'Live musicians, uplighting, extra wireless mics, and dance-floor lighting are priced separately. Published add-ons: uplighting (12 wireless lights) from $650, a photo booth from $1,100 and live violin from $150/hour, priced for a DJ booking in NYC. Dance-floor lighting and extra mics are quoted.' },
+  { h: 'Add-ons', p: 'Live musicians, uplighting, extra wireless mics, and dance-floor lighting are priced separately. Published add-ons: uplighting (12 wireless lights) from $650 and a photo booth from $1,100, priced for a DJ booking in NYC. DJ and live violin together start at $3,500. Dance-floor lighting and extra mics are quoted.' },
   { h: 'Who actually shows up', p: 'Agencies book the brand, then assign whichever DJ is free. Booking a DJ directly costs more per hour in some cases, but the person you heard and vetted is the person behind the decks.' },
 ];
 

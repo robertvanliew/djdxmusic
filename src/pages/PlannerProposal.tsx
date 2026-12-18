@@ -7,7 +7,7 @@ import AuthorBio from '../components/AuthorBio';
 import BookingForm from '../components/BookingForm';
 import { trackEvent } from '../lib/analytics';
 import { CORP_PACKAGES } from '../data/packages';
-import { STARTING_PRICES, HAMPTONS_FLOOR, VIOLIN_HOURLY } from '../lib/pricing';
+import { STARTING_PRICES, HAMPTONS_FLOOR } from '../lib/pricing';
 
 // /dj-proposal-for-planners: a planner or agency builds a one-page DJ DX
 // proposal to forward to their client (print to PDF, or a share link).
@@ -53,7 +53,8 @@ export default function PlannerProposal() {
     region: pick<Region>('r', REGIONS.map(r => r.key), 'nyc'),
     date: /^\d{4}-\d{2}-\d{2}$/.test(sp.get('d') || '') ? sp.get('d')! : '',
     guests: sp.get('g')?.replace(/\D/g, '').slice(0, 5) || '',
-    vh: Math.min(8, Math.max(0, Number(sp.get('vh')) || 0)),
+    // Older shared links carry violin hours (vh); any of them means violin.
+    lv: sp.get('lv') === '1' || Number(sp.get('vh')) > 0,
     planner: (sp.get('p') || '').slice(0, 80),
     client: (sp.get('c') || '').slice(0, 80),
     venue: (sp.get('v') || '').slice(0, 100),
@@ -62,7 +63,7 @@ export default function PlannerProposal() {
   const [formKey, setFormKey] = useState(0);
   useEffect(() => { if (sp.has('ev')) trackEvent('proposal_opened_shared', {}); else window.scrollTo(0, 0); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const up = (k: keyof typeof f, x: string | number) => setF(cur => ({ ...cur, [k]: x }));
+  const up = (k: keyof typeof f, x: string | number | boolean) => setF(cur => ({ ...cur, [k]: x }));
 
   const q = useMemo(() => {
     const region = REGIONS.find(r => r.key === f.region)!;
@@ -77,26 +78,33 @@ export default function PlannerProposal() {
     if (f.region === 'hamptons') base = Math.max(base, HAMPTONS_FLOOR);
     // Production already includes live violin; the duo is built around it
     const violinOk = !(f.ev === 'duo' || (f.ev === 'corporate' && f.pkg === 'Production'));
-    const violin = violinOk ? f.vh * VIOLIN_HOURLY : 0;
-    return { name, base, hours, includes, violin, violinOk, total: base + violin, region };
+    const violin = violinOk && f.lv;
+    // DJ and violin together start at the duo price. No price is published for
+    // violin on top of the Signature package, so there it is quoted.
+    const violinQuoted = violin && base > STARTING_PRICES.duo;
+    if (violin) {
+      includes = [...includes, 'Julie Schatz on live violin over the DJ set'];
+      if (!violinQuoted) { name = `${name} with live violin`; base = STARTING_PRICES.duo; }
+    }
+    return { name, base, hours, includes, violin, violinQuoted, violinOk, region };
   }, [f]);
 
   const link = () => {
-    const p = new URLSearchParams({ ev: f.ev, r: f.region, ...(f.ev === 'corporate' ? { pkg: f.pkg } : {}), ...(f.date ? { d: f.date } : {}), ...(f.guests ? { g: f.guests } : {}), ...(f.vh ? { vh: String(f.vh) } : {}), ...(f.planner ? { p: f.planner } : {}), ...(f.client ? { c: f.client } : {}), ...(f.venue ? { v: f.venue } : {}) });
+    const p = new URLSearchParams({ ev: f.ev, r: f.region, ...(f.ev === 'corporate' ? { pkg: f.pkg } : {}), ...(f.date ? { d: f.date } : {}), ...(f.guests ? { g: f.guests } : {}), ...(q.violin ? { lv: '1' } : {}), ...(f.planner ? { p: f.planner } : {}), ...(f.client ? { c: f.client } : {}), ...(f.venue ? { v: f.venue } : {}) });
     return `${URL}?${p.toString()}`;
   };
   const share = async () => {
     try { await navigator.clipboard.writeText(link()); setCopied(true); setTimeout(() => setCopied(false), 2000); trackEvent('proposal_shared', { ev: f.ev }); } catch { /* clipboard blocked */ }
   };
-  const print = () => { trackEvent('proposal_printed', { ev: f.ev, total: q.total }); document.body.classList.add('is-printing-proposal'); const done = () => { document.body.classList.remove('is-printing-proposal'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); };
+  const print = () => { trackEvent('proposal_printed', { ev: f.ev, total: q.base }); document.body.classList.add('is-printing-proposal'); const done = () => { document.body.classList.remove('is-printing-proposal'); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); window.print(); };
   const hold = () => {
-    trackEvent('proposal_to_booking', { ev: f.ev, total: q.total });
+    trackEvent('proposal_to_booking', { ev: f.ev, total: q.base });
     setFormKey(k => k + 1);
     requestAnimationFrame(() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' }));
   };
   const prettyDate = f.date ? new Date(`${f.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) : 'Date to confirm';
   const eventType = f.ev === 'corporate' ? 'Corporate Event / Holiday Party' : f.ev === 'wedding' ? 'Wedding' : f.ev === 'private' ? 'Private Party / Birthday' : 'DJ + Live Violin (Soul Shades)';
-  const message = `Planner proposal${f.planner ? ` from ${f.planner}` : ''}: ${q.name}, ${prettyDate}${f.venue ? `, ${f.venue}` : ''}, ${q.region.label}${f.guests ? `, ${f.guests} guests` : ''}${q.violin ? `, live violin ${f.vh} hr` : ''}. Proposal total from ${money(q.total)}. Please confirm availability. ${link()}`;
+  const message = `Planner proposal${f.planner ? ` from ${f.planner}` : ''}: ${q.name}, ${prettyDate}${f.venue ? `, ${f.venue}` : ''}, ${q.region.label}${f.guests ? `, ${f.guests} guests` : ''}${q.violinQuoted ? ', live violin to be quoted' : ''}. Proposal total starting at ${money(q.base)}. Please confirm availability. ${link()}`;
 
   const schema = [
     { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Free online planning tool', name: 'DJ Proposal Builder for Event Planners', url: URL, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, provider: { '@id': 'https://djdxmusic.com/#djdx' }, description: 'Event planners build a one-page DJ DX proposal for their client, with published packages, inclusions and booking terms, then print it or share a link.' },
@@ -147,7 +155,7 @@ export default function PlannerProposal() {
                 <div className="hb-field"><label htmlFor="pp-d">Date</label><input id="pp-d" type="date" value={f.date} onChange={e => up('date', e.target.value)} /></div>
                 <div className="hb-field"><label htmlFor="pp-v">Venue (optional)</label><input id="pp-v" maxLength={100} value={f.venue} onChange={e => up('venue', e.target.value)} /></div>
                 <div className="hb-field"><label htmlFor="pp-g">Guests (optional)</label><input id="pp-g" inputMode="numeric" maxLength={5} value={f.guests} onChange={e => up('guests', e.target.value.replace(/\D/g, ''))} /></div>
-                {q.violinOk && <div className="hb-field"><label htmlFor="pp-vh">Add live violin (hours)</label><input id="pp-vh" type="number" min={0} max={8} value={f.vh} onChange={e => up('vh', Math.min(8, Math.max(0, Number(e.target.value) || 0)))} /><small>From {money(VIOLIN_HOURLY)} per hour, Julie Schatz</small></div>}
+                {q.violinOk && <div className="hb-field"><label htmlFor="pp-lv">Live violin, Julie Schatz</label><select id="pp-lv" value={f.lv ? '1' : ''} onChange={e => up('lv', e.target.value === '1')}><option value="">No</option><option value="1">Yes</option></select><small>{f.ev === 'corporate' && f.pkg === 'Signature' ? 'Quoted with the Signature package' : `DJ and violin together, starting at ${money(STARTING_PRICES.duo)}`}</small></div>}
               </fieldset>
               <fieldset>
                 <legend>Names on the proposal</legend>
@@ -175,10 +183,10 @@ export default function PlannerProposal() {
               </section>
               <table className="pp-price">
                 <tbody>
-                  <tr><td>{q.name}</td><td>{f.ev === 'corporate' ? '' : 'from '}{money(q.base)}</td></tr>
-                  {q.violin > 0 && <tr><td>Live violin, {f.vh} hour{f.vh === 1 ? '' : 's'}</td><td>from {money(q.violin)}</td></tr>}
+                  <tr><td>{q.name}</td><td>{f.ev === 'corporate' && (!q.violin || q.violinQuoted) ? '' : 'starting at '}{money(q.base)}</td></tr>
+                  {q.violinQuoted && <tr><td>Live violin</td><td>quoted</td></tr>}
                   <tr><td>Travel</td><td>{q.region.travel}</td></tr>
-                  <tr className="pp-total"><td>Total</td><td>from {money(q.total)}</td></tr>
+                  <tr className="pp-total"><td>Total</td><td>starting at {money(q.base)}{q.violinQuoted ? ' + violin' : ''}</td></tr>
                 </tbody>
               </table>
               <section className="pp-terms">
