@@ -75,7 +75,7 @@ const WeddingDJ  = lazy(() => import('./pages/seo/WeddingDJ.tsx'))
 const WeddingPackage = lazy(() => import('./pages/seo/WeddingPackage.tsx'))
 const WeddingDJManhattan   = lazy(() => import('./pages/seo/WeddingDJManhattan.tsx'))
 const WeddingDJLongIsland  = lazy(() => import('./pages/seo/WeddingDJLongIsland.tsx'))
-const WeddingDJStamford    = lazy(() => import('./pages/seo/WeddingDJStamford.tsx'))
+const WeddingDJConnecticut = lazy(() => import('./pages/seo/WeddingDJConnecticut.tsx'))
 const WeddingDJNorthernNJ  = lazy(() => import('./pages/seo/WeddingDJNorthernNJ.tsx'))
 const WeddingDJWestchester = lazy(() => import('./pages/seo/WeddingDJWestchester.tsx'))
 const AfrobeatsDJ = lazy(() => import('./pages/seo/AfrobeatsDJ.tsx'))
@@ -220,7 +220,7 @@ const routes = (
             <Route path="/wedding-entertainment-package-nyc-nj" element={<WeddingPackage />} />
             <Route path="/wedding-dj-manhattan-nyc" element={<WeddingDJManhattan />} />
             <Route path="/wedding-dj-long-island-ny" element={<WeddingDJLongIsland />} />
-            <Route path="/wedding-dj-stamford-ct" element={<WeddingDJStamford />} />
+            <Route path="/wedding-dj-connecticut" element={<WeddingDJConnecticut />} />
             <Route path="/wedding-dj-northern-nj" element={<WeddingDJNorthernNJ />} />
             <Route path="/wedding-dj-westchester-ny" element={<WeddingDJWestchester />} />
             <Route path="/afrobeats-amapiano-dj-nyc-nj" element={<AfrobeatsDJ />} />

@@ -9,6 +9,16 @@
   },
   "redirects": [
     {
+      "source": "/wedding-dj-stamford-ct",
+      "destination": "/wedding-dj-connecticut",
+      "permanent": true
+    },
+    {
+      "source": "/wedding-dj-stamford-ct/",
+      "destination": "/wedding-dj-connecticut",
+      "permanent": true
+    },
+    {
       "source": "/soul-shades",
       "destination": "https://soulshadesmusic.com/",
       "permanent": true

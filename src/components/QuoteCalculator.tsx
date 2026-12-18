@@ -61,9 +61,9 @@ const PRICED_EXTRAS = [
 
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 
-export default function QuoteCalculator({ formName = 'quote_calculator', defaultEvent = 'wedding' }: { formName?: string; defaultEvent?: EventKey }) {
+export default function QuoteCalculator({ formName = 'quote_calculator', defaultEvent = 'wedding', defaultRegion = 'nyc' }: { formName?: string; defaultEvent?: EventKey; defaultRegion?: RegionKey }) {
   const [eventKey, setEventKey] = useState<EventKey>(defaultEvent);
-  const [region, setRegion] = useState<RegionKey>('nyc');
+  const [region, setRegion] = useState<RegionKey>(defaultRegion);
   const [hours, setHours] = useState(5);
   const [violinHours, setViolinHours] = useState(0);
   const [extras, setExtras] = useState<string[]>([]);

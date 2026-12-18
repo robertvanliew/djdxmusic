@@ -14,7 +14,8 @@ const perHour = (total: number, hours: number) => money(Math.round(total / hours
 export type ScenarioKey =
   | 'party4' | 'party5' | 'holiday150' | 'holidayGlow' | 'corpSignature'
   | 'wedding5' | 'weddingViolin' | 'weddingFull' | 'weddingOutside' | 'hamptons'
-  | 'sweet16' | 'duo' | 'boothParty';
+  | 'sweet16' | 'duo' | 'boothParty'
+  | 'ctWedding' | 'ctViolin' | 'ctFull' | 'ctCorporate';
 
 const W = STARTING_PRICES.wedding;
 const P = STARTING_PRICES.private;
@@ -80,6 +81,26 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
     label: 'Sweet 16, quinceañera or bar/bat mitzvah',
     price: 'from ' + money(STARTING_PRICES.sweet16),
     detail: 'The starting rate for youth milestone events. Hours and venue set the final quote.',
+  },
+  ctWedding: {
+    label: 'Fairfield County wedding reception, up to 5 hours',
+    price: 'from ' + money(W) + ' + travel',
+    detail: 'Same starting rate as NYC: sound, wireless mics for toasts, MC announcements, a planning call and backup gear. Travel is its own line on the quote.',
+  },
+  ctViolin: {
+    label: 'Connecticut wedding with live violin for the ceremony and cocktail hour',
+    price: 'from ' + money(W + VIOLIN_HOURLY * 2) + ' + travel',
+    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour.`,
+  },
+  ctFull: {
+    label: 'Connecticut wedding with uplighting and a photo booth',
+    price: 'from ' + money(W + UPLIGHTING_ADDON + PHOTO_BOOTH_ADDON) + ' + travel',
+    detail: `${money(W)} DJ, ${money(UPLIGHTING_ADDON)} uplighting (12 wireless lights) and the ${money(PHOTO_BOOTH_ADDON)} photo booth. In Connecticut, travel and labor for add-ons are quoted.`,
+  },
+  ctCorporate: {
+    label: 'Holiday party or corporate event in Stamford or Greenwich',
+    price: 'from ' + money(C) + ' + travel',
+    detail: 'Corporate Essentials: up to 5 hours, sound sized to the room, two wireless mics, MC and a planning call. COI and W-9 on request.',
   },
   duo: {
     label: 'DJ with live violin all night (Soul Shades)',

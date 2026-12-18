@@ -102,7 +102,7 @@ const STATIC_ROUTES = [
   '/event-dj-cost-nyc-nj-ct',
   '/wedding-dj-manhattan-nyc',
   '/wedding-dj-long-island-ny',
-  '/wedding-dj-stamford-ct',
+  '/wedding-dj-connecticut',
   '/wedding-dj-northern-nj',
   '/wedding-dj-westchester-ny',
   '/afrobeats-amapiano-dj-nyc-nj',
