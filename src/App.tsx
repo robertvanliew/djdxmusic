@@ -22,6 +22,7 @@ import { PlayedForStrip, BookingProof } from './components/ProofBlock';
 // gallery code stay off the critical path of the first paint.
 // Loaded with the homepage (it was already preloaded at startup) so the page can hydrate without a Suspense boundary here.
 import WherePlayed from './components/WherePlayed';
+import LatestFromBooth from './components/LatestFromBooth';
 
 // Catalog is managed via /admin — loaded from catalog.ts + localStorage
 
@@ -222,14 +223,39 @@ function useScrollReveal() {
 
 // ── Press carousel data ──────────────────────────────────
 // ── Official Music Videos ────────────────────────────────
-const videos = [
-  { id: 'sqIUE0M54VE', title: 'DJ DX — Official Music Video' },
-  { id: '_2scELJWqRk', title: 'DJ DX — Official Music Video' },
-  { id: 'LyopmsT-fiM', title: 'DJ DX — Official Music Video' },
-  { id: '00V8Q92N5Ig', title: 'DJ DX — Official Music Video' },
-  { id: 'ut5ukF-SL60', title: 'DJ DX — Official Music Video' },
-  { id: 'bdNVGEpmTuc', title: 'DJ DX — Official Music Video' },
+// Titles, upload dates and lengths as published on YouTube.
+type MusicVideo = { id: string; title: string; feat?: string; kind: string; date: string; secs: number; channel: string; desc: string };
+const videos: MusicVideo[] = [
+  { id: 'sqIUE0M54VE', title: 'So Simple', kind: 'Official Video', date: '2015-08-28T09:39:05-07:00', secs: 163, channel: 'DJ DX',
+    desc: 'Official music video for So Simple by DJ DX, the New York and New Jersey DJ, producer and recording artist.' },
+  { id: '_2scELJWqRk', title: 'Blessings', kind: 'Hourglass Sessions', date: '2021-09-09T06:00:12-07:00', secs: 359, channel: 'Hourglass Sessions',
+    desc: 'Blessings by DJ DX, published by Hourglass Sessions.' },
+  { id: 'LyopmsT-fiM', title: 'So Simple', kind: 'DJDXVEVO', date: '2016-01-12T08:55:21-08:00', secs: 163, channel: 'DJDXVEVO',
+    desc: 'So Simple by DJ DX on the official DJDXVEVO channel.' },
+  { id: '00V8Q92N5Ig', title: 'Shining Stars', feat: 'DJ Madden', kind: 'Official Video', date: '2015-12-19T10:46:40-08:00', secs: 228, channel: 'DJ DX',
+    desc: 'Official music video for Shining Stars by DJ DX featuring DJ Madden.' },
+  { id: 'ut5ukF-SL60', title: 'Many Dreams', feat: 'DJ Madden', kind: 'Official Music Video', date: '2014-04-07T22:12:57-07:00', secs: 206, channel: 'DJ DX',
+    desc: 'Official music video for Many Dreams by DJ DX featuring DJ Madden.' },
+  { id: 'bdNVGEpmTuc', title: 'Run Bro', feat: 'Nadia Gold', kind: 'Official Video', date: '2019-06-28T10:00:04-07:00', secs: 260, channel: 'DJ DX',
+    desc: 'Official music video for Run Bro by DJ DX featuring Nadia Gold.' },
 ];
+const clockOf = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const mvName = (v: MusicVideo) => `${v.title}${v.feat ? ` ft. ${v.feat}` : ''}`;
+const MUSIC_VIDEO_LD = videos.map((v, i) => JSON.stringify({
+  '@type': 'ListItem', position: i + 1,
+  item: {
+    '@type': 'VideoObject',
+    name: `DJ DX - ${mvName(v)} (${v.kind})`,
+    description: v.desc,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`,
+    uploadDate: v.date,
+    duration: `PT${Math.floor(v.secs / 60)}M${v.secs % 60}S`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    embedUrl: `https://www.youtube.com/embed/${v.id}`,
+    creator: { '@id': 'https://djdxmusic.com/#djdx' },
+    ...(v.channel === 'Hourglass Sessions' ? { publisher: { '@type': 'Organization', name: 'Hourglass Sessions' } } : {}),
+  },
+})).join(',\n                ');
 
 const pressItems = [
   {
@@ -626,14 +652,9 @@ function App() {
               "@type": "ItemList",
               "name": "DJ DX — Official Music Videos",
               "url": "https://djdxmusic.com/#videos",
-              "description": "Official music videos and live performance clips by DJ DX — featured on the homepage video carousel.",
+              "description": "Official music videos by DJ DX, with their YouTube titles, upload dates and lengths.",
               "itemListElement": [
-                {"@type": "ListItem", "position": 1, "item": {"@type": "VideoObject", "name": "DJ DX — Official Music Video 1", "description": "Official music video by DJ DX, New York/New Jersey DJ, producer, and recording artist.", "thumbnailUrl": "https://i.ytimg.com/vi/sqIUE0M54VE/maxresdefault.jpg", "contentUrl": "https://www.youtube.com/watch?v=sqIUE0M54VE", "embedUrl": "https://www.youtube.com/embed/sqIUE0M54VE", "uploadDate": "2024-01-01T00:00:00+00:00", "url": "https://djdxmusic.com/#videos"}},
-                {"@type": "ListItem", "position": 2, "item": {"@type": "VideoObject", "name": "DJ DX — Official Music Video 2", "description": "Official music video by DJ DX, New York/New Jersey DJ, producer, and recording artist.", "thumbnailUrl": "https://i.ytimg.com/vi/_2scELJWqRk/maxresdefault.jpg", "contentUrl": "https://www.youtube.com/watch?v=_2scELJWqRk", "embedUrl": "https://www.youtube.com/embed/_2scELJWqRk", "uploadDate": "2024-01-01T00:00:00+00:00", "url": "https://djdxmusic.com/#videos"}},
-                {"@type": "ListItem", "position": 3, "item": {"@type": "VideoObject", "name": "DJ DX — Official Music Video 3", "description": "Official music video by DJ DX, New York/New Jersey DJ, producer, and recording artist.", "thumbnailUrl": "https://i.ytimg.com/vi/LyopmsT-fiM/maxresdefault.jpg", "contentUrl": "https://www.youtube.com/watch?v=LyopmsT-fiM", "embedUrl": "https://www.youtube.com/embed/LyopmsT-fiM", "uploadDate": "2024-01-01T00:00:00+00:00", "url": "https://djdxmusic.com/#videos"}},
-                {"@type": "ListItem", "position": 4, "item": {"@type": "VideoObject", "name": "DJ DX — Official Music Video 4", "description": "Official music video by DJ DX, New York/New Jersey DJ, producer, and recording artist.", "thumbnailUrl": "https://i.ytimg.com/vi/00V8Q92N5Ig/maxresdefault.jpg", "contentUrl": "https://www.youtube.com/watch?v=00V8Q92N5Ig", "embedUrl": "https://www.youtube.com/embed/00V8Q92N5Ig", "uploadDate": "2024-01-01T00:00:00+00:00", "url": "https://djdxmusic.com/#videos"}},
-                {"@type": "ListItem", "position": 5, "item": {"@type": "VideoObject", "name": "DJ DX — Official Music Video 5", "description": "Official music video by DJ DX, New York/New Jersey DJ, producer, and recording artist.", "thumbnailUrl": "https://i.ytimg.com/vi/ut5ukF-SL60/maxresdefault.jpg", "contentUrl": "https://www.youtube.com/watch?v=ut5ukF-SL60", "embedUrl": "https://www.youtube.com/embed/ut5ukF-SL60", "uploadDate": "2024-01-01T00:00:00+00:00", "url": "https://djdxmusic.com/#videos"}},
-                {"@type": "ListItem", "position": 6, "item": {"@type": "VideoObject", "name": "DJ DX — Official Music Video 6", "description": "Official music video by DJ DX, New York/New Jersey DJ, producer, and recording artist.", "thumbnailUrl": "https://i.ytimg.com/vi/bdNVGEpmTuc/maxresdefault.jpg", "contentUrl": "https://www.youtube.com/watch?v=bdNVGEpmTuc", "embedUrl": "https://www.youtube.com/embed/bdNVGEpmTuc", "uploadDate": "2024-01-01T00:00:00+00:00", "url": "https://djdxmusic.com/#videos"}}
+                ${MUSIC_VIDEO_LD}
               ]
             },
             {
@@ -954,6 +975,9 @@ function App() {
         </div>
       </section>
 
+      {/* ── LATEST FROM THE BOOTH: newest events and posts, dated (src/data/latest.ts) ── */}
+      <LatestFromBooth />
+
       {/* ── WHERE I'VE PLAYED: recent events; any photo or clip opens full screen ── */}
       <WherePlayed />
 
@@ -1066,7 +1090,7 @@ function App() {
                     {activeVideo === v.id && (
                       <iframe
                         src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&modestbranding=1&iv_load_policy=3&disablekb=0&color=white${activeVideo === v.id ? '&autoplay=1' : ''}`}
-                        title={`DJ DX — ${v.title} ${i + 1}`}
+                        title={`DJ DX - ${mvName(v)} (${v.kind})`}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         loading="lazy"
@@ -1076,11 +1100,11 @@ function App() {
                       <button
                         className="video-play-overlay"
                         onClick={() => setActiveVideo(v.id)}
-                        aria-label={`Play video ${i + 1}`}
+                        aria-label={`Play ${mvName(v)} by DJ DX`}
                       >
                         <img
                           src={`https://i.ytimg.com/vi/${v.id}/sddefault.jpg`}
-                          alt={`DJ DX music video ${i + 1} thumbnail`}
+                          alt={`${mvName(v)} by DJ DX, ${v.kind.toLowerCase().includes('video') ? 'music video' : v.kind}, ${v.date.slice(0, 4)}`}
                           loading="lazy"
                           decoding="async"
                           width={640}
@@ -1106,6 +1130,11 @@ function App() {
             </div>
           </div>
 
+          <p className="video-caption" aria-live="polite">
+            <span className="video-caption-title">{mvName(videos[videoSlide])}</span>
+            <span className="video-caption-meta">{videos[videoSlide].kind} · {videos[videoSlide].date.slice(0, 4)} · {clockOf(videos[videoSlide].secs)}</span>
+          </p>
+
           {/* Thumbnail strip */}
           <div className="video-thumbstrip sr" data-sr-delay="0.18s">
             {videos.map((v, i) => (
@@ -1113,12 +1142,12 @@ function App() {
                 key={v.id}
                 className={`video-thumb-btn ${i === videoSlide ? 'video-thumb-btn--active' : ''}`}
                 onClick={() => { setVideoSlide(i); setActiveVideo(null); }}
-                aria-label={`Go to video ${i + 1}`}
+                aria-label={`Show ${mvName(v)}`}
                 aria-current={i === videoSlide}
               >
                 <img
                   src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`}
-                  alt={`Video ${i + 1} thumbnail`}
+                  alt=""
                   loading="lazy"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).src = `https://i.ytimg.com/vi/${v.id}/default.jpg`; }}
                 />
