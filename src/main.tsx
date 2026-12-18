@@ -1,4 +1,4 @@
-import { StrictMode, lazy as reactLazy, Suspense, useState, type ComponentType } from 'react'
+import { StrictMode, lazy as reactLazy, Suspense, useRef, useState, type ComponentType } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, useLocation, createRoutesFromChildren, matchRoutes } from 'react-router-dom'
 import { useEffect } from 'react'
@@ -133,16 +133,24 @@ const Confirm           = lazy(() => import('./pages/Confirm.tsx'))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  const last = useRef({ pathname: '', hash: '' })
   useEffect(() => {
+    const prev = last.current
+    last.current = { pathname, hash }
+    // Opening or closing the photo viewer only changes #photo=: same page, no page view, no scroll.
+    if (prev.pathname === pathname && (hash.startsWith('#photo=') || prev.hash.startsWith('#photo='))) return
     trackPageView(pathname)
-    if (hash) {
+    if (hash.startsWith('#photo=')) {
+      // A shared photo link: the photo viewer opens it and scrolls to its tile.
+    } else if (hash) {
       // The homepage skips layout for off-screen sections (content-visibility
       // in index.css), so sections passed during the glide take their real
       // height mid-scroll and the target moves. Re-measure when the glide ends
       // and correct, up to 4 times.
       let tries = 0
       const go = () => {
-        const el = document.querySelector(hash) as HTMLElement | null
+        let el: HTMLElement | null = null
+        try { el = document.querySelector(hash) } catch { return } // hash that is not a valid selector
         if (!el) return
         const nav = document.querySelector('.nav') as HTMLElement | null
         const offset = (nav?.offsetHeight ?? 70) + 16

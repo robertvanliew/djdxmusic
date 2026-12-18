@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { ViewerDialog, itemFromElement, type ViewerItem } from './PhotoViewer';
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { ViewerDialog, hashSlug, itemFromElement, slugOf, type ViewerItem } from './PhotoViewer';
 
 /* Click-to-expand viewer for an event's photos and videos. Wrap a gallery in
    <Lightbox>; every tile holding an <img>/<video> with data-lb and a
@@ -19,6 +19,20 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
     const els = Array.from(root.current?.querySelectorAll('[data-lb]') ?? []);
     return { list: els.map(itemFromElement), els };
   }, []);
+
+  // A shared #photo= link opens that photo. Waits for the page's own scroll-to-top on load.
+  useEffect(() => {
+    const slug = hashSlug();
+    if (!slug) return;
+    const t = window.setTimeout(() => {
+      const { list, els } = collect();
+      const i = list.findIndex((it, k) => slugOf(it.src) === slug || slugOf(els[k].getAttribute('src') || '') === slug);
+      if (i < 0 || document.querySelector('.phv-root')) return;
+      els[i].scrollIntoView({ block: 'center' });
+      requestAnimationFrame(() => { tiles.current = els; setItems(list); setIndex(i); });
+    }, 350);
+    return () => clearTimeout(t);
+  }, [collect]);
 
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     const hit = (e.target as HTMLElement).closest('.lb-hit');
