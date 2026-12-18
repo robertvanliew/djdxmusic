@@ -9,6 +9,7 @@ import AuthorBio from '../components/AuthorBio';
 import StickyMobileCTA from '../components/StickyMobileCTA';
 import RichText from '../components/RichText';
 import EventMedia, { type Media } from '../components/EventMedia';
+import { groupOf, pageForSrc } from '../data/photoPages';
 import { venueBySlug, VENUES } from '../data/venues';
 import { imageSchema, videoRights } from '../lib/mediaRights';
 
@@ -79,6 +80,8 @@ export default function Venue() {
   const where = `${v.name}, ${v.area}`;
   const when = v.event?.startDate;
   const photoTiles: Media[] = (v.photos ?? []).map(ph => ({ kind: 'img', src: `${ph.src}.jpg`, webp: `${ph.src}.webp`, alt: ph.alt, caption: ph.caption, credit: ph.credit, ctx: `venue:${v.slug}`, event: v.event?.name, place: where, date: when, cap: ph.cap || firstClause(ph.alt), w: ph.w, h: ph.h }));
+  const firstPage = photoTiles.map(t => pageForSrc(t.src)).find(Boolean);
+  const archiveSet = firstPage ? `${groupOf(firstPage).photos[0].slug}-set` : undefined;
   const videoTiles: Media[] = allVideos.map(vid => ({ kind: 'video', src: vid.src, preview: vid.preview, poster: vid.poster, alt: vid.name, caption: vid.description, ctx: `venue:${v.slug}`, event: v.event?.name, place: where, date: when ?? vid.uploadDate.slice(0, 10), cap: vid.cap || firstClause(vid.name) }));
   const gallery: Media[] = [];
   if (videoTiles[0]) gallery.push(videoTiles[0]);
@@ -128,7 +131,7 @@ export default function Venue() {
           {gallery.length > 0 && (
             <div className="vn-media">
               <EventMedia items={gallery} label={`${v.name}: photos and video`} />
-              <p className="vn-media-hint">Tap any photo or clip to see it full screen{allVideos.length ? ', with sound' : ''}.</p>
+              <p className="vn-media-hint">Tap any photo or clip to see it full screen{allVideos.length ? ', with sound' : ''}.{archiveSet && <> Every photo also has its own record, with credit and licence, in the <Link to={`/photos#${archiveSet}`}>photo archive</Link>.</>}</p>
             </div>
           )}
 

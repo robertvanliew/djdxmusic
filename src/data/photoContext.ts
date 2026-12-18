@@ -89,4 +89,16 @@ CONTEXTS['soul-shades'] = {
   people: [DJDX, JULIE],
 };
 
+// Press: the 2014 Jersey Journal cover story (src/news.ts).
+CONTEXTS['news:groove-on-grove-jersey-journal'] = {
+  kicker: 'In the press',
+  title: 'Groove on Grove, 2014',
+  meta: 'Jersey City · August 6, 2014',
+  text: "DJ DX headlined Groove on Grove, the free summer concert series at the Grove Street PATH Plaza in Jersey City, and made the cover of the Jersey Journal's Weekend Urge section the week before.",
+  href: '/news/groove-on-grove-jersey-journal',
+  cta: 'Read the story',
+  thumb: '/venues/groove-on-grove-dj-dx-stage-jersey-city-2014.webp',
+  people: [DJDX],
+};
+
 export const contextFor = (key?: string): PhotoContext => (key && CONTEXTS[key]) || ABOUT;

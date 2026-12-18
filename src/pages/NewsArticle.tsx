@@ -5,6 +5,7 @@ import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import { newsPosts } from '../news';
 import InstagramStoryShare from '../components/InstagramStoryShare';
+import { photoFor } from '../data/photos';
 
 const categoryColors: Record<string, string> = {
   'Release':           'news-tag--release',
@@ -167,10 +168,11 @@ export default function NewsArticle() {
       {/* ── CINEMATIC HERO ── */}
       <div className="na-hero">
         <div className="na-hero-img-wrap">
-          <img src={post.image} alt={post.imageAlt} className="na-hero-img" fetchPriority="high" crossOrigin="anonymous" />
+          <img src={post.image} alt={post.imageAlt} className="na-hero-img" fetchPriority="high" crossOrigin="anonymous" data-pv-open />
           <div className="na-hero-vignette" />
           <div className="na-hero-gradient" />
         </div>
+        {photoFor(post.image) && <span className="na-hero-record" aria-hidden="true">View photo</span>}
 
         {/* Floating category badge */}
         <div className="na-hero-badge">

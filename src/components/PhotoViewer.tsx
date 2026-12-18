@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ACQUIRE_URL, LICENSE_PATH, SITE, rightsFor } from '../lib/mediaRights';
 import { humanDate, photoFor, photoKey } from '../data/photos';
 import { contextFor, type PhotoContext } from '../data/photoContext';
+import { videoFor } from '../data/videos';
 import { pageForSrc } from '../data/photoPages';
 import { openBooking } from './BookingHost';
 import { recordMediaOpen, recordVideoHalf, recordVideoPlay } from '../lib/proofTracking';
@@ -77,12 +78,16 @@ const releaseScroll = () => setTimeout(() => { if (savedRestore !== null) { hist
 export function itemFromElement(el: Element): ViewerItem {
   const d = (el as HTMLElement).dataset;
   if (el instanceof HTMLVideoElement) {
+    const src = d.full || el.getAttribute('src') || el.currentSrc;
+    const rec = videoFor(src);
+    const label = el.getAttribute('aria-label') || '';
     return {
-      type: 'video', src: d.full || el.getAttribute('src') || el.currentSrc, poster: el.poster, thumb: el.poster,
-      w: Number(d.w) || 720, h: Number(d.h) || 1280,
-      title: d.title || d.caption || el.getAttribute('aria-label') || '',
-      desc: d.caption || el.getAttribute('aria-label') || '',
-      event: d.event, place: d.place, date: d.date, credit: d.credit, ctx: d.ctx,
+      type: 'video', src: rec?.full || src, poster: el.poster || rec?.poster, thumb: el.poster || rec?.poster,
+      w: Number(d.w) || rec?.w || el.videoWidth || 720, h: Number(d.h) || rec?.h || el.videoHeight || 1280,
+      title: d.title || rec?.title || d.caption || label,
+      desc: d.caption || rec?.alt || label,
+      event: d.event ?? rec?.event, place: d.place ?? rec?.place, date: d.date ?? rec?.date,
+      credit: d.credit ?? (rec && rec.credit !== undefined ? rec.credit : undefined), ctx: d.ctx ?? rec?.ctx,
     };
   }
   const img = el as HTMLImageElement;
@@ -598,68 +603,90 @@ export function ViewerDialog({ items, index, onIndex, label, returnFocus, origin
   );
 }
 
-/* Every photo in photos.ts that is not already part of a gallery, a link, a
-   button or a hero opens the viewer. Photos are grouped by their nearest
+/* Every photo in photos.ts and every clip in videos.ts that is not already
+   part of a gallery, a link, a button or a hero opens the viewer, wherever it
+   sits (pages, case studies, news posts). Media are grouped by their nearest
    section, so the arrows page through what the visitor was looking at.
+   A clip with its own play controls opens the viewer the moment it is played
+   (it plays there, with the record beside it); a silent looping clip opens it
+   on click, like a photo. data-pv-open lets a hero photo opt in.
    Skipped while the prerenderer (headless Chrome) snapshots the page, so the
    static HTML stays plain <img> tags with their alt text. */
 const SKIP = 'a, button, [data-lb], [data-pv-skip], .phv-root, [aria-hidden="true"], [class*="hero"]';
+const MEDIA = 'img[data-pv="1"], video[data-pv="1"]';
+const asButton = (el: HTMLElement) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog'); };
 
 export default function GlobalPhotoViewer() {
   const [items, setItems] = useState<ViewerItem[]>([]);
   const [index, setIndex] = useState<number | null>(null);
-  const group = useRef<HTMLImageElement[]>([]);
+  const group = useRef<HTMLElement[]>([]);
   const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (navigator.webdriver) return;
+    const markVideo = (v: HTMLVideoElement) => {
+      if (!videoFor(v.getAttribute('src') || v.currentSrc) || v.closest(SKIP)) { v.dataset.pv = '0'; return; }
+      v.dataset.pv = '1';
+      if (!v.controls) asButton(v);
+    };
     const mark = () => {
       document.querySelectorAll<HTMLImageElement>('img:not([data-pv])').forEach(img => {
         const src = img.getAttribute('src') || '';
-        if (!photoFor(src) || img.closest(SKIP)) { img.dataset.pv = '0'; return; }
+        if (!photoFor(src) || (img.closest(SKIP) && !img.hasAttribute('data-pv-open'))) { img.dataset.pv = '0'; return; }
         const r = img.getBoundingClientRect();
         if (r.width && r.width < 120) { img.dataset.pv = '0'; return; }
         img.dataset.pv = '1';
-        img.tabIndex = 0;
-        img.setAttribute('role', 'button');
-        img.setAttribute('aria-haspopup', 'dialog');
+        asButton(img);
         img.draggable = false;
       });
+      document.querySelectorAll<HTMLVideoElement>('video:not([data-pv])').forEach(markVideo);
     };
     let raf = 0;
     const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); });
     mark();
     mo.observe(document.body, { childList: true, subtree: true });
 
-    const open = (img: HTMLImageElement) => {
-      const scope = img.closest('section, article, main') ?? document.body;
-      group.current = Array.from(scope.querySelectorAll<HTMLImageElement>('img[data-pv="1"]'));
-      opener.current = img;
+    const open = (el: HTMLElement) => {
+      const scope = el.closest('section, article, main') ?? document.body;
+      group.current = Array.from(scope.querySelectorAll<HTMLElement>(MEDIA));
+      opener.current = el;
       setItems(group.current.map(itemFromElement));
-      setIndex(Math.max(0, group.current.indexOf(img)));
+      setIndex(Math.max(0, group.current.indexOf(el)));
     };
+    // Photos and silent loops open on click; clips with controls keep them (see onPlay).
+    const clickable = (t: EventTarget | null) => (t as HTMLElement)?.closest?.('img[data-pv="1"], video[data-pv="1"]:not([controls])') as HTMLElement | null;
     const onClick = (e: MouseEvent) => {
-      const img = (e.target as HTMLElement).closest?.('img[data-pv="1"]') as HTMLImageElement | null;
-      if (img) { e.preventDefault(); open(img); }
+      const el = clickable(e.target);
+      if (el) { e.preventDefault(); open(el); }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
-      const img = e.target as HTMLElement;
-      if (img instanceof HTMLImageElement && img.dataset.pv === '1') { e.preventDefault(); open(img); }
+      const el = e.target as HTMLElement;
+      if (el instanceof HTMLElement && el.dataset.pv === '1' && clickable(el) === el) { e.preventDefault(); open(el); }
     };
-    const onContext = (e: MouseEvent) => { if ((e.target as HTMLElement).closest?.('img[data-pv="1"]')) e.preventDefault(); };
+    // Pressing play on a page clip plays it in the viewer instead (media events
+    // do not bubble, so this listens in the capture phase).
+    const onPlay = (e: Event) => {
+      const v = e.target;
+      if (v instanceof HTMLVideoElement && !v.dataset.pv) markVideo(v);
+      if (!(v instanceof HTMLVideoElement) || v.dataset.pv !== '1' || !v.controls || document.querySelector('.phv-root')) return;
+      v.pause();
+      open(v);
+    };
+    const onContext = (e: MouseEvent) => { if ((e.target as HTMLElement).closest?.(MEDIA)) e.preventDefault(); };
     document.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
+    document.addEventListener('play', onPlay, true);
     document.addEventListener('contextmenu', onContext);
 
     // A shared #photo= link opens that photo (unless a gallery viewer already took it).
     const slug = hashSlug();
     const deep = slug ? window.setTimeout(() => {
       if (document.querySelector('.phv-root')) return;
-      const img = Array.from(document.querySelectorAll<HTMLImageElement>('img[data-pv="1"]')).find(i => slugOf(i.getAttribute('src') || '') === slug);
-      if (!img) return;
-      img.scrollIntoView({ block: 'center' });
-      requestAnimationFrame(() => open(img));
+      const el = Array.from(document.querySelectorAll<HTMLElement>(MEDIA)).find(i => slugOf(i.getAttribute('src') || '') === slug);
+      if (!el) return;
+      el.scrollIntoView({ block: 'center' });
+      requestAnimationFrame(() => open(el));
     }, 200) : 0;
 
     return () => {
@@ -667,6 +694,7 @@ export default function GlobalPhotoViewer() {
       mo.disconnect(); cancelAnimationFrame(raf);
       document.removeEventListener('click', onClick);
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('play', onPlay, true);
       document.removeEventListener('contextmenu', onContext);
     };
   }, []);

@@ -149,11 +149,12 @@ function ScrollManager() {
       // in index.css), so sections passed during the glide take their real
       // height mid-scroll and the target moves. Re-measure when the glide ends
       // and correct, up to 4 times.
-      let tries = 0
+      let tries = 0, waits = 0
       const go = () => {
         let el: HTMLElement | null = null
         try { el = document.querySelector(hash) } catch { return } // hash that is not a valid selector
-        if (!el) return
+        // Lazy pages (the photo archive) render a moment later: wait up to 2 s for the target.
+        if (!el) { if (waits++ < 20) setTimeout(go, 100); return }
         const nav = document.querySelector('.nav') as HTMLElement | null
         const offset = (nav?.offsetHeight ?? 70) + 16
         const delta = el.getBoundingClientRect().top - offset

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox';
+import { pageForSrc } from '../data/photoPages';
 
 // Rights data the viewer reads to print its credit line (see Lightbox.tsx).
 const rightsAttrs = (m: Media) => ({
@@ -18,7 +20,8 @@ const rightsAttrs = (m: Media) => ({
    opens the full-screen viewer (Lightbox). Videos are muted loops that only
    play while on screen and never download until they are near the viewport,
    so a page with a dozen clips stays light. Used on the homepage ("Where I've
-   Played") and every /venues/<slug> page. */
+   Played") and every /venues/<slug> page. A photo with a page in the photo
+   archive (/photos/<slug>) gets a crawlable "Record" link on its tile. */
 
 export type Media = {
   kind: 'img' | 'video';
@@ -82,6 +85,7 @@ function InViewVideo({ m }: { m: Media }) {
 function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   const reduce = useReducedMotion();
   const caption = m.credit ? `${m.alt}. Photo: ${m.credit}` : m.alt;
+  const page = m.kind === 'img' ? pageForSrc(m.src) : undefined;
   return (
     <motion.figure
       className={`em-tile${lead ? ' em-tile--lead' : ''}`}
@@ -100,6 +104,7 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
         </picture>
       )}
       {m.kind === 'video' && <span className="em-badge"><PlayGlyph /> Video</span>}
+      {page && <Link className="em-rec" to={`/photos/${page.slug}`} aria-label={`Photo record: ${page.rec.title}`}>Record</Link>}
       <figcaption className="em-cap" aria-hidden="true">
         {m.cap}{m.credit && <span className="em-credit">Photo: {m.credit}</span>}
       </figcaption>

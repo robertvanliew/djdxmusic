@@ -8174,6 +8174,24 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 }
 @media (hover: none) { .em-tile::after { opacity: 1; transform: none; } }
 
+/* Link to the photo's page in the archive (/photos/<slug>): shown on hover on
+   desktop, always on touch screens, and always in the HTML for crawlers. */
+.em-rec {
+  position: absolute; top: 12px; left: 12px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 11px 6px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--black) 60%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--cream); text-decoration: none;
+  opacity: 0; transform: translateY(-3px);
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease;
+}
+.em-rec::before { content: ''; width: 5px; height: 5px; background: var(--gold); }
+.em-rec:focus-visible { opacity: 1; transform: none; outline: 2px solid var(--gold); outline-offset: 2px; }
+.em-tile:hover .em-rec { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .em-rec:hover { background: var(--gold); color: #120f09; } .em-rec:hover::before { background: #120f09; } }
+@media (hover: none) { .em-rec { opacity: 1; transform: none; padding: 5px 9px 5px 8px; font-size: 9.5px; } }
 .lb-hit { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; background: none; cursor: zoom-in; }
 .lb-hit:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: inherit; }
 .lb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -8332,6 +8350,8 @@ body:has(.phv-root) .sticky-cta-bar { display: none; }
 /* Any photo that opens the viewer. */
 img[data-pv="1"] { cursor: zoom-in; }
 img[data-pv="1"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+video[data-pv="1"]:not([controls]) { cursor: zoom-in; }
+video[data-pv="1"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* ── Photo record (src/components/PhotoRecord.tsx) ───────────────────────── */
 .prec-sec { padding: 88px 24px; background: var(--dark); }

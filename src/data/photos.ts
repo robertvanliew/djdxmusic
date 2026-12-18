@@ -41,6 +41,7 @@ const LSP = { ctx: 'show:ls-power', event: 'LS Power in-office reception', place
 const TEDX = { event: 'TEDxYouth@RVA', place: 'Richmond, Virginia', credit: 'TEDxYouth@RVA' };
 // Hourglass Sessions set, shot by DJ DX on his phone (owner, Dec 18 2026).
 const STUDIO = { event: 'Live set in the Metaverse with Hourglass Sessions' };
+const GROOVE = { ctx: 'news:groove-on-grove-jersey-journal', event: 'Groove on Grove, headlined by DJ DX', place: 'Grove Street PATH Plaza, Jersey City, New Jersey', date: '2014-08-06', credit: null };
 const VIOLIN = { credit: null, ctx: 'soul-shades' };
 
 const MANUAL: Record<string, PhotoRecord> = {
@@ -117,6 +118,10 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/latest-corporate-hero': { ...VIOLIN, full: '/latest-corporate-hero.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz, in white, plays violin beside DJ DX at a white booth and keyboard, flowers on the mantel behind them' },
   '/corporate-hero-alt': { ...VIOLIN, full: '/corporate-hero-alt.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows' },
   '/home/book-weddings': { ...VIOLIN, full: '/violin-dj-hero.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard in a bright room with tall white windows, DJ DX at the booth beside her' },
+
+  // Groove on Grove, Jersey City, 2014 (news post; photographer not confirmed)
+  '/venues/groove-on-grove-dj-dx-stage-jersey-city-2014': { ...GROOVE, full: '/venues/groove-on-grove-dj-dx-stage-jersey-city-2014.jpg', w: 1026, h: 577, title: 'Headlining Groove on Grove', alt: 'DJ DX performing on the Groove on Grove stage at the Grove Street PATH Plaza, Jersey City, August 2014' },
+  '/venues/groove-on-grove-grove-street-plaza-jersey-city-2014': { ...GROOVE, full: '/venues/groove-on-grove-grove-street-plaza-jersey-city-2014.jpg', w: 949, h: 534, title: 'The Groove on Grove stage', alt: 'DJ DX on stage at Groove on Grove, Grove Street PATH Plaza, Jersey City, August 2014' },
 
   // Soul Shades portraits
   '/ss-hero': { credit: 'Soul Shades', ctx: 'soul-shades', full: '/ss-hero.jpg', w: 1792, h: 2390, title: 'Soul Shades', alt: 'Soul Shades portrait: DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },

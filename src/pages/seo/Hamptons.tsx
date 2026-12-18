@@ -10,6 +10,7 @@ import StickyMobileCTA from '../../components/StickyMobileCTA';
 import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import { ViewerDialog, type ViewerItem } from '../../components/PhotoViewer';
+import { videoFor } from '../../data/videos';
 import { photoFor } from '../../data/photos';
 // Real photos from the Saks Fifth Avenue private estate event, Water Mill NY.
 // Every photo from this event is shot by Linsey Kromer (@linseyslens_ on
@@ -44,37 +45,24 @@ function PlayIcon() {
   );
 }
 
-function CloseIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
-
 export default function Hamptons() {
   // Always start at top on load
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const [activeVideo, setActiveVideo] = useState<typeof SAKS_VIDEOS[number] | null>(null);
-  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
-  const saksItems: ViewerItem[] = SAKS_GALLERY_PHOTOS.map(p => {
+  // One viewer for the whole shelf: the two clips first, then the photos (same order as on the page).
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const videoItems: ViewerItem[] = SAKS_VIDEOS.map(v => {
+    const r = videoFor(v.src);
+    return { type: 'video', src: v.src, poster: v.poster, thumb: v.poster, w: v.w, h: v.h, title: r?.title ?? v.caption, desc: r?.alt ?? v.label, event: r?.event, place: r?.place, date: r?.date, ctx: r?.ctx };
+  });
+  const photoItems: ViewerItem[] = SAKS_GALLERY_PHOTOS.map(p => {
     const r = photoFor(p.src);
     return { type: 'img', src: r?.full ?? p.src, thumb: p.src, w: r?.w ?? p.w, h: r?.h ?? p.h, title: r?.title ?? p.caption, desc: r?.alt ?? p.alt, event: r?.event, place: r?.place, date: r?.date, credit: r?.credit ?? p.credit, ctx: r?.ctx };
   });
 
-  useEffect(() => {
-    if (!activeVideo) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setActiveVideo(null); };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [activeVideo]);
+  const saksItems = [...videoItems, ...photoItems];
 
 
   return (
@@ -415,7 +403,7 @@ export default function Hamptons() {
                 <button
                   type="button"
                   className="event-shelf-frame event-shelf-frame--video"
-                  onClick={() => setActiveVideo(v)}
+                  onClick={() => setActiveIndex(i)}
                   aria-label={`Play video: ${v.caption}`}
                 >
                   <img src={v.poster} alt={v.label} width={v.w} height={v.h} loading={i === 0 ? 'eager' : 'lazy'} />
@@ -434,7 +422,7 @@ export default function Hamptons() {
                 <button
                   type="button"
                   className="event-shelf-frame event-shelf-frame--photo"
-                  onClick={() => setActivePhotoIndex(i)}
+                  onClick={() => setActiveIndex(i + SAKS_VIDEOS.length)}
                   aria-label={`View full photo: ${photo.caption}`}
                 >
                   <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" />
@@ -456,27 +444,8 @@ export default function Hamptons() {
         </div>
       </section>
 
-      {activeVideo && (
-        <div className="event-modal-backdrop" onClick={() => setActiveVideo(null)}>
-          <div className="event-modal" onClick={e => e.stopPropagation()}>
-            <button type="button" className="event-modal-close" onClick={() => setActiveVideo(null)} aria-label="Close video">
-              <CloseIcon />
-            </button>
-            <video
-              key={activeVideo.src}
-              src={activeVideo.src}
-              poster={activeVideo.poster}
-              autoPlay
-              controls
-              playsInline
-              aria-label={activeVideo.label}
-            />
-          </div>
-        </div>
-      )}
-
       {/* Full-size photo with its info panel (src/components/PhotoViewer.tsx). */}
-      <ViewerDialog items={saksItems} index={activePhotoIndex} onIndex={setActivePhotoIndex} label="Saks Fifth Avenue estate event photos" originOf={i => document.querySelectorAll('.event-shelf-frame--photo img')[i]} />
+      <ViewerDialog items={saksItems} index={activeIndex} onIndex={setActiveIndex} label="Saks Fifth Avenue estate event photos and video" originOf={i => document.querySelectorAll('.event-shelf-frame img')[i]} />
 
       {/* ── FAQ ── */}
       <section style={{ padding: '80px 40px' }}>
