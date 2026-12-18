@@ -149,6 +149,12 @@ for (const v of VENUES) {
 
 const RECORDS: Record<string, PhotoRecord> = { ...fromVenues, ...MANUAL };
 
+/** Every record, keyed by photoKey (photo pages are built from this in photoPages.ts). */
+export const allPhotoRecords = (): [string, PhotoRecord][] => Object.entries(RECORDS);
+/** Points another file (an archive resize) at an existing record. Aliases are not listed by allPhotoRecords. */
+const ALIASES: Record<string, PhotoRecord> = {};
+export const aliasPhoto = (src: string, rec: PhotoRecord) => { ALIASES[photoKey(src)] = rec; };
+
 /** "/epk-hero-900.webp", "https://djdxmusic.com/epk-hero.jpg" -> "/epk-hero" */
 export function photoKey(src: string): string {
   return src
@@ -158,7 +164,7 @@ export function photoKey(src: string): string {
     .replace(/-(320|480|640|800|900|1200|1600|1920|2560)$/, '');
 }
 
-export const photoFor = (src: string): PhotoRecord | undefined => RECORDS[photoKey(src)];
+export const photoFor = (src: string): PhotoRecord | undefined => { const k = photoKey(src); return RECORDS[k] ?? ALIASES[k]; };
 
 /** Alt text for a photo, from the record (falls back to the given text). */
 export const photoAlt = (src: string, fallback = '') => photoFor(src)?.alt ?? fallback;

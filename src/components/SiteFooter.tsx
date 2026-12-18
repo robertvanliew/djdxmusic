@@ -89,6 +89,7 @@ const EXPLORE: L[] = [
   { to: '/#videos', label: 'Videos' },
   { to: '/venues', label: 'Venues' },
   { to: '/work', label: 'Case Studies' },
+  { to: '/photos', label: 'Photo Archive' },
   { to: '/news', label: 'News' },
   { to: '/epk', label: 'Press Kit' },
   { to: '/verified', label: 'Verified Facts' },
@@ -209,6 +210,7 @@ export default function SiteFooter({ email = 'bookings@djdxmusic.com', bookLabel
             <ul>
               {EXPLORE.map(l => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}
               <li><a href="https://soulshadesmusic.com/">Soul Shades</a></li>
+              <li><a href="https://julieschatzmusic.com/">Julie Schatz, violin</a></li>
             </ul>
           </nav>
           <nav className="ft-social" aria-label="Social">

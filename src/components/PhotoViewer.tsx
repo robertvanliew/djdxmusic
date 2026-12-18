@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ACQUIRE_URL, LICENSE_PATH, SITE, rightsFor } from '../lib/mediaRights';
 import { humanDate, photoFor, photoKey } from '../data/photos';
 import { contextFor, type PhotoContext } from '../data/photoContext';
+import { pageForSrc } from '../data/photoPages';
 import { openBooking } from './BookingHost';
 import { recordMediaOpen, recordVideoHalf, recordVideoPlay } from '../lib/proofTracking';
 import { trackEvent } from '../lib/analytics';
@@ -121,9 +122,13 @@ const Icon = {
   share: <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="square" /></svg>,
 };
 
-/** Shares the photo's own link: the phone's share sheet where there is one, else copies it. */
-async function sharePhoto(title: string): Promise<'shared' | 'copied' | 'none'> {
-  const url = location.href;
+/** The photo's archive page path, when it has one (src/data/photoPages.ts). */
+const pagePathFor = (src: string) => { const p = pageForSrc(src); return p ? `/photos/${p.slug}` : undefined; };
+
+/** Shares the photo's own link (its archive page, else this page with #photo=): the phone's share sheet where there is one, else copies it. */
+async function sharePhoto(title: string, src: string): Promise<'shared' | 'copied' | 'none'> {
+  const path = pagePathFor(src);
+  const url = path ? `${SITE}${path}` : location.href;
   trackEvent('photo_share', { photo_title: title });
   if (navigator.share && !isWide()) {
     try { await navigator.share({ title: `${title} | DJ DX`, url }); return 'shared'; } catch { return 'none'; }
@@ -147,7 +152,7 @@ function Facts({ item }: { item: ViewerItem }) {
 function Panel({ item, ctx, onLeave, onBook }: { item: ViewerItem; ctx: PhotoContext; onLeave: () => void; onBook: () => void }) {
   const [copied, setCopied] = useState(false);
   const [linked, setLinked] = useState(false);
-  const share = () => sharePhoto(item.title).then(r => { if (r === 'copied') { setLinked(true); setTimeout(() => setLinked(false), 2200); } });
+  const share = () => sharePhoto(item.title, item.src).then(r => { if (r === 'copied') { setLinked(true); setTimeout(() => setLinked(false), 2200); } });
   const copyCredit = () => {
     const page = `${SITE}${location.pathname}`;
     const kind = item.type === 'video' ? 'Video' : 'Photo';
@@ -181,6 +186,7 @@ function Panel({ item, ctx, onLeave, onBook }: { item: ViewerItem; ctx: PhotoCon
         <p className="phv-kicker">{item.type === 'video' ? 'Video record' : 'Photo record'}</p>
         <Facts item={item} />
         <p className="phv-record-links">
+          {pagePathFor(item.src) && pagePathFor(item.src) !== location.pathname && <><Link to={pagePathFor(item.src)!} onClick={onLeave}>Open the photo page</Link><span aria-hidden="true"> · </span></>}
           <a href={ACQUIRE_URL.replace(SITE, '')}>Request a license</a>
           <span aria-hidden="true"> · </span>
           <button type="button" onClick={copyCredit} className={copied ? 'is-copied' : undefined}>{copied ? 'Credit line copied' : 'Copy credit line'}</button>
@@ -456,7 +462,7 @@ function ViewerBody({ items, index, onIndex, originOf, returnFocus, register }: 
 
   const leave = () => { leaving = true; hideTile(null); onIndex(null); };
   const book = async () => { await close(); await backDone; openBooking({ source: 'photo_viewer' }); };
-  const shareTop = () => sharePhoto(item.title).then(r => { if (r === 'copied') { setTip('Link copied'); setTimeout(() => setTip(''), 1800); } });
+  const shareTop = () => sharePhoto(item.title, item.src).then(r => { if (r === 'copied') { setTip('Link copied'); setTimeout(() => setTip(''), 1800); } });
   const r = rightsFor(item.credit ?? undefined, item.date);
 
   return (

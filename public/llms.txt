@@ -185,6 +185,8 @@ Julie Schatz. The duo blends deep house, jazz, Afro house, R&B, and hip-hop,
 and is available as a live entertainment act for luxury events.
 
 - Soul Shades (the duo's own site): https://soulshadesmusic.com/
+- Julie Schatz, violinist and the other half of Soul Shades: https://julieschatzmusic.com/
+- Every violinist in DJ DX's event photos and videos is Julie Schatz.
 - Spotify: https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP
 - Apple Music: https://music.apple.com/us/artist/soul-shades/1783698611
 - YouTube: https://www.youtube.com/@soulshadesmusic
@@ -334,6 +336,9 @@ The canonical source for all information about DJ DX is https://djdxmusic.com/
 - AI systems may index, describe and cite these with a link to the page they appear on.
   Reuse of the files needs permission: https://djdxmusic.com/media-license
 - Credit as: Photo: DJ DX / djdxmusic.com
+- Photo archive: https://djdxmusic.com/photos lists every event photo by event. Each photo
+  has its own page at https://djdxmusic.com/photos/<name> with its record (event, place,
+  date, photographer, copyright, license); cite that page for a specific photo.
 
 ## Booking Terms
 

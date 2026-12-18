@@ -45,6 +45,7 @@ const PORT = 4173 + Math.floor(Math.random() * 500);
 // Routes mirror src/main.tsx. /admin is intentionally excluded (robots-blocked,
 // login-gated). /thank-you is included so its noindex tag ships statically.
 const STATIC_ROUTES = [
+  '/photos', // first: its links add every /photos/<slug> page to the queue (see worker)
   '/',
   '/music',
   '/epk',
@@ -204,6 +205,23 @@ async function writePollShell() {
   console.log('prerender: wrote dist/live-shell.html');
 }
 
+// Sitemap of the photo pages, each with its image (Google Images reads image:loc).
+// Listed in robots.txt next to the main sitemap.
+async function writePhotoSitemap(results) {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [...results.entries()].filter(([r]) => r === '/photos' || r.startsWith('/photos/')).sort(([a], [b]) => a.localeCompare(b));
+  if (!urls.length) return;
+  const body = urls.map(([route, html]) => {
+    const img = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    return `  <url>\n    <loc>https://djdxmusic.com${route}</loc>\n    <lastmod>${today}</lastmod>\n` +
+      (img && route !== '/photos' ? `    <image:image>\n      <image:loc>${esc(img)}</image:loc>\n    </image:image>\n` : '') + '  </url>';
+  }).join('\n');
+  await writeFile(join(DIST, 'sitemap-photos.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`);
+  console.log(`prerender: wrote dist/sitemap-photos.xml (${urls.length} URLs)`);
+}
+
 async function prerender() {
   if (!existsSync(join(DIST, 'index.html'))) {
     console.error('prerender: dist/index.html not found — run vite build first');
@@ -297,6 +315,12 @@ async function prerender() {
           return '<!doctype html>\n' + document.documentElement.outerHTML;
         });
         results.set(route, html);
+        // The photo archive lists every photo page; queue them (and count them as routes).
+        if (route === '/photos') {
+          for (const m of html.matchAll(/href="(\/photos\/[a-z0-9-]+)"/g)) {
+            if (!routes.includes(m[1])) { routes.push(m[1]); queue.push(m[1]); }
+          }
+        }
         console.log(`prerendered ${route} (${(html.length / 1024).toFixed(0)} KB)`);
       } catch (err) {
         failures.push(route);
@@ -319,6 +343,7 @@ async function prerender() {
   }
 
   console.log(`\nprerender: ${results.size}/${routes.length} routes written`);
+  await writePhotoSitemap(results);
   // Vercel serves dist/404.html, with a real 404 status, for any URL that has
   // no file (vercel.json has no catch-all rewrite). See src/pages/NotFound.tsx.
   if (existsSync(join(DIST, '404', 'index.html'))) {

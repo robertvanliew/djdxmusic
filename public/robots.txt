@@ -169,3 +169,4 @@ Disallow: /
 
 # ── Sitemap ──────────────────────────────────────────────────────────────────
 Sitemap: https://djdxmusic.com/sitemap.xml
+Sitemap: https://djdxmusic.com/sitemap-photos.xml
