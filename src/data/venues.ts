@@ -126,7 +126,7 @@ export const VENUES: Venue[] = [
       w: 720, h: 1280,
       cap,
     })),
-    event: { name: "Baron Capital holiday party at The Met's Engelhard Court", startDate: '2026-12-16' },
+    event: { name: 'Baron Capital holiday party, Engelhard Court at The Metropolitan Museum of Art', startDate: '2026-12-16' },
     pages: [CORPORATE, HOLIDAY, '/violin-dj-duo-nyc-nj'],
   },
   // Hutong, November 21, 2026. Confirmed by DJ DX: venue, date, private event,

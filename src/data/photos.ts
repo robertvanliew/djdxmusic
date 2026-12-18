@@ -40,7 +40,7 @@ const NAUTA = { ctx: 'show:nautadutilh', event: 'NautaDutilh reception, played a
 const LSP = { ctx: 'show:ls-power', event: 'LS Power in-office reception', place: "LS Power's event space, Midtown Manhattan, New York", date: '2026-09', credit: null };
 const TEDX = { event: 'TEDxYouth@RVA', place: 'Richmond, Virginia', credit: null };
 const STUDIO = { event: 'Studio performance', credit: null };
-const VIOLIN = { credit: null };
+const VIOLIN = { credit: null, ctx: 'soul-shades' };
 
 const MANUAL: Record<string, PhotoRecord> = {
   // LS Power, Midtown, September 2026
@@ -110,16 +110,16 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/dj-dx-portrait': { ...STUDIO, full: '/dj-dx-portrait.jpg', w: 320, h: 320, title: 'DJ DX', alt: 'Close portrait of DJ DX smiling under violet light' },
   '/dj-dx-metaverse-hourglass-sessions-poster': { credit: null, event: 'Live set in the Metaverse with Hourglass Sessions', full: '/dj-dx-metaverse-hourglass-sessions-poster.jpg', w: 1920, h: 1080, title: 'Live in the Metaverse', alt: 'DJ DX at the mic and decks in a violet-lit set for Hourglass Sessions' },
 
-  // DJ with live violin (event and photographer not confirmed)
-  '/violin-dj-hero': { ...VIOLIN, full: '/violin-dj-hero.jpg', w: 1024, h: 576, title: 'DJ with live violin', alt: 'A violinist plays beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows and a fireplace' },
-  '/hero-1': { ...VIOLIN, full: '/hero-1.jpg', w: 1024, h: 576, title: 'DJ with live violin', alt: 'A violinist plays beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows' },
-  '/latest-corporate-hero': { ...VIOLIN, full: '/latest-corporate-hero.jpg', w: 1024, h: 576, title: 'DJ with live violin', alt: 'A violinist in white plays beside DJ DX at a white booth and keyboard, flowers on the mantel behind them' },
-  '/corporate-hero-alt': { ...VIOLIN, full: '/corporate-hero-alt.jpg', w: 1024, h: 576, title: 'DJ with live violin', alt: 'A violinist plays beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows' },
-  '/home/book-weddings': { ...VIOLIN, full: '/violin-dj-hero.jpg', w: 1024, h: 576, title: 'DJ with live violin', alt: 'A violinist plays beside a keyboard in a bright room with tall white windows, DJ DX at the booth beside her' },
+  // DJ DX and Julie Schatz (Soul Shades); event and photographer not confirmed
+  '/violin-dj-hero': { ...VIOLIN, full: '/violin-dj-hero.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows and a fireplace' },
+  '/hero-1': { ...VIOLIN, full: '/hero-1.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows' },
+  '/latest-corporate-hero': { ...VIOLIN, full: '/latest-corporate-hero.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz, in white, plays violin beside DJ DX at a white booth and keyboard, flowers on the mantel behind them' },
+  '/corporate-hero-alt': { ...VIOLIN, full: '/corporate-hero-alt.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard while DJ DX mixes at a white booth in a bright room with tall white windows' },
+  '/home/book-weddings': { ...VIOLIN, full: '/violin-dj-hero.jpg', w: 1024, h: 576, title: 'DJ DX and Julie Schatz', alt: 'Julie Schatz plays violin beside a keyboard in a bright room with tall white windows, DJ DX at the booth beside her' },
 
   // Soul Shades portraits
-  '/ss-hero': { credit: null, full: '/ss-hero.jpg', w: 1792, h: 2390, title: 'Soul Shades', alt: 'Soul Shades portrait: DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
-  '/destination-hero': { credit: null, full: '/destination-hero.jpg', w: 767, h: 1024, title: 'Soul Shades', alt: 'DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
+  '/ss-hero': { credit: null, ctx: 'soul-shades', full: '/ss-hero.jpg', w: 1792, h: 2390, title: 'Soul Shades', alt: 'Soul Shades portrait: DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
+  '/destination-hero': { credit: null, ctx: 'soul-shades', full: '/destination-hero.jpg', w: 767, h: 1024, title: 'Soul Shades', alt: 'DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
 
   // Archive: Rebel NYC (Midtown)
   '/venues/rebel-nyc-dj-dx-cdjs-midtown': { credit: null, event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-cdjs-midtown.jpg', w: 1280, h: 853, title: 'On the CDJs at Rebel NYC', alt: 'DJ DX in a pinstriped jersey on the CDJs at Rebel NYC (Club Rebel), Midtown Manhattan, under blue light' },

@@ -35,7 +35,7 @@ export default function BookByEvent() {
   const rows: Row[] = [
     {
       id: 'weddings', name: 'Weddings', line: 'Ceremony through after-party, with live violin or piano if you want it.',
-      price: 'From $2,800', to: '/wedding-dj-nyc-nj', img: '/home/book-weddings.webp', alt: 'DJ DX with live violin, a violinist at the keys beside his booth',
+      price: 'From $2,800', to: '/wedding-dj-nyc-nj', img: '/home/book-weddings.webp', alt: 'DJ DX at his booth with Julie Schatz on live violin beside the keys',
       tags: [{ label: 'What a wedding DJ costs', to: '/wedding-dj-cost-nyc' }, { label: 'Manhattan weddings', to: '/wedding-dj-manhattan-nyc' }],
     },
     {

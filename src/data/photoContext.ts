@@ -21,7 +21,7 @@ export type PhotoContext = {
 };
 
 const DJDX: Person = { name: 'DJ DX', meta: 'DJ and host', href: '/epk', thumb: '/people/dj-dx.webp' };
-const JULIE: Person = { name: 'Julie Schatz', meta: 'Live violin, Soul Shades', href: 'https://soulshadesmusic.com/', thumb: '/people/julie-schatz.webp', external: true };
+const JULIE: Person = { name: 'Julie Schatz', meta: 'Violinist, Soul Shades', href: 'https://julieschatzmusic.com/', thumb: '/people/julie-schatz.webp', external: true };
 
 const strip = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 /** Up to ~260 characters, cut at a sentence end. */
@@ -75,6 +75,18 @@ const ABOUT: PhotoContext = {
   cta: 'About DJ DX',
   thumb: '/people/dj-dx.webp',
   people: [],
+};
+
+// DJ DX's live-violin duo. Julie Schatz is the only violinist DJ DX performs with.
+CONTEXTS['soul-shades'] = {
+  kicker: 'The duo',
+  title: 'Soul Shades',
+  meta: 'DJ DX + Julie Schatz · DJ and live violin',
+  text: 'Soul Shades is DJ DX on the decks with Julie Schatz on live violin, playing over the mix through cocktail hour, dinner and the dance floor, at weddings, corporate events and private parties.',
+  href: '/violin-dj-duo-nyc-nj',
+  cta: 'DJ with live violin',
+  thumb: '/violin-dj-hero-900.webp',
+  people: [DJDX, JULIE],
 };
 
 export const contextFor = (key?: string): PhotoContext => (key && CONTEXTS[key]) || ABOUT;
