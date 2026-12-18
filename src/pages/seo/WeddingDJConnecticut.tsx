@@ -30,7 +30,7 @@ const URL = 'https://djdxmusic.com/wedding-dj-connecticut';
 const FAQ_ITEMS = [
   {
     q: 'How much does a wedding DJ cost in Connecticut?',
-    a: 'DJ DX weddings in Connecticut start at $2,800 for up to five hours, the same starting rate as New York City, with sound, wireless mics, MC announcements and a planning call included. Travel from NYC is quoted up front as its own line, so the full total is on the quote before you sign. Live violin adds from $150 an hour, uplighting from $650 and a photo booth from $850; in Connecticut, travel and labor for add-ons are quoted with the wedding.',
+    a: 'DJ DX weddings in Connecticut start at $2,800 for up to five hours, the same starting rate as New York City, with sound, wireless mics, MC announcements and a planning call included. Travel from NYC is quoted up front as its own line, so the full total is on the quote before you sign. Live violin adds from $150 an hour, uplighting from $650 and a photo booth from $1,100; in Connecticut, travel and labor for add-ons are quoted with the wedding.',
   },
   {
     q: 'Do you travel to Connecticut for weddings?',

@@ -51,7 +51,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Can we add a photo booth or uplighting to our wedding DJ package?',
-    a: 'Yes. With a DJ DX wedding in NYC, uplighting (12 wireless uplights in your colors) is $650 and an iPad photo booth with a large display is $850, with delivery, setup and breakdown included. A wedding with both starts at $4,300. Outside NYC, travel and labor for add-ons are quoted with the wedding.',
+    a: 'Yes. With a DJ DX wedding in NYC, uplighting (12 wireless uplights in your colors) is $650 and a photo booth with an attendant, prints, props and a backdrop is $1,100, with delivery, setup and breakdown included. A wedding with both starts at $4,550. Outside NYC, travel and labor for add-ons are quoted with the wedding.',
   },
   {
     q: 'Are there hidden fees?',
@@ -260,7 +260,7 @@ export default function WeddingDJCost() {
                   ['DJ + Live Violin Duo (Soul Shades)', '$3,500', 'Live violin over DJ sets — ceremony through reception'],
                   ['Live violin add-on', '$150/hr', 'Added to any DJ package for cocktail hour or ceremony'],
                   ['Uplighting add-on', '$650', '12 wireless uplights in your colors, with your DJ booking in NYC'],
-                  ['Photo booth add-on', '$850', 'iPad photo booth with a large display, with your DJ booking in NYC'],
+                  ['Photo booth add-on', '$1,100', '3 hours with an attendant, prints, props and a backdrop, with your DJ booking in NYC'],
                   ['Destination wedding', '$3,000', 'The Hamptons, Catskills, anywhere in the US and Puerto Rico; travel coordinated'],
                 ].map(([pkg, price, desc]) => (
                   <tr key={pkg as string} style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
@@ -294,7 +294,7 @@ export default function WeddingDJCost() {
               ['The date', 'Peak Saturdays from May through October carry the highest demand. Fridays, Sundays, and winter dates leave real room in the budget.'],
               ['Room and guest count', 'A 250-guest ballroom needs more sound than a 75-guest loft. Quotes size the system to the room so the dance floor hits without drowning dinner conversation.'],
               ['Travel', 'NYC is included. For New Jersey, Long Island, Westchester, and Connecticut, travel is quoted up front as its own line, so you see the full total before signing.'],
-              ['Add-ons', 'Uplighting from $650, a photo booth from $850 and live violin from $150/hour, priced for a DJ booking in NYC. A second ceremony sound system or extra hours are quoted. Each is itemized, and you approve every line before signing.'],
+              ['Add-ons', 'Uplighting from $650, a photo booth from $1,100 and live violin from $150/hour, priced for a DJ booking in NYC. A second ceremony sound system or extra hours are quoted. Each is itemized, and you approve every line before signing.'],
               ['Who shows up', 'Agencies quote one price and send whichever roster DJ is free. With DJ DX the quote and the performer are the same person. That is what the rate buys.'],
             ].map(([h, body]) => (
               <div key={h as string} style={{ padding: '24px', background: 'color-mix(in srgb, var(--white) 3%, transparent)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>

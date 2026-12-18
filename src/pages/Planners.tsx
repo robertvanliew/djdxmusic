@@ -21,7 +21,7 @@ const RATES = [
   ['Soul Shades: DJ + live violin', 'From $3,500', 'Live violin or piano over the DJ set'],
   ['Live violin add-on', 'From $150/hour', 'Added to any DJ package'],
   ['Uplighting add-on', 'From $650', '12 wireless uplights, with a DJ booking in NYC'],
-  ['Photo booth add-on', 'From $850', 'With a DJ booking in NYC; travel outside NYC quoted'],
+  ['Photo booth add-on', 'From $1,100', 'With a DJ booking in NYC; travel outside NYC quoted'],
   ['Hamptons and destination (US and Puerto Rico)', 'From $3,000', 'Travel and riders coordinated by DJ DX'],
 ];
 

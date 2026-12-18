@@ -56,7 +56,7 @@ const QUOTED_EXTRAS = [
 // Flat-rate add-ons (public/pricing.txt, Add-Ons). These add to the total.
 const PRICED_EXTRAS = [
   { key: 'uplighting',  label: 'Uplighting',  price: UPLIGHTING_ADDON,  hint: '12 wireless uplights washing the room in your colors' },
-  { key: 'photo-booth', label: 'Photo booth', price: PHOTO_BOOTH_ADDON, hint: 'iPad photo booth with a large display for guests' },
+  { key: 'photo-booth', label: 'Photo booth', price: PHOTO_BOOTH_ADDON, hint: '3 hours with an attendant, prints, props and a backdrop' },
 ];
 
 const money = (n: number) => '$' + n.toLocaleString('en-US');
