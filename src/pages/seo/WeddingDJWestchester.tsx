@@ -33,7 +33,7 @@ export default function WeddingDJWestchester() {
               "name": "Wedding DJ Westchester County NY",
               "serviceType": "Wedding DJ",
               "url": "https://djdxmusic.com/wedding-dj-westchester-ny",
-              "description": "DJ DX is a Westchester County wedding DJ serving Tarrytown, Rye, Scarsdale, Yonkers, White Plains, and Hudson Valley. Available for premier venues including Tappan Hill Mansion, The Briarcliff Manor, Sleepy Hollow Country Club, The Castle Hotel, and historic estates throughout Westchester.",
+              "description": "DJ DX is a Westchester County wedding DJ serving Tarrytown, Rye, Scarsdale, Yonkers, White Plains, and Chappaqua. Available for premier venues including Tappan Hill Mansion, The Briarcliff Manor, Sleepy Hollow Country Club, The Castle Hotel, and historic estates throughout Westchester.",
               "provider": {
                 "@type": ["EntertainmentBusiness", "LocalBusiness"],
                 "name": "DJ DX",
@@ -59,8 +59,7 @@ export default function WeddingDJWestchester() {
                 {"@type": "City", "name": "Mount Kisco"},
                 {"@type": "City", "name": "Chappaqua"},
                 {"@type": "City", "name": "Briarcliff Manor"},
-                {"@type": "AdministrativeArea", "name": "Westchester County"},
-                {"@type": "AdministrativeArea", "name": "Hudson Valley"}
+                {"@type": "AdministrativeArea", "name": "Westchester County"}
               ]
             },
             {
@@ -75,7 +74,7 @@ export default function WeddingDJWestchester() {
                 {
                   "@type": "Question",
                   "name": "Is DJ DX available for Westchester wedding venues?",
-                  "acceptedAnswer": {"@type": "Answer", "text": "Yes. DJ DX is available for weddings at Westchester County's premier venues — Tappan Hill Mansion (Tarrytown), The Briarcliff Manor, Sleepy Hollow Country Club, The Castle Hotel & Spa (Tarrytown), Glen Island Harbour Club (New Rochelle), Crabtree's Kittle House (Chappaqua), and Hudson Valley estates. Setup and venue coordination are handled professionally for each booking."}
+                  "acceptedAnswer": {"@type": "Answer", "text": "Yes. DJ DX is available for weddings at Westchester County's premier venues — Tappan Hill Mansion (Tarrytown), The Briarcliff Manor, Sleepy Hollow Country Club, The Castle Hotel & Spa (Tarrytown), Glen Island Harbour Club (New Rochelle), Crabtree's Kittle House (Chappaqua), and private estates across Westchester. Setup and venue coordination are handled professionally for each booking."}
                 },
                 {
                   "@type": "Question",
@@ -110,10 +109,10 @@ export default function WeddingDJWestchester() {
         <div className="epk-hero-overlay" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(12,12,12,0.2) 0%, rgba(12,12,12,0.92) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
-            <span className="sec-label">Westchester County · Hudson Valley</span>
+            <span className="sec-label">Westchester County · Tarrytown · Rye</span>
           </div>
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', marginBottom: '1.2rem' }}>
-            Westchester Wedding DJ — <span>Hudson Valley Refined</span>
+            Westchester Wedding DJ — <span>Refined Receptions</span>
           </h1>
           <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 72%, transparent)', lineHeight: 1.7 }}>
             Tappan Hill. The Castle Hotel. Sleepy Hollow Country Club. Briarcliff Manor.
@@ -132,8 +131,8 @@ export default function WeddingDJWestchester() {
                 <h2 className="sec-title">Westchester Weddings <span>Want Both</span></h2>
               </div>
               <div className="about-body sr" data-sr-delay="0.1s">
-                <p>Westchester County couples want NYC-level production with Hudson Valley elegance. The venues — Tappan Hill Mansion, The Castle Hotel, Sleepy Hollow Country Club — are some of the most beautiful in the region. The music has to live up to the room without overwhelming it.</p>
-                <p>DJ DX brings 25+ years of DJ experience. The same custom-curated approach, the same R&amp;B and Hip-Hop deep cuts, the same Afrobeats and Old School blends — delivered with the polish that Hudson Valley couples expect.</p>
+                <p>Westchester County couples want NYC-level production with estate elegance. The venues — Tappan Hill Mansion, The Castle Hotel, Sleepy Hollow Country Club — are some of the most beautiful in the region. The music has to live up to the room without overwhelming it.</p>
+                <p>DJ DX brings 25+ years of DJ experience. The same custom-curated approach, the same R&amp;B and Hip-Hop deep cuts, the same Afrobeats and Old School blends — delivered with the polish that Westchester couples expect.</p>
                 <p>Westchester is part of the regular tri-state circuit. 30-45 minutes from Manhattan via the Henry Hudson or I-87. No travel premium added — Westchester rates match NYC rates for venues within 50 miles.</p>
               </div>
             </div>
@@ -162,7 +161,7 @@ export default function WeddingDJWestchester() {
             <div className="sec-overline" style={{ justifyContent: 'center' }}>
               <span className="sec-overline-line" /><span className="sec-label">Westchester Venues</span><span className="sec-overline-line" />
             </div>
-            <h2 className="sec-title">Available For <span>Hudson Valley Venues</span></h2>
+            <h2 className="sec-title">Available For <span>Westchester Venues</span></h2>
           </div>
           <div className="services-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', marginTop: '48px' }}>
             {[
@@ -190,7 +189,7 @@ export default function WeddingDJWestchester() {
           <div style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {[
               { q: 'How much does a wedding DJ cost in Westchester County?', a: 'Westchester County wedding DJ pricing typically ranges from $1,800 to $5,500+ depending on venue, duration, and package. Premier venues like Tappan Hill Mansion, Sleepy Hollow Country Club, and The Castle Hotel command higher rates. DJ DX offers custom transparent quotes — contact bookings@djdxmusic.com.' },
-              { q: 'Is DJ DX available for Westchester wedding venues?', a: 'Yes. DJ DX is available for weddings at Westchester County\'s premier venues — Tappan Hill Mansion (Tarrytown), The Briarcliff Manor, Sleepy Hollow Country Club, The Castle Hotel & Spa (Tarrytown), Glen Island Harbour Club (New Rochelle), Crabtree\'s Kittle House (Chappaqua), and Hudson Valley estates. Setup and venue coordination are handled professionally for each booking.' },
+              { q: 'Is DJ DX available for Westchester wedding venues?', a: 'Yes. DJ DX is available for weddings at Westchester County\'s premier venues — Tappan Hill Mansion (Tarrytown), The Briarcliff Manor, Sleepy Hollow Country Club, The Castle Hotel & Spa (Tarrytown), Glen Island Harbour Club (New Rochelle), Crabtree\'s Kittle House (Chappaqua), and private estates across Westchester. Setup and venue coordination are handled professionally for each booking.' },
               { q: 'How long is the drive from NYC to Westchester?', a: 'Most Westchester wedding venues are 30-45 minutes from Manhattan via the Henry Hudson Parkway or I-87. DJ DX includes Westchester in the regular tri-state circuit — no travel fees added for venues within 50 miles of NYC.' },
               { q: 'How early should we book a Westchester wedding DJ?', a: 'Book 8-12 months in advance for Westchester County weddings. Peak season (May-October) Saturday dates at top venues like Tappan Hill, Sleepy Hollow Country Club, and The Castle Hotel fill 12+ months out.' },
             ].map(({ q, a }) => (

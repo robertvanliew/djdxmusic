@@ -17,7 +17,8 @@ export type ScenarioKey =
   | 'sweet16' | 'duo' | 'boothParty'
   | 'ctWedding' | 'ctViolin' | 'ctFull' | 'ctCorporate'
   | 'shoreWedding' | 'shoreViolin' | 'shoreFull' | 'shoreParty'
-  | 'phlHoliday' | 'phlGlow' | 'phlSignature' | 'phlPrivate' | 'phlDuo';
+  | 'phlHoliday' | 'phlGlow' | 'phlSignature' | 'phlPrivate' | 'phlDuo'
+  | 'hvWedding' | 'hvViolin' | 'hvFull' | 'hvWeekend';
 
 const W = STARTING_PRICES.wedding;
 const P = STARTING_PRICES.private;
@@ -143,6 +144,26 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
     label: 'Milestone birthday, anniversary or private party on the Main Line',
     price: 'from ' + money(P) + ' + travel',
     detail: 'Up to 5 hours with sound, wireless mics for toasts and MC announcements. Travel is its own line on the quote.',
+  },
+  hvWedding: {
+    label: 'Hudson Valley wedding reception, up to 5 hours',
+    price: 'from ' + money(W) + ' + travel',
+    detail: 'Same starting rate as NYC: sound, wireless mics for toasts, MC announcements, a planning call and backup gear. Travel is its own line on the quote.',
+  },
+  hvViolin: {
+    label: 'Orchard, garden or barn ceremony with live violin, then the reception',
+    price: 'from ' + money(W + VIOLIN_HOURLY * 2) + ' + travel',
+    detail: `${money(W)} DJ plus 2 hours of live violin at ${money(VIOLIN_HOURLY)} an hour. If the ceremony is in a separate spot from the reception, the second sound setup is quoted.`,
+  },
+  hvFull: {
+    label: 'Hudson Valley wedding with uplighting and a photo booth',
+    price: 'from ' + money(W + UPLIGHTING_ADDON + PHOTO_BOOTH_ADDON) + ' + travel',
+    detail: `${money(W)} DJ, ${money(UPLIGHTING_ADDON)} uplighting (12 wireless lights) and the ${money(PHOTO_BOOTH_ADDON)} photo booth. In the Hudson Valley, travel and labor for add-ons are quoted.`,
+  },
+  hvWeekend: {
+    label: 'Welcome party or after-party the same weekend',
+    price: 'from ' + money(P) + ' + travel',
+    detail: 'Up to 5 hours with sound, wireless mics and MC announcements. Booked with the wedding, the travel is planned as one trip.',
   },
   phlDuo: {
     label: 'Gala or private evening with live violin over the DJ set (Soul Shades)',
