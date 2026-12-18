@@ -171,6 +171,6 @@ export const SHOWCASE: Showcase[] = RAW.map(s => {
   return {
     ...s,
     thumb: s.thumb ?? `/showcase/${s.id}-thumb.webp`,
-    media: s.media.map(m => ({ ...m, event: m.event ?? s.title, place: m.place ?? venue, date: m.date ?? s.date })),
+    media: s.media.map(m => ({ ...m, ctx: m.ctx ?? `show:${s.id}`, event: m.event ?? s.title, place: m.place ?? venue, date: m.date ?? s.date })),
   };
 });

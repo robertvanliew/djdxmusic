@@ -62,7 +62,7 @@ export default function Hamptons() {
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const saksItems: ViewerItem[] = SAKS_GALLERY_PHOTOS.map(p => {
     const r = photoFor(p.src);
-    return { type: 'img', src: r?.full ?? p.src, title: r?.title ?? p.caption, desc: r?.alt ?? p.alt, event: r?.event, place: r?.place, date: r?.date, credit: r?.credit ?? p.credit };
+    return { type: 'img', src: r?.full ?? p.src, thumb: p.src, w: r?.w ?? p.w, h: r?.h ?? p.h, title: r?.title ?? p.caption, desc: r?.alt ?? p.alt, event: r?.event, place: r?.place, date: r?.date, credit: r?.credit ?? p.credit, ctx: r?.ctx };
   });
 
   useEffect(() => {
@@ -476,7 +476,7 @@ export default function Hamptons() {
       )}
 
       {/* Full-size photo with its info panel (src/components/PhotoViewer.tsx). */}
-      <ViewerDialog items={saksItems} index={activePhotoIndex} onIndex={setActivePhotoIndex} label="Saks Fifth Avenue estate event photos" />
+      <ViewerDialog items={saksItems} index={activePhotoIndex} onIndex={setActivePhotoIndex} label="Saks Fifth Avenue estate event photos" originOf={i => document.querySelectorAll('.event-shelf-frame--photo img')[i]} />
 
       {/* ── FAQ ── */}
       <section style={{ padding: '80px 40px' }}>

@@ -31,11 +31,13 @@ export interface PhotoRecord {
   credit?: string | null;
   w?: number;
   h?: number;
+  /** The viewer's side panel: 'show:<id>' (showcase.ts) or 'venue:<slug>'. */
+  ctx?: string;
 }
 
-const SAKS = { event: 'Saks Fifth Avenue private estate event, with Jared Lehr', place: 'Private estate, Water Mill, New York (the Hamptons)', date: '2026-08', credit: 'Linsey Kromer' };
-const NAUTA = { event: 'NautaDutilh reception, played as Soul Shades', place: "620 Loft & Garden, Rockefeller Center, New York", date: '2026-06-02' };
-const LSP = { event: 'LS Power in-office reception', place: "LS Power's event space, Midtown Manhattan, New York", date: '2026-09', credit: null };
+const SAKS = { ctx: 'show:saks', event: 'Saks Fifth Avenue private estate event, with Jared Lehr', place: 'Private estate, Water Mill, New York (the Hamptons)', date: '2026-08', credit: 'Linsey Kromer' };
+const NAUTA = { ctx: 'show:nautadutilh', event: 'NautaDutilh reception, played as Soul Shades', place: "620 Loft & Garden, Rockefeller Center, New York", date: '2026-06-02' };
+const LSP = { ctx: 'show:ls-power', event: 'LS Power in-office reception', place: "LS Power's event space, Midtown Manhattan, New York", date: '2026-09', credit: null };
 const TEDX = { event: 'TEDxYouth@RVA', place: 'Richmond, Virginia', credit: null };
 const STUDIO = { event: 'Studio performance', credit: null };
 const VIOLIN = { credit: null };
@@ -77,7 +79,7 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/nautadutilh-violin-skyline-nyc': { ...NAUTA, full: '/nautadutilh-violin-skyline-nyc.jpg', w: 1600, h: 2133, title: 'Live violin over the DJ set', alt: "Julie Schatz in a black-and-white zebra-print dress plays violin beside a white DJ booth and keyboard, St. Patrick's Gothic spires rising behind" },
 
   // Hutong, November 21, 2026 (card crop of the venue photo)
-  '/home/book-private': { full: '/venues/hutong-nyc-dj-dx-booth-private-event.jpg', w: 1200, h: 1600, event: 'Private event at Hutong NYC', place: 'Hutong, Bloomberg Tower, 731 Lexington Avenue, New York', date: '2026-11-21', title: 'The booth by the windows', alt: 'DJ DX behind a booth glowing violet, speakers on stands either side, tall windows of Midtown city lights behind, at a private event at Hutong NYC' },
+  '/home/book-private': { ctx: 'show:hutong', full: '/venues/hutong-nyc-dj-dx-booth-private-event.jpg', w: 1200, h: 1600, event: 'Private event at Hutong NYC', place: 'Hutong, Bloomberg Tower, 731 Lexington Avenue, New York', date: '2026-11-21', title: 'The booth by the windows', alt: 'DJ DX behind a booth glowing violet, speakers on stands either side, tall windows of Midtown city lights behind, at a private event at Hutong NYC' },
 
   // TEDxYouth@RVA (photographer not confirmed; year not confirmed)
   '/show-1': { ...TEDX, full: '/show-1.jpg', w: 1920, h: 1279, title: 'On the TEDxYouth@RVA stage', alt: 'DJ DX and a live band on the TEDxYouth@RVA stage, the audience in silhouette in front' },
@@ -140,6 +142,7 @@ for (const v of VENUES) {
       place,
       date: v.event?.startDate,
       credit: ph.credit ?? (archive ? null : undefined),
+      ctx: `venue:${v.slug}`,
     };
   }
 }

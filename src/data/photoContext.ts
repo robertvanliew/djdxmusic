@@ -1,0 +1,80 @@
+import { VENUES } from './venues';
+import { SHOWCASE, type Showcase } from './showcase';
+import { humanDate } from './photos';
+
+// The side panel of the photo viewer: the event (or venue) a photo belongs
+// to, who played it, and where to go next. Built from showcase.ts and
+// venues.ts, so the same confirmed facts as the rest of the site. A photo
+// names its context with `ctx` in photos.ts ("show:<id>" or "venue:<slug>");
+// photos with none get the About DJ DX card.
+
+export type Person = { name: string; meta: string; href: string; thumb: string; external?: boolean };
+export type PhotoContext = {
+  kicker: string;
+  title: string;
+  meta: string;
+  text: string;
+  href: string;
+  cta: string;
+  thumb?: string;
+  people: Person[];
+};
+
+const DJDX: Person = { name: 'DJ DX', meta: 'DJ and host', href: '/epk', thumb: '/people/dj-dx.webp' };
+const JULIE: Person = { name: 'Julie Schatz', meta: 'Live violin, Soul Shades', href: 'https://soulshadesmusic.com/', thumb: '/people/julie-schatz.webp', external: true };
+
+const strip = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+/** Up to ~260 characters, cut at a sentence end. */
+const clip = (t: string) => {
+  if (t.length <= 260) return t;
+  const cut = t.slice(0, 260);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '));
+  return end > 80 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…';
+};
+const ctaFor = (href: string) =>
+  href.startsWith('/work/') ? 'Read the case study' : href.startsWith('/venues/') ? 'See the event' : 'Corporate event DJ';
+
+const withViolin = (s: Showcase) =>
+  /violin|Soul Shades|Julie Schatz/i.test([s.sub, ...s.specs.map(x => x[1]), ...s.media.map(m => m.alt)].join(' '));
+
+function fromShow(s: Showcase): PhotoContext {
+  return {
+    kicker: 'The event',
+    title: s.title,
+    meta: `${s.venue} · ${s.date}`,
+    text: s.sub,
+    href: s.href,
+    cta: ctaFor(s.href),
+    thumb: s.thumb,
+    people: withViolin(s) ? [DJDX, JULIE] : [DJDX],
+  };
+}
+
+const CONTEXTS: Record<string, PhotoContext> = {};
+for (const s of SHOWCASE) CONTEXTS[`show:${s.id}`] = fromShow(s);
+for (const v of VENUES) {
+  const show = SHOWCASE.find(s => s.href === `/venues/${v.slug}`);
+  CONTEXTS[`venue:${v.slug}`] = show ? fromShow(show) : {
+    kicker: v.event ? 'The event' : 'The venue',
+    title: v.name,
+    meta: [v.area, v.event ? humanDate(v.event.startDate) : null].filter(Boolean).join(' · '),
+    text: clip(strip(v.intro[0] ?? v.summary)),
+    href: `/venues/${v.slug}`,
+    cta: 'See the event',
+    thumb: v.photos?.[0] ? `${v.photos[0].src}.webp` : undefined,
+    people: v.soulShades ? [DJDX, JULIE] : [DJDX],
+  };
+}
+
+const ABOUT: PhotoContext = {
+  kicker: 'About the DJ',
+  title: 'DJ DX',
+  meta: 'New York City event DJ',
+  text: 'Weddings, corporate events and private parties across New York, New Jersey and Connecticut, with live violin through Soul Shades.',
+  href: '/epk',
+  cta: 'About DJ DX',
+  thumb: '/people/dj-dx.webp',
+  people: [],
+};
+
+export const contextFor = (key?: string): PhotoContext => (key && CONTEXTS[key]) || ABOUT;

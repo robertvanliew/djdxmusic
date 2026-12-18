@@ -7,6 +7,7 @@ const rightsAttrs = (m: Media) => ({
   'data-caption': m.caption || m.alt,
   'data-title': m.cap,
   ...(m.event ? { 'data-event': m.event } : {}),
+  ...(m.ctx ? { 'data-ctx': m.ctx } : {}),
   ...(m.credit ? { 'data-credit': m.credit } : {}),
   ...(m.place ? { 'data-place': m.place } : {}),
   ...(m.date ? { 'data-date': m.date } : {}),
@@ -31,6 +32,7 @@ export type Media = {
   credit?: string;       // photographer, when not DJ DX (e.g. Linsey Kromer)
   place?: string;        // where it was taken, shown in the viewer's credit line
   event?: string;        // the event, shown in the viewer's info panel
+  ctx?: string;          // the viewer's side panel: 'show:<id>' or 'venue:<slug>' (photoContext.ts)
   date?: string;         // "2026-12-16" or "December 16, 2026"
   w?: number;
   h?: number;

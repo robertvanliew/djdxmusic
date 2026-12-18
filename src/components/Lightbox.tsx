@@ -11,6 +11,7 @@ import { ViewerDialog, itemFromElement, type ViewerItem } from './PhotoViewer';
 export default function Lightbox({ children, label }: { children: ReactNode; label: string }) {
   const root = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const tiles = useRef<Element[]>([]);
   const [items, setItems] = useState<ViewerItem[]>([]);
   const [index, setIndex] = useState<number | null>(null);
 
@@ -28,6 +29,7 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
     const i = els.indexOf(media);
     if (i < 0) return;
     opener.current = hit as HTMLElement;
+    tiles.current = els;
     setItems(list);
     setIndex(i);
   };
@@ -35,7 +37,7 @@ export default function Lightbox({ children, label }: { children: ReactNode; lab
   return (
     <div ref={root} onClick={onClick}>
       {children}
-      <ViewerDialog items={items} index={index} onIndex={setIndex} label={label} returnFocus={opener.current} />
+      <ViewerDialog items={items} index={index} onIndex={setIndex} label={label} returnFocus={opener.current} originOf={i => tiles.current[i]} />
     </div>
   );
 }
