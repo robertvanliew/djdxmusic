@@ -16,7 +16,8 @@ export type ScenarioKey =
   | 'wedding5' | 'weddingViolin' | 'weddingFull' | 'weddingOutside' | 'hamptons'
   | 'sweet16' | 'duo' | 'boothParty'
   | 'ctWedding' | 'ctViolin' | 'ctFull' | 'ctCorporate'
-  | 'shoreWedding' | 'shoreViolin' | 'shoreFull' | 'shoreParty';
+  | 'shoreWedding' | 'shoreViolin' | 'shoreFull' | 'shoreParty'
+  | 'phlHoliday' | 'phlGlow' | 'phlSignature' | 'phlPrivate' | 'phlDuo';
 
 const W = STARTING_PRICES.wedding;
 const P = STARTING_PRICES.private;
@@ -122,6 +123,31 @@ export const SCENARIOS: Record<ScenarioKey, { label: string; price: string; deta
     label: 'Summer shore house party or wedding welcome party',
     price: 'from ' + money(P) + ' + travel',
     detail: 'Up to 5 hours with sound, wireless mics and MC announcements. Travel is its own line on the quote.',
+  },
+  phlHoliday: {
+    label: 'Office holiday party in Center City, up to 150 guests, with speeches',
+    price: 'from ' + money(C) + ' + travel',
+    detail: 'Corporate Essentials: up to 5 hours, sound sized to the room, two wireless mics, MC and a planning call. COI and W-9 on request. Travel is its own line.',
+  },
+  phlGlow: {
+    label: 'Same party with uplighting in your brand colors',
+    price: 'from ' + money(C + UPLIGHTING_ADDON) + ' + travel',
+    detail: `Essentials plus 12 wireless uplights (${money(UPLIGHTING_ADDON)}). In Philadelphia, travel and labor for add-ons are quoted.`,
+  },
+  phlSignature: {
+    label: 'Gala, client event or launch with lighting and a custom intro',
+    price: 'from $4,500 + travel',
+    detail: 'Corporate Signature: uplighting and dance-floor lighting, an intro produced for your event, and sound for a second room or terrace.',
+  },
+  phlPrivate: {
+    label: 'Milestone birthday, anniversary or private party on the Main Line',
+    price: 'from ' + money(P) + ' + travel',
+    detail: 'Up to 5 hours with sound, wireless mics for toasts and MC announcements. Travel is its own line on the quote.',
+  },
+  phlDuo: {
+    label: 'Gala or private evening with live violin over the DJ set (Soul Shades)',
+    price: 'from ' + money(STARTING_PRICES.duo) + ' + travel',
+    detail: 'DJ DX with live violin from the cocktail hour to the last dance.',
   },
   duo: {
     label: 'DJ with live violin all night (Soul Shades)',

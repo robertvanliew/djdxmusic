@@ -17,6 +17,7 @@ const ALL: Record<string, Item> = {
   'wedding-dj-manhattan-nyc':      { slug: 'wedding-dj-manhattan-nyc',      title: 'Wedding DJ Manhattan',         desc: 'Cipriani, Tribeca Rooftop, Pier Sixty, and beyond.' },
   'wedding-dj-long-island-ny':     { slug: 'wedding-dj-long-island-ny',     title: 'Wedding DJ Long Island',       desc: 'Nassau, Suffolk, and the Hamptons.' },
   'wedding-dj-connecticut':        { slug: 'wedding-dj-connecticut',        title: 'Connecticut Wedding DJ',       desc: 'Greenwich, Stamford, Darien, New Canaan and Westport.' },
+  'corporate-event-dj-philadelphia': { slug: 'corporate-event-dj-philadelphia', title: 'Philadelphia Event DJ',  desc: 'Corporate events in Center City and private parties on the Main Line.' },
   'wedding-dj-jersey-shore':       { slug: 'wedding-dj-jersey-shore',       title: 'Jersey Shore Wedding DJ',      desc: 'Rumson, Red Bank, Long Branch, Asbury Park and Spring Lake.' },
   'wedding-dj-northern-nj':        { slug: 'wedding-dj-northern-nj',        title: 'Wedding DJ Northern NJ',       desc: 'Newark, Jersey City, Hoboken, Bergen County.' },
   'wedding-dj-westchester-ny':     { slug: 'wedding-dj-westchester-ny',     title: 'Wedding DJ Westchester',       desc: 'Tarrytown, Rye, Scarsdale, Hudson Valley.' },
@@ -47,8 +48,9 @@ const ALL: Record<string, Item> = {
 };
 
 const RELATED: Record<string, string[]> = {
-  'corporate-event-dj-nyc-nj-ct':  ['holiday-party-dj-nyc-nj-ct', 'museum-landmark-event-dj-nyc', 'law-firm-finance-event-dj-nyc', 'how-to-hire-corporate-event-dj-nyc'],
+  'corporate-event-dj-nyc-nj-ct':  ['holiday-party-dj-nyc-nj-ct', 'museum-landmark-event-dj-nyc', 'law-firm-finance-event-dj-nyc', 'corporate-event-dj-philadelphia'],
   'summer-party-dj-nyc-nj-ct':     ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'violin-dj-duo-nyc-nj', 'event-dj-cost-nyc-nj-ct'],
+  'corporate-event-dj-philadelphia': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'law-firm-finance-event-dj-nyc', 'violin-dj-duo-nyc-nj'],
   'corporate-event-dj-jersey-city-nj': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'corporate-event-dj-brooklyn-ny', 'law-firm-finance-event-dj-nyc'],
   'corporate-event-dj-brooklyn-ny': ['corporate-event-dj-nyc-nj-ct', 'holiday-party-dj-nyc-nj-ct', 'corporate-event-dj-jersey-city-nj', 'store-opening-retail-event-dj-nyc'],
   'birthday-party-dj-nyc-nj':      ['private-party-dj-nyc-nj', 'sweet-16-dj-nyc-nj', 'rb-hip-hop-dj-nyc-nj', 'event-dj-cost-nyc-nj-ct'],

@@ -104,6 +104,7 @@ const STATIC_ROUTES = [
   '/wedding-dj-long-island-ny',
   '/wedding-dj-connecticut',
   '/wedding-dj-jersey-shore',
+  '/corporate-event-dj-philadelphia',
   '/wedding-dj-northern-nj',
   '/wedding-dj-westchester-ny',
   '/afrobeats-amapiano-dj-nyc-nj',
