@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox';
-import { pageForSrc } from '../data/photoPages';
+import { pageForSrc, thumbOf } from '../data/photoPages';
 import { videoPageForSrc } from '../data/videoPages';
 
 // Rights data the viewer reads to print its credit line (see Lightbox.tsx).
@@ -52,6 +52,19 @@ const PlayGlyph = () => (
 function InViewVideo({ m }: { m: Media }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
+  // A poster downloads as soon as the <video> exists, even far down the page.
+  // Attach it only when the tile comes within about 600 px of view, so
+  // off-screen posters never compete with the top of the page on a phone.
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setNear(true); io.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const v = ref.current;
     if (!v || reduce || typeof IntersectionObserver === 'undefined') return;
@@ -70,7 +83,7 @@ function InViewVideo({ m }: { m: Media }) {
       data-lb
       data-full={m.src}
       src={m.preview || m.src}
-      poster={m.poster}
+      poster={near ? m.poster : undefined}
       muted
       loop
       playsInline
@@ -89,6 +102,11 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   const caption = m.credit ? `${m.alt}. Photo: ${m.credit}` : m.alt;
   const page = m.kind === 'img' ? pageForSrc(m.src) : undefined;
   const watch = m.kind === 'video' ? videoPageForSrc(m.src) : undefined;
+  // Archive photos also exist as a 480 px copy. Offering both lets a small or
+  // low-density screen take the light one; sharp phone screens still pick the
+  // full-size file, so nothing looks softer.
+  const webpSet = m.webp && page && m.w ? `${thumbOf(page.slug)} 480w, ${m.webp} ${m.w}w` : m.webp;
+  const sizes = lead ? '(max-width: 700px) 100vw, 640px' : '(max-width: 700px) 50vw, 320px';
   return (
     <motion.figure
       className={`em-tile${lead ? ' em-tile--lead' : ''}`}
@@ -102,8 +120,8 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
         <InViewVideo m={m} />
       ) : (
         <picture>
-          {m.webp && <source type="image/webp" srcSet={m.webp} />}
-          <img data-lb data-full={m.src} src={m.src} alt={caption} width={m.w} height={m.h} loading={lead ? 'eager' : 'lazy'} decoding="async" draggable={false} {...rightsAttrs(m)} />
+          {webpSet && <source type="image/webp" srcSet={webpSet} sizes={webpSet !== m.webp ? sizes : undefined} />}
+          <img data-lb data-full={m.src} src={m.src} alt={caption} width={m.w} height={m.h} loading="lazy" decoding="async" draggable={false} {...rightsAttrs(m)} />
         </picture>
       )}
       {m.kind === 'video' && (watch

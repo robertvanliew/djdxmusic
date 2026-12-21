@@ -302,7 +302,7 @@ async function prerender() {
         );
         // Drop the Clarity tag the inline snippet injected, or each page would load Clarity twice.
         const html = await page.evaluate(() => {
-          document.querySelectorAll('script[src*="clarity.ms/tag"], script[src*="facebook.net"], script[src*="tiktok.com"]').forEach(n => n.remove());
+          document.querySelectorAll('script[src*="clarity.ms/tag"], script[src*="googletagmanager.com/gtag/js"], script[src*="facebook.net"], script[src*="tiktok.com"]').forEach(n => n.remove());
           document.querySelectorAll('noscript').forEach(n => { if (n.innerHTML.includes('facebook.com/tr')) n.remove(); });
           // React renders `Hey {name}` as two adjacent text nodes. Serialized HTML
           // merges them into one, and hydration then fails with a text mismatch.

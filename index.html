@@ -12,8 +12,10 @@
         history.replaceState(history.state, '', location.pathname);
       }
     </script>
-    <!-- Google tag (gtag.js) — Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8XB8C4F0WR"></script>
+    <!-- Google tag (gtag.js) — Google Analytics 4. The gtag() stub below queues
+         every call in dataLayer, so the 200 KB library itself loads after the
+         page has finished loading (see the loader under Clarity) and never
+         competes with the page's own files on a slow phone. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -22,11 +24,18 @@
     </script>
     <!-- Microsoft Clarity: heatmaps and session replays (form input is masked) -->
     <script>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "znkb39nxvx");
+      window.clarity = window.clarity || function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+      // Both trackers load once the page is done: calls made before then wait in
+      // their queues (dataLayer, clarity.q) and are sent when the scripts arrive.
+      (function(){
+        function add(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s);}
+        function go(){
+          add('https://www.googletagmanager.com/gtag/js?id=G-8XB8C4F0WR');
+          add('https://www.clarity.ms/tag/znkb39nxvx');
+        }
+        if (document.readyState === 'complete') go();
+        else window.addEventListener('load', go, { once: true });
+      })();
     </script>
 
     <!-- Favicons — PNG fallbacks alongside SVG: Google's search-result favicon

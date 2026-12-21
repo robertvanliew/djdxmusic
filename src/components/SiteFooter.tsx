@@ -235,7 +235,7 @@ export default function SiteFooter({ email = 'bookings@djdxmusic.com', bookLabel
               <span>Wikidata</span>
             </a>
             <a href="https://musicbrainz.org/artist/8a6ee50a-8713-4828-a42f-8aa8f9579d6b" target="_blank" rel="noopener noreferrer" className="footer-partner footer-partner--icon" aria-label="MusicBrainz">
-              <img src="https://simpleicons.org/icons/musicbrainz.svg" className="footer-logo-img" alt="" />
+              <img src="/icons/musicbrainz.svg" className="footer-logo-img" alt="" width={20} height={20} loading="lazy" decoding="async" />
               <span>MusicBrainz</span>
             </a>
             <a href="https://disruptmagazine.com/dj-dx-leads-the-music-industry-into-the-metaverse/" target="_blank" rel="noopener noreferrer" className="footer-partner">Disrupt Magazine</a>
