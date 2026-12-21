@@ -123,6 +123,7 @@ const STATIC_ROUTES = [
   '/last-minute-dj-nyc',
   '/law-firm-finance-event-dj-nyc',
   '/museum-landmark-event-dj-nyc',
+  '/dj-services-nyc-nj',
   '/store-opening-retail-event-dj-nyc',
   '/wedding-welcome-party-after-party-dj-nyc-nj',
   '/private-party-dj-nyc-nj',

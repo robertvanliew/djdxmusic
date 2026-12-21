@@ -10,6 +10,7 @@ const ALL: Record<string, Item> = {
   'destination-wedding-dj':        { slug: 'destination-wedding-dj',        title: 'Destination Wedding DJ',       desc: 'NYC-based. All 50 states and Puerto Rico.' },
   'wedding-dj-nyc-nj':             { slug: 'wedding-dj-nyc-nj',             title: 'Wedding DJ NYC & NJ',          desc: 'R&B, Hip-Hop, and Afrobeats wedding sets.' },
   'wedding-entertainment-package-nyc-nj': { slug: 'wedding-entertainment-package-nyc-nj', title: 'Full Entertainment Package', desc: 'DJ, live music, and videography — one team, one price.' },
+  'dj-services-nyc-nj':            { slug: 'dj-services-nyc-nj',            title: 'All Services',                 desc: 'Sound, uplighting, photo booth, live violin and videography.' },
   'wedding-dj-cost-nyc':           { slug: 'wedding-dj-cost-nyc',           title: 'Wedding DJ Cost Guide',        desc: 'Real NYC pricing — what a wedding DJ costs and why.' },
   'event-dj-cost-nyc-nj-ct':       { slug: 'event-dj-cost-nyc-nj-ct',       title: '2027 Event DJ Pricing Guide', desc: 'What event DJs charge across NYC, NJ, and CT — rates, drivers, and ranges.' },
   'summer-party-dj-nyc-nj-ct':     { slug: 'summer-party-dj-nyc-nj-ct',     title: 'Company Summer Party DJ',     desc: 'Rooftop socials and company picnics in NYC, NJ, and CT. From $2,800.' },

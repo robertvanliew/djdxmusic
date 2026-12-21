@@ -21,6 +21,7 @@ const GROUPS: { title: string; links: L[] }[] = [
     links: [
       { to: '/wedding-dj-nyc-nj', label: 'Wedding DJ NYC & NJ' },
       { to: '/wedding-entertainment-package-nyc-nj', label: 'Entertainment Package' },
+      { to: '/dj-services-nyc-nj', label: 'All Services' },
       { to: '/wedding-dj-cost-nyc', label: 'Wedding DJ Cost Guide' },
       { to: '/violin-dj-duo-nyc-nj', label: 'Violin + DJ Duo' },
       { to: '/piano-dj-duo-nyc-nj', label: 'Piano + DJ Duo' },

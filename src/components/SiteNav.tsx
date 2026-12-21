@@ -29,6 +29,20 @@ const EVENTS: Item[] = [
   { label: 'Summer Socials', to: '/summer-party-dj-nyc-nj-ct' },
   { label: "New Year's Eve", to: '/new-years-eve-dj-nyc' },
 ];
+// Every service. Photo booth, lighting, sound and videography are sections of
+// the services page; the others have pages of their own.
+const S = '/dj-services-nyc-nj';
+const SERVICES: Item[] = [
+  { label: 'All Services', to: S },
+  { label: 'Live Violin + DJ', to: '/violin-dj-duo-nyc-nj' },
+  { label: 'Live Piano + DJ', to: '/piano-dj-duo-nyc-nj' },
+  { label: 'Photo Booth', to: `${S}#photo-booth` },
+  { label: 'Uplighting & Lighting', to: `${S}#lighting` },
+  { label: 'Sound & Microphones', to: `${S}#sound` },
+  { label: 'Videography', to: `${S}#videography` },
+  { label: 'Bilingual MC', to: '/bilingual-dj-emcee-nyc-nj' },
+  { label: 'Wedding Packages', to: '/wedding-entertainment-package-nyc-nj' },
+];
 const MUSIC: Item[] = [
   { label: 'Music Store', hash: '#catalog' },
   { label: 'Albums', to: '/music' },
@@ -79,7 +93,7 @@ export default function SiteNav() {
   const renderItem = (it: Item, onClick: () => void) =>
     it.external ? <a href={it.external} target="_blank" rel="noopener noreferrer" onClick={onClick}>{it.label}</a>
       : it.hash ? <a href={href(it.hash)} onClick={onClick}>{it.label}</a>
-        : <Link to={it.to!} onClick={() => { window.scrollTo(0, 0); onClick(); }}>{it.label}</Link>;
+        : <Link to={it.to!} onClick={() => { if (!it.to!.includes('#')) window.scrollTo(0, 0); onClick(); }}>{it.label}</Link>;
 
   // A render function, not a nested component: a component defined inside
   // SiteNav would be a new type every render and remount on each click,
@@ -105,6 +119,7 @@ export default function SiteNav() {
         <ul className="nav-links">
           <li><Link to="/wedding-dj-nyc-nj" onClick={toTop}>Weddings</Link></li>
           {dropdown('events', 'Corporate & Holiday', EVENTS)}
+          {dropdown('services', 'Services', SERVICES)}
           <li><Link to="/event-dj-cost-nyc-nj-ct#quote-calculator">Pricing</Link></li>
           <li><Link to="/office-party-music-poll" onClick={toTop}>Music Poll</Link></li>
           {dropdown('music', 'Music', MUSIC)}
@@ -150,6 +165,7 @@ export default function SiteNav() {
               <li><Link to="/corporate-event-dj-nyc-nj-ct" onClick={toTop}>Corporate</Link></li>
               <li><Link to="/holiday-party-dj-nyc-nj-ct" onClick={toTop}>Holiday Parties</Link></li>
               <li><Link to="/summer-party-dj-nyc-nj-ct" onClick={toTop}>Summer Socials</Link></li>
+              <li><Link to="/dj-services-nyc-nj" onClick={toTop}>Services <span className="nav-drawer-tag">Photo booth, lighting</span></Link></li>
               <li><Link to="/event-dj-cost-nyc-nj-ct#quote-calculator" onClick={close}>Pricing</Link></li>
               <li><Link to="/office-party-music-poll" onClick={toTop}>Music Poll <span className="nav-drawer-tag">Free</span></Link></li>
               <li><a href={href('#booking')} onClick={close} className="nav-drawer-book">Book Now</a></li>

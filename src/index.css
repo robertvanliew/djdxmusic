@@ -755,6 +755,28 @@ section { padding: 120px 40px; }
   color: var(--white);
 }
 
+/* Dropdown lists: the chosen and hovered option in light gold, never the
+   browser's blue. Every browser shows the chosen option this way; Chrome and
+   Edge (customizable select) also get the gold hover and a styled list. */
+select option:checked { background: #f1dd9b; color: #17130a; }
+@supports (appearance: base-select) {
+  .form-field select, .qc-select, .hb-field select { appearance: base-select; }
+  .form-field select::picker(select), .qc-select::picker(select), .hb-field select::picker(select) {
+    appearance: base-select; margin-top: 6px; padding: 6px; background: #1d1b17; color: var(--white);
+    border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 10px;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .7);
+  }
+  .form-field select option, .qc-select option, .hb-field select option {
+    padding: 10px 12px; border-radius: 6px; background: transparent; color: var(--white); transition: background-color .12s, color .12s;
+  }
+  .form-field select option:hover, .qc-select option:hover, .hb-field select option:hover,
+  .form-field select option:focus-visible, .qc-select option:focus-visible, .hb-field select option:focus-visible { background: #f6e9bd; color: #17130a; outline: none; }
+  .form-field select option:checked, .qc-select option:checked, .hb-field select option:checked { background: #f1dd9b; color: #17130a; }
+  .form-field select option::checkmark, .qc-select option::checkmark, .hb-field select option::checkmark { display: none; }
+  .form-field select::picker-icon { display: none; } /* it has its own gold chevron */
+  .qc-select::picker-icon, .hb-field select::picker-icon { color: var(--gold); }
+}
+
 .form-submit {
   display: inline-flex;
   align-items: center;
