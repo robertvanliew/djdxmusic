@@ -1,7 +1,8 @@
 // Client quotes: only words the clients sent. Used by the homepage reviews
 // section and the proof beside the homepage booking form.
-// From the Hutong host's thank-you email. Never name that client.
-export const HUTONG_REVIEW = 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!';
+// From the Hutong host's thank-you email: two of its sentences, in the host's words,
+// no brackets. Never name that client.
+export const HUTONG_REVIEW = 'Everyone loved the music and had a great time dancing! Definitely would recommend you to any of my friends looking for a DJ and violin entertainment!';
 
 // The Met, December 16 2026. The client's feedback as the booking agency passed
 // it on by email to Julie, with names and "you" written out so it reads on its
