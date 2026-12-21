@@ -75,6 +75,7 @@ export const VENUES: Venue[] = [
         h2: "Baron Capital's holiday party",
         paras: [
           "Guests filled the court between the sculptures and the lounge seating around the pool. Julie played live violin among them, walking the edge of the pool, while DJ DX ran the music from the booth across the water.",
+          "Julie's side of the night, with her violin clips from the court and a guide to the artworks around the booth, is on the Soul Shades site: [live violin at The Met](https://soulshadesmusic.com/events/live-violin-the-met-engelhard-court).",
           "Planning a company holiday party in a landmark room? See [museum and landmark venue events](/museum-landmark-event-dj-nyc), [holiday party DJ in NYC](/holiday-party-dj-nyc-nj-ct), [corporate event DJ in NYC](/corporate-event-dj-nyc-nj-ct) and [DJ and live violin duo](/violin-dj-duo-nyc-nj).",
         ],
       },
