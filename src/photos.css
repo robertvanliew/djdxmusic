@@ -34,6 +34,14 @@
 .phr-facts a:hover { color: #fff; text-decoration-color: var(--gold); }
 
 .phr-people { margin-top: 26px; }
+/* Key moments on a watch page: time + label rows that jump the player. */
+.vw-moments { margin-top: 26px; }
+.vw-moments ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.1); }
+.vw-moments a { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; column-gap: 12px; min-height: 44px; padding: 11px 6px; margin: 0 -6px; border-bottom: 1px solid rgba(255,255,255,.07); color: #f3efe6; font-size: 14.5px; line-height: 1.45; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+.vw-moment-t { font-size: 13px; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+.vw-moments a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .vw-moments a:hover { background: rgba(255,255,255,.05); color: #fff; } }
+.vw-moments a:active { background: rgba(255,255,255,.08); }
 .phr-people ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .phr-people a { display: flex; align-items: center; gap: 12px; padding: 6px; margin: 0 -6px; color: #fff; text-decoration: none; transition: background-color .2s ease; }
 .phr-people a:hover { background: rgba(255,255,255,.06); }

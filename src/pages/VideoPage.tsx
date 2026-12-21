@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter';
 import { humanDate } from '../data/photos';
 import { contextFor } from '../data/photoContext';
 import { photoGroups, thumbOf } from '../data/photoPages';
+import { momentsFor } from '../data/videoMoments';
 import { clock, videoGroupOf, videoGroups, videoPage, videoThumbOf, type VideoPage as Page } from '../data/videoPages';
 import { ACQUIRE_URL, LICENSE_PATH, SITE, rightsFor, videoRights } from '../lib/mediaRights';
 import { recordVideoHalf, recordVideoPlay } from '../lib/proofTracking';
@@ -43,6 +44,9 @@ export function archiveVideoSchema(p: Page, url: string) {
   ];
   const venue = rec.ctx?.startsWith('venue:') ? rec.ctx.slice(6) : undefined;
   const when = humanDate(rec.date);
+  // Key moments: one Clip per moment, each linking to this page at its start
+  // time (?t=), which the player below honours.
+  const moments = momentsFor(p.slug, p.seconds);
   return {
     '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${url}#video`, url,
     name: fullName(rec.title, rec.ctx ? g.title : ''),
@@ -58,6 +62,11 @@ export function archiveVideoSchema(p: Page, url: string) {
     ...(rec.place ? { contentLocation: { '@type': 'Place', name: rec.place } } : {}),
     ...(mentions.length ? { mentions } : {}),
     ...(venue && rec.event ? { about: { '@id': `${SITE}/venues/${venue}#event` } } : {}),
+    ...(moments.length ? {
+      hasPart: moments.map(m => ({
+        '@type': 'Clip', name: m.label, startOffset: m.start, endOffset: m.end, url: `${url}?t=${m.start}`,
+      })),
+    } : {}),
     ...rights,
   };
 }
@@ -98,7 +107,26 @@ export default function VideoPage() {
   const p = videoPage(slug);
   const played = useRef(false);
   const half = useRef(false);
+  const player = useRef<HTMLVideoElement>(null);
   useEffect(() => { if (!location.hash) window.scrollTo(0, 0); played.current = false; half.current = false; }, [slug]);
+  // ?t=<seconds> (the key-moment links) starts the clip at that point.
+  useEffect(() => {
+    const t = Number(new URLSearchParams(window.location.search).get('t'));
+    const v = player.current;
+    if (!v || !Number.isFinite(t) || t <= 0) return;
+    const seek = () => { v.currentTime = t; };
+    if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+    return () => v.removeEventListener('loadedmetadata', seek);
+  }, [slug]);
+  const jump = (e: React.MouseEvent, t: number) => {
+    const v = player.current;
+    if (!v) return;
+    e.preventDefault();
+    v.currentTime = t;
+    v.play().catch(() => {});
+    window.history.replaceState(window.history.state, '', `?t=${t}`);
+    v.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
 
   if (!p) {
     return (
@@ -122,6 +150,7 @@ export default function VideoPage() {
   const photos = photoGroups().find(s => s.id === g.id);
   const others = videoGroups().filter(o => o.id !== g.id);
   const when = humanDate(rec.date);
+  const moments = momentsFor(p.slug, p.seconds);
   const title = `${rec.title} (Video)${rec.title.toLowerCase().includes(g.title.toLowerCase()) ? '' : ` | ${g.title}`} | DJ DX`;
   const desc = `${sentence(rec.alt)}${when && !rec.alt.includes(when) ? ` ${when}.` : ''} Watch the clip, with its event, place, date and credit.`;
   const schema = [
@@ -177,6 +206,7 @@ export default function VideoPage() {
               <div className="phr-frame vw-frame">
                 <video
                   key={p.slug}
+                  ref={player}
                   data-pv-skip
                   src={rec.full} poster={rec.poster} width={rec.w} height={rec.h}
                   controls playsInline preload="metadata" controlsList="nodownload" disablePictureInPicture
@@ -195,6 +225,22 @@ export default function VideoPage() {
               <h1 className="phr-title">{rec.title}</h1>
               <p className="phr-lead">{sentence(rec.alt)}</p>
               <Facts p={p} />
+
+              {moments.length > 0 && (
+                <div className="vw-moments">
+                  <p className="phr-label" id="vw-moments-label">Key moments</p>
+                  <ol aria-labelledby="vw-moments-label">
+                    {moments.map(m => (
+                      <li key={m.start}>
+                        <a href={`?t=${m.start}`} onClick={e => jump(e, m.start)}>
+                          <time className="vw-moment-t">{clock(m.start)}</time>
+                          <span>{m.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
 
               {ctx && ctx.people.length > 0 && (
                 <div className="phr-people">
