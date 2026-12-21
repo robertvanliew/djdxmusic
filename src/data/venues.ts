@@ -92,16 +92,16 @@ export const VENUES: Venue[] = [
     photos: [
       // The next three came from the client through the booking agency (Dec 21
       // 2026). Photographer not confirmed: no credit, and never stamp them.
-      { src: '/venues/baron-capital-holiday-party-the-met-dj-dx-julie-schatz-violin', alt: "DJ DX, in a white shirt and headphones, smiles behind a white booth while Julie Schatz plays violin beside him, amber lanterns and stained-glass windows behind them", caption: "DJ DX and violinist Julie Schatz (Soul Shades) playing Baron Capital's holiday party in the Engelhard Court, The Met.", w: 1178, h: 893, cap: 'DJ DX and Julie Schatz', credit: null },
-      { src: '/venues/baron-capital-holiday-party-the-met-dj-dx-under-the-loggia', alt: "DJ DX at a white booth beneath a tiled loggia with flower-topped columns, hanging lanterns and three stained-glass windows, two bronze fountain figures in the pool in front", caption: "DJ DX under the loggia of the Charles Engelhard Court, The Met, at Baron Capital's holiday party.", w: 888, h: 884, cap: 'Under the loggia', credit: null },
-      { src: '/venues/baron-capital-holiday-party-the-met-engelhard-court-set-for-the-party', alt: "The glass-roofed Engelhard Court at night set with green-draped tables among marble and bronze sculptures, the gilded Diana and a lit classical facade beyond", caption: "The Charles Engelhard Court at The Met, set for Baron Capital's holiday party.", w: 1354, h: 848, cap: 'The court set for the party', credit: null },
-      { src: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool', alt: "DJ DX at a white booth under three glowing stained-glass landscape windows and painted columns, a winged bronze sculpture rising from the dark reflecting pool in front", caption: "DJ DX's booth at the far end of the Charles Engelhard Court, The Met, across the reflecting pool, for Baron Capital's holiday party.", w: 1200, h: 1600, cap: 'The booth across the pool' },
-      { src: '/venues/met-engelhard-court-julie-schatz-violin-soul-shades', alt: "Julie Schatz, seen from behind in a burgundy top, plays violin at the edge of the pool as guests and marble sculptures fill the glass-roofed court", caption: "Julie Schatz of Soul Shades playing live violin among the guests in the Engelhard Court, The Met.", w: 1200, h: 1600, cap: 'Soul Shades in the court' },
-      { src: '/venues/met-engelhard-court-baron-capital-holiday-party-crowd', alt: "Party guests gather beneath Saint-Gaudens' gilded Diana on her column, a lit classical facade behind them, seen from the DJ booth's laptop", caption: "Baron Capital's holiday party in the Engelhard Court, The Met, seen from the DJ booth.", w: 1200, h: 1600, cap: 'The party from the booth' },
-      { src: '/venues/met-engelhard-court-dj-dx-at-the-decks', alt: "DJ DX in white, headphones on, working the decks at a white booth beside stained glass and a hanging amber lantern", caption: "DJ DX at the decks in the Charles Engelhard Court, The Metropolitan Museum of Art.", w: 1200, h: 1600, cap: 'DJ DX at the decks' },
-      { src: '/venues/met-engelhard-court-dj-booth-stained-glass', alt: "Wide view of the white DJ booth framed by tall columns with red-and-gold capitals, stained-glass windows and warm uplighting", caption: "The DJ DX booth beneath the columns and stained glass of the Engelhard Court, The Met.", w: 1200, h: 1600, cap: 'Under the stained glass' },
-      { src: '/venues/met-engelhard-court-view-from-the-dj-booth', alt: "A DJ laptop with live waveforms in the foreground, the reflecting pool and fountain beyond, and the gilded Diana above the crowd", caption: "The view from DJ DX's decks across the Engelhard Court at The Met.", w: 1200, h: 1600, cap: 'View from the decks' },
-      { src: '/venues/metropolitan-museum-of-art-fifth-avenue-night', alt: "The Met's columned Beaux-Arts facade lit gold at night under a cloudy sky, banners hanging between the columns above the empty steps", caption: "The Metropolitan Museum of Art, 1000 Fifth Avenue, on the night of Baron Capital's holiday party.", w: 1200, h: 1600, cap: '1000 Fifth Avenue' },
+      { src: '/venues/baron-capital-holiday-party-the-met-dj-dx-julie-schatz-violin', alt: "DJ DX, in a white shirt and headphones, smiles behind a white booth while Julie Schatz plays violin beside him, amber lanterns and stained-glass windows behind them", caption: "DJ DX and violinist Julie Schatz (Soul Shades) playing Baron Capital's holiday party in the Engelhard Court, The Met.", w: 2062, h: 1563, cap: 'DJ DX and Julie Schatz', credit: null },
+      { src: '/venues/baron-capital-holiday-party-the-met-dj-dx-under-the-loggia', alt: "DJ DX at a white booth beneath a tiled loggia with flower-topped columns, hanging lanterns and three stained-glass windows, two bronze fountain figures in the pool in front", caption: "DJ DX under the loggia of the Charles Engelhard Court, The Met, at Baron Capital's holiday party.", w: 1554, h: 1547, cap: 'Under the loggia', credit: null },
+      { src: '/venues/baron-capital-holiday-party-the-met-engelhard-court-set-for-the-party', alt: "The glass-roofed Engelhard Court at night set with green-draped tables among marble and bronze sculptures, the gilded Diana and a lit classical facade beyond", caption: "The Charles Engelhard Court at The Met, set for Baron Capital's holiday party.", w: 2370, h: 1484, cap: 'The court set for the party', credit: null },
+      { src: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool', alt: "DJ DX at a white booth under three glowing stained-glass landscape windows and painted columns, a winged bronze sculpture rising from the dark reflecting pool in front", caption: "DJ DX's booth at the far end of the Charles Engelhard Court, The Met, across the reflecting pool, for Baron Capital's holiday party.", w: 1800, h: 2400, cap: 'The booth across the pool' },
+      { src: '/venues/met-engelhard-court-julie-schatz-violin-soul-shades', alt: "Julie Schatz, seen from behind in a burgundy top, plays violin at the edge of the pool as guests and marble sculptures fill the glass-roofed court", caption: "Julie Schatz of Soul Shades playing live violin among the guests in the Engelhard Court, The Met.", w: 1536, h: 2048, cap: 'Soul Shades in the court' },
+      { src: '/venues/met-engelhard-court-baron-capital-holiday-party-crowd', alt: "Party guests gather beneath Saint-Gaudens' gilded Diana on her column, a lit classical facade behind them, seen from the DJ booth's laptop", caption: "Baron Capital's holiday party in the Engelhard Court, The Met, seen from the DJ booth.", w: 1536, h: 2048, cap: 'The party from the booth' },
+      { src: '/venues/met-engelhard-court-dj-dx-at-the-decks', alt: "DJ DX in white, headphones on, working the decks at a white booth beside stained glass and a hanging amber lantern", caption: "DJ DX at the decks in the Charles Engelhard Court, The Metropolitan Museum of Art.", w: 1800, h: 2400, cap: 'DJ DX at the decks' },
+      { src: '/venues/met-engelhard-court-dj-booth-stained-glass', alt: "Wide view of the white DJ booth framed by tall columns with red-and-gold capitals, stained-glass windows and warm uplighting", caption: "The DJ DX booth beneath the columns and stained glass of the Engelhard Court, The Met.", w: 1800, h: 2400, cap: 'Under the stained glass' },
+      { src: '/venues/met-engelhard-court-view-from-the-dj-booth', alt: "A DJ laptop with live waveforms in the foreground, the reflecting pool and fountain beyond, and the gilded Diana above the crowd", caption: "The view from DJ DX's decks across the Engelhard Court at The Met.", w: 1536, h: 2048, cap: 'View from the decks' },
+      { src: '/venues/metropolitan-museum-of-art-fifth-avenue-night', alt: "The Met's columned Beaux-Arts facade lit gold at night under a cloudy sky, banners hanging between the columns above the empty steps", caption: "The Metropolitan Museum of Art, 1000 Fifth Avenue, on the night of Baron Capital's holiday party.", w: 1800, h: 2400, cap: '1000 Fifth Avenue' },
     ],
     video: {
       src: '/videos/met-engelhard-court-dj-dx-baron-capital-holiday-party.mp4',
@@ -111,7 +111,7 @@ export const VENUES: Venue[] = [
       description: "DJ DX at the booth in the Charles Engelhard Court, The Metropolitan Museum of Art, for Baron Capital's holiday party, December 16, 2026.",
       uploadDate: '2026-12-17T12:00:00-05:00',
       duration: 'PT21S',
-      w: 720, h: 1280,
+      w: 1080, h: 1920,
       cap: 'DJ DX at the booth',
     },
     videos: [
@@ -131,7 +131,8 @@ export const VENUES: Venue[] = [
       description: `${name}, December 16, 2026.`,
       uploadDate: '2026-12-17T12:00:00-05:00',
       duration,
-      w: 720, h: 1280,
+      // clips from the 1080p camera files; the rest were shared at 720p
+      ...(/fountain|decks|loggia|sculptures/.test(slug) ? { w: 1080, h: 1920 } : { w: 720, h: 1280 }),
       cap,
     })),
     event: { name: 'Baron Capital holiday party, Engelhard Court at The Metropolitan Museum of Art', startDate: '2026-12-16' },
@@ -186,12 +187,12 @@ export const VENUES: Venue[] = [
     cta: 'Planning a private dinner, holiday party or company event at Hutong? Send your date and guest count, and you will hear back within 24 hours.',
     bookingEventType: 'Private Party / Birthday',
     photos: [
-      { src: '/venues/hutong-nyc-dj-dx-booth-private-event', alt: "DJ DX behind a booth glowing violet, speakers on stands either side, a carved screen and tall windows of city lights behind", caption: "DJ DX's booth by the windows at a private event at Hutong, Bloomberg Tower.", w: 1200, h: 1600, cap: 'The booth by the windows' },
-      { src: '/venues/hutong-nyc-speeches-before-the-dance-floor', alt: "Guests raise their phones as a man in a grey suit speaks on the geometric dance floor under a brass-and-glass chandelier, DJ decks in the corner", caption: "Speeches on the mic before the dancing at a private event at Hutong NYC.", w: 1200, h: 1600, cap: 'Speeches before the dancing' },
-      { src: '/venues/hutong-nyc-dj-equipment-load-in', alt: "Black equipment cases, a speaker and a red cable reel staged on Hutong's patterned floor under an octagonal brass chandelier before setup", caption: "Load-in: DJ DX's equipment staged in Hutong's dining room before a private event.", w: 1200, h: 1600, cap: 'Load-in' },
-      { src: '/venues/hutong-nyc-bar-dining-room', alt: "Hutong's octagonal bar under a brass-and-glass canopy, staff setting up on a floor inlaid with white geometric lines", caption: "The bar and dining room at Hutong NYC before doors.", w: 1200, h: 1600, cap: 'The bar before doors' },
-      { src: '/venues/hutong-nyc-street-entrance-midtown', alt: "Polished steel columns and a lit doorway on a Midtown sidewalk at night, traffic lights glowing down the avenue", caption: "The street entrance to Hutong at 731 Lexington Avenue, Midtown Manhattan.", w: 1200, h: 1600, cap: 'The entrance' },
-      { src: '/venues/hutong-nyc-731-lexington-avenue-night', alt: "Bloomberg Tower's curved glass atrium at night, its ribs lit in bands of blue and red above the entrance", caption: "Bloomberg Tower, 731 Lexington Avenue, home of Hutong NYC.", w: 1200, h: 1600, cap: 'Bloomberg Tower' },
+      { src: '/venues/hutong-nyc-dj-dx-booth-private-event', alt: "DJ DX behind a booth glowing violet, speakers on stands either side, a carved screen and tall windows of city lights behind", caption: "DJ DX's booth by the windows at a private event at Hutong, Bloomberg Tower.", w: 1800, h: 2400, cap: 'The booth by the windows' },
+      { src: '/venues/hutong-nyc-speeches-before-the-dance-floor', alt: "Guests raise their phones as a man in a grey suit speaks on the geometric dance floor under a brass-and-glass chandelier, DJ decks in the corner", caption: "Speeches on the mic before the dancing at a private event at Hutong NYC.", w: 1536, h: 2048, cap: 'Speeches before the dancing' },
+      { src: '/venues/hutong-nyc-dj-equipment-load-in', alt: "Black equipment cases, a speaker and a red cable reel staged on Hutong's patterned floor under an octagonal brass chandelier before setup", caption: "Load-in: DJ DX's equipment staged in Hutong's dining room before a private event.", w: 1536, h: 2048, cap: 'Load-in' },
+      { src: '/venues/hutong-nyc-bar-dining-room', alt: "Hutong's octagonal bar under a brass-and-glass canopy, staff setting up on a floor inlaid with white geometric lines", caption: "The bar and dining room at Hutong NYC before doors.", w: 1536, h: 2048, cap: 'The bar before doors' },
+      { src: '/venues/hutong-nyc-street-entrance-midtown', alt: "Polished steel columns and a lit doorway on a Midtown sidewalk at night, traffic lights glowing down the avenue", caption: "The street entrance to Hutong at 731 Lexington Avenue, Midtown Manhattan.", w: 1536, h: 2048, cap: 'The entrance' },
+      { src: '/venues/hutong-nyc-731-lexington-avenue-night', alt: "Bloomberg Tower's curved glass atrium at night, its ribs lit in bands of blue and red above the entrance", caption: "Bloomberg Tower, 731 Lexington Avenue, home of Hutong NYC.", w: 1536, h: 2048, cap: 'Bloomberg Tower' },
     ],
     video: {
       src: '/videos/hutong-nyc-private-event-dj-dx.mp4',
@@ -324,7 +325,7 @@ export const VENUES: Venue[] = [
     bookingEventType: 'Corporate Event / Holiday Party',
     photos: [
       { src: '/venues/argyle-new-years-eve-dance-floor-chelsea', alt: "A packed dance floor under a ceiling of silver and black balloons, a backlit bar glowing behind the crowd, the DJ laptop at the edge of frame", caption: "New Year's Eve 2025 at The Argyle, Chelsea, with DJ DX and Soul Shades.", w: 611, h: 814 },
-      { src: '/venues/argyle-crystal-waters-live-chelsea', alt: "A singer in white lit on a low stage in a dark lounge, silhouetted figures and guests around her, the DJ booth in the foreground", caption: "Crystal Waters performing live at a Recognize company event at The Argyle, with sound run by DJ DX.", w: 530, h: 942 },
+      { src: '/venues/argyle-crystal-waters-live-chelsea', alt: "A singer in white lit on a low stage in a dark lounge, silhouetted figures and guests around her, the DJ booth in the foreground", caption: "Crystal Waters performing live at a Recognize company event at The Argyle, with sound run by DJ DX.", w: 848, h: 1507 },
       { src: '/venues/argyle-lounge-chelsea-nyc', alt: "An empty lounge in wood and brass: a blue-lit bar with stools, a curved patterned sofa, mustard armchairs and a glowing coffered ceiling", caption: "The Argyle, the cocktail lounge beneath Markette at 326 7th Avenue, Chelsea, before guests arrived.", w: 1600, h: 1200 },
     ],
     video: {
@@ -407,9 +408,9 @@ export const VENUES: Venue[] = [
     cta: 'Celebrating at the Coral House? Send your date and guest count, and you will hear back within 24 hours with availability and pricing.',
     bookingEventType: 'Private Party / Birthday',
     photos: [
-      { src: '/venues/coral-house-dj-dx-booth-baldwin-ny', alt: "DJ DX in a cream shirt with headphones around his neck at a booth with keys and a laptop, white wainscoting and chandeliers behind", caption: "DJ DX at his booth for a private birthday at the Coral House, Baldwin, NY.", w: 611, h: 814 },
-      { src: '/venues/coral-house-ballroom-from-dj-booth-baldwin', alt: "The view over a laptop running DJ software, between two speakers, down a long white ballroom of chandeliers and guests dressed in white", caption: "The Coral House ballroom from DJ DX's booth during a 300-guest birthday.", w: 611, h: 814 },
-      { src: '/venues/coral-house-ballroom-baldwin-ny', alt: "A white ballroom with a beamed glass ceiling and crystal chandeliers, round tables set in white, the DJ console in the foreground", caption: "The Coral House ballroom in Baldwin, Long Island, set for a private birthday.", w: 611, h: 814 },
+      { src: '/venues/coral-house-dj-dx-booth-baldwin-ny', alt: "DJ DX in a cream shirt with headphones around his neck at a booth with keys and a laptop, white wainscoting and chandeliers behind", caption: "DJ DX at his booth for a private birthday at the Coral House, Baldwin, NY.", w: 978, h: 1303 },
+      { src: '/venues/coral-house-ballroom-from-dj-booth-baldwin', alt: "The view over a laptop running DJ software, between two speakers, down a long white ballroom of chandeliers and guests dressed in white", caption: "The Coral House ballroom from DJ DX's booth during a 300-guest birthday.", w: 978, h: 1303 },
+      { src: '/venues/coral-house-ballroom-baldwin-ny', alt: "A white ballroom with a beamed glass ceiling and crystal chandeliers, round tables set in white, the DJ console in the foreground", caption: "The Coral House ballroom in Baldwin, Long Island, set for a private birthday.", w: 978, h: 1303 },
     ],
     pages: ['/birthday-party-dj-nyc-nj', '/private-party-dj-nyc-nj', '/wedding-dj-long-island-ny'],
   },
@@ -446,7 +447,7 @@ export const VENUES: Venue[] = [
     cta: 'Running a festival, block party or gala? Send the date and format, and you will hear back within 24 hours. A certificate of insurance and W-9 are available for nonprofits and municipalities.',
     bookingEventType: 'Corporate Event / Holiday Party',
     photos: [
-      { src: '/venues/culture-lab-lic-soul-shades-stage', alt: "Julie Schatz plays violin in a camel coat beside DJ DX at a keyboard and controller on an outdoor wooden stage under the Culture Lab LIC sign", caption: "Soul Shades on the Culture Lab LIC stage, Long Island City, Queens.", w: 788, h: 870 },
+      { src: '/venues/culture-lab-lic-soul-shades-stage', alt: "Julie Schatz plays violin in a camel coat beside DJ DX at a keyboard and controller on an outdoor wooden stage under the Culture Lab LIC sign", caption: "Soul Shades on the Culture Lab LIC stage, Long Island City, Queens.", w: 1261, h: 1392 },
       { src: '/venues/culture-lab-lic-festival-lot-crowd-queens', alt: "A crowd fills a sunny festival lot under orange umbrellas, brick warehouses and a clear blue sky behind", caption: "The festival lot at Culture Lab LIC, Long Island City, October 2024.", w: 977, h: 1302 },
     ],
     video: {
