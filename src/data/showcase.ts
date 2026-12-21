@@ -1,4 +1,4 @@
-import { HUTONG_REVIEW } from './quotes';
+import { HUTONG_REVIEW, MET_REVIEW } from './quotes';
 import type { Media } from '../components/EventMedia';
 
 // "Where I've Played" on the homepage: recent events as short case studies
@@ -47,7 +47,9 @@ const RAW: Showcase[] = [
     ],
     href: '/venues/the-met-engelhard-court',
     hrefLabel: 'See every photo and clip from The Met',
+    quote: { text: MET_REVIEW, by: 'Client feedback, passed on by the booking agency' },
     media: [
+      { kind: 'img', src: '/venues/baron-capital-holiday-party-the-met-dj-dx-julie-schatz-violin.jpg', webp: '/venues/baron-capital-holiday-party-the-met-dj-dx-julie-schatz-violin.webp', alt: "DJ DX, in a white shirt and headphones, smiles behind a white booth while Julie Schatz plays violin beside him, amber lanterns and stained-glass windows behind them", caption: "DJ DX and violinist Julie Schatz (Soul Shades) playing Baron Capital's holiday party in the Engelhard Court, The Met.", cap: 'DJ DX and Julie Schatz', credit: null },
       { kind: 'img', src: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool.jpg', webp: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool.webp', alt: "DJ DX at a white booth under three glowing stained-glass landscape windows and painted columns, a winged bronze sculpture rising from the dark reflecting pool in front", caption: "DJ DX's booth at the far end of the Charles Engelhard Court, The Met, across the reflecting pool, for Baron Capital's holiday party.", cap: 'The booth across the pool', w: 1200, h: 1600 },
       { kind: 'video', src: V('met-engelhard-court-julie-schatz-violin'), preview: VP('met-engelhard-court-julie-schatz-violin'), poster: P('met-engelhard-court-julie-schatz-violin'), alt: 'Julie Schatz on live violin in the Engelhard Court at The Met', cap: 'Julie Schatz on violin' },
       { kind: 'video', src: V('met-engelhard-court-party-under-diana'), preview: VP('met-engelhard-court-party-under-diana'), poster: P('met-engelhard-court-party-under-diana'), alt: "Baron Capital's holiday party under the gilded Diana in the Engelhard Court at The Met", cap: 'Under the Diana' },

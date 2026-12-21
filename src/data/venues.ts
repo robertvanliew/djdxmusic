@@ -1,4 +1,4 @@
-import { HUTONG_REVIEW } from './quotes';
+import { HUTONG_REVIEW, MET_REVIEW } from './quotes';
 // Venues DJ DX has played: one entry per /venues/<slug> page, plus the hub at
 // /venues and the "Venues DJ DX has played" row on service pages
 // (VenuesPlayed in src/components/ProofBlock.tsx).
@@ -27,7 +27,7 @@ export interface Venue {
   // Gallery photos live in public/venues/<name>.jpg and .webp; give the base path without extension.
   // `cap` is the short label printed on the gallery tile (falls back to the alt text's first clause).
   // alt: what is in the frame (for screen readers and image search). caption: the editorial line in the viewer.
-  photos?: { src: string; alt: string; w: number; h: number; cap?: string; caption?: string; credit?: string }[];
+  photos?: { src: string; alt: string; w: number; h: number; cap?: string; caption?: string; credit?: string | null }[];
   // Self-hosted highlight reel (public/videos). Emitted as VideoObject schema and listed in the video sitemap.
   video?: VenueVideo;
   // More clips for the gallery (muted loops that play on screen, full screen with sound on click). VideoObject schema each.
@@ -64,6 +64,7 @@ export const VENUES: Venue[] = [
     title: "DJ at The Met's Engelhard Court | Holiday Party | DJ DX",
     description: "DJ DX and violinist Julie Schatz (Soul Shades) played Baron Capital's holiday party in the Engelhard Court at The Met on December 16, 2026.",
     h1: 'DJ at The Met, Charles Engelhard Court',
+    review: { text: MET_REVIEW, by: 'Client feedback, passed on by the booking agency, December 2026' },
     overline: 'Venue: The Metropolitan Museum of Art, 1000 Fifth Avenue',
     address: { street: '1000 Fifth Ave', locality: 'New York', region: 'NY', postalCode: '10028' },
     intro: [
@@ -89,6 +90,11 @@ export const VENUES: Venue[] = [
     cta: 'Planning a holiday party, gala or company event at The Met or another museum? Send your date and guest count, and you will hear back within 24 hours.',
     bookingEventType: 'Corporate Event / Holiday Party',
     photos: [
+      // The next three came from the client through the booking agency (Dec 21
+      // 2026). Photographer not confirmed: no credit, and never stamp them.
+      { src: '/venues/baron-capital-holiday-party-the-met-dj-dx-julie-schatz-violin', alt: "DJ DX, in a white shirt and headphones, smiles behind a white booth while Julie Schatz plays violin beside him, amber lanterns and stained-glass windows behind them", caption: "DJ DX and violinist Julie Schatz (Soul Shades) playing Baron Capital's holiday party in the Engelhard Court, The Met.", w: 1178, h: 893, cap: 'DJ DX and Julie Schatz', credit: null },
+      { src: '/venues/baron-capital-holiday-party-the-met-dj-dx-under-the-loggia', alt: "DJ DX at a white booth beneath a tiled loggia with flower-topped columns, hanging lanterns and three stained-glass windows, two bronze fountain figures in the pool in front", caption: "DJ DX under the loggia of the Charles Engelhard Court, The Met, at Baron Capital's holiday party.", w: 888, h: 884, cap: 'Under the loggia', credit: null },
+      { src: '/venues/baron-capital-holiday-party-the-met-engelhard-court-set-for-the-party', alt: "The glass-roofed Engelhard Court at night set with green-draped tables among marble and bronze sculptures, the gilded Diana and a lit classical facade beyond", caption: "The Charles Engelhard Court at The Met, set for Baron Capital's holiday party.", w: 1354, h: 848, cap: 'The court set for the party', credit: null },
       { src: '/venues/met-engelhard-court-dj-dx-booth-by-the-reflecting-pool', alt: "DJ DX at a white booth under three glowing stained-glass landscape windows and painted columns, a winged bronze sculpture rising from the dark reflecting pool in front", caption: "DJ DX's booth at the far end of the Charles Engelhard Court, The Met, across the reflecting pool, for Baron Capital's holiday party.", w: 1200, h: 1600, cap: 'The booth across the pool' },
       { src: '/venues/met-engelhard-court-julie-schatz-violin-soul-shades', alt: "Julie Schatz, seen from behind in a burgundy top, plays violin at the edge of the pool as guests and marble sculptures fill the glass-roofed court", caption: "Julie Schatz of Soul Shades playing live violin among the guests in the Engelhard Court, The Met.", w: 1200, h: 1600, cap: 'Soul Shades in the court' },
       { src: '/venues/met-engelhard-court-baron-capital-holiday-party-crowd', alt: "Party guests gather beneath Saint-Gaudens' gilded Diana on her column, a lit classical facade behind them, seen from the DJ booth's laptop", caption: "Baron Capital's holiday party in the Engelhard Court, The Met, seen from the DJ booth.", w: 1200, h: 1600, cap: 'The party from the booth' },

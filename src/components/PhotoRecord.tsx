@@ -28,7 +28,7 @@ export default function PhotoRecord({ src, webp, eyebrow = 'From a recent event'
   if (rec.date) rows.push(['Date', humanDate(rec.date)!]);
   if (rec.credit !== null) rows.push(['Credit', r.holder]);
   const schema = imageSchema({
-    src: rec.full, alt: rec.alt, caption: rec.title, credit: rec.credit ?? undefined,
+    src: rec.full, alt: rec.alt, caption: rec.title, credit: rec.credit,
     date: rec.date, place: rec.place ? { name: rec.place } : undefined,
     w: rec.w, h: rec.h, pageUrl,
   });

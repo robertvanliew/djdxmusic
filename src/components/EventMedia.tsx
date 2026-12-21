@@ -34,7 +34,7 @@ export type Media = {
   alt: string;           // screen-reader text: what is in the frame
   cap: string;           // short label printed on the tile
   caption?: string;      // editorial caption in the full-screen viewer (falls back to alt)
-  credit?: string;       // photographer, when not DJ DX (e.g. Linsey Kromer)
+  credit?: string | null; // photographer, when not DJ DX (e.g. Linsey Kromer); null: not confirmed
   place?: string;        // where it was taken, shown in the viewer's credit line
   event?: string;        // the event, shown in the viewer's info panel
   ctx?: string;          // the viewer's side panel: 'show:<id>' or 'venue:<slug>' (photoContext.ts)

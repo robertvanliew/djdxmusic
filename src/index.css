@@ -9307,7 +9307,8 @@ body.bk-open .sticky-cta-bar { display: none; }
 .cq-quote figcaption { margin-top: 28px; font-size: 1rem; color: color-mix(in srgb, var(--white) 70%, transparent); }
 .cq-quote figcaption strong { color: var(--gold); font-weight: 700; }
 .cq-quote figcaption span { display: block; margin-top: 4px; font-size: 0.85rem; color: color-mix(in srgb, var(--white) 45%, transparent); }
-.cq-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 52px; }
+.cq-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 52px; }
+@media (max-width: 960px) { .cq-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cq-pick { display: flex; flex-direction: column; gap: 6px; min-height: 64px; padding: 0 0 6px; border: 0; background: none; text-align: left; color: inherit; cursor: pointer; }
 .cq-bar { display: block; position: relative; height: 3px; margin-bottom: 10px; border-radius: 3px; background: color-mix(in srgb, var(--white) 10%, transparent); overflow: hidden; }
 .cq-bar > span { position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; }

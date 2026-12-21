@@ -104,7 +104,7 @@ export function PlayedForStrip() {
 // Beside the homepage booking form: one client's own words and who DJ DX has
 // played for, at the moment a visitor decides whether to send the form.
 export function BookingProof() {
-  const q = QUOTES[1];
+  const q = QUOTES.find(x => x.name === 'Anna Naraine') ?? QUOTES[0];
   const names = [...new Set([...namedClients(), ...PUBLIC_CREDITS])];
   return (
     <div className="bk-proof">

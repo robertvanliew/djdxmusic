@@ -46,10 +46,11 @@ type Place = { name: string; address?: object } | object;
 // ImageObject with every field Google reads for image credit and licensing
 // (license + contentUrl make a photo eligible for the "Licensable" badge).
 export function imageSchema(p: {
-  src: string; alt: string; caption?: string; credit?: string; date?: string;
+  src: string; alt: string; caption?: string; date?: string;
+  credit?: string | null; // null: photographer not confirmed, so no creator or copyright claim
   place?: Place; w?: number; h?: number; pageUrl?: string;
 }) {
-  const r = rightsFor(p.credit, p.date);
+  const r = rightsFor(p.credit ?? undefined, p.date);
   const abs = p.src.startsWith('http') ? p.src : `${SITE}${p.src}`;
   return {
     '@context': 'https://schema.org',
@@ -63,11 +64,13 @@ export function imageSchema(p: {
     ...(p.date && /^\d{4}-\d{2}/.test(p.date) ? { dateCreated: p.date } : {}),
     ...(p.place ? { contentLocation: { '@type': 'Place', ...p.place } } : {}),
     ...(p.pageUrl ? { mainEntityOfPage: p.pageUrl } : {}),
-    creator: creatorOf(p.credit),
-    copyrightHolder: creatorOf(p.credit),
-    ...(r.year ? { copyrightYear: Number(r.year) } : {}),
-    copyrightNotice: r.notice,
-    creditText: r.creditText,
+    ...(p.credit === null ? { creditText: 'Courtesy of DJ DX' } : {
+      creator: creatorOf(p.credit),
+      copyrightHolder: creatorOf(p.credit),
+      ...(r.year ? { copyrightYear: Number(r.year) } : {}),
+      copyrightNotice: r.notice,
+      creditText: r.creditText,
+    }),
     license: LICENSE_URL,
     acquireLicensePage: ACQUIRE_URL,
   };

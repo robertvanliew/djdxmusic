@@ -33,7 +33,7 @@
 .duo-q-inner { max-width: 1000px; margin: 0 auto; }
 .duo-q-title { text-align: center; font-family: var(--font-body); font-size: 1.7rem; font-weight: 800; color: var(--white); margin: 0 0 6px; }
 .duo-q-note { text-align: center; color: color-mix(in srgb, var(--white) 60%, transparent); font-size: 0.9rem; margin: 0 0 24px; }
-.duo-q-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.duo-q-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
 .duo-q-card { margin: 0; padding: 22px; border-radius: 10px; background: color-mix(in srgb, var(--white) 3%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 18%, transparent); }
 .duo-q-card p { margin: 0 0 12px; font-size: 0.93rem; line-height: 1.7; color: color-mix(in srgb, var(--white) 78%, transparent); }
 .duo-q-card cite { font-style: normal; font-weight: 700; color: var(--white); font-size: 0.86rem; }

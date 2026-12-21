@@ -147,7 +147,7 @@ for (const v of VENUES) {
       event: v.event?.name,
       place,
       date: v.event?.startDate,
-      credit: ph.credit ?? (archive ? null : undefined),
+      credit: ph.credit !== undefined ? ph.credit : archive ? null : undefined,
       ctx: `venue:${v.slug}`,
     };
   }

@@ -24,13 +24,9 @@ export const photoUrl = (slug: string) => `${ARCHIVE}/${slug}`;
 export function archiveImageSchema(p: Page, url: string) {
   const { rec } = p;
   const base = imageSchema({
-    src: rec.full, alt: rec.alt, caption: rec.title, credit: rec.credit ?? undefined, date: rec.date,
+    src: rec.full, alt: rec.alt, caption: rec.title, credit: rec.credit, date: rec.date,
     place: rec.place ? { name: rec.place } : undefined, w: rec.w, h: rec.h, pageUrl: url,
   }) as Record<string, unknown>;
-  if (rec.credit === null) {
-    delete base.creator; delete base.copyrightHolder; delete base.copyrightNotice; delete base.copyrightYear;
-    base.creditText = 'Courtesy of DJ DX';
-  }
   const mentions = [
     ...(/DJ DX/.test(rec.alt) ? [{ '@id': DJDX_ID }] : []),
     ...(/Julie Schatz/.test(rec.alt) ? [{ '@id': JULIE_ID }] : []),
