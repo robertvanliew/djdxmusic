@@ -3610,10 +3610,15 @@ select option:checked { background: #f1dd9b; color: #17130a; }
 }
 
 /* ─── SCROLLBAR ────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; }
+/* 10px wide; the thumb sits inside a 2px gap so it reads as a rounded bar.
+   Firefox only offers auto/thin, so it gets the normal width in our colors. */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: color-mix(in srgb, var(--white) 28%, transparent) var(--black); }
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--black); }
-::-webkit-scrollbar-thumb { background: var(--edge); }
-::-webkit-scrollbar-thumb:hover { background: var(--gold-line); }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--white) 28%, transparent); border: 2px solid var(--black); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
 /* ─── FOCUS / A11Y ─────────────────────────────────── */
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
