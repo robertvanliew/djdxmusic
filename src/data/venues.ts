@@ -1,3 +1,4 @@
+import { HUTONG_REVIEW } from './quotes';
 // Venues DJ DX has played: one entry per /venues/<slug> page, plus the hub at
 // /venues and the "Venues DJ DX has played" row on service pages
 // (VenuesPlayed in src/components/ProofBlock.tsx).
@@ -32,6 +33,7 @@ export interface Venue {
   // More clips for the gallery (muted loops that play on screen, full screen with sound on click). VideoObject schema each.
   videos?: VenueVideo[];
   intro: string[];
+  review?: { text: string; by: string };  // the client's own words from this event
   sections: VenueSection[];
   cta: string;
   bookingEventType: string;
@@ -145,6 +147,7 @@ export const VENUES: Venue[] = [
     title: 'Hutong NYC DJ | Private Events in Midtown | DJ DX',
     description: 'DJ DX played a private event at Hutong NYC, 731 Lexington Avenue in Midtown, on November 21, 2026. DJ for private and corporate events at Hutong.',
     h1: 'DJ for Private Events at Hutong NYC',
+    review: { text: HUTONG_REVIEW, by: 'Event host, November 21, 2026' },
     overline: 'Venue: Hutong, 731 Lexington Avenue',
     address: { street: '731 Lexington Avenue', locality: 'New York', region: 'NY', postalCode: '10022' },
     intro: [

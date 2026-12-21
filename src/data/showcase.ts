@@ -1,3 +1,4 @@
+import { HUTONG_REVIEW } from './quotes';
 import type { Media } from '../components/EventMedia';
 
 // "Where I've Played" on the homepage: recent events as short case studies
@@ -67,6 +68,7 @@ const RAW: Showcase[] = [
     ],
     href: '/venues/hutong-nyc',
     hrefLabel: 'See every photo and clip from Hutong',
+    quote: { text: HUTONG_REVIEW, by: 'Event host, private event at Hutong NYC' },
     media: [
       { kind: 'video', src: V('hutong-nyc-dance-floor-opens'), preview: VP('hutong-nyc-dance-floor-opens'), poster: P('hutong-nyc-dance-floor-opens'), alt: 'The dance floor filling up at a private event at Hutong NYC', cap: 'The dance floor opens' },
       { kind: 'img', src: '/venues/hutong-nyc-dj-dx-booth-private-event.jpg', webp: '/venues/hutong-nyc-dj-dx-booth-private-event.webp', alt: "DJ DX behind a booth glowing violet, speakers on stands either side, a carved screen and tall windows of city lights behind", caption: "DJ DX's booth by the windows at a private event at Hutong, Bloomberg Tower.", cap: 'The booth by the windows', w: 1200, h: 1600 },

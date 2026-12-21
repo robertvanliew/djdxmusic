@@ -135,6 +135,13 @@ export default function Venue() {
             </div>
           )}
 
+          {v.review && (
+            <blockquote className="wp-quote vn-review">
+              <p>&ldquo;{v.review.text}&rdquo;</p>
+              <cite>{v.review.by}</cite>
+            </blockquote>
+          )}
+
           {confirmed.length > 0 && (
             <div className="vf-confirmed" role="region" aria-label="Confirmed by the client">
               {confirmed.map((a, i) => (
