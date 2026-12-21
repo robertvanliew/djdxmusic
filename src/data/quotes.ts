@@ -4,9 +4,10 @@
 export const HUTONG_REVIEW = 'Everyone loved the music and had a great time dancing! … [I] definitely would recommend you to any of my friends looking for a DJ and violin entertainment!';
 
 // The Met, December 16 2026. The client's feedback as the booking agency passed
-// it on by email to Julie; the bracketed words replace names. Do not present it
-// as a direct client quote, and do not name the agency or its staff.
-export const MET_REVIEW = '[The client] absolutely loved you and [DJ DX]! He said you were the perfect fit for The Met and made a point of mentioning how lovely you both were and how sharp you looked.';
+// it on by email to Julie, with names and "you" written out so it reads on its
+// own; never put DJ DX in brackets. Do not present it as a direct client quote,
+// and do not name the agency or its staff.
+export const MET_REVIEW = 'The client absolutely loved Julie and DJ DX! He said they were the perfect fit for The Met and made a point of mentioning how lovely they both were and how sharp they looked.';
 
 export const QUOTES = [
   { text: MET_REVIEW, name: 'Client feedback', org: 'Holiday party at The Met', event: 'Passed on by the booking agency, December 2026' },
