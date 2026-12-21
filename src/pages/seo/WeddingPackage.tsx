@@ -4,6 +4,7 @@ import SiteNav from '../../components/SiteNav';
 import SiteFooter from '../../components/SiteFooter';
 import RelatedServices from '../../components/RelatedServices';
 import BookingForm from '../../components/BookingForm';
+import { UPLIGHTING_ADDON } from '../../lib/pricing';
 
 import ProofBlock from '../../components/ProofBlock';
 import { Link } from 'react-router-dom';
@@ -51,7 +52,7 @@ const TIERS = [
 ];
 
 const ADDONS = [
-  { name: 'Uplighting package', price: '$300' },
+  { name: 'Uplighting: 12 wireless uplights in your colors', price: `from $${UPLIGHTING_ADDON.toLocaleString('en-US')}` },
   { name: 'Stage platform (4×4)', price: '$60' },
   { name: 'Stage platform (4×8)', price: '$120' },
   { name: 'Fog effect', price: '$110' },
