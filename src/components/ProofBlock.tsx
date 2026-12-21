@@ -67,7 +67,7 @@ function VenuesPlayed({ pathname }: { pathname: string }) {
   return (
     <div className="pb" role="region" aria-label="Venues DJ DX has played">
       <div className="pb-inner">
-        <h2 className="pb-title">Venues DJ DX Has Played</h2>
+        <h2 className="pb-title">Venues DJ&nbsp;DX Has Played</h2>
         <ul className="pb-list">
           {venues.map(v => (
             <li className="pb-item" key={v.slug}>

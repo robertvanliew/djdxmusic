@@ -151,7 +151,7 @@ export default function PollResults() {
         <dialog ref={dialogRef} className="pr-dialog" aria-labelledby="pr-dialog-title" onClick={e => { if (e.target === dialogRef.current) dialogRef.current?.close(); }}>
           <div className="pr-dialog-inner">
             <div className="pr-dialog-head">
-              <h2 id="pr-dialog-title">Book DJ DX for this crowd</h2>
+              <h2 id="pr-dialog-title">Book DJ&nbsp;DX for this crowd</h2>
               <button type="button" className="pr-dialog-x" aria-label="Close" onClick={() => dialogRef.current?.close()}>×</button>
             </div>
             <p className="pr-dialog-sub">Your crowd report and Poll ID are already in the message.</p>

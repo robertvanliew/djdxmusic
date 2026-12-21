@@ -163,7 +163,7 @@ export default function Venue() {
           ))}
 
           <div className="vn-sec">
-            <h2 className="vn-h2">Other venues DJ DX has played</h2>
+            <h2 className="vn-h2">Other venues DJ&nbsp;DX has played</h2>
             <ul className="vn-others">
               {others.map(o => <li key={o.slug}><Link to={`/venues/${o.slug}`}>{o.name}</Link><span>{o.area}</span></li>)}
               <li><Link to="/venues">All venues</Link><span>NYC, Long Island and New Jersey</span></li>

@@ -209,7 +209,7 @@ export default function PlannerProposal() {
           </div>
 
           <section className="vn-sec pp-noprint">
-            <h2 className="vn-h2">Why planners send DJ DX</h2>
+            <h2 className="vn-h2">Why planners send DJ&nbsp;DX</h2>
             <p className="vn-p">
               The proposal answers the questions clients ask before they approve a vendor: what is included, what it costs, what
               the deposit is and what happens if the date moves. On the night, you get a <Link to="/live-run-of-show">live run of show</Link> you

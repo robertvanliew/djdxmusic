@@ -1012,7 +1012,7 @@ function App() {
               <div className="sec-overline">
                 <span className="sec-label">See It Live</span>
               </div>
-              <h2 className="sec-title">Watch DJ DX <span>In Action</span></h2>
+              <h2 className="sec-title">Watch DJ&nbsp;DX <span>In Action</span></h2>
             </div>
           </div>
 

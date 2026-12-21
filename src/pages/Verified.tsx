@@ -72,7 +72,7 @@ export default function Verified() {
       <main className="vn-main">
         <div className="vn-inner">
           <div className="sec-overline"><span className="sec-label">Verified Business Passport</span></div>
-          <h1 className="sec-title vn-h1">DJ DX <span>at a Glance</span></h1>
+          <h1 className="sec-title vn-h1">DJ&nbsp;DX <span>at a Glance</span></h1>
           <p className="vn-p vn-lead">{p.subject.description}</p>
 
           <div className={`vf-badge vf-${check}`} role="status" aria-live="polite">

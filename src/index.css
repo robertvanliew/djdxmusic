@@ -8628,6 +8628,9 @@ video[data-pv="1"]:focus-visible { outline: 2px solid var(--gold); outline-offse
   /* phones: a last tile left alone in its row takes the full width */
   .em-grid--bento .em-tile:nth-child(even):last-child:not(:first-child) { grid-column: span 2; }
   .em-grid--bento[data-count="4"] .em-tile:nth-child(2) { grid-column: span 2; }
+  /* Four items: lead, a full-width second tile, then the last two side by
+     side. Without this the 4th spans the row and leaves a hole beside the 3rd. */
+  .em-grid--bento[data-count="4"] .em-tile:nth-child(4):last-child { grid-column: span 1; }
   .em-grid--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .em-cap { padding: 40px 12px 10px; font-size: 12px; }
   .wp-cta { flex-direction: column; align-items: flex-start; padding: 24px; }
@@ -9908,6 +9911,21 @@ p { text-wrap: pretty; }
   .lb-list::-webkit-scrollbar { display: none; }
   .lb-card { flex: 0 0 78%; scroll-snap-align: start; scroll-margin-left: 20px; }
   .lb-more { gap: 18px; margin-top: 20px; }
+  /* Same controls as Where I've Played: count, arrows, progress line. */
+  .lb .lb-bar { display: flex; margin-bottom: 14px; }
+  .lb .lb-track { display: block; margin-top: 14px; }
+  .lb-list { scroll-padding-inline: 20px; }
+  /* Cards in a sideways row must not slide up as they are swiped into view
+     (the scroll reveal only sees them once they cross the screen edge). */
+  .lb-card.sr { opacity: 1 !important; transform: none !important; transition: border-color 200ms ease !important; }
+  .lb-rail-wrap[data-end="true"] .lb-list { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  .lb-rail-wrap[data-start="true"] .lb-list { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px); mask-image: linear-gradient(to right, transparent, #000 28px); }
+  .lb-rail-wrap[data-start="true"][data-end="true"] .lb-list { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 40px), transparent); }
+}
+.lb .lb-bar, .lb .lb-track { display: none; }
+@media (max-width: 640px) {
+  .lb .lb-bar { display: flex; }
+  .lb .lb-track { display: block; }
 }
 
 /* Music video caption: the real title under the player */

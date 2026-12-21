@@ -153,7 +153,7 @@ export default function Planners() {
         <div className="epk-hero-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12,12,12,0.35) 0%, rgba(12,12,12,0.95) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}><span className="sec-label">Planners, Agencies and Venues</span></div>
-          <h1 className="sec-title" style={{ fontSize: 'clamp(2.1rem, 5.6vw, 4rem)', marginBottom: '1.2rem' }}>Booking DJ DX: <span>What Planners Need</span></h1>
+          <h1 className="sec-title" style={{ fontSize: 'clamp(2.1rem, 5.6vw, 4rem)', marginBottom: '1.2rem' }}>Booking DJ&nbsp;DX: <span>What Planners Need</span></h1>
           <p style={{ maxWidth: '680px', margin: '0 auto 2rem', fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 78%, transparent)', lineHeight: 1.7 }}>
             One DJ, 25+ years, 500+ events across NYC, NJ and CT. Stage plot, input list, rates and paperwork are all on this page.
             Quotes within 24 hours. COI and W-9 on request. The DJ you book is the DJ who plays.

@@ -14,6 +14,7 @@ import EventMedia from '../../components/EventMedia';
 import { BookingProof } from '../../components/ProofBlock';
 import { SHOWCASE } from '../../data/showcase';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../../lib/textLink';
+import { keepName } from '../../lib/keepName';
 
 // Private-event proof comes from the homepage showcase so the two never drift.
 // The Hutong client is not named (no OK yet); Saks is approved.
@@ -210,7 +211,7 @@ export default function PrivatePartyDJ() {
             <div>
               <p className="wp-meta">{HUTONG.date}</p>
               <h3 className="wp-title">{HUTONG.title} <span>at {HUTONG.venue}</span></h3>
-              <p className="wp-sub">{HUTONG.sub}</p>
+              <p className="wp-sub">{keepName(HUTONG.sub)}</p>
               <Link to={HUTONG.href} className="wp-more">{HUTONG.hrefLabel} <span aria-hidden="true">→</span></Link>
             </div>
             <dl className="wp-specs">

@@ -19,6 +19,7 @@ import BookingPrompt from '../../components/BookingPrompt';
 import EventMedia from '../../components/EventMedia';
 import { SHOWCASE } from '../../data/showcase';
 import { imageSchema, videoRights } from '../../lib/mediaRights';
+import { keepName } from '../../lib/keepName';
 
 // Lead proof: the largest confirmed corporate booking (Contentsquare, 1,000+
 // guests). Pulled from the homepage showcase so the facts never drift.
@@ -349,7 +350,7 @@ export default function Corporate() {
             <div>
               <p className="wp-meta">{CSQ.date}</p>
               <h3 className="wp-title">{CSQ.title} <span>at {CSQ.venue}</span></h3>
-              <p className="wp-sub">{CSQ.sub}</p>
+              <p className="wp-sub">{keepName(CSQ.sub)}</p>
               <Link to={CSQ.href} className="wp-more">{CSQ.hrefLabel} <span aria-hidden="true">→</span></Link>
             </div>
             <dl className="wp-specs">

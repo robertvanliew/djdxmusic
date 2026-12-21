@@ -18,6 +18,7 @@ import ProofBlock from '../../components/ProofBlock';
 import EventMedia from '../../components/EventMedia';
 import { SHOWCASE } from '../../data/showcase';
 import AuthorBio from '../../components/AuthorBio';
+import { keepName } from '../../lib/keepName';
 // Client name for the most recent corporate booking shown on this page. Kept as
 // a single constant so the showcase can be anonymised ("a national energy
 // company") in one edit, matching the pattern used on the corporate page.
@@ -280,7 +281,7 @@ export default function HolidayPartyDJ() {
             <div>
               <p className="wp-meta">{MET.date}</p>
               <h3 className="wp-title">{MET.title} <span>at {MET.venue}</span></h3>
-              <p className="wp-sub">{MET.sub}</p>
+              <p className="wp-sub">{keepName(MET.sub)}</p>
               <Link to={MET.href} className="wp-more">{MET.hrefLabel} <span aria-hidden="true">→</span></Link>
             </div>
             <dl className="wp-specs">

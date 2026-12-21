@@ -5,6 +5,7 @@ import EventMedia from './EventMedia';
 import { SHOWCASE } from '../data/showcase';
 import { trackEvent } from '../lib/analytics';
 import { recordEventBrowse } from '../lib/proofTracking';
+import { keepName } from '../lib/keepName';
 
 /* Homepage "Where I've Played": recent events as switchable case studies.
    Desktop: a sticky vertical rail of events (tabs) beside one panel.
@@ -163,8 +164,8 @@ export default function WherePlayed() {
                 <header className="wp-head">
                   <div>
                     <p className="wp-meta">{g.date}</p>
-                    <h3 className="wp-title">{g.title} <span>at {g.venue}</span></h3>
-                    <p className="wp-sub">{g.sub}</p>
+                    <h3 className="wp-title">{keepName(g.title)} <span>at {g.venue}</span></h3>
+                    <p className="wp-sub">{keepName(g.sub)}</p>
                     {g.quote && (
                       <blockquote className="wp-quote">
                         <p>&ldquo;{g.quote.text}&rdquo;</p>
