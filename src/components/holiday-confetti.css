@@ -1,0 +1,110 @@
+.hc-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 150;           /* over the menu bar (100), under the phone menu (200) */
+}
+
+.hc-card {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+  left: 50%;
+  z-index: 151;
+  width: min(92vw, 400px);
+  padding: 18px 48px 18px 22px;
+  background: rgba(12, 11, 9, 0.92);
+  border: 1px solid var(--gold-line, rgba(201,168,76,0.35));
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  text-align: left;
+  transform: translateX(-50%);
+  animation: hc-in 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes hc-in {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.97); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.hc-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--gold2, #E2C97E);
+}
+.hc-title span { color: #fff; }
+
+.hc-sub {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hc-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease, transform 160ms ease-out;
+}
+.hc-close:hover { color: var(--gold, #C9A84C); background: rgba(255, 255, 255, 0.06); }
+.hc-close:active { transform: scale(0.94); }
+.hc-close:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  /* On phones the card sits above the bottom booking bar */
+  .hc-card { bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); padding: 15px 46px 15px 18px; }
+  .hc-title { font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-card { animation: none; }
+}
+
+
+/* Gift-wrapped Book Now button (HolidayGift.tsx): a velvet ribbon down the
+   gap between BOOK and NOW, and a real velvet bow (cut from the Higgsfield
+   garland photo, public/holiday/bow.webp) tied on top. Purely decorative. */
+.holiday-gift .nav-book {
+  position: relative;
+  word-spacing: 0.7em;     /* room for the ribbon between the two words */
+  /* the letter spacing after the last letter pushes the word gap right of centre */
+  --gift-shift: 0.24em;
+}
+.holiday-gift .nav-book::before,
+.holiday-gift .nav-book::after {
+  content: '';
+  position: absolute;
+  left: calc(50% + var(--gift-shift, 0px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.holiday-gift .nav-book::before {
+  top: -1px;
+  bottom: -1px;
+  width: 7px;
+  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+.holiday-gift .nav-book::after {
+  top: -20px;
+  width: 90px;
+  height: 30px;
+  background: url('/holiday/bow.webp') center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}

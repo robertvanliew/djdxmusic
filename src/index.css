@@ -2559,9 +2559,14 @@ select option:checked { background: #f1dd9b; color: #17130a; }
 .hero-slide-bg {
   position: absolute;
   inset: 0;
+  /* Photos start at the bottom edge of the fixed menu bar, so the bar never
+     sits over faces at the top of a photo. */
+  top: 78px;
   z-index: 0;
   overflow: hidden;
 }
+@media (max-width: 900px) { .hero-slide-bg { top: 77px; } }
+@media (max-width: 600px) { .hero-slide-bg { top: 73px; } }
 
 /* each slide stacked, crossfade via opacity */
 .hero-slide {

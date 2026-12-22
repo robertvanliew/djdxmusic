@@ -15,6 +15,7 @@ import { PlayerProvider } from './components/PlayerContext.tsx'
 import { ToastProvider } from './components/Toast.tsx'
 import BookingHost from './components/BookingHost.tsx'
 import PhotoViewerBoot from './components/PhotoViewerBoot.tsx'
+import HolidayBoot from './components/HolidayBoot.tsx'
 import { trackPageView } from './lib/analytics.ts'
 import { initTrackingPixelsDeferred } from './lib/pixels.ts'
 import { captureAiReferral } from './lib/aiReferral.ts'
@@ -303,6 +304,7 @@ const tree = (
         <ScrollManager />
         <BookingHost />
         <PhotoViewerBoot />
+        <HolidayBoot />
         {routes}
         </PlayerProvider>
         </ToastProvider>
