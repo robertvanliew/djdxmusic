@@ -66,6 +66,7 @@ const OfficePartyPoll = lazy(() => import('./pages/OfficePartyPoll.tsx'))
 const PollVote = lazy(() => import('./pages/PollVote.tsx'))
 const PollResults = lazy(() => import('./pages/PollResults.tsx'))
 const Music      = lazy(() => import('./pages/Music.tsx'))
+const Album      = lazy(() => import('./pages/Album.tsx'))
 const Pricing    = lazy(() => import('./pages/Pricing.tsx'))
 const Corporate  = lazy(() => import('./pages/seo/Corporate.tsx'))
 const ViolinDJ   = lazy(() => import('./pages/seo/ViolinDJ.tsx'))
@@ -232,6 +233,7 @@ const routes = (
             {/* Moved to its own site; vercel.json also redirects /soul-shades with a 308. */}
             <Route path="/soul-shades" element={<ExternalRedirect to="https://soulshadesmusic.com/" />} />
             <Route path="/music"      element={<Music />} />
+            <Route path="/music/:slug" element={<Album />} />
             <Route path="/pricing"    element={<Pricing />} />
             <Route path="/corporate-event-dj-nyc-nj-ct" element={<Corporate />} />
             <Route path="/violin-dj-duo-nyc-nj" element={<ViolinDJ />} />

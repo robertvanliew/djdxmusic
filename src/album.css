@@ -1,0 +1,121 @@
+/* Album pages (/music/<slug>). Same archival language as the photo and
+   video pages (photos.css): square edges, dark sheet, gold labels. */
+
+/* Cover and visual credits travel together: one sticky unit, so the
+   credit never slides out from under the cover. */
+.al-pin { position: sticky; top: 84px; }
+.al-figure .phr-frame { position: static; padding-bottom: 0; }
+.al-figure .al-cover img { aspect-ratio: 1; width: min(100%, 620px, calc(100vh - 330px)); min-width: min(100%, 400px); max-height: none; }
+.al-credits { margin: 0 auto; padding: 22px 28px 26px; width: min(100% - 56px, 620px); box-sizing: content-box; }
+.al-credits-label { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.al-credits dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; border-top: 1px solid rgba(201,168,76,.18); padding-top: 12px; }
+.al-credits dt { font-size: 11.5px; color: #8f887b; margin-bottom: 3px; }
+.al-credits dd { margin: 0; font-size: 16px; color: #f3eee4; font-weight: 600; }
+.al-credits-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: #a9a294; }
+@media (max-width: 900px) {
+  .al-pin { position: static; }
+  .al-figure .al-cover img { width: 100%; min-width: 0; }
+  .al-credits { width: auto; padding: 16px 14px 20px; }
+}
+.al-title { font-size: clamp(34px, 4.4vw, 58px); }
+
+/* Track list */
+.al-tracks { margin-top: 30px; }
+.al-tracks ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.1); counter-reset: none; }
+.al-tracks li { display: grid; grid-template-columns: 36px 28px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 52px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.07); scroll-margin-top: 110px; }
+.al-tracks li.is-on .al-name { color: var(--gold2); }
+.al-tracks li:target { background: rgba(201,168,76,.08); }
+.al-play { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(201,168,76,.55); background: transparent; color: var(--gold2); cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .16s ease; }
+.al-play:active { transform: scale(.94); }
+.al-play--off { border-color: rgba(255,255,255,.1); cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .al-play:not(.al-play--off):hover { background: var(--gold); color: #0c0a07; }
+}
+.al-play:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.al-num { font-size: 12.5px; color: #8f887b; font-variant-numeric: tabular-nums; }
+.al-name { font-size: 15px; line-height: 1.35; color: #f3efe6; }
+.al-name small { display: block; margin-top: 2px; font-size: 12.5px; color: #a9a294; }
+.al-len { font-size: 12.5px; color: #a9a294; font-variant-numeric: tabular-nums; }
+.al-note { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: #a9a294; }
+.al-note a { color: var(--gold2); text-underline-offset: 3px; }
+
+/* Sections below the sheet */
+.al-section { margin-top: 88px; padding: 0; }
+.al-tracks-h { margin: 0 0 10px; font-family: inherit; }
+.al-story .phr-text:first-of-type { margin-top: 18px; }
+
+/* Music videos */
+.al-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
+.al-video { margin: 0; border: 1px solid rgba(201,168,76,.16); background: #13110d; }
+.al-video-frame { position: relative; aspect-ratio: 16 / 9; background: #0c0a07; }
+.al-video-frame iframe, .al-video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.al-video-page { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.4); }
+.al-video-page:hover { color: var(--gold2); border-color: var(--gold2); }
+.al-video-play { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.al-video-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-video-mark { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(12,10,7,.72); color: var(--gold2); border: 1px solid rgba(201,168,76,.6); transition: transform .2s cubic-bezier(.23,1,.32,1), background-color .2s ease; }
+.al-video-len { position: absolute; right: 10px; bottom: 10px; padding: 3px 7px; font-size: 12px; background: rgba(12,10,7,.78); color: #f3efe6; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .al-video-play:hover .al-video-mark { transform: scale(1.06); background: rgba(12,10,7,.86); }
+}
+.al-video-play:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.al-video figcaption { padding: 20px 22px 18px; }
+.al-video-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 22px; text-transform: uppercase; color: #fff; }
+.al-video-title span { font-family: var(--font-body); font-size: 13px; text-transform: none; color: #a9a294; margin-left: 8px; }
+.al-video-facts { margin-top: 14px; }
+
+/* Photo grids */
+.al-grid { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.al-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.al-grid li { margin: 0; }
+/* Mosaic: one large lead tile, one wide tile; every tile cropped to 3:2 so rows end flush. */
+.al-mosaic { grid-auto-flow: dense; }
+.al-mosaic li.al-lead { grid-column: span 2; grid-row: span 2; }
+.al-mosaic li.al-wide { grid-column: span 2; }
+.al-grid.is-cut li.is-more { display: none; }
+.al-show-all { display: block; margin: 22px auto 0; min-height: 44px; padding: 0 26px; background: transparent; border: 1px solid rgba(201,168,76,.45); color: var(--gold2); font: 600 13px/1 var(--font-body, inherit); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: border-color .2s ease, color .2s ease, transform .16s ease; }
+.al-show-all:hover { border-color: var(--gold); color: #fff; }
+.al-show-all:active { transform: scale(.97); }
+.al-grid a { position: relative; display: block; height: 100%; color: #f3efe6; text-decoration: none; overflow: hidden; background: #0c0a07; }
+.al-grid img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+.al-grid li.is-tall img { object-position: 50% 28%; }
+.al-mosaic li.al-lead a, .al-mosaic li.al-wide a { min-height: 100%; }
+.al-mosaic li.al-lead img, .al-mosaic li.al-wide img { position: absolute; inset: 0; aspect-ratio: auto; }
+.al-grid a span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; font-size: 12.5px; font-weight: 500; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+@media (hover: hover) and (pointer: fine) {
+  .al-grid a:hover img { transform: scale(1.03); }
+}
+.al-grid a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.al-grid a:focus-visible span { opacity: 1; }
+
+.al-more { padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); }
+.al-more-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold2); font-size: 15px; text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .al-videos { grid-template-columns: minmax(0, 1fr); }
+  .al-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .al-section { margin-top: 52px; }
+  .al-tracks li { grid-template-columns: 36px 24px minmax(0, 1fr) auto; column-gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-grid img, .al-video-mark { transition: none; }
+}
+
+/* Quick answers */
+/* Story and quick answers side by side */
+.al-duo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.al-duo > section { padding: 0; margin: 0; }
+.al-faq { padding: 28px 30px 10px !important; background: #13110d; border: 1px solid rgba(201,168,76,.16); }
+.al-faq-list { margin: 18px 0 0; }
+.al-faq-list > div { padding: 16px 0 18px; border-top: 1px solid rgba(201,168,76,.18); }
+.al-faq-list dt { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: #fff; }
+.al-faq-list dd { margin: 0; font-size: 15px; line-height: 1.65; color: #bdb6a8; }
+.al-bio > .ab { margin: 0; }
+@media (max-width: 900px) {
+  .al-duo { grid-template-columns: 1fr; gap: 52px; }
+  .al-faq { padding: 22px 18px 6px !important; }
+  .al-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .al-grid--three li:first-child { grid-column: span 2; }
+}

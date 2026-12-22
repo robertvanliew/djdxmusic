@@ -78,6 +78,10 @@
 
   <!-- ── Music Store ───────────────────────────────────────────────────────── -->
   <url>
+    <loc>https://djdxmusic.com/music/made-from-scratch</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://djdxmusic.com/music</loc>
     <lastmod>2026-04-10</lastmod>
     <changefreq>weekly</changefreq>

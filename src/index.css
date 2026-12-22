@@ -6946,6 +6946,8 @@ select option:checked { background: #f1dd9b; color: #17130a; }
 .rl-album-type { font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: color-mix(in srgb, var(--gold) 70%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent); padding: 3px 10px; border-radius: 2px; }
 .rl-album-year { font-size: 13px; color: color-mix(in srgb, var(--white) 35%, transparent); }
 .rl-album-title { font-family: var(--font-body); font-size: clamp(2.2rem, 4vw, 3.5rem); letter-spacing: 0.02em; line-height: 1; margin: 0 0 8px; color: var(--white); }
+.rl-album-title a { color: inherit; text-decoration: none; transition: color .2s ease; }
+.rl-album-title a:hover { color: var(--gold2); }
 .rl-album-genre { font-size: 13px; color: color-mix(in srgb, var(--white) 40%, transparent); margin-bottom: 24px; }
 .rl-album-ctas { display: flex; gap: 10px; margin-bottom: 36px; }
 .rl-cta { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 6px; font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 1.5px solid color-mix(in srgb, var(--gold) 40%, transparent); color: var(--gold); background: transparent; transition: border-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s; }

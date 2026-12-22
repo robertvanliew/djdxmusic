@@ -116,8 +116,8 @@ export const VIDEO_META: Record<string, { duration: string | null; seconds: numb
     "added": "2026-12-17T13:43:12-05:00"
   },
   "/videos/met-engelhard-court-party-under-diana": {
-    "duration": "PT35S",
-    "seconds": 34.8,
+    "duration": "PT30S",
+    "seconds": 30.3,
     "added": "2026-12-17T13:43:12-05:00"
   },
   "/videos/met-engelhard-court-room-filling-up": {
@@ -132,7 +132,7 @@ export const VIDEO_META: Record<string, { duration: string | null; seconds: numb
   },
   "/videos/met-engelhard-court-violin-by-the-pool": {
     "duration": "PT25S",
-    "seconds": 25.4,
+    "seconds": 24.8,
     "added": "2026-12-17T13:43:12-05:00"
   },
   "/videos/nautadutilh-rooftop-night-nyc": {
@@ -164,5 +164,15 @@ export const VIDEO_META: Record<string, { duration: string | null; seconds: numb
     "duration": "PT38S",
     "seconds": 38,
     "added": "2026-10-07T16:25:40-04:00"
+  },
+  "/videos/shining-stars-music-video-dj-dx-dj-madden": {
+    "duration": "PT3M48S",
+    "seconds": 228,
+    "added": null
+  },
+  "/videos/so-simple-music-video-dj-dx": {
+    "duration": "PT2M43S",
+    "seconds": 163.2,
+    "added": null
   }
 };

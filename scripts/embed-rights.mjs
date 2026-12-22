@@ -38,6 +38,8 @@ const RULES = [
   [/^(epk-hero|show-21|show-22)[.-]/, 'DJ DX', null],
   // Soul Shades portrait, taken by the duo (owner confirmed Dec 18 2026).
   [/^(ss-hero|destination-hero)[.-]/, 'Soul Shades', null],
+  // Made From Scratch album and video shoot photos by Alejandra Rincón (owner confirmed Dec 22 2026).
+  [/^music\/made-from-scratch\/(?!.*-video-poster)/, 'Alejandra Rincón', 2015],
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

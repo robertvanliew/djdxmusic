@@ -1,4 +1,5 @@
 import { VENUES } from './venues';
+import { ALBUMS } from './albums';
 
 // One record per photo on the site: what the full-screen viewer's info panel
 // prints (title, description, event, place, date, credit, copyright, licence)
@@ -153,7 +154,21 @@ for (const v of VENUES) {
   }
 }
 
-const RECORDS: Record<string, PhotoRecord> = { ...fromVenues, ...MANUAL };
+// Album photos (src/data/albums.ts): the album photo shoot and music video shoots.
+const fromAlbums: Record<string, PhotoRecord> = {};
+for (const a of ALBUMS) {
+  for (const ph of a.photos) {
+    const shoot = ph.set === 'shoot';
+    const s = shoot ? a.shoot : a.videoShoot;
+    fromAlbums[ph.src] = {
+      full: `${ph.src}.jpg`, w: ph.w, h: ph.h, title: ph.title, alt: ph.alt,
+      event: s.event, place: s.place, date: shoot ? a.shoot.date : undefined,
+      credit: s.credit, ctx: `album:${a.slug}`,
+    };
+  }
+}
+
+const RECORDS: Record<string, PhotoRecord> = { ...fromVenues, ...fromAlbums, ...MANUAL };
 
 /** Every record, keyed by photoKey (photo pages are built from this in photoPages.ts). */
 export const allPhotoRecords = (): [string, PhotoRecord][] => Object.entries(RECORDS);

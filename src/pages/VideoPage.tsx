@@ -34,6 +34,7 @@ export function archiveVideoSchema(p: Page, url: string) {
   const { rec } = p;
   const g = videoGroupOf(p);
   const rights = videoRights(rec.credit ?? undefined, rec.date) as Record<string, unknown>;
+  if (rec.holderUnconfirmed) { delete rights.copyrightHolder; delete rights.copyrightNotice; delete rights.copyrightYear; }
   if (rec.credit === null) {
     delete rights.creator; delete rights.copyrightHolder; delete rights.copyrightNotice; delete rights.copyrightYear;
     rights.creditText = 'Courtesy of DJ DX';
@@ -81,7 +82,7 @@ function Facts({ p }: { p: Page }) {
   if (rec.place) rows.push(['Place', rec.place]);
   if (rec.date) rows.push(['Date', <time dateTime={rec.date}>{humanDate(rec.date)}</time>]);
   rows.push(['Filmed by', confirmed ? r.holder : 'Not yet confirmed']);
-  rows.push(['Copyright', confirmed ? r.notice : 'All rights reserved.']);
+  rows.push(['Copyright', confirmed && !rec.holderUnconfirmed ? r.notice : 'All rights reserved.']);
   rows.push(['License', <><Link to={LICENSE_PATH}>Rights managed, permission required</Link>. <a href={ACQUIRE_URL.replace(SITE, '')}>Request a license</a></>]);
   if (p.seconds) rows.push(['Length', <time dateTime={p.duration}>{clock(p.seconds)}</time>]);
   rows.push(['Format', `${rec.h > rec.w ? 'Vertical' : 'Horizontal'} video, ${rec.w} × ${rec.h}, MP4, with sound`]);

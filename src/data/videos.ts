@@ -1,5 +1,6 @@
 import { VENUES } from './venues';
 import { SHOWCASE } from './showcase';
+import { ALBUMS } from './albums';
 
 // One record per video clip on the site, the video twin of photos.ts: what
 // the full-screen viewer's info panel prints when a clip is played anywhere
@@ -23,6 +24,8 @@ export interface VideoRecord {
   place?: string;
   date?: string;
   credit?: string | null;
+  /** The camera operator is known but who owns the copyright is not: name no holder. */
+  holderUnconfirmed?: boolean;
   w: number;
   h: number;
   ctx?: string;
@@ -104,6 +107,19 @@ for (const v of VENUES) {
       alt: vid.description || vid.name,
       event: v.event?.name, place, date: v.event?.startDate ?? vid.uploadDate.slice(0, 10),
       ctx: `venue:${v.slug}`, uploadDate: vid.uploadDate,
+    };
+  }
+}
+
+// Music videos from the album pages (albums.ts), self-hosted from the 1080p masters.
+for (const a of ALBUMS) {
+  for (const v of a.videos) {
+    RECORDS[videoKey(v.file)] = {
+      full: `${v.file}.mp4`, poster: v.poster, w: 1920, h: 1080,
+      title: `${v.title} (official music video)`,
+      alt: `Official music video for ${v.title} by DJ DX${v.featuring ? ` featuring ${v.featuring}` : ''}, from the album ${a.title}. Filmed at ${v.locations.join(', ')}.`,
+      event: `${v.title} music video`, place: v.locations.join(' · '), date: v.published,
+      credit: v.filmedBy, holderUnconfirmed: true, ctx: `album:${a.slug}`, uploadDate: `${v.published}T12:00:00-05:00`,
     };
   }
 }

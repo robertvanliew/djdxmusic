@@ -38,7 +38,7 @@ export const VIDEO_MOMENTS: Record<string, [number, string][]> = {
     [0, 'Julie Schatz on violin by the pool'],
     [5, 'Guests around the reflecting pool'],
     [17, 'The gilded Diana above the party'],
-    [30, 'The fountain'],
+    [27, 'The fountain'],
   ],
   'glasshouse-contentsquare-cx-circle-2026-dj-dx': [
     [0, 'Attendees fill the floor'],

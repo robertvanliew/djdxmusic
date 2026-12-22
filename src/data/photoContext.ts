@@ -1,6 +1,7 @@
 import { VENUES } from './venues';
 import { SHOWCASE, type Showcase } from './showcase';
 import { humanDate } from './photos';
+import { ALBUMS } from './albums';
 
 // The side panel of the photo viewer: the event (or venue) a photo belongs
 // to, who played it, and where to go next. Built from showcase.ts and
@@ -100,5 +101,19 @@ CONTEXTS['news:groove-on-grove-jersey-journal'] = {
   thumb: '/venues/groove-on-grove-dj-dx-stage-jersey-city-2014.webp',
   people: [DJDX],
 };
+
+// Albums (src/data/albums.ts): photos from the album and music video shoots.
+for (const a of ALBUMS) {
+  CONTEXTS[`album:${a.slug}`] = {
+    kicker: 'Album',
+    title: a.title,
+    meta: `${a.artist} · ${humanDate(a.released)}`,
+    text: a.intro,
+    href: `/music/${a.slug}`,
+    cta: 'See the album',
+    thumb: `${a.cover}.webp`,
+    people: [DJDX, { name: 'DJ Madden', meta: 'Co-producer', href: `/music/${a.slug}`, thumb: `${a.cover}.webp` }],
+  };
+}
 
 export const contextFor = (key?: string): PhotoContext => (key && CONTEXTS[key]) || ABOUT;

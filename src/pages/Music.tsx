@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Check } from 'lucide-react';
 import SiteNav from '../components/SiteNav';
@@ -33,65 +34,65 @@ const albums: Release[] = [
     id: 'unfortunate-child',
     title: 'The Unfortunate Child',
     type: 'Album',
-    year: '2024',
+    year: '2014',
     cover: '/covers/the-unfortunate-child.png',
     genre: 'Hip-Hop',
     tracks: [
-      { title: 'Deep Inside',       featuring: 'Brydgs',                   preview: '/previews/tuc-deep-inside.wav' },
-      { title: 'In The Park',       featuring: 'DJ Madden',                preview: '/previews/tuc-in-the-park.wav' },
-      { title: 'Left Right',        featuring: 'DJ Madden',                preview: '/previews/tuc-left-right.wav' },
-      { title: 'Many Dreams',       featuring: 'DJ Madden',                preview: '/previews/tuc-many-dreams.wav' },
-      { title: 'Shot Down',                                                 preview: '/previews/tuc-shot-down.wav' },
-      { title: 'Summer Solstice',   featuring: 'Brydgs & Kate Kilbourne',  preview: '/previews/tuc-summer-solstice.wav' },
-      { title: 'The Chorus',                                                preview: '/previews/tuc-the-chorus.wav' },
-      { title: "Thug Doesn't Rest", featuring: 'Brydgs',                   preview: '/previews/tuc-thug-doesnt-rest.wav' },
+      { title: 'Deep Inside',       featuring: 'Goldie',                   preview: '/previews/tuc-deep-inside.mp3' },
+      { title: 'In The Park',       featuring: 'DJ Madden',                preview: '/previews/tuc-in-the-park.mp3' },
+      { title: 'Left Right',        featuring: 'DJ Madden',                preview: '/previews/tuc-left-right.mp3' },
+      { title: 'Many Dreams',       featuring: 'DJ Madden',                preview: '/previews/tuc-many-dreams.mp3' },
+      { title: 'Shot Down',                                                 preview: '/previews/tuc-shot-down.mp3' },
+      { title: 'Summer Solstice',   featuring: 'Goldie & Kate Kilbourne',  preview: '/previews/tuc-summer-solstice.mp3' },
+      { title: 'The Chorus',                                                preview: '/previews/tuc-the-chorus.mp3' },
+      { title: "Thug Doesn't Rest", featuring: 'Goldie',                   preview: '/previews/tuc-thug-doesnt-rest.mp3' },
     ],
   },
   {
     id: 'made-from-scratch',
     title: 'Made From Scratch',
     type: 'Album',
-    year: '2022',
+    year: '2015',
     cover: '/covers/made-from-scratch.jpg',
     genre: 'Hip-Hop',
     tracks: [
-      { title: "You Don't Stop", featuring: 'DJ Madden',                   preview: '/previews/mfs-you-dont-stop.mp3' },
-      { title: 'Bond',           featuring: 'DJ Madden',                   preview: '/previews/mfs-bond.mp3' },
-      { title: "Don't Worry",    featuring: 'DJ Madden',                   preview: '/previews/mfs-dont-worry.mp3' },
+      { title: 'So Simple',                                                 preview: '/previews/mfs-so-simple.mp3' },
       { title: 'Ninja of Rap',   featuring: 'DJ Madden',                   preview: '/previews/mfs-ninja-of-rap.mp3' },
+      { title: "You Don't Stop", featuring: 'DJ Madden',                   preview: '/previews/mfs-you-dont-stop.mp3' },
+      { title: 'Tape Pop',       featuring: 'DJ Madden, Beast Mode Billy', preview: '/previews/mfs-tape-pop.mp3' },
+      { title: "Don't Worry",    featuring: 'DJ Madden',                   preview: '/previews/mfs-dont-worry.mp3' },
+      { title: 'Bond',           featuring: 'DJ Madden',                   preview: '/previews/mfs-bond.mp3' },
       { title: 'Shining Stars',  featuring: 'DJ Madden',                   preview: '/previews/mfs-shining-stars.mp3' },
       { title: 'Twerk It',       featuring: 'DJ Madden',                   preview: '/previews/mfs-twerk-it.mp3' },
-      { title: 'Tape Pop',       featuring: 'DJ Madden, Beast Mode Billy', preview: '/previews/mfs-tape-pop.mp3' },
       { title: 'Riots',                                                     preview: '/previews/mfs-riots.mp3' },
-      { title: 'So Simple',                                                 preview: '/previews/mfs-so-simple.mp3' },
     ],
   },
 ];
 
 const singles: ReleaseTrack[] = [
-  { title: 'Hello',                featuring: 'Adele',               preview: '/previews/single-adele-feat.-dj-dx--hello.wav' },
+  { title: 'Hello',                featuring: 'Adele',               preview: '/previews/single-adele-feat.-dj-dx--hello.mp3' },
   { title: 'My Baby',              featuring: 'El DaBarge',           preview: '/previews/single-el-dabarge--my-baby.mp3' },
-  { title: 'Run Bro',              featuring: 'Nadia Gold',           preview: '/previews/single-nadia-gold--run-bro.wav' },
-  { title: '1000 Reasons',         featuring: 'DJ Madden',            preview: '/previews/single-1000-reasons-feat.-dj-madden.flac' },
+  { title: 'Run Bro',              featuring: 'Nadia Gold',           preview: '/previews/single-nadia-gold--run-bro.mp3' },
+  { title: '1000 Reasons',         featuring: 'DJ Madden',            preview: '/previews/single-1000-reasons-feat.-dj-madden.mp3' },
   { title: 'Blessings',                                               preview: '/previews/single-blessings.mp3' },
-  { title: 'Chick',                                                   preview: '/previews/single-chick.mp3' },
-  { title: 'I Will',                                                  preview: '/previews/single-i-will.flac' },
-  { title: 'Keep Me Going',        featuring: 'Pooh Bear, DJ Madden', preview: '/previews/single-dj-dx-feat.-pooh-bear-dj-madden--keep-me-going.wav' },
-  { title: 'Make It a Better Day', featuring: '2Pac',                 preview: '/previews/single-2-pac--make-it-a-better-day.wav' },
+  { title: 'Chick',                featuring: 'Marc Ronin',           preview: '/previews/single-chick.mp3' },
+  { title: 'I Will',                                                  preview: '/previews/single-i-will.mp3' },
+  { title: 'Keep Me Going',        featuring: 'Pooh Bear, DJ Madden', preview: '/previews/single-dj-dx-feat.-pooh-bear-dj-madden--keep-me-going.mp3' },
+  { title: 'Make It a Better Day', featuring: '2Pac',                 preview: '/previews/single-2-pac--make-it-a-better-day.mp3' },
   { title: 'Two of Us',            featuring: 'Bill Withers',         preview: '/previews/single-bill-withers--two-of-us.mp3' },
-  { title: "I'm Outstanding",      featuring: 'Catamounts',           preview: '/previews/single-catamounts--im-outstanding.wav' },
-  { title: 'Crime Side',           featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--crime-side.wav' },
+  { title: "I'm Outstanding",      featuring: 'Catamounts',           preview: '/previews/single-catamounts--im-outstanding.mp3' },
+  { title: 'Crime Side',           featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--crime-side.mp3' },
   { title: 'How Deep Is Our Bond', featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--how-deep-is-our-bond.mp3' },
-  { title: 'March It Out',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--march-it-out.wav' },
-  { title: 'Stop Playing',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--stop-playing.wav' },
+  { title: 'March It Out',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--march-it-out.mp3' },
+  { title: 'Stop Playing',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--stop-playing.mp3' },
   { title: 'Radio Shook',          featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--radio-shook.mp3' },
   { title: 'This Is Hip-Hop',      featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--this-is-hip-hop.mp3' },
   { title: 'When I Rhyme',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--when-i-rhyme.mp3' },
   { title: 'Dark Paradise',        featuring: 'Lana Del Rey',         preview: '/previews/single-lana-del-rey--dark-paradise.mp3' },
   { title: 'Lonely Girl',          featuring: 'The Weeknd',           preview: '/previews/single-the-weeknd--lonely-girl.mp3' },
   { title: 'Harmonia',             featuring: 'Funkerman',            preview: '/previews/single-funkerman_feat.dj_dx_-_harmonia.mp3' },
-  { title: 'Help Me Stand',        featuring: 'Deniz Reno',           preview: '/previews/single-deniz-reno--help-me-stand.wav' },
-  { title: 'Boys',                 featuring: 'KEMPEL, DJ Madden',    preview: '/previews/single-kempel-feat.-dj-dx-dj-madden---boys.wav' },
+  { title: 'Help Me Stand',        featuring: 'Deniz Reno',           preview: '/previews/single-deniz-reno--help-me-stand.mp3' },
+  { title: 'Boys',                 featuring: 'KEMPEL, DJ Madden',    preview: '/previews/single-kempel-feat.-dj-dx-dj-madden---boys.mp3' },
 ];
 
 /* ── Helpers — convert to Track shape for the shared cart ── */
@@ -219,19 +220,19 @@ export default function Music() {
             "@type": "MusicAlbum",
             "name": "The Unfortunate Child",
             "url": "https://djdxmusic.com/music",
-            "datePublished": "2024",
+            "datePublished": "2014-05-21",
             "genre": "Hip-Hop",
             "image": "https://djdxmusic.com/covers/the-unfortunate-child.png",
             "byArtist": {"@type": "MusicGroup", "name": "DJ DX", "url": "https://djdxmusic.com/"},
             "track": [
-              {"@type": "MusicRecording", "name": "Deep Inside", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Brydgs"}},
+              {"@type": "MusicRecording", "name": "Deep Inside", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Goldie"}},
               {"@type": "MusicRecording", "name": "In The Park", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
               {"@type": "MusicRecording", "name": "Left Right", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
               {"@type": "MusicRecording", "name": "Many Dreams", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
               {"@type": "MusicRecording", "name": "Shot Down", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
-              {"@type": "MusicRecording", "name": "Summer Solstice", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Brydgs & Kate Kilbourne"}},
+              {"@type": "MusicRecording", "name": "Summer Solstice", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Goldie & Kate Kilbourne"}},
               {"@type": "MusicRecording", "name": "The Chorus", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
-              {"@type": "MusicRecording", "name": "Thug Doesn't Rest", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Brydgs"}}
+              {"@type": "MusicRecording", "name": "Thug Doesn't Rest", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Goldie"}}
             ]
           },
           {
@@ -239,20 +240,20 @@ export default function Music() {
             "@type": "MusicAlbum",
             "name": "Made From Scratch",
             "url": "https://djdxmusic.com/music",
-            "datePublished": "2022",
+            "datePublished": "2015-08-31",
             "genre": "Hip-Hop",
             "image": "https://djdxmusic.com/covers/made-from-scratch.jpg",
             "byArtist": {"@type": "MusicGroup", "name": "DJ DX", "url": "https://djdxmusic.com/"},
             "track": [
-              {"@type": "MusicRecording", "name": "You Don't Stop", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Bond", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Don't Worry", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
+              {"@type": "MusicRecording", "name": "So Simple", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
               {"@type": "MusicRecording", "name": "Ninja of Rap", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
+              {"@type": "MusicRecording", "name": "You Don't Stop", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
+              {"@type": "MusicRecording", "name": "Tape Pop", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden & Beast Mode Billy"}},
+              {"@type": "MusicRecording", "name": "Don't Worry", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
+              {"@type": "MusicRecording", "name": "Bond", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
               {"@type": "MusicRecording", "name": "Shining Stars", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
               {"@type": "MusicRecording", "name": "Twerk It", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Tape Pop", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden & Beast Mode Billy"}},
-              {"@type": "MusicRecording", "name": "Riots", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
-              {"@type": "MusicRecording", "name": "So Simple", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}
+              {"@type": "MusicRecording", "name": "Riots", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}
             ]
           },
           {
@@ -266,7 +267,7 @@ export default function Music() {
               {"@type": "ListItem", "position": 3,  "item": {"@type": "MusicRecording", "name": "Run Bro",             "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Nadia Gold"}}},
               {"@type": "ListItem", "position": 4,  "item": {"@type": "MusicRecording", "name": "1000 Reasons",        "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
               {"@type": "ListItem", "position": 5,  "item": {"@type": "MusicRecording", "name": "Blessings",           "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}},
-              {"@type": "ListItem", "position": 6,  "item": {"@type": "MusicRecording", "name": "Chick",               "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}},
+              {"@type": "ListItem", "position": 6,  "item": {"@type": "MusicRecording", "name": "Chick",               "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Marc Ronin"}}},
               {"@type": "ListItem", "position": 7,  "item": {"@type": "MusicRecording", "name": "I Will",              "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}},
               {"@type": "ListItem", "position": 8,  "item": {"@type": "MusicRecording", "name": "Keep Me Going",       "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Pooh Bear & DJ Madden"}}},
               {"@type": "ListItem", "position": 9,  "item": {"@type": "MusicRecording", "name": "Make It a Better Day","byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. 2Pac"}}},
@@ -351,7 +352,7 @@ export default function Music() {
                 <span className="rl-album-type">{album.type}</span>
                 <span className="rl-album-year">{album.year}</span>
               </div>
-              <h2 className="rl-album-title">{album.title}</h2>
+              <h2 className="rl-album-title">{album.id === 'made-from-scratch' ? <Link to="/music/made-from-scratch">{album.title}</Link> : album.title}</h2>
               <p className="rl-album-genre">{album.genre} · {album.tracks.length} tracks</p>
 
               <div className="rl-album-ctas">
@@ -361,6 +362,7 @@ export default function Music() {
                 >
                   Add Full Album to Cart
                 </button>
+                {album.id === 'made-from-scratch' && <Link className="rl-cta" to="/music/made-from-scratch">Credits, videos and photos</Link>}
               </div>
 
               {/* Track list */}

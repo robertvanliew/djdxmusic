@@ -144,8 +144,8 @@ function MiniPlayer() {
             </svg>
           </button>
 
-          {/* Add to Cart */}
-          <button
+          {/* Add to Cart: only tracks the checkout sells (they have a master in R2) */}
+          {playingTrack.r2FileName && <button
             className={`mini-player-cart${inCart ? ' mini-player-cart--added' : ''}`}
             onClick={(e) => !inCart && addToCart(e as unknown as React.MouseEvent, playingTrack)}
             aria-label={inCart ? 'Added to cart' : 'Add to cart'}
@@ -159,7 +159,7 @@ function MiniPlayer() {
               </svg>
             )}
             <span>{inCart ? 'Added' : 'Buy'}</span>
-          </button>
+          </button>}
         </div>
       </div>
     </div>

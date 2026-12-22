@@ -49,6 +49,7 @@ const STATIC_ROUTES = [
   '/videos', // same for every /videos/<slug> watch page
   '/',
   '/music',
+  '/music/made-from-scratch',
   '/epk',
   '/pricing',
   '/terms',
