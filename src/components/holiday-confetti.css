@@ -108,3 +108,37 @@
   background: url('/holiday/bow.webp') center / contain no-repeat;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
 }
+
+/* Phones: the gold Check My Date button in the bottom bar gets the same wrap.
+   Its three words fill the middle, so the ribbon runs down the clear space to
+   the left of the words (halfway between the button edge and the text), and
+   the bow sits on top of it. */
+.holiday-gift .sticky-cta-bar__btn { position: relative; }
+.holiday-gift .sticky-cta-bar__btn::before,
+.holiday-gift .sticky-cta-bar__btn::after {
+  content: '';
+  position: absolute;
+  /* text is about 8.6em wide and centred: this is the middle of the left gap */
+  left: clamp(14px, calc((100% - 8.6em) / 4), 40px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.holiday-gift .sticky-cta-bar__btn::before {
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
+.holiday-gift .sticky-cta-bar__btn::after {
+  top: -18px;
+  width: 78px;
+  height: 26px;
+  background: url('/holiday/bow.webp') center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+/* Narrow phones: smaller bow so its left loop stays on screen */
+@media (max-width: 360px) {
+  .holiday-gift .sticky-cta-bar__btn::after { top: -14px; width: 60px; height: 20px; }
+  .holiday-gift .sticky-cta-bar__btn::before { width: 7px; }
+}
