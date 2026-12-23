@@ -27,9 +27,17 @@ const RULES = [
   [/^venues\/glasshouse-/, 'DJ DX', 2026],
   [/^venues\/argyle-/, 'DJ DX', 2025],
   [/^venues\/culture-lab-/, 'DJ DX', 2024],
-  [/^venues\/(coral-house|rebel-nyc)-/, 'DJ DX', null],
+  [/^venues\/coral-house-/, 'DJ DX', null],
+  // Photographers confirmed by the owner Dec 23 2026. latest-corporate-hero is an
+  // AI-altered version of Lance Swanston's photo: never stamp it.
+  [/^venues\/rebel-nyc-/, 'DJ Madden', null],
+  [/^show-16[.-]/, 'DJ Madden', null],
+  [/^violin-dj-hero[.-]/, 'Lance Swanston', null],
+  [/^venues\/groove-on-grove-/, 'Fernando Reyes', 2014],
+  [/^venues\/santacruzan-festival-/, 'DJ DX', 2015],
   [/^nautadutilh-/, 'DJ DX', 2026],
-  [/^corporate-(dj-manhattan-office-party-nyc|event-dj-booth-manhattan-nyc|event-venue-manhattan-skyline-nyc)/, 'DJ DX', 2026],
+  [/^corporate-dj-manhattan-office-party-nyc-poster/, 'DJ DX', 2026], // still from his own video
+  [/^corporate-(cocktail-reception-dj|dj-manhattan-office-party|event-dj-booth-manhattan|event-venue-manhattan-skyline|holiday-party-dj-manhattan|party-dj-setup-manhattan)-nyc/, 'Julie Schatz', 2026],
   [/^videos\/(met-|hutong-|glasshouse-|corporate-)/, 'DJ DX', 2026],
   [/^videos\/argyle-/, 'DJ DX', 2025],
   [/^videos\/culture-lab-/, 'DJ DX', 2024],

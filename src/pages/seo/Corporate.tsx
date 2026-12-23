@@ -156,13 +156,13 @@ export default function Corporate() {
         <meta property="og:title" content="Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800" />
         <meta property="og:description" content="Corporate DJ for NYC office parties, galas and client events. Recent: Baron Capital at The Met, Contentsquare, Saks Fifth Avenue. From $2,800. COI ready." />
         <meta property="og:url" content="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
-        <meta property="og:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
+        <meta property="og:image" content="https://djdxmusic.com/venues/met-engelhard-court-dj-dx-booth-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
         <meta name="twitter:title" content="Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800" />
         <meta name="twitter:description" content="Corporate event and office party DJ for NYC, Brooklyn, Jersey City and the Tri-State. COI and W-9 ready. Quote in 24 hours." />
-        <meta name="twitter:image" content="https://djdxmusic.com/latest-corporate-hero.jpg" />
+        <meta name="twitter:image" content="https://djdxmusic.com/venues/met-engelhard-court-dj-dx-booth-hero.jpg" />
         <script type="application/ld+json">{JSON.stringify(CORP_SCHEMA)}</script>
       </Helmet>
 

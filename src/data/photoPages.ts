@@ -26,8 +26,9 @@ export type PhotoGroup = {
 };
 
 // Alternate crops and duplicate files of pictures that already have a page.
+// latest-corporate-hero is an AI-altered copy of violin-dj-hero: never give it a page.
 // The 320 px portrait is too small for a page of its own.
-const SKIP_KEYS = new Set(['/hero-1', '/corporate-hero-alt', '/destination-hero', '/dj-dx-metaverse-hourglass-sessions-poster', '/dj-dx-portrait']);
+const SKIP_KEYS = new Set(['/latest-corporate-hero', '/hero-1', '/corporate-hero-alt', '/destination-hero', '/dj-dx-metaverse-hourglass-sessions-poster', '/dj-dx-portrait']);
 const SKIP_EVENTS = new Set<string>();
 // Readable page addresses for photos whose file names say nothing.
 const SLUGS: Record<string, string> = {
@@ -41,7 +42,6 @@ const SLUGS: Record<string, string> = {
   '/show-19': 'tedxyouth-rva-dj-dx-mid-talk',
   '/show-20': 'tedxyouth-rva-dj-dx-tedx-letters',
   '/violin-dj-hero': 'dj-dx-julie-schatz-violin-and-keys',
-  '/latest-corporate-hero': 'julie-schatz-violin-dj-dx-booth',
   '/ss-hero': 'soul-shades-dj-dx-julie-schatz-portrait',
   '/epk-hero': 'dj-dx-hourglass-sessions-violet-studio',
   '/show-21': 'dj-dx-hourglass-sessions-at-the-controller',

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox';
 import { pageForSrc, thumbOf } from '../data/photoPages';
 import { videoPageForSrc } from '../data/videoPages';
+import { isCourtesy } from '../lib/mediaRights';
 
 // Rights data the viewer reads to print its credit line (see Lightbox.tsx).
 const rightsAttrs = (m: Media) => ({
@@ -99,7 +100,8 @@ function InViewVideo({ m }: { m: Media }) {
 
 function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   const reduce = useReducedMotion();
-  const caption = m.credit ? `${m.alt}. Photo: ${m.credit}` : m.alt;
+  const by = m.credit && (isCourtesy(m.credit) ? `Courtesy of ${m.credit}` : `Photo: ${m.credit}`);
+  const caption = by ? `${m.alt}. ${by}` : m.alt;
   const page = m.kind === 'img' ? pageForSrc(m.src) : undefined;
   const watch = m.kind === 'video' ? videoPageForSrc(m.src) : undefined;
   // Archive photos also exist as a 480 px copy. Offering both lets a small or
@@ -129,7 +131,7 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
         : <span className="em-badge"><PlayGlyph /> Video</span>)}
       {page && <Link className="em-rec" to={`/photos/${page.slug}`} aria-label={`Photo record: ${page.rec.title}`}>Record</Link>}
       <figcaption className="em-cap" aria-hidden="true">
-        {m.cap}{m.credit && <span className="em-credit">Photo: {m.credit}</span>}
+        {m.cap}{by && <span className="em-credit">{by}</span>}
       </figcaption>
     </motion.figure>
   );

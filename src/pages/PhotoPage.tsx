@@ -6,7 +6,7 @@ import SiteFooter from '../components/SiteFooter';
 import { humanDate } from '../data/photos';
 import { contextFor } from '../data/photoContext';
 import { groupOf, largeOf, photoGroups, photoPage, thumbOf, type PhotoPage as Page } from '../data/photoPages';
-import { ACQUIRE_URL, LICENSE_PATH, SITE, imageSchema, rightsFor } from '../lib/mediaRights';
+import { ACQUIRE_URL, LICENSE_PATH, SITE, imageSchema, isCourtesy, rightsFor } from '../lib/mediaRights';
 import '../photos.css';
 
 /* /photos/<slug>: one photo and its record, like a museum or archive file
@@ -51,7 +51,7 @@ function Facts({ p }: { p: Page }) {
   if (rec.event) rows.push(['Event', g.href ? <Link to={g.href}>{rec.event}</Link> : rec.event]);
   if (rec.place) rows.push(['Place', rec.place]);
   if (rec.date) rows.push(['Date', <time dateTime={rec.date}>{humanDate(rec.date)}</time>]);
-  rows.push(['Photographer', confirmed ? r.holder : 'Not yet confirmed']);
+  rows.push(isCourtesy(rec.credit) ? ['Credit', r.creditText] : ['Photographer', confirmed ? r.holder : 'Not yet confirmed']);
   rows.push(['Copyright', confirmed ? r.notice : 'All rights reserved.']);
   rows.push(['License', <><Link to={LICENSE_PATH}>Rights managed, permission required</Link>. <a href={ACQUIRE_URL.replace(SITE, '')}>Request a license</a></>]);
   if (rec.w && rec.h) rows.push(['Size', `${rec.w} × ${rec.h} px`]);

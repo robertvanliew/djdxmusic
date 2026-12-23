@@ -38,12 +38,12 @@ export interface PhotoRecord {
 
 const SAKS = { ctx: 'show:saks', event: 'Saks Fifth Avenue private estate event, with Jared Lehr', place: 'Private estate, Water Mill, New York (the Hamptons)', date: '2026-08', credit: 'Linsey Kromer' };
 const NAUTA = { ctx: 'show:nautadutilh', event: 'NautaDutilh reception, played as Soul Shades', place: "620 Loft & Garden, Rockefeller Center, New York", date: '2026-06-02' };
-const LSP = { ctx: 'show:ls-power', event: 'LS Power in-office reception', place: "LS Power's event space, Midtown Manhattan, New York", date: '2026-09', credit: null };
+const LSP = { ctx: 'show:ls-power', event: 'LS Power in-office reception', place: "LS Power's event space, Midtown Manhattan, New York", date: '2026-09', credit: 'Julie Schatz' };
 const TEDX = { event: 'TEDxYouth@RVA', place: 'Richmond, Virginia', credit: 'TEDxYouth@RVA' };
 // Hourglass Sessions set, shot by DJ DX on his phone (owner, Dec 18 2026).
 const STUDIO = { event: 'Live set in the Metaverse with Hourglass Sessions' };
-const GROOVE = { ctx: 'news:groove-on-grove-jersey-journal', event: 'Groove on Grove, headlined by DJ DX', place: 'Grove Street PATH Plaza, Jersey City, New Jersey', date: '2014-08-06', credit: null };
-const VIOLIN = { credit: null, ctx: 'soul-shades' };
+const GROOVE = { ctx: 'news:groove-on-grove-jersey-journal', event: 'Groove on Grove, headlined by DJ DX', place: 'Grove Street PATH Plaza, Jersey City, New Jersey', date: '2014-08-06', credit: 'Fernando Reyes' };
+const VIOLIN = { credit: 'Lance Swanston', ctx: 'soul-shades' };
 
 const MANUAL: Record<string, PhotoRecord> = {
   // LS Power, Midtown, September 2026
@@ -103,7 +103,7 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/show-12': { credit: null, full: '/show-12.jpg', w: 1920, h: 1280, title: 'On the mic', alt: 'DJ DX in profile on the mic in a red cap' },
   '/show-13': { credit: null, full: '/show-13.jpg', w: 1280, h: 1920, title: 'Number 7', alt: 'DJ DX seen from behind in a pinstriped number 7 jersey under stage lights' },
   '/show-15': { credit: null, full: '/show-15.jpg', w: 1280, h: 1920, title: 'At the decks', alt: 'DJ DX in a pinstriped jersey and headphones at the decks' },
-  '/show-16': { credit: null, full: '/show-16.jpg', w: 853, h: 1280, title: 'On the mic', alt: 'DJ DX on the mic in a pinstriped jersey under warm stage light' },
+  '/show-16': { credit: 'DJ Madden', full: '/show-16.jpg', w: 853, h: 1280, title: 'On the mic', alt: 'DJ DX on the mic in a pinstriped jersey under warm stage light' },
   '/show-18': { credit: null, full: '/show-18.jpg', w: 1152, h: 766, title: 'On the mic', alt: 'DJ DX in glasses performing on the mic against a pale backdrop' },
 
   // Hourglass Sessions studio set (DJ DX's own phone photos)
@@ -129,17 +129,15 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/destination-hero': { credit: 'Soul Shades', ctx: 'soul-shades', full: '/destination-hero.jpg', w: 1536, h: 2048, title: 'Soul Shades', alt: 'DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
 
   // Archive: Rebel NYC (Midtown)
-  '/venues/rebel-nyc-dj-dx-cdjs-midtown': { credit: null, event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-cdjs-midtown.jpg', w: 1280, h: 853, title: 'On the CDJs at Rebel NYC', alt: 'DJ DX in a pinstriped jersey on the CDJs at Rebel NYC (Club Rebel), Midtown Manhattan, under blue light' },
-  '/venues/rebel-nyc-dj-dx-mic-midtown': { credit: null, event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-mic-midtown.jpg', w: 853, h: 1280, title: 'On the mic at Rebel NYC', alt: 'DJ DX on the mic in a pinstriped jersey at Rebel NYC, West 30th Street, Manhattan' },
-  '/venues/rebel-nyc-dj-dx-decks-midtown': { credit: null, event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-decks-midtown.jpg', w: 1280, h: 853, title: 'Mixing at Rebel NYC', alt: 'DJ DX in headphones mixing on lit decks at Rebel NYC, Midtown Manhattan' },
+  '/venues/rebel-nyc-dj-dx-cdjs-midtown': { credit: 'DJ Madden', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-cdjs-midtown.jpg', w: 1280, h: 853, title: 'On the CDJs at Rebel NYC', alt: 'DJ DX in a pinstriped jersey on the CDJs at Rebel NYC (Club Rebel), Midtown Manhattan, under blue light' },
+  '/venues/rebel-nyc-dj-dx-mic-midtown': { credit: 'DJ Madden', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-mic-midtown.jpg', w: 853, h: 1280, title: 'On the mic at Rebel NYC', alt: 'DJ DX on the mic in a pinstriped jersey at Rebel NYC, West 30th Street, Manhattan' },
+  '/venues/rebel-nyc-dj-dx-decks-midtown': { credit: 'DJ Madden', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-decks-midtown.jpg', w: 1280, h: 853, title: 'Mixing at Rebel NYC', alt: 'DJ DX in headphones mixing on lit decks at Rebel NYC, Midtown Manhattan' },
 };
 
 // Venue gallery photos (src/data/venues.ts) become records automatically.
-// Archive photos from before 2016 have no confirmed photographer.
 const fromVenues: Record<string, PhotoRecord> = {};
 for (const v of VENUES) {
   const place = v.address ? `${v.name}, ${v.address.street}, ${v.address.locality}, ${v.address.region}` : `${v.name}, ${v.area}`;
-  const archive = !!v.event && Number(v.event.startDate.slice(0, 4)) < 2016;
   for (const ph of v.photos ?? []) {
     fromVenues[ph.src] = {
       full: `${ph.src}.jpg`, w: ph.w, h: ph.h,
@@ -148,7 +146,7 @@ for (const v of VENUES) {
       event: v.event?.name,
       place,
       date: v.event?.startDate,
-      credit: ph.credit !== undefined ? ph.credit : archive ? null : undefined,
+      credit: ph.credit,
       ctx: `venue:${v.slug}`,
     };
   }

@@ -9,6 +9,11 @@
   },
   "redirects": [
     {
+      "source": "/photos/julie-schatz-violin-dj-dx-booth",
+      "destination": "/photos/dj-dx-julie-schatz-violin-and-keys",
+      "permanent": true
+    },
+    {
       "source": "/wedding-dj-stamford-ct",
       "destination": "/wedding-dj-connecticut",
       "permanent": true

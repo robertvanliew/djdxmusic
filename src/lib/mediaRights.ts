@@ -16,6 +16,11 @@ export const ACQUIRE_URL = `${LICENSE_URL}#request`;
 export const RIGHTS_HOLDER = 'DJ DX';
 const DJDX = { '@id': `${SITE}/#djdx`, name: RIGHTS_HOLDER };
 
+// Photos passed on by an organisation, photographer unknown (owner's call, Dec 23
+// 2026: credit the agency). Credited "Courtesy of", with no copyright claim in its name.
+const COURTESY = new Set(['Scarlett Entertainment']);
+export const isCourtesy = (credit?: string | null) => !!credit && COURTESY.has(credit);
+
 export interface Rights {
   holder: string;        // "DJ DX" or the photographer
   year?: string;         // "2026"
@@ -26,6 +31,7 @@ export interface Rights {
 export function rightsFor(credit?: string, date?: string): Rights {
   const holder = credit || RIGHTS_HOLDER;
   const year = date?.match(/\b(19|20)\d{2}\b/)?.[0];
+  if (isCourtesy(credit)) return { holder, year, notice: 'All rights reserved.', creditText: `Courtesy of ${holder}` };
   return {
     holder,
     year,
@@ -34,12 +40,14 @@ export function rightsFor(credit?: string, date?: string): Rights {
   };
 }
 
-// Credits that are organisations or the duo, not a person.
-const ORG_CREDITS: Record<string, object> = {
+// Credits that are organisations or the duo, or people with their own entity.
+const KNOWN_CREDITS: Record<string, object> = {
   'TEDxYouth@RVA': { '@type': 'Organization', name: 'TEDxYouth@RVA' },
   'Soul Shades': { '@type': 'MusicGroup', '@id': 'https://soulshadesmusic.com/#soulshades', name: 'Soul Shades' },
+  'Scarlett Entertainment': { '@type': 'Organization', name: 'Scarlett Entertainment' },
+  'Julie Schatz': { '@type': 'Person', '@id': 'https://julieschatzmusic.com/#julie', name: 'Julie Schatz' },
 };
-const creatorOf = (credit?: string) => (credit ? ORG_CREDITS[credit] ?? { '@type': 'Person', name: credit } : DJDX);
+const creatorOf = (credit?: string) => (credit ? KNOWN_CREDITS[credit] ?? { '@type': 'Person', name: credit } : DJDX);
 
 type Place = { name: string; address?: object } | object;
 
@@ -64,7 +72,7 @@ export function imageSchema(p: {
     ...(p.date && /^\d{4}-\d{2}/.test(p.date) ? { dateCreated: p.date } : {}),
     ...(p.place ? { contentLocation: { '@type': 'Place', ...p.place } } : {}),
     ...(p.pageUrl ? { mainEntityOfPage: p.pageUrl } : {}),
-    ...(p.credit === null ? { creditText: 'Courtesy of DJ DX' } : {
+    ...(p.credit === null ? { creditText: 'Courtesy of DJ DX' } : isCourtesy(p.credit) ? { creator: creatorOf(p.credit), creditText: r.creditText } : {
       creator: creatorOf(p.credit),
       copyrightHolder: creatorOf(p.credit),
       ...(r.year ? { copyrightYear: Number(r.year) } : {}),

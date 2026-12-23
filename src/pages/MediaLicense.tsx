@@ -47,8 +47,9 @@ export default function MediaLicense() {
           <div className="vn-sec">
             <h2 className="vn-h2">Who owns what</h2>
             <ul className="vn-list">
-              <li><strong>Event photos and videos</strong> (venue pages, case studies, the homepage): © DJ DX.</li>
+              <li><strong>Event photos and videos</strong> (venue pages, case studies, the homepage): © DJ DX, unless the photo's record names someone else.</li>
               <li><strong>Saks Fifth Avenue, Water Mill</strong>: © Linsey Kromer, shown with her permission. Credit her as &ldquo;Linsey Kromer.&rdquo; DJ DX can't license these; he will put you in touch with her.</li>
+              <li><strong>Photos credited to another photographer</strong>: © that photographer, as named in the photo's record.</li>
               <li><strong>Venues, clients and artwork</strong> that appear in a photo belong to their owners. A photo taken at a venue is not an endorsement by that venue or client.</li>
             </ul>
           </div>
