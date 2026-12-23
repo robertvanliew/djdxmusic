@@ -78,66 +78,35 @@
 
 
 
-/* Holiday decorations on the booking buttons (HolidayGift.tsx). Decorative only.
-   - Desktop menu Book Now: a short run of the real pine garland (lights,
-     ornaments, pinecones, velvet bows), cut from the Higgsfield garland photo
-     (public/holiday/nav-garland.webp), hung along the top of the button.
-   - Phone Check My Date: a velvet ribbon down the button and a whole velvet
-     bow on top (public/holiday/bow-full.webp, 2:3, knot centre at 17% of its
-     height). The stretch of tail that would cross the button is clipped away,
-     so the tails seem to run behind it and the words stay clear. */
-.holiday-gift .nav-book,
-.holiday-gift .sticky-cta-bar__btn { position: relative; }
-.holiday-gift .nav-book::after,
-.holiday-gift .sticky-cta-bar__btn::before,
-.holiday-gift .sticky-cta-bar__btn::after {
+/* Holiday decoration on the desktop menu Book Now button (HolidayGift.tsx).
+   Decorative only; nothing here changes the button's size or layout.
+   - A rectangular wreath built from the real pine garland in the Higgsfield
+     photo (lights, ornaments, pinecones, small velvet bows), public/holiday/
+     nav-wreath.webp: 140x57 around the 114x31 box, 18px thick, so it reaches
+     13px outside the box and 5px inside, clear of the letters.
+   - The whole velvet bow on top (public/holiday/bow-full.webp, 2:3, knot
+     centre at 17% of its height), its knot on the top of the wreath. The part
+     of its tails that would cross the box is clipped away, so they seem to
+     run behind it and hang out below. */
+.holiday-gift .nav-book { position: relative; }
+.holiday-gift .nav-book::before,
+.holiday-gift .nav-book::after {
   content: '';
   position: absolute;
-  transform: translateX(-50%);
   pointer-events: none;
 }
-
-/* Garland: 190px wide (about 4 bows); its top just clears the screen edge and
-   its lower edge sits 9px over the button, above the letters */
+.holiday-gift .nav-book::before {
+  inset: -13px;
+  background: url('/holiday/nav-wreath.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
 .holiday-gift .nav-book::after {
   left: 50%;
-  top: -27px;
-  width: 190px;
-  height: 36px;
-  background: url('/holiday/nav-garland.webp') center / contain no-repeat;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
-}
-
-.holiday-gift .sticky-cta-bar__btn::before {
-  top: 0;
-  bottom: 0;
-  width: 9px;
-  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
-}
-.holiday-gift .sticky-cta-bar__btn::after {
+  top: -23px;
+  width: 76px;
+  height: 114px;
+  transform: translateX(-50%);
   background: url('/holiday/bow-full.webp') center / contain no-repeat;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-}
-
-/* Phones: the gold Check My Date button in the bottom bar. Its words fill the
-   middle, so the ribbon runs down the clear space left of them (text is about
-   8.6em wide and centred: this is the middle of the left gap). */
-.holiday-gift .sticky-cta-bar__btn::before,
-.holiday-gift .sticky-cta-bar__btn::after { left: clamp(14px, calc((100% - 8.6em) / 4), 40px); }
-.holiday-gift .sticky-cta-bar__btn::after {
-  top: -20px;
-  width: 78px;
-  height: 117px;
-  clip-path: polygon(0 0, 100% 0, 100% 28px, 0 28px, 0 72px, 100% 72px, 100% 100%, 0 100%);
-}
-/* Narrow phones: smaller bow so its left loop stays on screen */
-@media (max-width: 360px) {
-  .holiday-gift .sticky-cta-bar__btn::before { width: 7px; }
-  .holiday-gift .sticky-cta-bar__btn::after {
-    top: -15px;
-    width: 58px;
-    height: 87px;
-    clip-path: polygon(0 0, 100% 0, 100% 21px, 0 21px, 0 67px, 100% 67px, 100% 100%, 0 100%);
-  }
+  clip-path: polygon(0 0, 100% 0, 100% 27px, 0 27px, 0 54px, 100% 54px, 100% 100%, 0 100%);
 }
