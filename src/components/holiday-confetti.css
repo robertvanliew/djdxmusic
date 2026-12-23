@@ -113,3 +113,37 @@
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
   pointer-events: none;
 }
+
+
+/* Phone menu Book Now: the same gift box, larger (23% of the original), with
+   room above for the bow and below for the tails. */
+.holiday-gift .nav-drawer-links li:has(> .nav-drawer-book) {
+  overflow: visible;
+  margin: 58px 0 32px;
+}
+.holiday-gift .nav-drawer-links li .nav-drawer-book {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 197px;
+  height: 57px;
+  padding-top: 12px;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: #edc878 !important;
+}
+.holiday-gift .nav-drawer-links li .nav-drawer-book::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -25.3px;
+  top: -81.7px;
+  width: 257.6px;
+  height: 193.2px;
+  background: url('/holiday/book-now-gift-lg.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
