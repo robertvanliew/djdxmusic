@@ -78,37 +78,38 @@
 
 
 
-/* Gift wrap on the desktop menu Book Now button (HolidayGift.tsx): a velvet
-   ribbon down the gap between BOOK and NOW and a whole velvet bow on top
-   (public/holiday/bow-full.webp, 2:3, knot centre at 17% of its height). The
-   part of the tails that would cross the button is clipped away, so they seem
-   to run behind it and the words stay clear. Decorative only. */
+/* Desktop menu Book Now as a gift box (HolidayGift.tsx): gold-edged black box
+   tied with a red satin bow, cut from the owner's artwork
+   (public/holiday/book-now-gift.webp, shown at 14% of the original). The link
+   takes the size of the box in the picture and sits lower in the menu bar so
+   the bow fits above it. The words are real text, not part of the picture. */
 .holiday-gift .nav-book {
   position: relative;
-  word-spacing: 0.7em;     /* room for the ribbon between the two words */
-  /* the letter spacing after the last letter pushes the word gap right of centre */
-  --gift-shift: 0.24em;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 35px;
+  padding: 8px 0 0 0.06em;
+  border-color: transparent;
+  background: none;
+  transform: translateY(14px);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: #edc878;
 }
-.holiday-gift .nav-book::before,
-.holiday-gift .nav-book::after {
+.holiday-gift .nav-book:hover { background: none; color: #ffe6ad; }
+.holiday-gift .nav-book::before {
   content: '';
   position: absolute;
-  left: calc(50% + var(--gift-shift, 0px));
-  transform: translateX(-50%);
+  z-index: -1;
+  left: -16.4px;           /* picture offset, less the 1px border */
+  top: -50.7px;
+  width: 156.8px;
+  height: 117.6px;
+  background: url('/holiday/book-now-gift.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
   pointer-events: none;
-}
-.holiday-gift .nav-book::before {
-  top: -1px;
-  bottom: -1px;
-  width: 7px;
-  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
-}
-.holiday-gift .nav-book::after {
-  top: -19px;
-  width: 76px;
-  height: 114px;
-  background: url('/holiday/bow-full.webp') center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-  clip-path: polygon(0 0, 100% 0, 100% 27px, 0 27px, 0 50px, 100% 50px, 100% 100%, 0 100%);
 }

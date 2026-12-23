@@ -114,7 +114,7 @@ export default function HolidayConfetti() {
       {cardOpen && (
         <div className="hc-card" role="status">
           <p className="hc-title">Happy Holidays <span>from DJ DX</span></p>
-          <p className="hc-sub">Wishing you a joyful season and a great 2027.</p>
+          <p className="hc-sub">Wishing everyone a happy holiday and a happy 2027!</p>
           <button type="button" className="hc-close" aria-label="Close holiday greeting" onClick={() => setCardOpen(false)}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
