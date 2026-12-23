@@ -77,83 +77,29 @@
 }
 
 
-/* Gift-wrapped Book Now button (HolidayGift.tsx): a velvet ribbon down the
-   gap between BOOK and NOW, and a real velvet bow (cut from the Higgsfield
-   garland photo, public/holiday/bow.webp) tied on top. Purely decorative. */
-.holiday-gift .nav-book {
-  position: relative;
-  word-spacing: 0.7em;     /* room for the ribbon between the two words */
-  /* the letter spacing after the last letter pushes the word gap right of centre */
-  --gift-shift: 0.24em;
-}
-.holiday-gift .nav-book::before,
-.holiday-gift .nav-book::after {
-  content: '';
-  position: absolute;
-  left: calc(50% + var(--gift-shift, 0px));
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.holiday-gift .nav-book::before {
-  top: -1px;
-  bottom: -1px;
-  width: 7px;
-  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
-}
-.holiday-gift .nav-book::after {
-  top: -20px;
-  width: 90px;
-  height: 30px;
-  background: url('/holiday/bow.webp') center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-}
 
-/* Phones: the gold Check My Date button in the bottom bar gets the same wrap.
-   Its three words fill the middle, so the ribbon runs down the clear space to
-   the left of the words (halfway between the button edge and the text), and
-   the bow sits on top of it. */
-.holiday-gift .sticky-cta-bar__btn { position: relative; }
-.holiday-gift .sticky-cta-bar__btn::before,
-.holiday-gift .sticky-cta-bar__btn::after {
-  content: '';
-  position: absolute;
-  /* text is about 8.6em wide and centred: this is the middle of the left gap */
-  left: clamp(14px, calc((100% - 8.6em) / 4), 40px);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.holiday-gift .sticky-cta-bar__btn::before {
-  top: 0;
-  bottom: 0;
-  width: 9px;
-  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
-}
-.holiday-gift .sticky-cta-bar__btn::after {
-  top: -18px;
-  width: 78px;
-  height: 26px;
-  background: url('/holiday/bow.webp') center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-}
-/* Narrow phones: smaller bow so its left loop stays on screen */
-@media (max-width: 360px) {
-  .holiday-gift .sticky-cta-bar__btn::after { top: -14px; width: 60px; height: 20px; }
-  .holiday-gift .sticky-cta-bar__btn::before { width: 7px; }
-}
-
-/* Homepage hero: the gold Book for Your Event button gets the same wrap,
-   ribbon down the clear space left of the words, bow on top. */
+/* Gift wrap on the Book Now buttons (HolidayGift.tsx): a velvet ribbon down
+   the button and a whole velvet bow tied on top, its notched tails hanging
+   below like a wrapped present. The bow (public/holiday/bow-full.webp) is cut
+   from the Higgsfield garland photo. The stretch of tail that would cross the
+   button is clipped away, so the tails seem to run behind it and the words
+   stay clear. Bow image: 2:3, knot centre at 17% of its height. Decorative only. */
+.holiday-gift .nav-book,
+.holiday-gift .sticky-cta-bar__btn,
 .holiday-gift .hero .btn-gold { position: relative; }
+.holiday-gift .nav-book::before,
+.holiday-gift .nav-book::after,
+.holiday-gift .sticky-cta-bar__btn::before,
+.holiday-gift .sticky-cta-bar__btn::after,
 .holiday-gift .hero .btn-gold::before,
 .holiday-gift .hero .btn-gold::after {
   content: '';
   position: absolute;
-  left: 21px;              /* halfway between the button edge and the text */
   transform: translateX(-50%);
   pointer-events: none;
 }
+.holiday-gift .nav-book::before,
+.holiday-gift .sticky-cta-bar__btn::before,
 .holiday-gift .hero .btn-gold::before {
   top: 0;
   bottom: 0;
@@ -161,14 +107,72 @@
   background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
   box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
 }
+.holiday-gift .nav-book::after,
+.holiday-gift .sticky-cta-bar__btn::after,
+.holiday-gift .hero .btn-gold::after {
+  background: url('/holiday/bow-full.webp') center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+/* Desktop menu: ribbon in the gap between BOOK and NOW */
+.holiday-gift .nav-book {
+  word-spacing: 0.7em;     /* room for the ribbon between the two words */
+  /* the letter spacing after the last letter pushes the word gap right of centre */
+  --gift-shift: 0.24em;
+}
+.holiday-gift .nav-book::before,
+.holiday-gift .nav-book::after { left: calc(50% + var(--gift-shift, 0px)); }
+.holiday-gift .nav-book::before { top: -1px; bottom: -1px; width: 7px; }
+.holiday-gift .nav-book::after {
+  top: -19px;
+  width: 76px;
+  height: 114px;
+  clip-path: polygon(0 0, 100% 0, 100% 27px, 0 27px, 0 50px, 100% 50px, 100% 100%, 0 100%);
+}
+
+/* Phones: the gold Check My Date button in the bottom bar. Its words fill the
+   middle, so the ribbon runs down the clear space left of them (text is about
+   8.6em wide and centred: this is the middle of the left gap). */
+.holiday-gift .sticky-cta-bar__btn::before,
+.holiday-gift .sticky-cta-bar__btn::after { left: clamp(14px, calc((100% - 8.6em) / 4), 40px); }
+.holiday-gift .sticky-cta-bar__btn::after {
+  top: -20px;
+  width: 78px;
+  height: 117px;
+  clip-path: polygon(0 0, 100% 0, 100% 28px, 0 28px, 0 72px, 100% 72px, 100% 100%, 0 100%);
+}
+/* Narrow phones: smaller bow so its left loop stays on screen */
+@media (max-width: 360px) {
+  .holiday-gift .sticky-cta-bar__btn::before { width: 7px; }
+  .holiday-gift .sticky-cta-bar__btn::after {
+    top: -15px;
+    width: 58px;
+    height: 87px;
+    clip-path: polygon(0 0, 100% 0, 100% 21px, 0 21px, 0 67px, 100% 67px, 100% 100%, 0 100%);
+  }
+}
+
+/* Homepage hero: Book for Your Event, ribbon halfway between the button
+   edge and the words */
+.holiday-gift .hero .btn-gold::before,
+.holiday-gift .hero .btn-gold::after { left: 21px; }
 .holiday-gift .hero .btn-gold::after {
   top: -20px;
-  width: 90px;
-  height: 30px;
-  background: url('/holiday/bow.webp') center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  width: 78px;
+  height: 117px;
+  clip-path: polygon(0 0, 100% 0, 100% 28px, 0 28px, 0 68px, 100% 68px, 100% 100%, 0 100%);
+}
+/* Phones: a smaller bow; its tail tips drape over the empty top-left corner
+   of Hear the Music just below, clear of its words. */
+@media (max-width: 640px) {
+  .holiday-gift .hero .btn-gold::after {
+    top: -15px;
+    width: 58px;
+    height: 87px;
+    clip-path: polygon(0 0, 100% 0, 100% 21px, 0 21px, 0 61px, 100% 61px, 100% 100%, 0 100%);
+  }
 }
 @media (max-width: 360px) {
   .holiday-gift .hero .btn-gold::before { left: 11px; width: 7px; }
-  .holiday-gift .hero .btn-gold::after { left: 11px; top: -15px; width: 66px; height: 22px; }
+  .holiday-gift .hero .btn-gold::after { left: 11px; }
 }
