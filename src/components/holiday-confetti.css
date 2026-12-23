@@ -78,35 +78,37 @@
 
 
 
-/* Holiday decoration on the desktop menu Book Now button (HolidayGift.tsx).
-   Decorative only; nothing here changes the button's size or layout.
-   - A rectangular wreath built from the real pine garland in the Higgsfield
-     photo (lights, ornaments, pinecones, small velvet bows), public/holiday/
-     nav-wreath.webp: 140x57 around the 114x31 box, 18px thick, so it reaches
-     13px outside the box and 5px inside, clear of the letters.
-   - The whole velvet bow on top (public/holiday/bow-full.webp, 2:3, knot
-     centre at 17% of its height), its knot on the top of the wreath. The part
-     of its tails that would cross the box is clipped away, so they seem to
-     run behind it and hang out below. */
-.holiday-gift .nav-book { position: relative; }
+/* Gift wrap on the desktop menu Book Now button (HolidayGift.tsx): a velvet
+   ribbon down the gap between BOOK and NOW and a whole velvet bow on top
+   (public/holiday/bow-full.webp, 2:3, knot centre at 17% of its height). The
+   part of the tails that would cross the button is clipped away, so they seem
+   to run behind it and the words stay clear. Decorative only. */
+.holiday-gift .nav-book {
+  position: relative;
+  word-spacing: 0.7em;     /* room for the ribbon between the two words */
+  /* the letter spacing after the last letter pushes the word gap right of centre */
+  --gift-shift: 0.24em;
+}
 .holiday-gift .nav-book::before,
 .holiday-gift .nav-book::after {
   content: '';
   position: absolute;
+  left: calc(50% + var(--gift-shift, 0px));
+  transform: translateX(-50%);
   pointer-events: none;
 }
 .holiday-gift .nav-book::before {
-  inset: -13px;
-  background: url('/holiday/nav-wreath.webp') center / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+  top: -1px;
+  bottom: -1px;
+  width: 7px;
+  background: linear-gradient(90deg, #4e0811, #a3192b 30%, #c93044 50%, #8d1422 72%, #4e0811);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
 }
 .holiday-gift .nav-book::after {
-  left: 50%;
-  top: -23px;
+  top: -19px;
   width: 76px;
   height: 114px;
-  transform: translateX(-50%);
   background: url('/holiday/bow-full.webp') center / contain no-repeat;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
-  clip-path: polygon(0 0, 100% 0, 100% 27px, 0 27px, 0 54px, 100% 54px, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 27px, 0 27px, 0 50px, 100% 50px, 100% 100%, 0 100%);
 }
