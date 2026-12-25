@@ -19,6 +19,7 @@ import HolidayBoot from './components/HolidayBoot.tsx'
 import { trackPageView } from './lib/analytics.ts'
 import { initTrackingPixelsDeferred } from './lib/pixels.ts'
 import { captureAiReferral } from './lib/aiReferral.ts'
+import { initDateFields } from './lib/dateFields.ts'
 
 // /plan links carry the client's name and date in the query string. An inline
 // script in index.html already moved it into window.__planQuery before Google
@@ -33,6 +34,7 @@ if (isPlan && window.location.search) {
 // domain=localhost, loading at page start and throwing console errors.
 if (!isPlan && !(window as Window & { __PRERENDER?: boolean }).__PRERENDER) initTrackingPixelsDeferred()
 captureAiReferral()
+if (!(window as Window & { __PRERENDER?: boolean }).__PRERENDER) initDateFields()
 
 // Lazy load all non-home routes — they only download when first visited.
 // Each lazy page carries its own Suspense boundary (it used to be one boundary

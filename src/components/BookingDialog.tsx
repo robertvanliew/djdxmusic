@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Heart, Briefcase, PartyPopper, Sparkles, Music, MessageCircle, ChevronLeft, ChevronRight, X, Check } from 'lucide-react';
+import { Heart, Briefcase, PartyPopper, Sparkles, Music, MessageCircle, ChevronLeft, X, Check } from 'lucide-react';
 import { BOOKED_DATES } from '../data/availability';
-import { useHolds, isoDate } from '../lib/nights';
+import { useHolds } from '../lib/nights';
+import { CALENDAR_THEME, nightStatus } from '../lib/dateFields';
+import { mount } from '../lib/nightCalendar';
 import { STARTING_PRICES, FORM_TYPE_TO_PRICE } from '../lib/pricing';
 import { submitQuickInquiry } from '../lib/quickInquiry';
 import { trackEvent } from '../lib/analytics';
@@ -34,58 +36,34 @@ const PRICE_LINE: Record<string, string> = {
   duo: 'DJ with live violin starts at $3,500.',
 };
 const UNDECIDED = 'Date not decided';
-const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 type Status = 'open' | 'held' | 'booked';
 
 function Calendar({ value, onPick, held }: { value: string; onPick: (iso: string) => void; held: Record<string, number> }) {
-  const today = useMemo(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }, []);
-  const [view, setView] = useState(() => {
-    const d = value && value !== UNDECIDED ? new Date(`${value}T12:00:00`) : today;
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  });
-  const min = new Date(today.getFullYear(), today.getMonth(), 1);
-  const max = new Date(today.getFullYear() + 2, today.getMonth(), 1);
-  const days = useMemo(() => {
-    const first = new Date(view.getFullYear(), view.getMonth(), 1);
-    const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-    const cells: (Date | null)[] = Array.from({ length: first.getDay() }, () => null);
-    for (let i = 1; i <= n; i++) cells.push(new Date(view.getFullYear(), view.getMonth(), i));
-    return cells;
-  }, [view]);
-  const shift = (d: number) => setView(v => new Date(v.getFullYear(), v.getMonth() + d, 1));
-  const label = view.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const box = useRef<HTMLDivElement>(null);
+  const now = useRef({ value, onPick, held });
+  const cal = useRef<ReturnType<typeof mount> | null>(null);
+  useEffect(() => { now.current = { value, onPick, held }; });
+  useEffect(() => {
+    cal.current = mount(box.current!, {
+      theme: { ...CALENDAR_THEME, bg: 'transparent', r: '12px' },
+      value: now.current.value === UNDECIDED ? '' : now.current.value,
+      compact: true,
+      status: iso => nightStatus(iso, now.current.held),
+      onPick: iso => {
+        now.current.onPick(iso);
+        // Bring the answer and the "Hold this date" button into view.
+        requestAnimationFrame(() => requestAnimationFrame(() => box.current?.closest('.bk-step')?.querySelector('.bk-actions')?.scrollIntoView({ block: 'end', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+      },
+    });
+    if (window.matchMedia('(hover: hover)').matches) box.current!.focus({ preventScroll: true }); // ready for typing
+    return () => cal.current?.destroy();
+  }, []);
+  useEffect(() => { cal.current?.redraw(); }, [held]);
 
   return (
-    <div className="bk-cal">
-      <div className="bk-cal-head">
-        <button type="button" className="bk-icon-btn" onClick={() => shift(-1)} disabled={view <= min} aria-label="Previous month"><ChevronLeft size={18} /></button>
-        <span className="bk-cal-month" aria-live="polite">{label}</span>
-        <button type="button" className="bk-icon-btn" onClick={() => shift(1)} disabled={view >= max} aria-label="Next month"><ChevronRight size={18} /></button>
-      </div>
-      <div className="bk-cal-grid" role="grid" aria-label={label}>
-        {WEEKDAYS.map((w, i) => <span key={i} className="bk-cal-dow" aria-hidden="true">{w}</span>)}
-        {days.map((d, i) => {
-          if (!d) return <span key={`e${i}`} />;
-          const iso = isoDate(d);
-          const past = d < today;
-          const st: Status = BOOKED_DATES.includes(iso) ? 'booked' : held[iso] ? 'held' : 'open';
-          const weekend = d.getDay() === 5 || d.getDay() === 6;
-          return (
-            <button
-              key={iso}
-              type="button"
-              disabled={past}
-              onClick={() => onPick(iso)}
-              className={`bk-day bk-day--${st}${weekend ? ' is-weekend' : ''}${value === iso ? ' is-picked' : ''}`}
-              aria-pressed={value === iso}
-              aria-label={`${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}${st === 'booked' ? ', booked' : st === 'held' ? ', on hold' : ''}`}
-            >
-              {d.getDate()}
-            </button>
-          );
-        })}
-      </div>
+    <div>
+      <div ref={box} />
       <div className="bk-legend" aria-hidden="true">
         <span><i className="bk-dot bk-dot--open" />Open to requests</span>
         <span><i className="bk-dot bk-dot--held" />On hold</span>
