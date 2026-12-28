@@ -15,18 +15,18 @@ export default function Sweet16HudsonValley() {
   return (
     <>
       <Helmet>
-        <title>Hudson Valley Sweet 16 & Birthday DJ: Red Hook, Kingston, New Paltz</title>
-        <meta name="description" content="Sweet 16 and birthday party DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
+        <title>Hudson Valley Sweet 16 & Birthday DJ | Kingston, New Paltz</title>
+        <meta name="description" content="Sweet 16 and birthday DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits and a grand entrance. From $1,500." />
         <link rel="canonical" href="https://djdxmusic.com/sweet-16-dj-hudson-valley-ny" />
-        <meta property="og:title" content="Hudson Valley Sweet 16 & Birthday DJ: Red Hook, Kingston, New Paltz" />
-        <meta property="og:description" content="Sweet 16 and birthday party DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
+        <meta property="og:title" content="Hudson Valley Sweet 16 & Birthday DJ | Kingston, New Paltz" />
+        <meta property="og:description" content="Sweet 16 and birthday DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits and a grand entrance. From $1,500." />
         <meta property="og:url" content="https://djdxmusic.com/sweet-16-dj-hudson-valley-ny" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Hudson Valley Sweet 16 & Birthday DJ: Red Hook, Kingston, New Paltz" />
-        <meta name="twitter:description" content="Sweet 16 and birthday party DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits, a grand entrance on the mic and planning with parents. From $1,500." />
+        <meta name="twitter:title" content="Hudson Valley Sweet 16 & Birthday DJ | Kingston, New Paltz" />
+        <meta name="twitter:description" content="Sweet 16 and birthday DJ for Red Hook, Kingston, New Paltz, Saugerties, Millbrook and Putnam County. Clean edits and a grand entrance. From $1,500." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[

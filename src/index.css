@@ -9939,3 +9939,12 @@ p { text-wrap: pretty; }
 .video-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 18px 0 0; }
 .video-caption-title { font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.45rem); color: var(--white); letter-spacing: -0.01em; }
 .video-caption-meta { font-size: 0.8rem; color: var(--grey-2); font-variant-numeric: tabular-nums; }
+
+/* Store links under a song (/music). */
+.rl-listen { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 1px; }
+.rl-listen a { padding: 5px 0; font-size: 12px; color: var(--gold2); text-decoration: none; }
+.rl-listen a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .rl-listen a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+#rl-vault .rl-section-count, #rl-singles .rl-section-count { flex-shrink: 1; }
+.rl-track-play.rl-track-play--out { background: transparent; color: var(--gold2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent); }
+.rl-page .rl-track-feat { color: color-mix(in srgb, var(--white) 62%, transparent); }

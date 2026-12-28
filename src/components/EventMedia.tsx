@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox';
+import { WaveStrip } from './Wave';
 import { pageForSrc, thumbOf } from '../data/photoPages';
 import { videoPageForSrc } from '../data/videoPages';
 import { isCourtesy } from '../lib/mediaRights';
@@ -79,6 +80,7 @@ function InViewVideo({ m }: { m: Media }) {
     return () => io.disconnect();
   }, [reduce]);
   return (
+    <>
     <video
       ref={ref}
       data-lb
@@ -95,6 +97,8 @@ function InViewVideo({ m }: { m: Media }) {
       aria-label={m.credit ? `${m.alt}. Video: ${m.credit}` : m.alt}
       {...rightsAttrs(m)}
     />
+    <WaveStrip src={m.src} video={ref} />
+    </>
   );
 }
 
@@ -111,7 +115,7 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   const sizes = lead ? '(max-width: 700px) 100vw, 640px' : '(max-width: 700px) 50vw, 320px';
   return (
     <motion.figure
-      className={`em-tile${lead ? ' em-tile--lead' : ''}`}
+      className={`em-tile${lead ? ' em-tile--lead' : ''}${m.kind === 'video' ? ' em-tile--wave' : ''}`}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}

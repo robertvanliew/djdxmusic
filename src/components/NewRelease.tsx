@@ -18,7 +18,7 @@ export const RELEASE = {
   page: 'https://soulshadesmusic.com/get-up',
   presave: 'https://too.fm/wjy0w4',
   spotify: 'https://open.spotify.com/artist/2GES5fSFNcx25lv9RFcQjP',
-  apple: 'https://music.apple.com/us/artist/soul-shades/1783698611',
+  apple: 'https://music.apple.com/us/album/6836767201?i=6836767202',
   teaser: 'https://www.youtube.com/watch?v=Bu575Z1D1o8',
   cover: '/releases/get-up.jpg',
 };
@@ -40,7 +40,7 @@ export const releaseJsonLd = {
     composer: [{ '@type': 'Person', name: 'Julie Schatz' }, { '@id': 'https://djdxmusic.com/#djdx', name: 'DJ DX' }],
   },
   recordLabel: { '@type': 'Organization', name: 'Soul Shades Music' },
-  sameAs: [RELEASE.page],
+  sameAs: [RELEASE.page, RELEASE.apple, 'https://www.youtube.com/watch?v=kG-cZaHpAVo'],
 };
 
 function useCountdown(target: Date) {

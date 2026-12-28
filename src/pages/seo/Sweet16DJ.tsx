@@ -17,7 +17,7 @@ export default function Sweet16DJ() {
     <>
       <Helmet>
         <title>Sweet 16 DJ NYC & NJ | Sweet Sixteen DJs From $1,500 | DJ DX</title>
-        <meta name="description" content="Sweet 16 DJ for New York City and New Jersey, from $1,500. Hip-hop, pop, Afrobeats and the songs teens actually listen to, plus grand entrance and hype coordination." />
+        <meta name="description" content="Sweet 16 DJ for New York City and New Jersey, from $1,500. Hip-hop, pop, Afrobeats and the songs teens actually listen to, plus a hosted grand entrance." />
         <link rel="canonical" href="https://djdxmusic.com/sweet-16-dj-nyc-nj" />
         <meta property="og:title" content="Sweet 16 DJ NYC & NJ | Sweet Sixteen DJs From $1,500" />
         <meta property="og:description" content="Professional sweet 16 DJ in New York and New Jersey. DJ DX plays hip-hop, pop, Afrobeats, and all the songs teens are actually listening to. Custom sets, grand entrance coordination." />

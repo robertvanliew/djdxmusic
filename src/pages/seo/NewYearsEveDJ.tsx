@@ -1,3 +1,4 @@
+import { WaveVideo } from '../../components/Wave';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SiteNav from '../../components/SiteNav';
@@ -211,7 +212,7 @@ export default function NewYearsEveDJ() {
               Want live violin over the countdown? That is <Link to="/violin-dj-duo-nyc-nj" style={{ color: 'var(--gold)' }}>Soul Shades</Link>.
             </p>
           </div>
-          <video controls playsInline preload="none" poster="/videos/argyle-new-years-eve-2025-dj-dx-soul-shades-poster.jpg" src="/videos/argyle-new-years-eve-2025-dj-dx-soul-shades.mp4"
+          <WaveVideo preload="none" poster="/videos/argyle-new-years-eve-2025-dj-dx-soul-shades-poster.jpg" src="/videos/argyle-new-years-eve-2025-dj-dx-soul-shades.mp4"
             aria-label="New Year's Eve 2025 at The Argyle, Chelsea NYC: DJ DX and Soul Shades" width={720} height={1280} />
         </div>
       </section>

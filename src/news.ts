@@ -30,7 +30,7 @@ export const newsPosts: NewsPost[] = [
     displayDate: 'December 17, 2026',
     category: 'Release',
     excerpt: 'Get Up, the new single from Soul Shades, is a soul house duet written and sung by Julie Schatz and DJ DX. It came out on Friday, December 18, 2026, and is streaming now.',
-    metaDescription: 'Get Up, the new Soul Shades single: a soul house duet written and sung by Julie Schatz and DJ DX. Out now on Spotify, Apple Music and YouTube, released December 18, 2026.',
+    metaDescription: 'Get Up, the new Soul Shades single: a soul house duet written and sung by Julie Schatz and DJ DX. Out since December 18, 2026 on Spotify and Apple Music.',
     image: '/releases/get-up.jpg',
     imageAlt: 'Get Up by Soul Shades, cover art: a blue New York skyline under a burst of orange light',
     tags: ['Soul Shades', 'Get Up', 'New Release', 'Soul House', 'Deep House'],

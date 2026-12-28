@@ -12,7 +12,7 @@ import { recordLicenseVisit } from '../lib/proofTracking';
 // src/lib/mediaRights.ts and the EPK's "Photo credits and use" note.
 
 const TITLE = 'Photo and Video Licensing | DJ DX';
-const DESC = 'Who owns the photos and videos on djdxmusic.com, how to credit them, and how to request permission to use one. Most are © DJ DX; Saks photos are © Linsey Kromer.';
+const DESC = 'Who owns the photos and videos on djdxmusic.com, how to credit them and how to ask to use one. Most are © DJ DX; Saks photos are © Linsey Kromer.';
 const MAIL = 'mailto:bookings@djdxmusic.com?subject=Photo%20or%20video%20license%20request&body=Which%20photo%20or%20video%20(page%20link)%3A%0AWhere%20it%20will%20appear%3A%0ADates%3A%0AYour%20name%20and%20organization%3A';
 
 export default function MediaLicense() {

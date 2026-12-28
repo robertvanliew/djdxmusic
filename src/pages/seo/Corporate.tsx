@@ -1,3 +1,4 @@
+import { WaveVideo } from '../../components/Wave';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SiteNav from '../../components/SiteNav';
@@ -150,7 +151,7 @@ export default function Corporate() {
   return (
     <>
       <Helmet>
-        <title>Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800</title>
+        <title>Corporate Event DJ NYC | Office Party DJ From $2,800</title>
         <meta name="description" content="Corporate DJ for NYC office parties, galas and client events. Recent: Baron Capital at The Met, Contentsquare, Saks Fifth Avenue. From $2,800. COI ready." />
         <link rel="canonical" href="https://djdxmusic.com/corporate-event-dj-nyc-nj-ct" />
         <meta property="og:title" content="Corporate Event DJ NYC | Corporate &amp; Office Party DJ From $2,800" />
@@ -396,11 +397,9 @@ export default function Corporate() {
 
           <div className="cb-gallery">
             <div className="cb-shot cb-shot--vertical-video sr" data-sr-delay="0.05s">
-              <video
+              <WaveVideo
                 src="/videos/corporate-dj-manhattan-office-party-nyc.mp4"
                 poster="/corporate-dj-manhattan-office-party-nyc-poster.jpg"
-                controls
-                playsInline
                 preload="none"
                 aria-label={`Corporate event DJ Manhattan — highlights from the ${RECENT_CLIENT} office party in Midtown NYC`}
               />

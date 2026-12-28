@@ -1,0 +1,53 @@
+/* The wave player (src/components/Wave.tsx). */
+.wv { position: relative; display: block; width: 100%; overflow: hidden; background: #000; color: #f6f2e8; }
+.wv > video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.wv:fullscreen { width: 100vw; height: 100vh; max-width: none; max-height: none; border-radius: 0; aspect-ratio: auto !important; }
+.wv:fullscreen > video { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+
+.wv-bar { display: flex; align-items: center; gap: 4px; min-width: 0; color: #f6f2e8; font-family: var(--font-body); }
+.wv > .wv-bar { position: absolute; inset: auto 0 0; z-index: 2; padding: 40px 6px 6px; background: linear-gradient(to top, rgba(10,8,5,.86), rgba(10,8,5,.5) 55%, transparent); }
+.wv-line { flex: 1; min-width: 0; height: 44px; padding: 5px 0; cursor: pointer; touch-action: pan-y; outline: none; border-radius: 4px; }
+.wv-line canvas { display: block; width: 100%; height: 100%; }
+.wv .wv-line:focus-visible, .wv-bar .wv-line:focus-visible { outline: 2px solid var(--gold); outline-offset: 0; box-shadow: none; }
+.wv-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: color 160ms ease, transform 160ms cubic-bezier(.23,1,.32,1); }
+.wv-btn:active { transform: scale(.94); }
+.wv-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.wv-time { flex: none; min-width: 34px; padding-left: 6px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) { .wv-btn:hover { color: var(--gold2); } }
+
+/* Narrow clips (most are vertical): the wave gets the full width, buttons sit under it. */
+.wv { container-type: inline-size; }
+@container (max-width: 420px) {
+  .wv-bar { flex-wrap: wrap; row-gap: 0; }
+  .wv > .wv-bar { padding: 36px 10px 4px; }
+  .wv-line { order: -1; flex: 1 0 100%; }
+  .wv-time { margin-right: auto; padding-left: 0; text-align: left; }
+}
+
+/* Under a photo-viewer clip the bar stands on its own. */
+.phv-cap > .wv-bar { margin: 0 auto 12px; text-align: left; }
+
+/* Tiles and posters */
+.wv-strip { display: block; pointer-events: none; }
+.em-tile > .wv-strip { position: absolute; z-index: 2; left: 16px; bottom: 12px; width: calc(100% - 32px); height: 20px; }
+.em-tile--wave .em-cap { padding-bottom: 40px; }
+.em-tile--lead > .wv-strip { left: 22px; bottom: 16px; width: calc(100% - 44px); height: 30px; }
+.em-tile--lead.em-tile--wave .em-cap { padding-bottom: 56px; }
+.vw-thumb > .wv-strip { position: absolute; left: 10px; bottom: 10px; width: calc(100% - 78px); height: 24px; }
+.vw-thumb:has(.wv-strip) .vw-len { left: auto; right: 8px; }
+.vw-thumb::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(to top, rgba(10,8,5,.78), transparent); pointer-events: none; }
+.vw-thumb > .wv-strip, .vw-thumb > .vw-len { z-index: 1; }
+.al-video-play > .wv-strip { position: absolute; left: 16px; bottom: 12px; width: calc(100% - 88px); height: 32px; }
+.al-video-play::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(to top, rgba(10,8,5,.78), transparent); }
+.al-video-play > .wv-strip, .al-video-play > .al-video-len, .al-video-play > .al-video-mark { z-index: 1; }
+.video-play-overlay > .wv-strip { position: absolute; z-index: 2; left: 4%; bottom: 5%; width: 92%; height: 11%; }
+
+/* Where each player sits */
+.cb-shot > .wv, .al-video-frame > .wv, .video-embed-wrap > .wv { height: 100%; }
+.vn-video .wv, .nye-proof .wv { border-radius: 12px; }
+.nye-proof .wv { max-width: 320px; aspect-ratio: 720 / 1280; justify-self: center; }
+.nye-proof .wv > video { max-width: none; border-radius: 0; }
+.vn-video .wv > video { height: 100%; border-radius: 0; }
+.phr-frame.vw-frame { z-index: 1; }
+.vw-frame .wv { box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+.vw-frame .wv > video { width: 100%; height: 100%; max-height: none; box-shadow: none; }

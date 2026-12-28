@@ -8,6 +8,7 @@ import { useCart, CartFab, CartPanel } from '../components/CartContext';
 import { usePlayer } from '../components/PlayerContext';
 import type { Track } from '../catalog';
 import NewRelease from '../components/NewRelease';
+import { MADE_FROM_SCRATCH_LINKS, SINGLES, UNFORTUNATE_CHILD, appleUrl, musicSchema, youtubeUrl, type OfficialSong } from '../data/releases';
 
 /* ── Types ── */
 interface ReleaseTrack {
@@ -42,7 +43,7 @@ const albums: Release[] = [
       { title: 'In The Park',       featuring: 'DJ Madden',                preview: '/previews/tuc-in-the-park.mp3' },
       { title: 'Left Right',        featuring: 'DJ Madden',                preview: '/previews/tuc-left-right.mp3' },
       { title: 'Many Dreams',       featuring: 'DJ Madden',                preview: '/previews/tuc-many-dreams.mp3' },
-      { title: 'Shot Down',                                                 preview: '/previews/tuc-shot-down.mp3' },
+      { title: 'Shot Down',         featuring: 'Simeon Gold',              preview: '/previews/tuc-shot-down.mp3' },
       { title: 'Summer Solstice',   featuring: 'Goldie & Kate Kilbourne',  preview: '/previews/tuc-summer-solstice.mp3' },
       { title: 'The Chorus',                                                preview: '/previews/tuc-the-chorus.mp3' },
       { title: "Thug Doesn't Rest", featuring: 'Goldie',                   preview: '/previews/tuc-thug-doesnt-rest.mp3' },
@@ -69,22 +70,17 @@ const albums: Release[] = [
   },
 ];
 
-const singles: ReleaseTrack[] = [
+/* Remixes, blends and collaborations sold here but not on the stores as DJ DX
+   releases. They stay out of the song data Google reads (src/data/releases.ts). */
+const vault: ReleaseTrack[] = [
   { title: 'Hello',                featuring: 'Adele',               preview: '/previews/single-adele-feat.-dj-dx--hello.mp3' },
   { title: 'My Baby',              featuring: 'El DaBarge',           preview: '/previews/single-el-dabarge--my-baby.mp3' },
-  { title: 'Run Bro',              featuring: 'Nadia Gold',           preview: '/previews/single-nadia-gold--run-bro.mp3' },
-  { title: '1000 Reasons',         featuring: 'DJ Madden',            preview: '/previews/single-1000-reasons-feat.-dj-madden.mp3' },
-  { title: 'Blessings',                                               preview: '/previews/single-blessings.mp3' },
-  { title: 'Chick',                featuring: 'Marc Ronin',           preview: '/previews/single-chick.mp3' },
-  { title: 'I Will',                                                  preview: '/previews/single-i-will.mp3' },
-  { title: 'Keep Me Going',        featuring: 'Pooh Bear, DJ Madden', preview: '/previews/single-dj-dx-feat.-pooh-bear-dj-madden--keep-me-going.mp3' },
   { title: 'Make It a Better Day', featuring: '2Pac',                 preview: '/previews/single-2-pac--make-it-a-better-day.mp3' },
   { title: 'Two of Us',            featuring: 'Bill Withers',         preview: '/previews/single-bill-withers--two-of-us.mp3' },
   { title: "I'm Outstanding",      featuring: 'Catamounts',           preview: '/previews/single-catamounts--im-outstanding.mp3' },
   { title: 'Crime Side',           featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--crime-side.mp3' },
   { title: 'How Deep Is Our Bond', featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--how-deep-is-our-bond.mp3' },
   { title: 'March It Out',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--march-it-out.mp3' },
-  { title: 'Stop Playing',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--stop-playing.mp3' },
   { title: 'Radio Shook',          featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--radio-shook.mp3' },
   { title: 'This Is Hip-Hop',      featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--this-is-hip-hop.mp3' },
   { title: 'When I Rhyme',         featuring: 'DJ Madden',            preview: '/previews/single-dj-madden--when-i-rhyme.mp3' },
@@ -119,6 +115,17 @@ const ShareIcon = () => (
     <line x1="12" y1="2" x2="12" y2="15"/>
   </svg>
 );
+
+/** Where to hear the official release. */
+function Listen({ song, title }: { song?: Pick<OfficialSong, 'apple' | 'youtube'>; title: string }) {
+  const links = song ? ([['Apple Music', appleUrl(song)], ['YouTube', youtubeUrl(song)]] as const).filter(l => l[1]) : [];
+  if (!links.length) return null;
+  return (
+    <span className="rl-listen">
+      {links.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} on ${name}`}>{name}</a>)}
+    </span>
+  );
+}
 
 /* ── Component ── */
 export default function Music() {
@@ -199,95 +206,70 @@ export default function Music() {
     }
   }
 
+  /** One row of the Singles or Vault table. Buying and previews need an audio file here. */
+  function row(kind: string, track: ReleaseTrack, i: number, song?: OfficialSong) {
+    const cartTrack = getSingleTrack(track);
+    const inCart = cart.some(t => t.id === cartTrack.id);
+    const listen = song && (youtubeUrl(song) ?? appleUrl(song));
+    const meta = [song?.by, track.featuring && `feat. ${track.featuring}`, song?.released.slice(0, 4)].filter(Boolean).join(' · ');
+    return (
+      <div key={track.title} className={`rl-single-row${playingPreview === track.preview ? ' rl-single-row--playing' : ''}`}>
+        {track.preview ? (
+        <button
+          className="rl-track-play"
+          onClick={e => playPreview(e, cartTrack)}
+          aria-label={playingPreview === track.preview && isPlaying ? 'Pause' : 'Play preview'}
+        >
+          {playingPreview === track.preview && isPlaying ? <PauseIcon /> : <PlayIcon />}
+        </button>
+        ) : listen ? (
+          <a className="rl-track-play rl-track-play--out" href={listen} target="_blank" rel="noopener noreferrer" aria-label={`Listen to ${track.title} on ${song?.youtube ? 'YouTube' : 'Apple Music'}`}><PlayIcon /></a>
+        ) : <span />}
+        <span className="rl-track-num">{String(i + 1).padStart(2, '0')}</span>
+        <div className="rl-track-info">
+          <span className="rl-track-title">{track.title}</span>
+          {meta && <span className="rl-track-feat">{meta}</span>}
+          <Listen title={track.title} song={song} />
+        </div>
+        <div className="rl-track-actions">
+          <button
+            className="rl-share-btn"
+            onClick={e => handleShare(e, track.title, `${kind}-${i}`)}
+            aria-label={`Share ${track.title}`}
+          >
+            <ShareIcon />
+            <span>Share</span>
+            {toastKey === `${kind}-${i}` && <span className="rl-share-toast">Link Copied!</span>}
+          </button>
+          {track.preview && (
+          <button
+            className={`rl-track-buy${inCart ? ' rl-track-buy--added' : ''}`}
+            onClick={e => addToCart(e, cartTrack)}
+          >
+            {inCart ? '✓' : 'Buy'}
+          </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="rl-page">
       <Helmet>
-        <title>DJ DX — Discography | Albums, Singles & Productions</title>
-        <meta name="description" content="Browse the full DJ DX discography — albums, singles, and original productions. Preview and buy exclusive tracks from New York/New Jersey DJ and producer DJ DX." />
+        <title>DJ DX Discography | Albums, Singles & Productions</title>
+        <meta name="description" content="Every DJ DX album and single with links to Apple Music and YouTube, plus remixes and collaborations. Preview 40 seconds of each track and buy exclusives." />
         <link rel="canonical" href="https://djdxmusic.com/music" />
         <meta property="og:type" content="music.musician" />
         <meta property="og:url" content="https://djdxmusic.com/music" />
-        <meta property="og:title" content="DJ DX — Discography | Albums, Singles & Productions" />
+        <meta property="og:title" content="DJ DX Discography | Albums, Singles & Productions" />
         <meta property="og:description" content="Browse the full DJ DX discography — albums, singles, and original productions. Preview and buy exclusive tracks." />
         <meta property="og:image" content="https://djdxmusic.com/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="DJ DX — Discography | Albums, Singles & Productions" />
+        <meta name="twitter:title" content="DJ DX Discography | Albums, Singles & Productions" />
         <meta name="twitter:description" content="Browse the full DJ DX discography — albums, singles, and original productions." />
         <meta name="twitter:image" content="https://djdxmusic.com/og-image.jpg" />
-        <script type="application/ld+json">{`[
-          {
-            "@context": "https://schema.org",
-            "@type": "MusicAlbum",
-            "name": "The Unfortunate Child",
-            "url": "https://djdxmusic.com/music",
-            "datePublished": "2014-05-21",
-            "genre": "Hip-Hop",
-            "image": "https://djdxmusic.com/covers/the-unfortunate-child.png",
-            "byArtist": {"@type": "MusicGroup", "name": "DJ DX", "url": "https://djdxmusic.com/"},
-            "track": [
-              {"@type": "MusicRecording", "name": "Deep Inside", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Goldie"}},
-              {"@type": "MusicRecording", "name": "In The Park", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Left Right", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Many Dreams", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Shot Down", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
-              {"@type": "MusicRecording", "name": "Summer Solstice", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Goldie & Kate Kilbourne"}},
-              {"@type": "MusicRecording", "name": "The Chorus", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
-              {"@type": "MusicRecording", "name": "Thug Doesn't Rest", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Goldie"}}
-            ]
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "MusicAlbum",
-            "name": "Made From Scratch",
-            "url": "https://djdxmusic.com/music",
-            "datePublished": "2015-08-31",
-            "genre": "Hip-Hop",
-            "image": "https://djdxmusic.com/covers/made-from-scratch.jpg",
-            "byArtist": {"@type": "MusicGroup", "name": "DJ DX", "url": "https://djdxmusic.com/"},
-            "track": [
-              {"@type": "MusicRecording", "name": "So Simple", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}},
-              {"@type": "MusicRecording", "name": "Ninja of Rap", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "You Don't Stop", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Tape Pop", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden & Beast Mode Billy"}},
-              {"@type": "MusicRecording", "name": "Don't Worry", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Bond", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Shining Stars", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Twerk It", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}},
-              {"@type": "MusicRecording", "name": "Riots", "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}
-            ]
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": "DJ DX — Singles & Productions",
-            "url": "https://djdxmusic.com/music",
-            "itemListElement": [
-              {"@type": "ListItem", "position": 1,  "item": {"@type": "MusicRecording", "name": "Hello",                "byArtist": {"@type": "MusicGroup", "name": "Adele ft. DJ DX"}}},
-              {"@type": "ListItem", "position": 2,  "item": {"@type": "MusicRecording", "name": "My Baby",             "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. El DaBarge"}}},
-              {"@type": "ListItem", "position": 3,  "item": {"@type": "MusicRecording", "name": "Run Bro",             "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Nadia Gold"}}},
-              {"@type": "ListItem", "position": 4,  "item": {"@type": "MusicRecording", "name": "1000 Reasons",        "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 5,  "item": {"@type": "MusicRecording", "name": "Blessings",           "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}},
-              {"@type": "ListItem", "position": 6,  "item": {"@type": "MusicRecording", "name": "Chick",               "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Marc Ronin"}}},
-              {"@type": "ListItem", "position": 7,  "item": {"@type": "MusicRecording", "name": "I Will",              "byArtist": {"@type": "MusicGroup", "name": "DJ DX"}}},
-              {"@type": "ListItem", "position": 8,  "item": {"@type": "MusicRecording", "name": "Keep Me Going",       "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Pooh Bear & DJ Madden"}}},
-              {"@type": "ListItem", "position": 9,  "item": {"@type": "MusicRecording", "name": "Make It a Better Day","byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. 2Pac"}}},
-              {"@type": "ListItem", "position": 10, "item": {"@type": "MusicRecording", "name": "Two of Us",           "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Bill Withers"}}},
-              {"@type": "ListItem", "position": 11, "item": {"@type": "MusicRecording", "name": "I'm Outstanding",     "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Catamounts"}}},
-              {"@type": "ListItem", "position": 12, "item": {"@type": "MusicRecording", "name": "Crime Side",          "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 13, "item": {"@type": "MusicRecording", "name": "How Deep Is Our Bond", "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 14, "item": {"@type": "MusicRecording", "name": "March It Out",        "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 15, "item": {"@type": "MusicRecording", "name": "Stop Playing",        "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 16, "item": {"@type": "MusicRecording", "name": "Radio Shook",         "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 17, "item": {"@type": "MusicRecording", "name": "This Is Hip-Hop",     "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 18, "item": {"@type": "MusicRecording", "name": "When I Rhyme",        "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. DJ Madden"}}},
-              {"@type": "ListItem", "position": 19, "item": {"@type": "MusicRecording", "name": "Dark Paradise",       "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Lana Del Rey"}}},
-              {"@type": "ListItem", "position": 20, "item": {"@type": "MusicRecording", "name": "Lonely Girl",         "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. The Weeknd"}}},
-              {"@type": "ListItem", "position": 21, "item": {"@type": "MusicRecording", "name": "Harmonia",            "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Funkerman"}}},
-              {"@type": "ListItem", "position": 22, "item": {"@type": "MusicRecording", "name": "Help Me Stand",       "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. Deniz Reno"}}},
-              {"@type": "ListItem", "position": 23, "item": {"@type": "MusicRecording", "name": "Boys",                "byArtist": {"@type": "MusicGroup", "name": "DJ DX ft. KEMPEL & DJ Madden"}}}
-            ]
-          }
-        ]`}</script>
+        <script type="application/ld+json">{JSON.stringify(musicSchema(albums[0].tracks))}</script>
       </Helmet>
       <SiteNav />
 
@@ -301,9 +283,9 @@ export default function Music() {
           <div className="rl-hero-counts">
             <span><strong>{albums.length}</strong> Albums</span>
             <span className="rl-hero-div" />
-            <span><strong>{singles.length}</strong> Singles</span>
+            <span><strong>{SINGLES.length}</strong> Singles</span>
             <span className="rl-hero-div" />
-            <span><strong>{albums.reduce((s, a) => s + a.tracks.length, 0) + singles.length}</strong> Tracks</span>
+            <span><strong>{albums.reduce((s, a) => s + a.tracks.length, 0) + SINGLES.length + vault.length}</strong> Tracks</span>
           </div>
         </div>
       </section>
@@ -318,6 +300,7 @@ export default function Music() {
             </button>
           ))}
           <button className="rl-subnav-link" onClick={() => scrollTo('rl-singles')}>Singles</button>
+          <button className="rl-subnav-link" onClick={() => scrollTo('rl-vault')}>Vault</button>
         </div>
       </nav>
 
@@ -383,6 +366,7 @@ export default function Music() {
                       <div className="rl-track-info">
                         <span className="rl-track-title">{track.title}</span>
                         {track.featuring && <span className="rl-track-feat">feat. {track.featuring}</span>}
+                        <Listen title={track.title} song={(album.id === 'made-from-scratch' ? MADE_FROM_SCRATCH_LINKS : UNFORTUNATE_CHILD)[track.title]} />
                       </div>
                       <div className="rl-track-actions">
                         <button
@@ -415,53 +399,22 @@ export default function Music() {
         <div className="rl-section-label">
           <span className="rl-section-num">02</span>
           <span>Singles</span>
-          <span className="rl-section-count">{singles.length} tracks · 2018–2025</span>
+          <span className="rl-section-count">{SINGLES.length} releases · 2015–2026</span>
         </div>
-
         <div className="rl-singles-table">
-          <div className="rl-singles-header">
-            <span className="rl-sh-col-play" />
-            <span className="rl-sh-col-num">#</span>
-            <span className="rl-sh-col-title">Title</span>
-            <span className="rl-sh-col-action" />
-          </div>
-          {singles.map((track, i) => {
-            const cartTrack = getSingleTrack(track);
-            const inCart = cart.some(t => t.id === cartTrack.id);
-            return (
-              <div key={i} className={`rl-single-row${playingPreview === track.preview ? ' rl-single-row--playing' : ''}`}>
-                <button
-                  className="rl-track-play"
-                  onClick={e => playPreview(e, cartTrack)}
-                  aria-label={playingPreview === track.preview && isPlaying ? 'Pause' : 'Play preview'}
-                >
-                  {playingPreview === track.preview && isPlaying ? <PauseIcon /> : <PlayIcon />}
-                </button>
-                <span className="rl-track-num">{String(i + 1).padStart(2, '0')}</span>
-                <div className="rl-track-info">
-                  <span className="rl-track-title">{track.title}</span>
-                  {track.featuring && <span className="rl-track-feat">feat. {track.featuring}</span>}
-                </div>
-                <div className="rl-track-actions">
-                  <button
-                    className="rl-share-btn"
-                    onClick={e => handleShare(e, track.title, `single-${i}`)}
-                    aria-label={`Share ${track.title}`}
-                  >
-                    <ShareIcon />
-                    <span>Share</span>
-                    {toastKey === `single-${i}` && <span className="rl-share-toast">Link Copied!</span>}
-                  </button>
-                  <button
-                    className={`rl-track-buy${inCart ? ' rl-track-buy--added' : ''}`}
-                    onClick={e => addToCart(e, cartTrack)}
-                  >
-                    {inCart ? '✓' : 'Buy'}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+          {SINGLES.map((s, i) => row('single', { title: s.title, featuring: s.featuring?.join(', '), preview: s.preview ?? '' }, i, s))}
+        </div>
+      </section>
+
+      {/* ── VAULT ── */}
+      <section id="rl-vault" className="rl-section rl-section--singles">
+        <div className="rl-section-label">
+          <span className="rl-section-num">03</span>
+          <span>Vault</span>
+          <span className="rl-section-count">{vault.length} remixes and collaborations</span>
+        </div>
+        <div className="rl-singles-table">
+          {vault.map((t, i) => row('vault', t, i))}
         </div>
       </section>
 

@@ -14,8 +14,8 @@ export default function CorporateBrooklyn() {
   return (
     <LocalLanding
       path="/corporate-event-dj-brooklyn-ny"
-      title="Brooklyn Corporate Event DJ | Loft, Rooftop & Navy Yard Parties"
-      description="DJ for Brooklyn company parties in DUMBO lofts, Williamsburg rooftops, Navy Yard and Industry City venues. Load-in and sound cutoffs planned. From $2,800, borough travel included."
+      title="Brooklyn Corporate Event DJ | Lofts, Rooftops & Navy Yard"
+      description="DJ for Brooklyn company parties in DUMBO lofts, Williamsburg rooftops, Navy Yard and Industry City venues. From $2,800, travel in the borough included."
       heroImage="/corporate-event-dj-booth-manhattan-nyc.jpg"
       heroAlt="Corporate event DJ booth set up for a company party"
       overline="Brooklyn, NY"

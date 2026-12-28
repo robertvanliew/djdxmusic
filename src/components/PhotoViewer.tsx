@@ -1,3 +1,4 @@
+import { WaveBar } from './Wave';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Link } from 'react-router-dom';
@@ -486,10 +487,11 @@ function ViewerBody({ items, index, onIndex, originOf, returnFocus, register }: 
         <figure className="phv-fig">
           {item.type === 'img'
             ? <img key={item.src} ref={media} className="phv-media" src={shown} alt={item.desc} draggable={false} onContextMenu={noSave} onDragStart={noSave} />
-            : <video key={item.src} ref={media} className="phv-media" src={item.src} poster={item.poster} controls autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave}
+            : <video key={item.src} ref={media} className="phv-media" src={item.src} poster={item.poster} autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave}
                 onPlay={() => { if (!played.current) { played.current = true; recordVideoPlay(item.place, item.title); } }}
                 onTimeUpdate={e => { const v = e.currentTarget; if (!halfDone.current && v.duration && v.currentTime / v.duration >= 0.5) { halfDone.current = true; recordVideoHalf(item.place, item.title); } }} />}
           <figcaption className="phv-cap" ref={cap} aria-live="polite">
+            {item.type === 'video' && <WaveBar key={item.src} video={media as React.RefObject<HTMLVideoElement | null>} src={item.src} />}
             <strong>{item.title}</strong>
             {item.desc && item.desc !== item.title && <span className="phv-desc">{item.desc}</span>}
             <span className="phv-rights">{item.credit === null ? 'All rights reserved.' : r.notice} · <a href={LICENSE_PATH}>Image use</a></span>

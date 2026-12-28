@@ -1,3 +1,4 @@
+import { WaveStrip, WaveVideo } from './components/Wave';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Music2, Mic2, Shuffle, Club, Globe, Clock, Piano, Radio, Star } from 'lucide-react';
@@ -1020,12 +1021,10 @@ function App() {
             <div className="video-gold-frame">
               <div className="video-embed-wrap">
                 {liveVideoPlaying ? (
-                  <video
+                  <WaveVideo
                     src="/videos/dj-dx-metaverse-hourglass-sessions.mp4"
                     poster="/dj-dx-metaverse-hourglass-sessions-poster.jpg"
                     autoPlay
-                    controls
-                    playsInline
                     aria-label="DJ DX djing live in the Metaverse, in collaboration with Hourglass Sessions"
                     style={{ width: '100%', height: '100%', display: 'block' }}
                   />
@@ -1036,6 +1035,7 @@ function App() {
                     aria-label="Play video: DJ DX djing live in the Metaverse, in collaboration with Hourglass Sessions"
                   >
                     <img src="/dj-dx-metaverse-hourglass-sessions-poster.jpg" srcSet="/dj-dx-metaverse-hourglass-sessions-poster-640.jpg 640w, /dj-dx-metaverse-hourglass-sessions-poster.jpg 1920w" sizes="(max-width: 700px) 100vw, 1100px" loading="lazy" decoding="async" alt="DJ DX djing live in the Metaverse, in collaboration with Hourglass Sessions" className="video-thumb" />
+                    <WaveStrip src="/videos/dj-dx-metaverse-hourglass-sessions.mp4" />
                     <div className="video-play-btn" aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill="currentColor">
                         <polygon points="5,3 19,12 5,21" />

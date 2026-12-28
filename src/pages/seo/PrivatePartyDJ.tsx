@@ -26,18 +26,18 @@ export default function PrivatePartyDJ() {
   return (
     <>
       <Helmet>
-        <title>Private Party DJ NYC | Milestone Birthdays & Private Events | DJ DX</title>
-        <meta name="description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Recent: a private event at Hutong in Bloomberg Tower. Sound, mic and MC included. From $2,800." />
+        <title>Private Party DJ NYC | Milestone Birthdays & Private Events</title>
+        <meta name="description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Sound, mic and MC included. Recently at Hutong NYC. From $2,800." />
         <link rel="canonical" href="https://djdxmusic.com/private-party-dj-nyc-nj" />
-        <meta property="og:title" content="Private Party DJ NYC | Milestone Birthdays & Private Events | DJ DX" />
-        <meta property="og:description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Recent: a private event at Hutong in Bloomberg Tower. Sound, mic and MC included. From $2,800." />
+        <meta property="og:title" content="Private Party DJ NYC | Milestone Birthdays & Private Events" />
+        <meta property="og:description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Sound, mic and MC included. Recently at Hutong NYC. From $2,800." />
         <meta property="og:url" content="https://djdxmusic.com/private-party-dj-nyc-nj" />
         <meta property="og:image" content="https://djdxmusic.com/venues/hutong-nyc-dj-dx-booth-private-event.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Private Party DJ NYC | Milestone Birthdays & Private Events | DJ DX" />
-        <meta name="twitter:description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Recent: a private event at Hutong in Bloomberg Tower. Sound, mic and MC included. From $2,800." />
+        <meta name="twitter:title" content="Private Party DJ NYC | Milestone Birthdays & Private Events" />
+        <meta name="twitter:description" content="Private party DJ in NYC and NJ for milestone birthdays, anniversaries and private dinners. Sound, mic and MC included. Recently at Hutong NYC. From $2,800." />
         <meta name="twitter:image" content="https://djdxmusic.com/venues/hutong-nyc-dj-dx-booth-private-event.jpg" />
         <script type="application/ld+json">
           {`[

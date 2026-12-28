@@ -90,7 +90,7 @@ export default function EventDJCost() {
   return (
     <>
       <Helmet>
-        <title>DJ Prices in NYC (2027): Party Rates, Per Hour &amp; Real Examples</title>
+        <title>DJ Prices in NYC (2027): Party Rates, Hourly &amp; Real Examples</title>
         <meta name="description" content="NYC party and corporate DJs start at $2,800 for 5 hours, about $560 an hour. Real examples with uplighting, photo booth and violin, plus an instant quote." />
         <link rel="canonical" href="https://djdxmusic.com/event-dj-cost-nyc-nj-ct" />
         <meta property="og:title" content="DJ Prices in NYC (2027): Party Rates, Per Hour &amp; Real Examples" />

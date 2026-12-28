@@ -1,3 +1,4 @@
+import { WaveStrip, WaveVideo } from '../components/Wave';
 import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
@@ -9,6 +10,7 @@ import { albumBySlug, type Album as AlbumData, type AlbumVideo } from '../data/a
 import { humanDate } from '../data/photos';
 import { pageForSrc, thumbOf } from '../data/photoPages';
 import { SITE } from '../lib/mediaRights';
+import { MADE_FROM_SCRATCH_LINKS, songLinks } from '../data/releases';
 import AuthorBio from '../components/AuthorBio';
 import '../photos.css';
 import '../album.css';
@@ -66,6 +68,7 @@ function albumSchema(a: AlbumData, url: string) {
             byArtist: { '@id': DJDX_ID },
             ...(t.featuring ? { contributor: t.featuring.split(', ').map(name => ({ '@type': 'Person', name })) } : {}),
             ...(t.seconds ? { duration: iso(t.seconds) } : {}),
+            ...(MADE_FROM_SCRATCH_LINKS[t.title] ? { sameAs: songLinks(MADE_FROM_SCRATCH_LINKS[t.title]) } : {}),
             inAlbum: { '@id': `${url}#album` },
           },
         })),
@@ -99,15 +102,16 @@ function MusicVideo({ v, album }: { v: AlbumVideo; album: string }) {
     <figure className="al-video">
       <div className="al-video-frame">
         {on ? (
-          <video
+          <WaveVideo
             src={`${v.file}.mp4`}
             poster={v.poster}
             title={`${v.title}, official music video by DJ DX`}
-            controls autoPlay playsInline preload="auto"
+            autoPlay preload="auto"
           />
         ) : (
           <button type="button" className="al-video-play" onClick={() => setOn(true)} aria-label={`Play the ${v.title} music video`}>
             <img src={v.poster} alt={v.posterAlt} width="1280" height="720" loading="lazy" decoding="async" />
+            <WaveStrip src={`${v.file}.mp4`} />
             <span className="al-video-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 10 10" fill="currentColor"><path d="M2.5 1.2l6 3.8-6 3.8z" /></svg></span>
             <span className="al-video-len">{clock(v.seconds)}</span>
           </button>
@@ -180,8 +184,8 @@ export default function Album() {
 
   const url = `${SITE}/music/${a.slug}`;
   const year = a.released.slice(0, 4);
-  const title = `${a.title} (${year}) · DJ DX Album, Produced with DJ Madden`;
-  const desc = `${a.title}, the ${year} hip hop album by DJ DX, produced with DJ Madden and recorded in Jersey City. Tracks, credits, both music videos and the Mana Contemporary photo shoot.`;
+  const title = `${a.title} (${year}) · Hip Hop Album by DJ DX`;
+  const desc = `${a.title}, the ${year} hip hop album by DJ DX, produced with DJ Madden in Jersey City. Tracks, credits, music videos and photos.`;
   const shootAll = a.photos.filter(p => p.set === 'shoot');
   const rank = (p: AlbumData['photos'][number]) => { const i = a.featured.indexOf(base(p.src)); return i < 0 ? a.featured.length : i; };
   const shoot = [...shootAll].sort((x, y) => rank(x) - rank(y));

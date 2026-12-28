@@ -1,3 +1,4 @@
+import { WaveVideo } from '../../components/Wave';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SiteNav from '../../components/SiteNav';
@@ -218,7 +219,7 @@ export default function ViolinDJ() {
               Julie's ceremony and cocktail-hour work is on her own site, <a href="https://julieschatzmusic.com/" style={{ color: 'var(--gold)' }}>julieschatzmusic.com</a>.
             </p>
           </div>
-          <video controls playsInline preload="none" poster="/videos/glasshouse-contentsquare-cx-circle-2026-dj-dx-poster.jpg" src="/videos/glasshouse-contentsquare-cx-circle-2026-dj-dx.mp4"
+          <WaveVideo preload="none" poster="/videos/glasshouse-contentsquare-cx-circle-2026-dj-dx-poster.jpg" src="/videos/glasshouse-contentsquare-cx-circle-2026-dj-dx.mp4"
             aria-label="DJ DX at Contentsquare's CX Circle NYC 2026, The Glasshouse" width={720} height={1280} />
         </div>
       </section>

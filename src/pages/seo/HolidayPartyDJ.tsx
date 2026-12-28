@@ -1,3 +1,4 @@
+import { WaveVideo } from '../../components/Wave';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SiteNav from '../../components/SiteNav';
@@ -321,11 +322,9 @@ export default function HolidayPartyDJ() {
 
           <div className="cb-gallery">
             <div className="cb-shot cb-shot--vertical-video sr" data-sr-delay="0.05s">
-              <video
+              <WaveVideo
                 src="/videos/corporate-dj-manhattan-office-party-nyc.mp4"
                 poster="/corporate-dj-manhattan-office-party-nyc-poster.jpg"
-                controls
-                playsInline
                 preload="none"
                 aria-label={`Corporate holiday party DJ — highlights from the ${RECENT_CLIENT} office reception in Midtown Manhattan`}
               />

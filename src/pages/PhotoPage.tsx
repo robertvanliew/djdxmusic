@@ -1,3 +1,4 @@
+import { pageTitle } from '../lib/pageTitle';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
@@ -58,6 +59,12 @@ function Facts({ p }: { p: Page }) {
   return <dl className="phr-facts">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
 }
 
+/** Search titles for photos whose own title runs past 60 characters. */
+const SHORT: Record<string, string> = {
+  'argyle-crystal-waters-live-chelsea': 'Crystal Waters live at The Argyle, Chelsea | DJ DX',
+  'glasshouse-dj-booth-setup-12th-avenue-nyc': 'DJ booth for CX Circle at The Glasshouse | DJ DX',
+};
+
 export default function PhotoPage() {
   const { slug = '' } = useParams();
   const p = photoPage(slug);
@@ -84,7 +91,8 @@ export default function PhotoPage() {
   const next = g.photos[(i + 1) % g.photos.length];
   const others = photoGroups().filter(o => o.id !== g.id);
   const when = humanDate(rec.date);
-  const title = `${rec.title} | ${g.title} | DJ DX Photo Archive`;
+  const event = rec.title.toLowerCase().includes(g.title.toLowerCase()) ? '' : ` | ${g.title}`;
+  const title = pageTitle(`${rec.title}${event} | DJ DX Photo Archive`, `${rec.title}${event} | DJ DX`, `${rec.title}${event}`, `${rec.title} | DJ DX`, SHORT[p.slug] ?? rec.title);
   const desc = `${rec.alt}.${when ? ` ${when}.` : ''} Photo record with event, place, date and credit.`.slice(0, 300);
   const schema = [
     {

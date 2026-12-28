@@ -18,7 +18,7 @@ import '../liveshow.css';
 // These are planning samples, labelled as such; they describe no real client.
 
 const URL = 'https://djdxmusic.com/office-holiday-party-run-of-show';
-const TITLE = 'Office Holiday Party Timeline: 2, 3 and 4-Hour Run of Show Templates';
+const TITLE = 'Office Holiday Party Timeline: 2, 3 and 4-Hour Templates';
 const DESC = 'Minute-by-minute office holiday party timelines for 2, 3 and 4 hours: arrival, dinner, toast, awards, dancing, last call. Copy, print, or share as a live link.';
 
 const TIMELINES: { key: string; label: string; blurb: string; items: ShowItem[] }[] = [

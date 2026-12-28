@@ -25,8 +25,8 @@ import { heroSrcSet } from '../../lib/heroSrcSet';
 // are (c) Linsey Kromer: keep the credit.
 
 const URL = 'https://djdxmusic.com/summer-party-dj-nyc-nj-ct';
-const TITLE = 'Company Summer Party and Summer Social DJ in NYC, NJ and CT | DJ DX';
-const DESC = 'DJ for company summer parties, rooftop socials and company picnics in NYC, New Jersey and Connecticut. Clean sets, outdoor-ready sound, COI on request. From $2,800.';
+const TITLE = 'Company Summer Party and Summer Social DJ | NYC, NJ, CT';
+const DESC = 'DJ for company summer parties, rooftop socials and picnics in NYC, New Jersey and Connecticut. Clean sets, outdoor-ready sound, COI on request. From $2,800.';
 const HERO_IMG = '/nautadutilh-dj-booth-cathedral-nyc.jpg';
 
 const FAQ_ITEMS = [

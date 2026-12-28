@@ -1,3 +1,4 @@
+import { WaveVideo } from '../components/Wave';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
@@ -130,7 +131,7 @@ export default function CaseStudy() {
             <h2 className="vn-h2">Photos{c.videos?.length ? ' and video' : ''}</h2>
             {c.videos?.map(v => (
               <figure className="vn-video" key={v.src}>
-                <video controls playsInline preload="none" poster={v.poster} src={v.src} aria-label={v.label} width={v.w} height={v.h} style={{ aspectRatio: `${v.w} / ${v.h}` }} />
+                <WaveVideo preload="none" poster={v.poster} src={v.src} aria-label={v.label} width={v.w} height={v.h} style={{ aspectRatio: `${v.w} / ${v.h}` }} />
                 <figcaption>{v.label}</figcaption>
               </figure>
             ))}

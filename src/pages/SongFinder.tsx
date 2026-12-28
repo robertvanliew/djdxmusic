@@ -145,7 +145,7 @@ const CFG: Record<Kind, Cfg> = {
   },
   sweet16: {
     path: '/sweet-16-songs',
-    title: 'Sweet 16 Songs: Entrance, Candle Lighting & Father-Daughter | DJ DX',
+    title: 'Sweet 16 Songs: Entrance, Candle Lighting & Father-Daughter',
     description: 'Find Sweet 16 songs for every moment: grand entrance, candle lighting ceremony, father-daughter dance and the dance floor. Save a list and send it to your DJ.',
     h1: ['Sweet 16', 'Song Finder'],
     over: 'Free song finder',

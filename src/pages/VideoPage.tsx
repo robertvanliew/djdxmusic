@@ -1,3 +1,5 @@
+import { pageTitle } from '../lib/pageTitle';
+import { WaveStrip, WaveVideo } from '../components/Wave';
 import { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
@@ -96,6 +98,7 @@ export function VideoTile({ p, current }: { p: Page; current?: boolean }) {
     <Link to={`/videos/${p.slug}`} className="pa-tile vw-tile" aria-current={current ? 'page' : undefined}>
       <span className="vw-thumb">
         <img src={videoThumbOf(p.slug)} alt={p.rec.alt} width="480" height={Math.round(480 * p.rec.h / p.rec.w)} loading="lazy" decoding="async" />
+        <WaveStrip src={p.rec.full} />
         <span className="vw-len" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z" /></svg>{clock(p.seconds)}</span>
       </span>
       <span>{p.rec.title}</span>
@@ -152,7 +155,9 @@ export default function VideoPage() {
   const others = videoGroups().filter(o => o.id !== g.id);
   const when = humanDate(rec.date);
   const moments = momentsFor(p.slug, p.seconds);
-  const title = `${rec.title} (Video)${rec.title.toLowerCase().includes(g.title.toLowerCase()) ? '' : ` | ${g.title}`} | DJ DX`;
+  const event = rec.title.toLowerCase().includes(g.title.toLowerCase()) ? '' : ` | ${g.title}`;
+  const name = /video/i.test(rec.title) ? rec.title : `${rec.title} (Video)`;
+  const title = pageTitle(`${name}${event} | DJ DX`, `${name}${event}`, `${name} | DJ DX`, name, rec.title);
   const desc = `${sentence(rec.alt)}${when && !rec.alt.includes(when) ? ` ${when}.` : ''} Watch the clip, with its event, place, date and credit.`;
   const schema = [
     {
@@ -205,20 +210,19 @@ export default function VideoPage() {
           <article className="phr-sheet">
             <figure className="phr-figure">
               <div className="phr-frame vw-frame">
-                <video
+                <WaveVideo
                   key={p.slug}
-                  ref={player}
-                  data-pv-skip
+                  videoRef={player}
                   src={rec.full} poster={rec.poster} width={rec.w} height={rec.h}
-                  controls playsInline preload="metadata" controlsList="nodownload" disablePictureInPicture
+                  preload="metadata" disablePictureInPicture
                   aria-label={rec.alt}
-                  style={{ aspectRatio: `${rec.w} / ${rec.h}` }}
+                  style={{ aspectRatio: `${rec.w} / ${rec.h}`, maxWidth: `min(100%, calc(min(78vh, 900px) * ${(rec.w / rec.h).toFixed(4)}))` }}
                   onContextMenu={e => e.preventDefault()}
                   onPlay={() => { if (!played.current) { played.current = true; recordVideoPlay(rec.place, rec.title); } }}
                   onTimeUpdate={e => { const v = e.currentTarget; if (!half.current && v.duration && v.currentTime / v.duration >= 0.5) { half.current = true; recordVideoHalf(rec.place, rec.title); } }}
                 />
               </div>
-              <figcaption className="phr-hint">{p.seconds ? `${clock(p.seconds)} · ` : ''}Sound on. Plays here; nothing to download.</figcaption>
+              <figcaption className="phr-hint">{p.seconds ? `${clock(p.seconds)} · ` : ''}Drag the wave to move through the clip.</figcaption>
             </figure>
 
             <div className="phr-record">
