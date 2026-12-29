@@ -111,7 +111,7 @@ export default function Venues() {
             </p>
             <div className="vn-gallery">
               {[
-                ['rebel-nyc-dj-dx-cdjs-midtown', 'DJ DX on the CDJs at Rebel NYC (Club Rebel), Midtown Manhattan', 1280, 853],
+                ['rebel-nyc-dj-dx-cdjs-midtown', 'DJ DX on the CDJs with DJ Madden, right, at Rebel NYC (Club Rebel), Midtown Manhattan', 1280, 853],
                 ['rebel-nyc-dj-dx-mic-midtown', 'DJ DX on the mic at Rebel NYC, West 30th Street, Manhattan', 853, 1280],
                 ['rebel-nyc-dj-dx-decks-midtown', 'DJ DX mixing at Rebel NYC, Midtown Manhattan', 1280, 853],
               ].map(([src, alt, w, h]) => (
