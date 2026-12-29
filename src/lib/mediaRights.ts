@@ -17,8 +17,8 @@ export const RIGHTS_HOLDER = 'DJ DX';
 const DJDX = { '@id': `${SITE}/#djdx`, name: RIGHTS_HOLDER };
 
 // Photos passed on by an organisation, photographer unknown (owner's call, Dec 23
-// 2026: credit the agency). Credited "Courtesy of", with no copyright claim in its name.
-const COURTESY = new Set(['Scarlett Entertainment']);
+// 2026: credit the agency; Dec 29 2026: credit Rebel for the photo DJ Madden is in). Credited "Courtesy of", with no copyright claim in its name.
+const COURTESY = new Set(['Scarlett Entertainment', 'Rebel NYC']);
 export const isCourtesy = (credit?: string | null) => !!credit && COURTESY.has(credit);
 
 export interface Rights {
@@ -45,6 +45,7 @@ const KNOWN_CREDITS: Record<string, object> = {
   'TEDxYouth@RVA': { '@type': 'Organization', name: 'TEDxYouth@RVA' },
   'Soul Shades': { '@type': 'MusicGroup', '@id': 'https://soulshadesmusic.com/#soulshades', name: 'Soul Shades' },
   'Scarlett Entertainment': { '@type': 'Organization', name: 'Scarlett Entertainment' },
+  'Rebel NYC': { '@type': 'Organization', name: 'Rebel NYC' },
   'Julie Schatz': { '@type': 'Person', '@id': 'https://julieschatzmusic.com/#julie', name: 'Julie Schatz' },
 };
 const creatorOf = (credit?: string) => (credit ? KNOWN_CREDITS[credit] ?? { '@type': 'Person', name: credit } : DJDX);

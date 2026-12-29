@@ -20,7 +20,7 @@ sharp.cache(false); // Windows/OneDrive: don't hold files open between read and 
 const LICENSE = 'https://djdxmusic.com/media-license';
 const ACQUIRE = `${LICENSE}#request`;
 
-// [pattern on the path under public/, holder, year or null]
+// [pattern on the path under public/, holder, year or null, true = "Courtesy of": no creator or copyright claim]
 const RULES = [
   [/^venues\/(met-engelhard-court|metropolitan-museum)/, 'DJ DX', 2026],
   [/^venues\/hutong-nyc/, 'DJ DX', 2026],
@@ -30,6 +30,8 @@ const RULES = [
   [/^venues\/coral-house-/, 'DJ DX', null],
   // Photographers confirmed by the owner Dec 23 2026. latest-corporate-hero is an
   // AI-altered version of Lance Swanston's photo: never stamp it.
+  // DJ Madden is in this one; photographer unknown, owner said credit the club (Dec 29 2026).
+  [/^venues\/rebel-nyc-dj-dx-cdjs-midtown/, 'Rebel NYC', null, true],
   [/^venues\/rebel-nyc-/, 'DJ Madden', null],
   [/^show-16[.-]/, 'DJ Madden', null],
   [/^violin-dj-hero[.-]/, 'Lance Swanston', null],
@@ -51,9 +53,9 @@ const RULES = [
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-function xmp(holder, year) {
-  const notice = `© ${year ? `${year} ` : ''}${holder}. All rights reserved.`;
-  const credit = holder === 'DJ DX' ? 'DJ DX / djdxmusic.com' : holder;
+function xmp(holder, year, courtesy) {
+  const notice = courtesy ? 'All rights reserved.' : `© ${year ? `${year} ` : ''}${holder}. All rights reserved.`;
+  const credit = courtesy ? `Courtesy of ${holder}` : holder === 'DJ DX' ? 'DJ DX / djdxmusic.com' : holder;
   return `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
@@ -63,13 +65,12 @@ function xmp(holder, year) {
     xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"
     xmlns:plus="http://ns.useplus.org/ldf/xmp/1.0/"
     xmlns:Iptc4xmpCore="http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/">
-   <dc:creator><rdf:Seq><rdf:li>${esc(holder)}</rdf:li></rdf:Seq></dc:creator>
-   <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">${esc(notice)}</rdf:li></rdf:Alt></dc:rights>
+${courtesy ? '' : `   <dc:creator><rdf:Seq><rdf:li>${esc(holder)}</rdf:li></rdf:Seq></dc:creator>\n`}   <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">${esc(notice)}</rdf:li></rdf:Alt></dc:rights>
    <photoshop:Credit>${esc(credit)}</photoshop:Credit>
    <xmpRights:Marked>True</xmpRights:Marked>
    <xmpRights:WebStatement>${LICENSE}</xmpRights:WebStatement>
    <xmpRights:UsageTerms><rdf:Alt><rdf:li xml:lang="x-default">All rights reserved. Licensing: ${LICENSE}</rdf:li></rdf:Alt></xmpRights:UsageTerms>
-   <plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource"><plus:LicensorName>${esc(holder === 'DJ DX' ? 'DJ DX' : `${holder} (via DJ DX)`)}</plus:LicensorName><plus:LicensorURL>${ACQUIRE}</plus:LicensorURL></rdf:li></rdf:Seq></plus:Licensor>
+   <plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource"><plus:LicensorName>${esc(courtesy || holder === 'DJ DX' ? 'DJ DX' : `${holder} (via DJ DX)`)}</plus:LicensorName><plus:LicensorURL>${ACQUIRE}</plus:LicensorURL></rdf:li></rdf:Seq></plus:Licensor>
    <Iptc4xmpCore:CreatorContactInfo rdf:parseType="Resource"><Iptc4xmpCore:CiUrlWork>https://djdxmusic.com</Iptc4xmpCore:CiUrlWork></Iptc4xmpCore:CreatorContactInfo>
   </rdf:Description>
  </rdf:RDF>
@@ -134,17 +135,19 @@ async function webpWithXmp(buf, packet) {
 
 const root = path.resolve('public');
 const check = process.argv.includes('--check');
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7); // stamp just the paths containing this
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 let done = 0; const skipped = [];
 for (const file of walk(root)) {
   const rel = path.relative(root, file).split(path.sep).join('/');
   if (!/\.(jpe?g|webp)$/i.test(rel)) continue;
+  if (only && !rel.includes(only)) continue;
   const rule = RULES.find(([re]) => re.test(rel));
   if (!rule) { skipped.push(rel); continue; }
-  const [, holder, year] = rule;
+  const [, holder, year, courtesy] = rule;
   if (check) { console.log(`${rel} -> ${holder}${year ? ` ${year}` : ''}`); continue; }
   const buf = fs.readFileSync(file);
-  const out = /\.webp$/i.test(rel) ? await webpWithXmp(buf, xmp(holder, year)) : jpegWithXmp(buf, xmp(holder, year));
+  const out = /\.webp$/i.test(rel) ? await webpWithXmp(buf, xmp(holder, year, courtesy)) : jpegWithXmp(buf, xmp(holder, year, courtesy));
   await sharp(out).metadata(); // throws if the rewrite broke the file
   fs.writeFileSync(file, out);
   done++;

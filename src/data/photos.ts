@@ -129,7 +129,7 @@ const MANUAL: Record<string, PhotoRecord> = {
   '/destination-hero': { credit: 'Soul Shades', ctx: 'soul-shades', full: '/destination-hero.jpg', w: 1536, h: 2048, title: 'Soul Shades', alt: 'DJ DX and Julie Schatz in dark coats and sunglasses against a warm brown backdrop' },
 
   // Archive: Rebel NYC (Midtown)
-  '/venues/rebel-nyc-dj-dx-cdjs-midtown': { credit: 'DJ Madden', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-cdjs-midtown.jpg', w: 1280, h: 853, title: 'DJ DX and DJ Madden at Rebel NYC', alt: 'DJ DX in a pinstriped jersey on the CDJs with DJ Madden, right, in a gray hoodie, at Rebel NYC (Club Rebel), Midtown Manhattan' },
+  '/venues/rebel-nyc-dj-dx-cdjs-midtown': { credit: 'Rebel NYC', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-cdjs-midtown.jpg', w: 1280, h: 853, title: 'DJ DX and DJ Madden at Rebel NYC', alt: 'DJ DX in a pinstriped jersey on the CDJs with DJ Madden, right, in a gray hoodie, at Rebel NYC (Club Rebel), Midtown Manhattan' },
   '/venues/rebel-nyc-dj-dx-mic-midtown': { credit: 'DJ Madden', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-mic-midtown.jpg', w: 853, h: 1280, title: 'On the mic at Rebel NYC', alt: 'DJ DX on the mic in a pinstriped jersey at Rebel NYC, West 30th Street, Manhattan' },
   '/venues/rebel-nyc-dj-dx-decks-midtown': { credit: 'DJ Madden', event: 'Club night', place: 'Rebel NYC (Club Rebel), Midtown Manhattan', full: '/venues/rebel-nyc-dj-dx-decks-midtown.jpg', w: 1280, h: 853, title: 'Mixing at Rebel NYC', alt: 'DJ DX in headphones mixing on lit decks at Rebel NYC, Midtown Manhattan' },
 };
