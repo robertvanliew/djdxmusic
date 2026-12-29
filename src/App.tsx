@@ -9,7 +9,7 @@ import PricingNudge from './components/PricingNudge';
 import BookByEvent from './components/BookByEvent';
 import ClientQuotes from './components/ClientQuotes';
 import GenreBand from './components/GenreBand';
-import BookingPrompt from './components/BookingPrompt';
+import BookingDesk from './components/BookingDesk';
 import SiteFooter from './components/SiteFooter';
 import { photoAlt } from './data/photos';
 import './index.css';
@@ -18,7 +18,7 @@ import { fetchCatalog, defaultCatalog, type Track } from './catalog';
 import BookingForm from './components/BookingForm';
 import { useToast } from './components/Toast';
 import ViralMomentsSection from './components/ViralMomentsSection';
-import { PlayedForStrip, BookingProof } from './components/ProofBlock';
+import { BookingProof } from './components/ProofBlock';
 // Recent events with photo/video galleries; its own chunk so motion and the
 // gallery code stay off the critical path of the first paint.
 // Loaded with the homepage (it was already preloaded at startup) so the page can hydrate without a Suspense boundary here.
@@ -918,8 +918,7 @@ function App() {
 
       </section>
 
-      <BookingPrompt />
-      <PlayedForStrip />
+      <BookingDesk />
 
       {/* ── ABOUT ── */}
       <section className="about" id="about">

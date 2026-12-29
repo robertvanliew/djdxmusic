@@ -4,28 +4,57 @@
 .wv:fullscreen { width: 100vw; height: 100vh; max-width: none; max-height: none; border-radius: 0; aspect-ratio: auto !important; }
 .wv:fullscreen > video { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 
-.wv-bar { display: flex; align-items: center; gap: 4px; min-width: 0; color: #f6f2e8; font-family: var(--font-body); }
-.wv > .wv-bar { position: absolute; inset: auto 0 0; z-index: 2; padding: 40px 6px 6px; background: linear-gradient(to top, rgba(10,8,5,.86), rgba(10,8,5,.5) 55%, transparent); }
-.wv-line { flex: 1; min-width: 0; height: 44px; padding: 5px 0; cursor: pointer; touch-action: pan-y; outline: none; border-radius: 4px; }
+.wv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-width: 0; color: #f6f2e8; font-family: var(--font-body); }
+.wv > .wv-bar { position: absolute; inset: auto 0 0; z-index: 2; padding: 48px 8px 6px; background: linear-gradient(to top, rgba(10,8,5,.88), rgba(10,8,5,.66) 45%, transparent); text-align: left; pointer-events: none; }
+.wv > .wv-bar > * { pointer-events: auto; }
+/* What is on screen now; opens the list. */
+.wv-now { flex: 1 0 100%; min-width: 0; display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: -.01em; text-align: left; }
+button.wv-now { cursor: pointer; }
+.wv-now svg { flex: none; }
+.wv-now span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 6px rgba(10,8,5,.6); }
+button.wv-now:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+span.wv-now:empty { visibility: hidden; min-height: 0; }
+.wv-line { position: relative; flex: 1 1 60px; min-width: 0; height: 44px; padding: 4px 0 9px; cursor: pointer; touch-action: pan-y; outline: none; border-radius: 4px; }
 .wv-line canvas { display: block; width: 100%; height: 100%; }
 .wv .wv-line:focus-visible, .wv-bar .wv-line:focus-visible { outline: 2px solid var(--gold); outline-offset: 0; box-shadow: none; }
+.wv-dot { position: absolute; bottom: 1px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #f6f2e8; pointer-events: none; }
+.wv-tip { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 7px 10px; border-radius: 4px; background: #f6f2e8; color: #15120d; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: pre; opacity: 0; pointer-events: none; transition: opacity 140ms ease; }
+.wv-tip:empty { display: none; }
+.wv-line:active .wv-tip { opacity: 1; }
+
+.wv-menu { position: absolute; z-index: 3; left: 12px; bottom: 104px; width: min(320px, calc(100% - 24px)); max-height: calc(100% - 116px); display: flex; flex-direction: column; border-radius: 8px; background: rgba(16,13,9,.95); color: #f6f2e8; font-family: var(--font-body); text-align: left; animation: wv-menu 200ms cubic-bezier(.23,1,.32,1); }
+@keyframes wv-menu { from { opacity: 0; transform: translateY(8px); } }
+.wv-menu p { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 4px 4px 0 16px; font-size: 16px; font-weight: 600; color: inherit; }
+.wv-menu ol { margin: 0; padding: 0 6px 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(246,242,232,.35) transparent; }
+.wv-menu li { margin: 0; padding: 0; }
+.wv-menu li button { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 11px 10px; border: 0; border-radius: 5px; background: none; color: inherit; font: 500 15px/1.4 var(--font-body); text-align: left; cursor: pointer; }
+.wv-menu i { flex: none; min-width: 34px; font-style: normal; font-variant-numeric: tabular-nums; color: #bdb5a8; }
+.wv-menu [aria-current], .wv-menu [aria-current] i { color: var(--gold2); }
+.wv-menu li button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .wv-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: color 160ms ease, transform 160ms cubic-bezier(.23,1,.32,1); }
 .wv-btn:active { transform: scale(.94); }
 .wv-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
-.wv-time { flex: none; min-width: 34px; padding-left: 6px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
-@media (hover: hover) and (pointer: fine) { .wv-btn:hover { color: var(--gold2); } }
+.wv-time { flex: none; padding: 0 4px 0 8px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .wv-btn:hover, button.wv-now:hover { color: var(--gold2); } .wv-line:hover .wv-tip { opacity: 1; } .wv-menu li button:hover { background: rgba(246,242,232,.1); } }
+@media (prefers-reduced-motion: reduce) { .wv-menu { animation: none; } }
 
-/* Narrow clips (most are vertical): the wave gets the full width, buttons sit under it. */
+/* Narrow clips (most are vertical): the time moves up beside the moment, so the wave keeps its width. */
 .wv { container-type: inline-size; }
-@container (max-width: 420px) {
-  .wv-bar { flex-wrap: wrap; row-gap: 0; }
-  .wv > .wv-bar { padding: 36px 10px 4px; }
-  .wv-line { order: -1; flex: 1 0 100%; }
-  .wv-time { margin-right: auto; padding-left: 0; text-align: left; }
+@container (max-width: 400px) {
+  .wv > .wv-bar { padding: 40px 4px 4px; gap: 0; }
+  .wv-now { order: -2; flex: 1 1 calc(100% - 110px); font-size: 15px; gap: 9px; }
+  .wv-time { order: -1; font-size: 13px; padding-right: 10px; }
+  .wv-menu { left: 8px; bottom: 8px; width: calc(100% - 16px); max-height: calc(100% - 16px); }
 }
+@container (max-width: 230px) { .wv-now, .wv-time, .wv-dot { display: none; } }
 
-/* Under a photo-viewer clip the bar stands on its own. */
-.phv-cap > .wv-bar { margin: 0 auto 12px; text-align: left; }
+/* In the photo viewer the clip carries its own controls. */
+.phv-media.wv { width: auto; overflow: hidden; container-type: inline-size; }
+.phv.is-video .phv-cap :is(strong, .phv-desc) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.phv.is-video .phv-rights { margin-top: 0; }
+@media (min-width: 1024px) { .phv.is-video .phv-stage { padding-top: 20px; } .phv.is-video .phv-fig { gap: 12px; } }
+.phv-media.wv > video { user-select: none; -webkit-user-select: none; }
+.phv-media.wv:fullscreen { width: 100vw !important; height: 100vh !important; }
 
 /* Tiles and posters */
 .wv-strip { display: block; pointer-events: none; }

@@ -94,10 +94,12 @@ const PUBLIC_CREDITS = ['Recognize', 'TEDxYouth@RVA'];
 export function PlayedForStrip() {
   const names = [...new Set([...namedClients(), ...PUBLIC_CREDITS])];
   return (
-    <section className="played-for" aria-label="Companies and stages DJ DX has played for">
-      <span className="played-for-label">Played for</span>
-      <ul>{names.map(n => <li key={n}>{n}</li>)}</ul>
-    </section>
+    <div className="played-for">
+      <ul aria-label="Companies and stages DJ DX has played for">
+        <li className="played-for-lead">Played for</li>
+        {names.map(n => <li key={n}>{n}</li>)}
+      </ul>
+    </div>
   );
 }
 

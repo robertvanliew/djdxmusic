@@ -8,7 +8,7 @@ import SiteFooter from '../components/SiteFooter';
 import { humanDate } from '../data/photos';
 import { contextFor } from '../data/photoContext';
 import { photoGroups, thumbOf } from '../data/photoPages';
-import { momentsFor } from '../data/videoMoments';
+import { clipMoments, momentsFor } from '../data/videoMoments';
 import { clock, videoGroupOf, videoGroups, videoPage, videoThumbOf, type VideoPage as Page } from '../data/videoPages';
 import { ACQUIRE_URL, LICENSE_PATH, SITE, rightsFor, videoRights } from '../lib/mediaRights';
 import { recordVideoHalf, recordVideoPlay } from '../lib/proofTracking';
@@ -49,7 +49,7 @@ export function archiveVideoSchema(p: Page, url: string) {
   const when = humanDate(rec.date);
   // Key moments: one Clip per moment, each linking to this page at its start
   // time (?t=), which the player below honours.
-  const moments = momentsFor(p.slug, p.seconds);
+  const moments = clipMoments(p.slug, p.seconds);
   return {
     '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${url}#video`, url,
     name: fullName(rec.title, rec.ctx ? g.title : ''),

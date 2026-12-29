@@ -226,7 +226,8 @@ function ViewerBody({ items, index, onIndex, originOf, returnFocus, register }: 
   const strip = many && items.length <= 60;
   const stage = useRef<HTMLDivElement>(null);
   const cap = useRef<HTMLElement>(null);
-  const media = useRef<HTMLImageElement & HTMLVideoElement>(null);
+  const media = useRef<HTMLImageElement & HTMLDivElement>(null); // the photo, or the box around the clip
+  const film = useRef<HTMLVideoElement>(null);
   const stripEl = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   const dir = useRef(0); // 0 = opening, ±1 = paging
@@ -476,7 +477,7 @@ function ViewerBody({ items, index, onIndex, originOf, returnFocus, register }: 
   const r = rightsFor(item.credit ?? undefined, item.date);
 
   return (
-    <div className={`phv${entered ? ' is-in' : ''}${sheet ? ' has-sheet' : ''}${many ? '' : ' is-single'}${strip ? ' has-strip' : ''}${zoomed ? ' is-zoom' : ''}`}>
+    <div className={`phv${entered ? ' is-in' : ''}${sheet ? ' has-sheet' : ''}${many ? '' : ' is-single'}${strip ? ' has-strip' : ''}${zoomed ? ' is-zoom' : ''}${item.type === 'video' ? ' is-video' : ''}`}>
       <div className="phv-bg" aria-hidden="true" />
       {item.type === 'img' && <img className="phv-glow" src={item.thumb || item.src} alt="" aria-hidden="true" />}
       <div
@@ -487,17 +488,19 @@ function ViewerBody({ items, index, onIndex, originOf, returnFocus, register }: 
         <figure className="phv-fig">
           {item.type === 'img'
             ? <img key={item.src} ref={media} className="phv-media" src={shown} alt={item.desc} draggable={false} onContextMenu={noSave} onDragStart={noSave} />
-            : <video key={item.src} ref={media} className="phv-media" src={item.src} poster={item.poster} autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave}
+            : <div key={item.src} ref={media} className="phv-media wv">
+                <video ref={film} src={item.src} poster={item.poster} autoPlay playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={noSave}
                 onPlay={() => { if (!played.current) { played.current = true; recordVideoPlay(item.place, item.title); } }}
-                onTimeUpdate={e => { const v = e.currentTarget; if (!halfDone.current && v.duration && v.currentTime / v.duration >= 0.5) { halfDone.current = true; recordVideoHalf(item.place, item.title); } }} />}
+                onTimeUpdate={e => { const v = e.currentTarget; if (!halfDone.current && v.duration && v.currentTime / v.duration >= 0.5) { halfDone.current = true; recordVideoHalf(item.place, item.title); } }} />
+                <WaveBar video={film} src={item.src} box={media} title={item.title} />
+              </div>}
           <figcaption className="phv-cap" ref={cap} aria-live="polite">
-            {item.type === 'video' && <WaveBar key={item.src} video={media as React.RefObject<HTMLVideoElement | null>} src={item.src} />}
             <strong>{item.title}</strong>
             {item.desc && item.desc !== item.title && <span className="phv-desc">{item.desc}</span>}
             <span className="phv-rights">{item.credit === null ? 'All rights reserved.' : r.notice} · <a href={LICENSE_PATH}>Image use</a></span>
             <button type="button" className="phv-row" onClick={() => setSheet(true)} aria-expanded={sheet} aria-controls="phv-panel">
               {ctx.thumb && <img src={ctx.thumb} alt="" width="44" height="44" />}
-              <span><b>{ctx.title}</b><span>Photo info and the event</span></span>
+              <span><b>{ctx.title}</b><span>{item.type === 'video' ? 'Video' : 'Photo'} info and the event</span></span>
             </button>
           </figcaption>
         </figure>
