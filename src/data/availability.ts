@@ -6,4 +6,5 @@
 // confirms within 24 hours. Connecting a calendar later can replace this list.
 export const BOOKED_DATES: string[] = [
   '2026-10-13', // The Glasshouse (corporate)
+  '2027-01-16',
 ];
