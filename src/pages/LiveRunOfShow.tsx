@@ -88,7 +88,7 @@ export default function LiveRunOfShow() {
             <p className="ls-over">Free tool</p>
             <h2 className="ls-h2">Create a live run of show</h2>
             <p className="ls-p">No account. You get a private edit link by email, plus a read-only booth link to send your DJ or any vendor.</p>
-            <CreateForm />
+            <CreateForm quick />
           </div>
         </section>
 

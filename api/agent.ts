@@ -776,6 +776,7 @@ namespace Show {
     }
     return isLiveSet(out) ? out.reverse() : out;
   }
+  const SERATO_LINK = /^https:\/\/serato\.com\/playlists\/[\w.:-]+\/[\w.-]+$/;
   type SetStatus = 'none' | 'missing' | 'empty' | 'live' | 'finished';
   interface FoundSet { status: SetStatus; url: string; tracks: Track[] }
   const UA = { headers: { 'User-Agent': 'Mozilla/5.0 (DJ DX set receipt)' } };
@@ -935,6 +936,9 @@ namespace Show {
       const items = cleanItems(b.items);
       const dj: 'djdx' | 'other' = b.dj === 'other' ? 'other' : 'djdx';
       const djName = dj === 'other' ? s(b.djName, 80) : '';
+      // A DJ who is already playing starts with Serato connected
+      const seratoUrl = s(b.seratoUrl, 200);
+      if (seratoUrl && !SERATO_LINK.test(seratoUrl)) return res.status(400).json({ error: 'Type your Serato username, or paste a serato.com playlist link.' });
       const rec: ShowRecord = {
         id: tok(10).toLowerCase(), editToken: tok(24), boothToken: tok(24), title, date, clientName: s(b.name, 120), clientEmail: email,
         items: items.length ? items : [
@@ -945,7 +949,7 @@ namespace Show {
           { id: tok(8), time: '', label: 'Last song', note: '' },
         ],
         log: [{ at: Date.now(), text: 'Run of show created' }], plan: { mustPlay: [], doNotPlay: [] },
-        seratoUrl: '', receipt: null, createdAt: Date.now(), updatedAt: Date.now(), dj, djName,
+        seratoUrl, receipt: null, createdAt: Date.now(), updatedAt: Date.now(), dj, djName,
         guestToken: tok(8).toLowerCase(), requestsOn: false,
       };
       await save(rec);
@@ -957,7 +961,7 @@ namespace Show {
           html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0c0c0c;color:#fff;padding:36px;border-radius:12px"><h1 style="color:#C9A84C;font-size:22px;margin:0 0 14px">Your run of show is live</h1><p style="color:rgba(255,255,255,.8);line-height:1.7">Edit it from any phone, any time, including the night of. Every change is timestamped.</p><p><a href="${editUrl}" style="display:inline-block;background:#C9A84C;color:#111;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:700">Open my run of show</a></p><p style="color:rgba(255,255,255,.7);line-height:1.7">Send this booth link to ${dj === 'other' ? esc(djName || 'your DJ') : 'your DJ'} so they see every change live:<br><a href="${boothUrl}" style="color:#C9A84C">${boothUrl}</a></p><p style="color:rgba(255,255,255,.45);font-size:12px">Free from DJ DX · djdxmusic.com</p></div>` });
         await resend.emails.send({ from: FROM, to: [TO], replyTo: email, subject: `[Run of show${dj === 'other' ? ' · planner, other DJ' : ''}] ${title} | ${date}`, html: `<p>${esc(email)} created a live run of show for <strong>${esc(title)}</strong> on ${esc(date)}.</p>${dj === 'other' ? `<p>They are using the free tool with another DJ${djName ? ` (${esc(djName)})` : ''}. Not a DJ DX booking; a planner contact who plans events.</p>` : ''}<p>Booth link: <a href="${boothUrl}">${boothUrl}</a></p>` });
       } catch (e) { console.error('show: email failed', e); }
-      return res.status(200).json({ id: rec.id, editUrl });
+      return res.status(200).json({ id: rec.id, editUrl, boothUrl });
     }
 
     const rec = await load(s(b.id, 12));
@@ -1021,7 +1025,7 @@ namespace Show {
     if (action === 'serato') {
       if (r !== 'booth') return res.status(403).json({ error: 'Booth only' });
       const url = s(b.url, 200);
-      if (url && !/^https:\/\/serato\.com\/playlists\/[\w.:-]+\/[\w.-]+$/.test(url)) return res.status(400).json({ error: 'Paste a serato.com playlist link' });
+      if (url && !SERATO_LINK.test(url)) return res.status(400).json({ error: 'Paste a serato.com playlist link' });
       rec.seratoUrl = url;
       await redis([['DEL', `show:np:${rec.id}`]]);
       await save(rec);
