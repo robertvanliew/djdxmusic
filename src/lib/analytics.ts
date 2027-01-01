@@ -10,10 +10,15 @@ export function trackPageView(path: string) {
   window.ttq?.page();
 }
 
+// GA4 reads event parameters with these names as where the VISIT came from: a
+// button's `source: 'Check Your Date'` showed up as a traffic source in reports.
+// They are sent as from_source, from_medium and so on instead.
+const TRAFFIC_NAMES = ['source', 'medium', 'campaign', 'campaign_id', 'term', 'content'];
+
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   window.gtag?.('event', name, {
     page_path: window.location.pathname,
-    ...params,
+    ...Object.fromEntries(Object.entries(params).map(([k, v]) => [TRAFFIC_NAMES.includes(k) ? `from_${k}` : k, v])),
   });
   // Mirror every event into Microsoft Clarity so recordings can be filtered by
   // what the visitor did (form_start, generate_lead, text_click, ...).
