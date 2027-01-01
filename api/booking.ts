@@ -179,6 +179,55 @@ async function redis(cmds: (string | number)[][]): Promise<unknown[]> {
 const fmtExpiry = (ms: number) => new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
 const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 
+// ── What the client receives ─────────────────────────────────────────────────
+// One design for the confirmation and the hold reminder. Tables and inline
+// styles because Outlook and Gmail ignore most else; photos are JPEG because
+// Outlook can't show WebP. Sent from and answered at bookings@, so a client who
+// hits Reply reaches DJ DX. Nothing the visitor typed freely (message, location)
+// is repeated here: anyone can enter someone else's address in a web form.
+const CLIENT_FROM = 'DJ DX <bookings@djdxmusic.com>';
+const BOOKINGS = 'bookings@djdxmusic.com';
+const TYPES = ['Wedding', 'Corporate Event / Holiday Party', 'Private Party / Birthday', 'Sweet 16 / Quinceañera / Mitzvah', 'Prom / School Dance', 'DJ + Live Violin (Soul Shades)', 'Club / Venue Night'];
+const firstNameOf = (name: string) => { const n = name.trim().split(/\s+/)[0] || ''; return /^[\p{L}\p{M}'’-]{1,30}$/u.test(n) ? n : ''; };
+const clock = (hhmm: string) => { const m = /^(\d{1,2}):(\d{2})/.exec(hhmm); return m ? `${Number(m[1]) % 12 || 12}:${m[2]} ${Number(m[1]) < 12 ? 'AM' : 'PM'}` : ''; };
+
+type ClientEmail = { preheader: string; type: string; title: string; intro: string; hold?: string; rows: [string, string][]; next: [string, string][]; ask: string; button: string; replySubject: string };
+
+function clientEmail(e: ClientEmail): string {
+  const body = "font-family:Geist,'Helvetica Neue',Helvetica,Arial,sans-serif;";
+  const head = "font-family:'Archivo Black','Arial Black',Arial,sans-serif;font-weight:900;";
+  const violin = /violin|wedding/i.test(e.type);
+  const [photo, alt, caption] = violin ? ['dj-dx-and-julie-schatz', 'DJ DX at the decks beside violinist Julie Schatz', 'DJ DX with violinist Julie Schatz. Photo: Lance Swanston']
+    : /corporate/i.test(e.type) ? ['dj-dx-rooftop-event', 'DJ DX at a rooftop garden reception in Manhattan, St. Patrick’s Cathedral behind', 'DJ DX at a rooftop reception in Midtown Manhattan']
+    : ['dj-dx-at-the-decks', 'DJ DX smiling behind the decks under purple light', ''];
+  const quote = violin
+    ? ['Your performance set the tone for our event, and the addition of the violin amplified our guests’ experience and made the evening memorable.', 'Anna Naraine, NautaDutilh New York P.C.']
+    : ['The music selection was well suited for the event, you read the crowd perfectly, and everyone had a great time.', 'Senior Office Manager, LS Power'];
+  const row = ([label, value]: [string, string], i: number) => `<tr><td style="${body}padding:13px 0;${i ? 'border-top:1px solid #ddd5c3;' : ''}width:84px;font-size:14px;line-height:22px;color:#6b6254;vertical-align:top;">${label}</td><td style="${body}padding:13px 0 13px 12px;${i ? 'border-top:1px solid #ddd5c3;' : ''}font-size:16px;line-height:22px;font-weight:700;color:#1b1712;vertical-align:top;">${value}</td></tr>`;
+  const step = ([when, what]: [string, string]) => `<tr><td style="${body}padding:0 0 18px;"><span style="display:block;font-size:16px;line-height:24px;font-weight:700;color:#f5e5a8;">${when}</span><span style="display:block;font-size:16px;line-height:25px;color:#d8d2c4;">${what}</span></td></tr>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><title>DJ DX</title>
+<style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}@media (max-width:480px){.px{padding-left:22px!important;padding-right:22px!important}.h1{font-size:34px!important;line-height:38px!important}.btn a{display:block!important;text-align:center!important}.btn{width:100%!important}}</style></head>
+<body style="margin:0;padding:0;background:#0a0805;" bgcolor="#0a0805">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${e.preheader}${'&#847;&zwnj;&nbsp;'.repeat(40)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0805" style="background:#0a0805;"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr><td class="px" style="padding:26px 36px 22px;"><a href="${SITE}" style="${head}font-size:20px;line-height:24px;color:#f6f2e8;text-decoration:none;">DJ DX</a></td></tr>
+<tr><td><img src="${SITE}/email/${photo}.jpg" width="600" alt="${alt}" style="display:block;width:100%;max-width:600px;height:auto;border:0;${body}font-size:14px;color:#d8d2c4;"></td></tr>
+${caption ? `<tr><td class="px" style="${body}padding:10px 36px 0;font-size:13px;line-height:18px;color:#a39c8d;">${caption}</td></tr>` : ''}
+<tr><td class="px" style="padding:30px 36px 0;"><h1 class="h1" style="${head}margin:0;font-size:42px;line-height:46px;letter-spacing:-0.5px;color:#f6f2e8;">${e.title}</h1>
+<p style="${body}margin:16px 0 0;font-size:18px;line-height:28px;color:#d8d2c4;">${e.intro}</p></td></tr>
+${e.hold ? `<tr><td class="px" style="padding:26px 36px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#C9A84C" style="background:#C9A84C;border-radius:14px;"><tr><td style="${body}padding:18px 22px;font-size:16px;line-height:25px;color:#1b1508;">${e.hold}</td></tr></table></td></tr>` : ''}
+<tr><td class="px" style="padding:26px 36px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f2e8" style="background:#f6f2e8;border-radius:14px;"><tr><td style="padding:9px 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${e.rows.map(row).join('')}</table></td></tr></table></td></tr>
+<tr><td class="px" style="padding:30px 36px 0;"><p style="${body}margin:0 0 20px;font-size:16px;line-height:26px;color:#d8d2c4;">${e.ask}</p>
+<table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#C9A84C" style="background:#C9A84C;border-radius:999px;"><a href="mailto:${BOOKINGS}?subject=${encodeURIComponent(e.replySubject)}" style="${body}display:inline-block;padding:16px 30px;font-size:16px;line-height:20px;font-weight:700;color:#14100a;text-decoration:none;">${e.button}</a></td></tr></table>
+<p style="${body}margin:16px 0 0;font-size:15px;line-height:24px;color:#a39c8d;">Or text DJ DX at <a href="tel:+16464703469" style="color:#f5e5a8;text-decoration:underline;white-space:nowrap;">646-470-3469</a></p></td></tr>
+<tr><td class="px" style="padding:40px 36px 0;"><h2 style="${head}margin:0 0 18px;font-size:22px;line-height:28px;color:#f6f2e8;">What happens next</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${e.next.map(step).join('')}</table></td></tr>
+<tr><td class="px" style="padding:22px 36px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #2c271e;padding:28px 0 0;"><p style="${body}margin:0;font-size:18px;line-height:28px;color:#f6f2e8;">“${quote[0]}”</p><p style="${body}margin:10px 0 0;font-size:14px;line-height:21px;color:#a39c8d;">${quote[1]}</p>
+<p style="${body}margin:20px 0 0;font-size:16px;line-height:24px;"><a href="${SITE}/work" style="color:#f5e5a8;text-decoration:underline;">See recent events</a></p></td></tr></table></td></tr>
+<tr><td class="px" style="${body}padding:36px 36px 40px;font-size:13px;line-height:21px;color:#a39c8d;">DJ DX, New York and New Jersey<br><a href="${SITE}" style="color:#a39c8d;text-decoration:underline;">djdxmusic.com</a> &nbsp; <a href="mailto:${BOOKINGS}" style="color:#a39c8d;text-decoration:underline;">${BOOKINGS}</a></td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 async function bookedDates(): Promise<string[]> {
   try {
     const r = await fetch(`${SITE}/.well-known/business.json`);
@@ -255,9 +304,17 @@ async function handleGet(req: VercelRequest, res: VercelResponse) {
       const hold = JSON.parse(String(raw)) as { email: string; name: string; token: string; expiresAt: number; reminded: boolean };
       if (hold.reminded) continue;
       await resend.emails.send({
-        from: FROM, to: [hold.email], replyTo: 'bookings@djdxmusic.com',
-        subject: `Your hold on ${fmtDate(h.date)} ends soon — DJ DX`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0c0c0c;color:#fff;padding:40px;border-radius:12px"><h1 style="color:#C9A84C;font-size:22px;margin:0 0 16px">Your date is still held, ${escapeHtml(hold.name.split(' ')[0])}.</h1><p style="color:rgba(255,255,255,0.8);font-size:16px;line-height:1.7">${escapeHtml(fmtDate(h.date))} is held for you until <strong>${escapeHtml(fmtExpiry(hold.expiresAt))}</strong>. To keep it, reply to this email or sign the contract and send the 50% deposit. After that the date opens up for other clients.</p><p style="color:rgba(255,255,255,0.5);font-size:13px">DJ DX · djdxmusic.com · bookings@djdxmusic.com</p></div>`,
+        from: CLIENT_FROM, to: [hold.email], replyTo: BOOKINGS,
+        subject: `Your hold on ${fmtDate(h.date)} ends soon`,
+        html: clientEmail({
+          type: '', preheader: `Held until ${escapeHtml(fmtExpiry(hold.expiresAt))}. Reply to keep it.`,
+          title: firstNameOf(hold.name) ? `Your date is still yours, ${escapeHtml(firstNameOf(hold.name))}.` : 'Your date is still yours.',
+          intro: 'Your free hold is almost over. After that, the date opens up for other clients.',
+          rows: [['Date', escapeHtml(fmtDate(h.date))], ['Held until', escapeHtml(fmtExpiry(hold.expiresAt))]],
+          ask: 'Want to keep it? Reply to this email and DJ DX will help you lock it in. If your plans changed, you don’t need to do anything.',
+          button: 'Keep my date', replySubject: `Keep my date: ${fmtDate(h.date)}`,
+          next: [['To keep the date', 'Sign the contract and send the 50% deposit before the hold ends.'], ['Still deciding?', 'Reply with your questions and DJ DX will answer them.']],
+        }),
       });
       const ttl = Math.max(60, Math.round((hold.expiresAt - Date.now()) / 1000));
       await redis([['SET', `hold:${h.date}`, JSON.stringify({ ...hold, reminded: true }), 'EX', ttl]]);
@@ -385,7 +442,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const ownerSend = await resend.emails.send({
-      from: process.env.FROM_EMAIL || 'DJ DX <noreply@djdxmusic.com>',
+      from: FROM,
       to: LEAD_TO,
       replyTo: email || undefined,
       subject: `${holdTag}${aiReferral ? `[AI: ${escapeHtml(aiReferral)}] ` : ''}${quick ? 'Quick Inquiry' : 'New Booking Inquiry'}${pollId ? ' (from Music Poll)' : ''} — ${safeEventType} | ${safeEventDate}`,
@@ -393,7 +450,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; color: #111; padding: 0; border-radius: 8px; overflow: hidden; border: 1px solid #e5e5e5;">
           <div style="background: #111111; padding: 28px 32px; border-bottom: 3px solid #C9A84C;">
             <h1 style="color: #C9A84C; font-size: 22px; margin: 0; letter-spacing: 0.04em;">${quick ? 'QUICK INQUIRY' : 'NEW BOOKING INQUIRY'}</h1>
-            <p style="color: rgba(255,255,255,0.5); margin: 4px 0 0; font-size: 13px;">via djdxmusic.com${quick ? ' — sticky CTA, follow up by phone for full details' : ''}</p>
+            <p style="color: rgba(255,255,255,0.5); margin: 4px 0 0; font-size: 13px;">via djdxmusic.com${quick ? `. Short form, so ${email ? 'email' : 'call or text'} them for the details` : ''}</p>
           </div>
 
           <div style="padding: 28px 32px;">
@@ -481,28 +538,27 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
 
     // Send confirmation to the person who inquired — only possible if we have their email
     if (email) {
+      const first = firstNameOf(name), held = hold?.status === 'held' && !!hold.expiresAt;
+      const when = ISO_DATE.test(eventDate) ? fmtDate(eventDate) : '';
+      const from = clock(eventStartTime), to = clock(eventEndTime), times = from && to ? `${from} to ${to}` : from ? `Starts ${from}` : '';
       const conf = await resend.emails.send({
-        from: process.env.FROM_EMAIL || 'DJ DX <noreply@djdxmusic.com>',
-        to: [email],
-        subject: `Got your inquiry, ${safeName.split(' ')[0]} — DJ DX`,
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0c0c0c; color: #fff; padding: 40px; border-radius: 12px;">
-            <h1 style="color: #C9A84C; font-size: 24px; margin: 0 0 16px;">Thanks for reaching out.</h1>
-            <p style="color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.7; margin: 0 0 24px;">
-              Hey ${safeName.split(' ')[0]}, your booking inquiry for <strong style="color:#fff;">${safeEventType}</strong>${noDate ? '' : ` on <strong style="color:#fff;">${safeEventDate}</strong>`}${quick || (eventStartTime === 'TBD' && eventEndTime === 'TBD') ? '' : ` from <strong style="color:#fff;">${safeEventStartTime} to ${safeEventEndTime}</strong>`} has been received.
-            </p>
-            ${hold?.status === 'held' && hold.expiresAt ? `<div style="margin: 0 0 24px; padding: 16px 18px; border: 1px solid #C9A84C; border-radius: 8px; background: rgba(201,168,76,0.08);">
-              <p style="color: #C9A84C; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px;">Your date is on hold</p>
-              <p style="color: #fff; font-size: 16px; line-height: 1.6; margin: 0;">${escapeHtml(fmtDate(String(eventDate)))} is held for you, free, until <strong>${escapeHtml(fmtExpiry(hold.expiresAt))}</strong>. Nobody else can book it in that time. A signed contract and a 50% deposit lock it in.</p>
-            </div>` : hold?.status === 'taken' ? `<p style="color: rgba(255,255,255,0.75); font-size: 15px; line-height: 1.7; margin: 0 0 24px;">Heads up: this date is on hold for another client right now. If their hold ends, you will be the first to know.</p>` : ''}
-            <p style="color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.7; margin: 0 0 32px;">
-              DJ DX will review your request and get back to you within <strong style="color:#C9A84C;">24 hours</strong> with ${hold?.status === 'held' ? 'your quote and contract' : noDate ? 'pricing and the dates that could work' : 'availability and pricing'}.
-            </p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; color: rgba(255,255,255,0.4); font-size: 13px;">
-              DJ DX · djdxmusic.com · New York / New Jersey
-            </div>
-          </div>
-        `,
+        from: CLIENT_FROM, to: [email], replyTo: BOOKINGS,
+        subject: held ? `Your date is on hold: ${when}` : first ? `Got your inquiry, ${first}` : 'Got your inquiry',
+        html: clientEmail({
+          type: eventType,
+          preheader: 'DJ DX will reply within 24 hours. Reply to this email any time to add details.',
+          title: first ? `Got it, ${escapeHtml(first)}.` : 'Got it, thank you.',
+          intro: `DJ DX will reply within 24 hours with ${held ? 'your quote and contract' : noDate ? 'pricing and the dates that could work' : hold?.status === 'booked' || hold?.status === 'taken' ? 'pricing and your options' : 'availability and pricing'}.`,
+          hold: held ? `<strong>This date is held for you, free, until ${escapeHtml(fmtExpiry(hold.expiresAt!))}.</strong> Nobody else can book it in that time.`
+            : hold?.status === 'taken' ? '<strong>Another client has this date on hold right now.</strong> If their hold ends, you will be the first to know.'
+            : hold?.status === 'booked' ? '<strong>This date is already booked.</strong> DJ DX will reply with other dates that could work.' : undefined,
+          rows: [['Event', escapeHtml(TYPES.includes(eventType) ? eventType : 'Your event')], ['Date', when ? escapeHtml(when) : 'Not decided yet'], ...(times ? [['Time', times] as [string, string]] : [])],
+          ask: 'Reply to this email with anything you already know, like the venue, the start and end time, how many guests, or songs you love. It helps DJ DX send you an exact price.',
+          button: 'Reply with details', replySubject: `Details for my event${when ? ` on ${when}` : ''}`,
+          next: held
+            ? [['Within 24 hours', 'Your quote and contract arrive in your inbox.'], ['Before your hold ends', 'Sign the contract and send the 50% deposit. That locks in your date.']]
+            : [['Within 24 hours', 'DJ DX answers your questions and sends your price.'], ['When you’re ready', 'A signed contract and a 50% deposit lock in your date.']],
+        }),
       });
       if (conf.error) console.error('Inquiry confirmation email failed:', conf.error);
     }
