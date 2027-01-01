@@ -3,12 +3,14 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
+import Lightbox from '../components/Lightbox';
 import { photoGroups, photoPages, thumbOf } from '../data/photoPages';
 import { SITE } from '../lib/mediaRights';
 import '../photos.css';
 
 /* /photos: every event photo on the site, grouped by event, newest first.
-   Each tile opens that photo's own page (/photos/<slug>). */
+   A click opens the photo full screen (Lightbox); each tile is still a real link
+   to that photo's own page (/photos/<slug>) for search engines and new tabs. */
 
 const URL = `${SITE}/photos`;
 
@@ -59,7 +61,7 @@ export default function PhotoArchive() {
             <h1 className="pa-title">Every event, on the record</h1>
             <p className="pa-intro">
               Photos from the events DJ DX has played, each with its record: the event, the venue, the date and who took it.
-              Photos by other photographers carry their name. Select any photo for its own page.
+              Photos by other photographers carry their name. Select any photo to see it full screen.
             </p>
             <dl className="pa-stats">
               <div><dt>Photos</dt><dd>{pages.length}</dd></div>
@@ -79,16 +81,19 @@ export default function PhotoArchive() {
                 <p className="phr-meta">{g.meta}{g.meta ? ' · ' : ''}{g.photos.length} {g.photos.length === 1 ? 'photo' : 'photos'}</p>
                 {g.href && <Link className="pa-event-link" to={g.href}>{g.cta ?? 'See the event'} <span aria-hidden="true">→</span></Link>}
               </div>
+              <Lightbox label={`${g.title} photos`}>
               <ul className="pa-grid">
                 {g.photos.map(p => (
                   <li key={p.slug}>
-                    <Link to={`/photos/${p.slug}`} className="pa-tile">
-                      <img src={thumbOf(p.slug)} alt={p.rec.alt} width="480" height={p.rec.w && p.rec.h ? Math.round(480 * p.rec.h / p.rec.w) : 480} loading="lazy" decoding="async" />
+                    <Link to={`/photos/${p.slug}`} className="pa-tile lb-link">
+                      <img data-lb src={thumbOf(p.slug)} alt={p.rec.alt} width="480" height={p.rec.w && p.rec.h ? Math.round(480 * p.rec.h / p.rec.w) : 480} loading="lazy" decoding="async" />
+                      <svg className="pa-zoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
                       <span>{p.rec.title}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
+              </Lightbox>
             </div>
           ))}
 

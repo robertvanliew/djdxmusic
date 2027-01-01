@@ -6,7 +6,7 @@ import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import { useCart, CartFab, CartPanel } from '../components/CartContext';
 import { usePlayer } from '../components/PlayerContext';
-import type { Track } from '../catalog';
+import { defaultCatalog, type Track } from '../catalog';
 import { RELEASE_STORE } from '../data/releaseStore';
 import NewRelease from '../components/NewRelease';
 import { MADE_FROM_SCRATCH_LINKS, SINGLES, UNFORTUNATE_CHILD, appleUrl, musicSchema, youtubeUrl, type OfficialSong } from '../data/releases';
@@ -95,11 +95,11 @@ const vault: ReleaseTrack[] = [
 /* ── Helpers — convert to Track shape for the shared cart ── */
 let _nextId = 2000;
 function makeTrack(title: string, artists: string, preview: string): Track {
-  const forSale = RELEASE_STORE.find(r => r.preview === preview);
+  const forSale = preview ? RELEASE_STORE.find(r => r.preview === preview) ?? defaultCatalog.find(r => r.preview === preview && r.r2FileName) : undefined;
   return { id: forSale?.id ?? _nextId++, title, artists, tag: 'Original', preview, visible: true, order: 0, r2FileName: forSale?.r2FileName };
 }
 
-/** Checkout can only deliver songs listed in src/data/releaseStore.ts; the rest show no Buy button. */
+/** Checkout can only deliver songs listed in src/data/releaseStore.ts or src/catalog.ts; the rest show no Buy button. */
 const sellable = (t: Track) => !!t.r2FileName;
 
 /* ── Icons ── */

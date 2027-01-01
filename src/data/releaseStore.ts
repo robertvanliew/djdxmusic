@@ -26,6 +26,7 @@ export const RELEASE_STORE: StoreRelease[] = [
   { id: 325, title: "I Will", preview: "/previews/single-i-will.mp3", r2FileName: "Singles/DJ DX - I Will.flac" },
   { id: 326, title: "Keeps Me Going", preview: "/previews/single-dj-dx-feat.-pooh-bear-dj-madden--keep-me-going.mp3", r2FileName: "Singles/DJ DX feat. Pooh Bear (DJ Madden) - Keep me going.wav" },
   { id: 327, title: "1000 Reasons", preview: "/previews/single-1000-reasons-feat.-dj-madden.mp3", r2FileName: "Singles/DJ DX - 1000 Reasons (feat. DJ Madden).flac" },
+  { id: 328, title: "Get Up", preview: "/previews/ss-get-up.mp3", r2FileName: "Singles/Soul Shades,Julie Schatz,DJ DX - Get Up (Wave).wav" },
   // Vault, with DJ Madden
   { id: 341, title: "Crime Side", preview: "/previews/single-dj-madden--crime-side.mp3", r2FileName: "Singles/DJ DX feat.(DJ Madden) - Crime Side.wav" },
   { id: 342, title: "How Deep Is Our Bond", preview: "/previews/single-dj-madden--how-deep-is-our-bond.mp3", r2FileName: "Singles/DJ DX feat.(DJ Madden) - How Deep Is Our Bond.mp3" },

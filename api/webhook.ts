@@ -354,6 +354,10 @@ const TRACKS: Record<string, { title: string; file: string }> = {
     "title": "1000 Reasons",
     "file": "Singles/DJ DX - 1000 Reasons (feat. DJ Madden).flac"
   },
+  "328": {
+    "title": "Get Up",
+    "file": "Singles/Soul Shades,Julie Schatz,DJ DX - Get Up (Wave).wav"
+  },
   "341": {
     "title": "Crime Side",
     "file": "Singles/DJ DX feat.(DJ Madden) - Crime Side.wav"

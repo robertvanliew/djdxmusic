@@ -34,10 +34,10 @@ export const youtubeUrl = (s: Pick<OfficialSong, 'youtube'>) => (s.youtube ? `ht
 
 /** Newest first. */
 export const SINGLES: OfficialSong[] = [
-  { title: 'Get Up', by: 'Soul Shades', released: '2026-12-18', seconds: 183, apple: '6836767201?i=6836767202', youtube: 'kG-cZaHpAVo', musicbrainz: '90da27d6-1528-4dc6-aee5-4a5c2fdbf0c6' },
-  { title: 'Wait For Me', by: 'Soul Shades', released: '2025-03-14', seconds: 189, apple: '1800388913?i=1800388925', youtube: 'Y7mlSGOK2ZU' },
-  { title: 'Beyond Your Mind', by: 'Soul Shades', released: '2025-02-07', seconds: 198, apple: '1793706673?i=1793706674', youtube: 'xfQMAstfnpE' },
-  { title: 'Buzz in London', by: 'Soul Shades', released: '2024-12-20', seconds: 193, apple: '1784185761?i=1784185762' },
+  { title: 'Get Up', by: 'Soul Shades', released: '2026-12-18', seconds: 183, apple: '6836767201?i=6836767202', youtube: 'kG-cZaHpAVo', musicbrainz: '90da27d6-1528-4dc6-aee5-4a5c2fdbf0c6', preview: '/previews/ss-get-up.mp3' },
+  { title: 'Wait For Me', by: 'Soul Shades', released: '2025-03-14', seconds: 189, apple: '1800388913?i=1800388925', youtube: 'Y7mlSGOK2ZU', preview: '/previews/ss-wait-for-me.mp3' },
+  { title: 'Beyond Your Mind', by: 'Soul Shades', released: '2025-02-07', seconds: 198, apple: '1793706673?i=1793706674', youtube: 'xfQMAstfnpE', preview: '/previews/ss-beyond-your-mind.mp3' },
+  { title: 'Buzz in London', by: 'Soul Shades', released: '2024-12-20', seconds: 193, apple: '1784185761?i=1784185762', preview: '/previews/ss-buzz-in-london.mp3' },
   { title: 'Finally Moving', released: '2022-12-10', seconds: 190, apple: '1659216486?i=1659216487', youtube: 'y1DWzC3hsjI', musicbrainz: '5b2fe464-4740-438c-8fd1-cc9f0bebde48' },
   { title: 'Blessings', released: '2021-09-09', seconds: 155, apple: '1585198961?i=1585198964', youtube: 'SkbQpkTEaOU', musicbrainz: 'ec813ebd-c0cc-4d06-acd2-74bc0b492f85', preview: '/previews/single-blessings.mp3' },
   { title: 'Elements', released: '2020-10-23', seconds: 165, apple: '1537184531?i=1537184533', youtube: 'xFKZ2tmvkg4' },

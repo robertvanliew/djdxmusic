@@ -77,10 +77,14 @@
 .pa-tile img { display: block; width: 100%; height: auto; background: #1a1712; transition: opacity .25s ease, transform .5s cubic-bezier(.23,1,.32,1); }
 .pa-tile span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; }
 .pa-grid--tight .pa-tile span { font-size: 12px; }
+/* Tiles that open full screen: a small expand mark on the photo's corner. */
+.pa-tile.lb-link { position: relative; cursor: zoom-in; }
+.pa-zoom { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 8px; background: rgba(10,8,5,.72); fill: none; stroke: #f6f2e8; stroke-width: 2; transition: background-color .2s ease, stroke .2s ease; }
 @media (hover: hover) and (pointer: fine) {
   .pa-tile { overflow: hidden; }
   .pa-tile:hover img { opacity: .86; }
   .pa-tile:hover span { color: #fff; }
+  .pa-tile:hover .pa-zoom { background: var(--gold); stroke: #0a0805; }
 }
 .pa-tile[aria-current="page"] img { outline: 2px solid var(--gold); outline-offset: -2px; }
 .pa-tile[aria-current="page"] span { color: var(--gold2); }
