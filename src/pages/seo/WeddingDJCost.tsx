@@ -12,6 +12,15 @@ import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import BookingPrompt from '../../components/BookingPrompt';
 import CostScenarios from '../../components/CostScenarios';
+// Outside figures only from pages that state them; checked January 1, 2027.
+const AVERAGES: { where: string; cost: string; source: string; href?: string }[] = [
+  { where: 'United States, WeddingWire', cost: '$1,000 average; most couples pay $780 to $1,495', source: 'WeddingWire cost guide, from couples’ reviews', href: 'https://www.weddingwire.com/cost/wedding-dj' },
+  { where: 'United States, The Knot', cost: '$1,800 average', source: 'The Knot Real Weddings Study', href: 'https://www.theknot.com/content/average-cost-wedding-band-dj' },
+  { where: 'Manhattan', cost: 'Around $2,252', source: 'Zola Wedding Cost Index', href: 'https://www.zola.com/expert-advice/wedding-dj-cost-and-budget-guide-average-prices' },
+  { where: 'NYC and New Jersey, established DJs', cost: '$2,000 to $4,000', source: 'Typical quotes for a full reception, as seen by DJ DX' },
+  { where: 'DJ DX', cost: 'From $2,800', source: 'Published starting rate, up to five hours with sound, wireless mics and MC' },
+];
+
 const FAQ_ITEMS = [
   {
     q: 'How much does a wedding DJ cost in NYC?',
@@ -26,6 +35,10 @@ const FAQ_ITEMS = [
     a: 'With DJ DX: professional DJ performance, full sound system sized to your room, wireless microphones for toasts and officiant, MC announcements (introductions, first dance, cake cutting), a planning consultation to build your must-play and do-not-play lists, and backup equipment on site. There is no separate charge for the planning call or the mic.',
   },
   {
+    q: 'How do we know the DJ played our songs?',
+    a: 'You get a Set Receipt. After the event DJ DX sends a list of the songs played, in order, checked against your must-play and do-not-play lists, so you can see for yourself that the lists were followed.',
+  },
+  {
     q: 'Do you send an associate or trainee DJ?',
     a: 'No. You book DJ DX, you get DJ DX. Many NYC wedding entertainment companies quote you a price and then assign an associate or trainee DJ you have never spoken to. That does not happen here — the person you talk to on the planning call is the person behind the decks at your wedding.',
   },
@@ -38,7 +51,7 @@ const FAQ_ITEMS = [
     a: 'Travel within New York City is included in the quoted total. For weddings in New Jersey, Long Island, Westchester, and Connecticut, travel is quoted up front as its own line, so the full total is on the quote before you sign.',
   },
   {
-    q: 'How much should a DJ charge for 4 hours?',
+    q: 'How much should a wedding DJ charge for 4 hours?',
     a: 'At DJ DX, the $2,800 wedding starting rate covers up to five hours of performance, so a four-hour reception starts at the same $2,800 rather than being billed by the hour. Setup and breakdown happen outside those hours and are not charged as extra time. If you only need a shorter ceremony or cocktail hour set, ask for a quote, since that changes what equipment and staffing the day needs.',
   },
   {
@@ -79,30 +92,30 @@ export default function WeddingDJCost() {
   return (
     <>
       <Helmet>
-        <title>Wedding DJ Cost in NYC (2027): Real Prices, From $2,800</title>
-        <meta name="description" content="NYC wedding DJs charge $2,000–$4,000 (national average $1,800). DJ DX starts at $2,800 for 5 hours. Real examples with violin, uplighting and photo booth." />
+        <title>Wedding DJ Cost in NYC &amp; NJ (2027): Averages and Real Prices</title>
+        <meta name="description" content="Average wedding DJ cost in NYC and NJ, with sources: most established DJs quote $2,000–$4,000. DJ DX starts at $2,800 for up to 5 hours. See real examples." />
         <link rel="canonical" href="https://djdxmusic.com/wedding-dj-cost-nyc" />
-        <meta property="og:title" content="Wedding DJ Cost in NYC (2027): Real Prices, From $2,800" />
-        <meta property="og:description" content="NYC wedding DJs charge $2,000–$4,000 (national average $1,800). DJ DX starts at $2,800 for 5 hours. Real examples with violin, uplighting and photo booth." />
+        <meta property="og:title" content="Wedding DJ Cost in NYC &amp; NJ (2027): Averages and Real Prices" />
+        <meta property="og:description" content="Average wedding DJ cost in NYC and NJ, with sources: most established DJs quote $2,000–$4,000. DJ DX starts at $2,800 for up to 5 hours. See real examples." />
         <meta property="og:url" content="https://djdxmusic.com/wedding-dj-cost-nyc" />
         <meta property="og:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
-        <meta name="twitter:title" content="Wedding DJ Cost in NYC (2027): Real Prices, From $2,800" />
-        <meta name="twitter:description" content="NYC wedding DJs charge $2,000–$4,000 (national average $1,800). DJ DX starts at $2,800 for 5 hours. Real examples with violin, uplighting and photo booth." />
+        <meta name="twitter:title" content="Wedding DJ Cost in NYC &amp; NJ (2027): Averages and Real Prices" />
+        <meta name="twitter:description" content="Average wedding DJ cost in NYC and NJ, with sources: most established DJs quote $2,000–$4,000. DJ DX starts at $2,800 for up to 5 hours. See real examples." />
         <meta name="twitter:image" content="https://djdxmusic.com/epk-hero.jpg" />
         <script type="application/ld+json">
           {`[
             {
               "@context": "https://schema.org",
               "@type": "Article",
-              "headline": "Wedding DJ Cost in NYC (2027): Real Prices, From $2,800",
+              "headline": "Wedding DJ Cost in NYC & NJ (2027): Averages and Real Prices",
               "url": "https://djdxmusic.com/wedding-dj-cost-nyc",
               "mainEntityOfPage": "https://djdxmusic.com/wedding-dj-cost-nyc",
               "image": "https://djdxmusic.com/epk-hero.jpg",
               "datePublished": "2026-07-01",
-              "dateModified": "2026-12-17",
+              "dateModified": "2027-01-01",
               "inLanguage": "en-US",
               "author": { "@type": "Person", "@id": "https://djdxmusic.com/#djdx", "name": "DJ DX", "url": "https://djdxmusic.com/" },
               "publisher": { "@id": "https://djdxmusic.com/#service" }
@@ -209,7 +222,7 @@ export default function WeddingDJCost() {
             <Link to="/event-dj-cost-nyc-nj-ct#quote-calculator" className="btn-gold">Get your exact starting price</Link>
           </p>
           <p style={{ marginTop: '14px', fontSize: '12px', color: 'color-mix(in srgb, var(--white) 55%, transparent)', letterSpacing: '0.08em' }}>
-            Last updated: December 17, 2026 · Rates good for 2027 weddings · Written by DJ DX · 25+ years, 500+ events, TED-featured
+            Last updated: January 1, 2027 · Rates good for 2027 weddings · Written by DJ DX · 25+ years, 500+ events, TED-featured
           </p>
         </div>
       </section>
@@ -222,17 +235,46 @@ export default function WeddingDJCost() {
             <p>Established wedding DJs in New York City and New Jersey charge <strong>$2,000 to $4,000</strong> for a full reception, against a national average of $1,800. DJ DX weddings start at <strong>$2,800</strong> for up to five hours.</p>
           </article>
           <article>
-            <h2>How much is a DJ for 4 hours?</h2>
+            <h2>How much is a wedding DJ for 4 hours?</h2>
             <p>A four-hour wedding with DJ DX starts at <strong>$2,800</strong>, the same as five hours, because the starting rate covers up to five hours of performance. Setup and breakdown are not billed as extra time.</p>
           </article>
           <article>
-            <h2>How much does a wedding DJ cost on Long Island?</h2>
-            <p>DJ DX weddings on Long Island start at <strong>$2,800</strong>, with travel quoted up front as its own line. Hamptons and East End weddings start at <strong>$3,000</strong>.</p>
+            <h2>How much does a wedding DJ cost in New Jersey or on Long Island?</h2>
+            <p>DJ DX weddings in New Jersey and on Long Island start at <strong>$2,800</strong>, with travel quoted up front as its own line. Hamptons and East End weddings start at <strong>$3,000</strong>.</p>
           </article>
         </div>
       </section>
 
       <BookingPrompt />
+
+      {/* ── AVERAGES: most people who reach this page searched for "average" ── */}
+      <section style={{ padding: '72px 24px', background: 'color-mix(in srgb, var(--white) 2%, transparent)' }}>
+        <div className="section-inner" style={{ maxWidth: '1000px' }}>
+          <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: '12px' }}>
+            Average Wedding DJ Cost: <span>National vs. New York</span>
+          </h2>
+          <p className="cost-scen-intro">
+            National averages run from about $1,000 to $1,800, depending on who is counting. Manhattan couples spend more, around $2,252 according to Zola.
+          </p>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="cost-table">
+              <thead><tr><th>Where</th><th>Wedding DJ cost</th><th>Source</th></tr></thead>
+              <tbody>
+                {AVERAGES.map(r => (
+                  <tr key={r.where}>
+                    <td data-label="Where"><strong>{r.where}</strong></td>
+                    <td data-label="Wedding DJ cost" style={{ color: 'var(--gold)', fontWeight: 700 }}>{r.cost}</td>
+                    <td data-label="Source" style={{ color: 'color-mix(in srgb, var(--white) 66%, transparent)' }}>{r.href ? <a href={r.href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>{r.source}</a> : r.source}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="cost-scen-foot">
+            Averages mix short bookings with full days, and new DJs with established ones. Compare the hours, the equipment and who will actually perform before you compare the price.
+          </p>
+        </div>
+      </section>
 
       {/* ── PRICE TABLE ── */}
       <section style={{ padding: '72px 24px', background: 'var(--dark)' }}>

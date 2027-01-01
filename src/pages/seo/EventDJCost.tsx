@@ -25,7 +25,7 @@ import CostScenarios from '../../components/CostScenarios';
  * with an attributed source. Do not add unsourced market claims.
  */
 
-const LAST_UPDATED = 'December 17, 2026';
+const LAST_UPDATED = 'January 1, 2027';
 
 const RATE_TABLE = [
   { type: 'Corporate event / holiday party', djdx: '$2,800', market: '$1,500 – $5,000', note: 'Galas, office parties, brand activations, product launches' },
@@ -64,7 +64,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How much does an event DJ cost in NYC?',
-    a: 'Professional event DJs in New York City generally range from $1,500 to $5,000 depending on event type, total hours, and the number of sound zones required. That sits well above The Knot\'s national average of $1,800 for a wedding DJ, because NYC carries higher labour, travel, insurance, and venue-access costs. DJ DX publishes fixed starting rates: corporate events from $2,800, private parties from $2,800, and Sweet 16s from $1,500.',
+    a: 'Professional event DJs in New York City generally range from $1,500 to $5,000 depending on event type, total hours, and the number of sound zones required. That sits well above The Knot\'s national average of $1,800 for a wedding DJ, because NYC carries higher labor, travel, insurance, and venue-access costs. DJ DX publishes fixed starting rates: corporate events from $2,800, private parties from $2,800, and Sweet 16s from $1,500.',
   },
   {
     q: 'Why do NYC DJs cost more than the national average?',
@@ -73,6 +73,10 @@ const FAQ_ITEMS = [
   {
     q: 'What should a DJ quote include before you compare prices?',
     a: 'Compare like for like. A quote should state performance hours, setup and breakdown time, how many sound zones are covered, what equipment is included, whether wireless microphones and MC announcements are part of the package, whether backup equipment is on site, and whether liability insurance and a COI for the venue are provided. Two quotes $1,000 apart often cover different things entirely.',
+  },
+  {
+    q: 'How do we know the DJ played the songs we asked for?',
+    a: 'You get a Set Receipt. After the event DJ DX sends a list of the songs played, in order, checked against your must-play and do-not-play lists, so you can see for yourself that the lists were followed.',
   },
   {
     q: 'When should you book an event DJ in NYC?',
@@ -111,7 +115,7 @@ export default function EventDJCost() {
               "headline": "DJ Prices in NYC (2027): Party Rates, Per Hour & Real Examples",
               "description": "A pricing reference for event DJ services across New York City, New Jersey, and Connecticut — published starting rates by event type, the factors that move a quote, and how the New York market compares to the national average.",
               "datePublished": "2026-09-15",
-              "dateModified": "2026-12-17",
+              "dateModified": "2027-01-01",
               "url": "https://djdxmusic.com/event-dj-cost-nyc-nj-ct",
               "image": "https://djdxmusic.com/epk-hero.jpg",
               "author": {
@@ -178,17 +182,36 @@ export default function EventDJCost() {
             <span className="sec-overline-line" />
           </div>
           <h1 className="sec-title" style={{ fontSize: 'clamp(1.9rem, 4.6vw, 3.2rem)', marginBottom: '1.25rem' }}>
-            What Event DJs Actually Cost in <span>NYC, NJ &amp; CT</span>
+            DJ Prices in NYC, NJ &amp; CT: <span>What a Party or Event DJ Costs</span>
           </h1>
           {/* Direct answer in the first ~60 words — the block most likely to be
               lifted into an AI Overview or featured snippet. */}
           <p style={{ fontSize: '1.08rem', color: 'color-mix(in srgb, var(--white) 78%, transparent)', lineHeight: 1.75, marginBottom: '1.25rem' }}>
-            Professional event DJs in the New York tri-state area generally cost <strong style={{ color: 'var(--white)' }}>$1,500 to $5,000</strong>, depending on event type, total hours, and how many sound zones the venue needs. That is above the national average because New York carries higher labour, insurance, and venue-access costs.
+            Professional event DJs in the New York tri-state area generally cost <strong style={{ color: 'var(--white)' }}>$1,500 to $5,000</strong>, depending on event type, total hours, and how many sound zones the venue needs. That is above the national average because New York carries higher labor, insurance, and venue-access costs.
           </p>
           <p style={{ fontSize: '0.92rem', color: 'color-mix(in srgb, var(--white) 50%, transparent)', lineHeight: 1.7 }}>
             Published by DJ DX, professional DJ since 1998.<br />
             Last updated {LAST_UPDATED}.
           </p>
+        </div>
+      </section>
+
+      {/* ── QUICK ANSWERS: hourly, 4-hour and birthday prices are this page's searches;
+          the wedding cost page keeps to weddings so the two do not compete ── */}
+      <section className="wc-quick" aria-label="Quick answers on DJ prices">
+        <div className="section-inner wc-quick-grid">
+          <article>
+            <h2>How much does a DJ cost per hour?</h2>
+            <p>DJ DX works out to about <strong>$560 an hour</strong> in NYC: parties and corporate events start at $2,800 for up to five hours. The price is for the event, not billed by the hour.</p>
+          </article>
+          <article>
+            <h2>How much is a DJ for 4 hours?</h2>
+            <p>A four-hour party with DJ DX starts at <strong>$2,800</strong>, the same as five hours. Sound, wireless mics, MC and NYC travel are included, and setup is not billed as extra time.</p>
+          </article>
+          <article>
+            <h2>How much is a DJ for a birthday party?</h2>
+            <p>An adult birthday in NYC starts at <strong>$2,800</strong>, or $3,900 with a photo booth. Sweet 16s, quinceañeras and mitzvahs start at <strong>$1,500</strong>.</p>
+          </article>
         </div>
       </section>
 
@@ -304,9 +327,9 @@ export default function EventDJCost() {
           <div className="booking-layout">
             <div className="booking-left sr" data-sr-delay="0s">
               <div className="sec-overline"><span className="sec-label">Get a Real Number</span></div>
-              <h2 className="booking-big-title">Request an<br /><span>Itemised</span> Quote</h2>
+              <h2 className="booking-big-title">Request an<br /><span>Itemized</span> Quote</h2>
               <p className="booking-blurb">
-                Send your date, venue, and rough guest count and you will get an itemised quote within 24 hours — hours, coverage, equipment, and add-ons listed separately, so you can compare it against anything else you have been sent.
+                Send your date, venue, and rough guest count and you will get an itemized quote within 24 hours — hours, coverage, equipment, and add-ons listed separately, so you can compare it against anything else you have been sent.
               </p>
             </div>
             <div className="booking-right sr" data-sr-delay="0.15s">

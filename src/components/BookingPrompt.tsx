@@ -68,8 +68,9 @@ export default function BookingPrompt() {
           {!today && (
             <div className="bp-nights" aria-hidden="true" style={{ visibility: 'hidden' }}>
               <span className="bp-nights-label">Next open</span>
-              <span className="bp-chip">Fri, Dec 11</span>
-              <span className="bp-chip">Sat, Dec 12</span>
+              {/* No text: search engines read hidden words, and a sample date goes stale */}
+              <span className="bp-chip" style={{ width: '7.4em' }} />
+              <span className="bp-chip" style={{ width: '7.4em' }} />
             </div>
           )}
           {nights.length > 0 && (
