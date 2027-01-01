@@ -86,6 +86,9 @@
 .rs-before li { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-top: 1px solid var(--hair); color: var(--soft); } .rs-before time { flex: none; }
 .rs-how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 28px 0 !important; counter-reset: how; }
 .rs-how li { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 2px solid rgb(246 242 232 / 0.34); } .rs-how span { color: var(--soft); }
+.rs-older ~ .rs-text, .rs-music > .rs-text { display: block; }
+.rs-older { max-width: 620px; margin: 30px 0 10px; padding-top: 22px; border-top: 1px solid rgb(246 242 232 / 0.2); }
+.rs-older h3 { margin: 0 0 6px; font-size: 1.1rem; } .rs-older p { margin: 0 0 16px; color: var(--soft); }
 .rs-connect { max-width: 620px; margin-top: 18px; }
 .rs-connect label { display: block; margin-bottom: 8px; font-weight: 600; }
 .rs-connect div { display: flex; gap: 10px; }

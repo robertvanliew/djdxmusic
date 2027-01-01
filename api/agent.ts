@@ -638,6 +638,10 @@ ${QUESTIONS.map(q => `<tr style="border-top:1px solid #ddd;vertical-align:top"><
 // free tool on /live-run-of-show. They expire 90 days after the event.
 //   show:<id>       JSON ShowRecord
 //   show:np:<id>    cached now-playing (20 s)
+//   show:seen:<id>  first and latest song seen live (30 days)
+//   show:last:<id>  last good answer, shown while Serato is not answering (10 min)
+//   serato:hold     set while Serato has asked us to wait
+//   serato:set:<url> finished sets (10 min)
 //   show:rl:<ip>:h  create rate limit
 namespace Show {
   const SITE = 'https://djdxmusic.com';
@@ -777,31 +781,77 @@ namespace Show {
     return isLiveSet(out) ? out.reverse() : out;
   }
   const SERATO_LINK = /^https:\/\/serato\.com\/playlists\/[\w.:-]+\/[\w.-]+$/;
-  type SetStatus = 'none' | 'missing' | 'empty' | 'live' | 'finished';
-  interface FoundSet { status: SetStatus; url: string; tracks: Track[] }
+  type SetStatus = 'none' | 'missing' | 'empty' | 'live' | 'finished' | 'past' | 'busy';
+  interface FoundSet { status: SetStatus; url: string; tracks: Track[]; date?: string }
   const UA = { headers: { 'User-Agent': 'Mozilla/5.0 (DJ DX set receipt)' } };
-  async function readSet(url: string): Promise<FoundSet> {
-    const r = await fetch(url, UA);
-    const tracks = r.ok ? parseSerato(await r.text()) : [];
-    return { url, tracks, status: !r.ok ? 'missing' : !tracks.length ? 'empty' : isLiveSet(tracks) ? 'live' : 'finished' };
+  // Serato limits how often it can be asked (429 with Retry-After). Once it says
+  // wait, every event waits. Resolves to null for a page that does not exist and
+  // throws when Serato is not answering, so that never reads as a wrong username.
+  const HOLD = 'serato:hold';
+  async function seratoPage(url: string): Promise<string | null> {
+    const [hold] = await redis([['GET', HOLD]]);
+    if (hold) throw new Error('serato: waiting');
+    const r = await fetch(url, { ...UA, signal: AbortSignal.timeout(8000) });
+    if (r.status === 429) {
+      const wait = Math.min(300, Math.max(20, Number(r.headers.get('retry-after')) || 60));
+      await redis([['SET', HOLD, '1', 'EX', wait]]);
+    }
+    if (r.status === 404 || r.status === 410) return null;
+    if (!r.ok) throw new Error(`serato: ${r.status}`);
+    return r.text();
   }
+  async function readSet(url: string): Promise<FoundSet> {
+    const key = `serato:set:${url.toLowerCase()}`, live = url.endsWith('/live');
+    const [kept] = live ? [null] : await redis([['GET', key]]);
+    if (kept) return JSON.parse(String(kept));
+    const page = await seratoPage(url);
+    const tracks = page ? parseSerato(page) : [];
+    const set: FoundSet = { url, tracks, status: page === null ? 'missing' : !tracks.length ? 'empty' : isLiveSet(tracks) ? 'live' : 'finished' };
+    // A finished set rarely changes, so there is no need to keep asking for it
+    if (!live && set.status === 'finished') await redis([['SET', key, JSON.stringify(set), 'EX', 600]]);
+    return set;
+  }
+  // Every public playlist on a profile page, newest first, with Serato's own date
+  async function profileSets(user: string): Promise<{ slug: string; date: string }[] | null> {
+    const page = await seratoPage(`https://serato.com/playlists/${user}`);
+    if (page === null) return null;
+    return page.split(/<div id="pl-\d+"/).slice(1).flatMap(card => {
+      const slug = /href="\/playlists\/[^/"]+\/([\w.-]+)"/.exec(card)?.[1];
+      const date = (/class="playlist-start-time">([^<]*)</.exec(card)?.[1] || '').trim().slice(0, 30);
+      return slug ? [{ slug, date }] : [];
+    });
+  }
+  const sameSong = (a?: Track, b?: string) => !!a && !!b && a.raw === b;
   // The set for this show. A /live link (or DJ DX's own profile) is the running
-  // set; once it stops, the newest finished playlist on that profile.
+  // set. Once it stops, the newest finished playlist counts as this show's set
+  // only if it holds the songs we saw live; anything else is 'past', and the DJ
+  // has to pick it before a receipt can go out.
   async function findSet(rec: ShowRecord): Promise<FoundSet> {
     const m = /^https:\/\/serato\.com\/playlists\/([\w.:-]+)\/([\w.-]+)$/.exec(rec.seratoUrl);
     const user = m ? m[1] : rec.dj === 'other' ? '' : SERATO_USER;
     if (!user) return { status: 'none', url: '', tracks: [] };
     try {
-      if (m && m[2] !== 'live') return await readSet(rec.seratoUrl);
-      const profile = `https://serato.com/playlists/${user}`;
+      if (m && m[2] !== 'live') {
+        const [set, all] = await Promise.all([readSet(rec.seratoUrl), profileSets(user).catch(() => null)]);
+        return { ...set, date: all?.find(x => x.slug.toLowerCase() === m[2].toLowerCase())?.date };
+      }
+      const profile = `https://serato.com/playlists/${user}`, seenKey = `show:seen:${rec.id}`;
       const live = await readSet(`${profile}/live`);
-      if (live.tracks.length) return live;
-      const page = await fetch(profile, UA);
-      if (!page.ok) return { status: 'missing', url: '', tracks: [] };
-      const names = [...(await page.text()).matchAll(new RegExp(`href="/playlists/${user.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([\\w.-]+)"`, 'gi'))].map(x => x[1]);
-      const newest = names.find(n => n !== 'live');
-      return newest ? await readSet(`${profile}/${newest}`) : { status: 'empty', url: '', tracks: [] };
-    } catch { return { status: 'missing', url: '', tracks: [] }; }
+      if (live.status === 'live') {
+        await redis([['SET', seenKey, JSON.stringify({ user, first: live.tracks[0].raw, last: live.tracks[live.tracks.length - 1].raw }), 'EX', 60 * 60 * 24 * 30]]);
+        return live;
+      }
+      const sets = await profileSets(user);
+      if (!sets) return { status: 'missing', url: '', tracks: [] };
+      const newest = sets.find(x => x.slug !== 'live');
+      if (!newest) return { status: 'empty', url: '', tracks: [] };
+      const set = { ...await readSet(`${profile}/${newest.slug}`), date: newest.date };
+      if (set.status !== 'finished') return set;
+      const [raw] = await redis([['GET', seenKey]]);
+      const seen = raw ? JSON.parse(String(raw)) as { user: string; first: string; last: string } : null;
+      const ours = !!seen && seen.user === user && sameSong(set.tracks[0], seen.first) && set.tracks.some(x => sameSong(x, seen.last));
+      return ours ? set : { ...set, status: 'past' };
+    } catch (e) { console.error('show: serato read failed', e); return { status: 'busy', url: '', tracks: [] }; }
   }
 
   // ── Matching ────────────────────────────────────────────────────────────
@@ -906,13 +956,19 @@ namespace Show {
           return res.status(200).json(r === 'guest' ? out : { ...out, url: rec.receipt.source });
         }
         const [cached] = await redis([['GET', `show:np:${rec.id}`]]);
-        let out: { url: string; live: boolean; recent: Track[]; status: SetStatus; count: number; first: string; last: string };
+        let out: { url: string; live: boolean; recent: Track[]; status: SetStatus; count: number; first: string; last: string; date: string };
         if (cached) out = JSON.parse(String(cached));
         else {
-          const { url, status, tracks } = await findSet(rec);
+          const { url, status, tracks, date = '' } = await findSet(rec);
           // A finished playlist is an older set, so it never shows as now playing
           const live = status === 'live';
-          out = { url, live, status, recent: live ? tracks.slice(-10).reverse() : [], count: tracks.length, first: tracks[0]?.raw || '', last: tracks[tracks.length - 1]?.raw || '' };
+          out = { url, live, status, recent: live ? tracks.slice(-10).reverse() : [], count: tracks.length, first: tracks[0]?.raw || '', last: tracks[tracks.length - 1]?.raw || '', date };
+          // While Serato is not answering, keep showing what we last knew
+          const lastKey = `show:last:${rec.id}`;
+          if (status === 'busy') {
+            const [last] = await redis([['GET', lastKey]]);
+            if (last) out = JSON.parse(String(last));
+          } else await redis([['SET', lastKey, JSON.stringify(out), 'EX', 600]]);
           await redis([['SET', `show:np:${rec.id}`, JSON.stringify(out), 'EX', live ? 20 : 30]]);
         }
         // Guests never learn which Serato account or playlist this is
@@ -1027,7 +1083,7 @@ namespace Show {
       const url = s(b.url, 200);
       if (url && !SERATO_LINK.test(url)) return res.status(400).json({ error: 'Paste a serato.com playlist link' });
       rec.seratoUrl = url;
-      await redis([['DEL', `show:np:${rec.id}`]]);
+      await redis([['DEL', `show:np:${rec.id}`], ['DEL', `show:last:${rec.id}`]]);
       await save(rec);
       return res.status(200).json(view(rec, r));
     }
@@ -1046,10 +1102,12 @@ namespace Show {
     if (action === 'receipt') {
       if (r !== 'booth') return res.status(403).json({ error: 'Booth only' });
       const fromFile = !!rec.uploaded?.length;
-      const { url, tracks } = fromFile ? { url: '', tracks: rec.uploaded! } : await findSet(rec);
+      const { url, tracks, status } = fromFile ? { url: '', tracks: rec.uploaded!, status: 'finished' } : await findSet(rec);
+      if (status === 'busy') return res.status(503).json({ error: 'Serato is not answering right now. Wait a minute and try again, or add your set list file.' });
       if (!tracks.length) return res.status(409).json({ error: 'No songs yet. Connect Serato above or add your set list file.' });
       // Live pages have no set times yet, and the set isn't over
       if (!fromFile && isLiveSet(tracks)) return res.status(409).json({ error: 'Your set is still running. Stop the Live Playlist in Serato, then send the receipt.' });
+      if (status === 'past') return res.status(409).json({ error: 'That is an older set, not one we saw you play here. Pick it under Connect your music first, or add your set list file.' });
       rec.receipt = buildReceipt(tracks, rec.plan, url);
       rec.log = [...rec.log, { at: Date.now(), text: `Set Receipt sent: ${tracks.length} songs` }].slice(-60);
       await save(rec);

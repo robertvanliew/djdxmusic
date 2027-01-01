@@ -21,7 +21,7 @@
 .nav-dd-menu {
   position: absolute; z-index: 110; top: calc(100% + 16px); left: 50%;
   min-width: 220px; margin: 0; padding: 8px; list-style: none;
-  background: rgba(16,14,11,0.98); border: 1px solid var(--gold-line); border-radius: 10px;
+  background: rgb(16,14,11); border: 1px solid var(--gold-line); border-radius: 10px;
   box-shadow: 0 22px 44px -18px color-mix(in srgb, var(--black) 85%, transparent);
   opacity: 0; visibility: hidden; transform: translate(-50%, 6px);
   transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 0s linear 160ms;
@@ -70,3 +70,14 @@
 @media print { .nav-dd-menu { display: none; } }
 
 body.nav-open .sticky-cta-bar, body.nav-open .pnudge { display: none !important; }
+
+/* Small laptops: tighten the letters so the menu never touches the logo */
+@media (max-width: 1080px) and (min-width: 901px) {
+  .nav-links { gap: 13px; }
+  .nav-links a, .nav-dd-btn { letter-spacing: 0.07em; }
+  .nav-dd-btn { gap: 5px; }
+}
+@media (max-width: 950px) and (min-width: 901px) {
+  .nav-links { gap: 10px; }
+  .nav-links a, .nav-dd-btn { letter-spacing: 0.02em; }
+}

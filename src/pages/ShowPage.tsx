@@ -25,7 +25,7 @@ interface Show {
   guestUrl?: string; guestTitle?: string; requestsOn?: boolean; guestEmailCount?: number; uploadedCount?: number;
   requests?: { id: string; at: number; song: string; name: string }[];
 }
-interface NowPlaying { status: 'none' | 'missing' | 'empty' | 'live' | 'finished'; live: boolean; url: string; recent: Track[]; count: number; first: string; last: string }
+interface NowPlaying { status: 'none' | 'missing' | 'empty' | 'live' | 'finished' | 'past' | 'busy'; live: boolean; url: string; recent: Track[]; count: number; first: string; last: string; date?: string }
 const djOf = (s: Show) => s.dj === 'other' ? (s.djName || 'Your DJ') : 'DJ DX';
 
 const ago = (ms: number) => {
@@ -261,7 +261,7 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
     setFileMsg(await post({ action: 'tracks', tracks }, 'tracks'));
   };
   const sendReceipt = async () => {
-    const what = show.uploadedCount ? `${show.uploadedCount} songs from your file` : `${np?.count || 0} songs, from "${np?.first}" to "${np?.last}"`;
+    const what = show.uploadedCount ? `${show.uploadedCount} songs from your file` : `${np?.count || 0} songs, from "${np?.first}" to "${np?.last}"${np?.date ? `\nPlayed ${np.date}` : ''}`;
     if (!window.confirm(`Send the Set Receipt to the client now?\n\n${what}`)) return;
     setMsg(await post({ action: 'receipt' }, 'receipt') || 'Set Receipt sent to the client.');
   };
@@ -272,6 +272,8 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
   const asking = edit || (np !== null && (st === 'none' || st === 'missing'));
   const ready = !!show.uploadedCount || st === 'finished';
   const song = np?.live ? np.recent[0] : null;
+  // The DJ picked one finished playlist instead of following the live one
+  const picked = !!show.seratoUrl && !show.seratoUrl.endsWith('/live');
   return (
     <>
       <div className="rs-duo">
@@ -286,20 +288,30 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
           </>
         ) : (
           <>
-            <h2 id="rs-music">{np === null ? 'Checking Serato' : st === 'finished' ? 'Your last set is ready' : st === 'empty' ? 'Listening for your first song' : 'Connect your music'}</h2>
+            <h2 id="rs-music">{np === null ? 'Checking Serato' : st === 'finished' ? 'Your set is ready' : st === 'past' ? 'You are not live yet' : st === 'busy' ? 'Waiting for Serato' : st === 'empty' ? 'Listening for your first song' : 'Connect your music'}</h2>
             <p>{np === null ? 'One moment.'
-              : st === 'finished' ? <>Nothing is live on <b>{who}</b> right now. Newest finished set: {np.count} songs, from {np.first} to {np.last}.</>
+              : st === 'finished' ? <>{np.count} songs{np.date && `, played ${np.date}`}. First: {np.first}. Last: {np.last}.</>
+              : st === 'busy' ? 'Serato is not answering right now. We keep trying, and your songs show up here by themselves.'
+              : st === 'past' ? <>Nothing is playing live on <b>{who}</b> right now. Start your set in Serato and the songs show up here by themselves.</>
               : st === 'empty' ? <>We found <b>{who}</b>, but Serato shows no public playlist there yet. Start a Live Playlist, set it to Public, and songs show up here a few minutes later.</>
               : st === 'missing' ? <>We could not open <b>{who}</b> on Serato. Check the spelling, and make sure the playlist is public.</>
               : 'Guests see what is playing, and the client gets proof of every song.'}</p>
-            {(st === 'none' || st === 'missing' || st === 'empty') && np !== null && (
+            {(st === 'none' || st === 'missing' || st === 'empty' || st === 'past') && np !== null && (
               <ol className="rs-how">
                 <li><b>In Serato DJ Pro</b><span>Open the History panel and click Start Live Playlist. If a Serato window opens, click Start live playlist there too and skip the Twitch box.</span></li>
                 <li><b>On serato.com</b><span>Open the live playlist, click Edit Details and set it to Public.</span></li>
-                <li><b>Here</b><span>Type your Serato username. We take it from there.</span></li>
+                <li><b>Here</b><span>{st === 'empty' || st === 'past' ? 'Nothing to do. We keep checking, and songs can take a few minutes.' : 'Type your Serato username. We take it from there.'}</span></li>
               </ol>
             )}
             {np !== null && st !== 'finished' && <p><a href="/live-run-of-show#djs" target="_blank" rel="noopener noreferrer">See the full setup guide for DJs</a></p>}
+            {np !== null && st === 'past' && (
+              <div className="rs-older">
+                <h3>Older set{np.date && `, played ${np.date}`}</h3>
+                <p>{np.count} songs. First: {np.first}. Last: {np.last}.</p>
+                <button type="button" className="rs-btn rs-quiet" disabled={!!busy} onClick={() => connect(np.url)}>{busy === 'serato' ? 'Loading the set' : 'Use this older set'}</button>
+              </div>
+            )}
+            {np !== null && st === 'finished' && picked && <button type="button" className="rs-text" disabled={!!busy} onClick={() => connect(who)}>Follow my live set instead</button>}
           </>
         )}
         {asking ? (
@@ -323,7 +335,7 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
 
       <section className="rs-part" aria-labelledby="rs-receipt">
         <h2 id="rs-receipt">Set Receipt</h2>
-        <p>{np?.live && !show.uploadedCount ? 'Your set is still running. After the last song, stop the Live Playlist in Serato and this button wakes up.' : 'After the last song, send the client every track you played, in order.'}{show.plan.mustPlay.length + show.plan.doNotPlay.length > 0 && ` It is checked against ${show.plan.mustPlay.length} must-plays and ${show.plan.doNotPlay.length} do-not-plays.`}</p>
+        <p>{np?.live && !show.uploadedCount ? 'Your set is still running. After the last song, stop the Live Playlist in Serato and this button wakes up.' : st === 'past' && !show.uploadedCount ? 'This button wakes up after your live set ends, or when you pick the older set above.' : 'After the last song, send the client every track you played, in order.'}{show.plan.mustPlay.length + show.plan.doNotPlay.length > 0 && ` It is checked against ${show.plan.mustPlay.length} must-plays and ${show.plan.doNotPlay.length} do-not-plays.`}</p>
         <div className="rs-row">
           <button type="button" className="rs-btn" disabled={!!busy || !ready} onClick={sendReceipt}>{busy === 'receipt' ? 'Building the receipt' : show.receipt ? 'Send it again' : 'Send the Set Receipt'}</button>
           <label className="rs-btn rs-quiet rs-file">{show.uploadedCount ? 'Change the file' : 'Use a set list file'}
