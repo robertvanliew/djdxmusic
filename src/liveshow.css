@@ -57,6 +57,30 @@
 .ls-narrow { max-width: 720px; }
 .ls-form { margin-top: 20px; }
 
+
+/* Setup guide for DJs: when on the left, what to do on the right */
+.ls-sec[id] { scroll-margin-top: 70px; }
+.ls-dj-jump { margin: 22px 0 0; }
+.ls-dj-lead { max-width: 620px; }
+.ls-dj-pick { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 44px; padding: 0; border: 0; }
+.ls-dj-pick legend { margin-bottom: 12px; padding: 0; font-weight: 600; }
+.ls-dj-pick label { position: relative; cursor: pointer; }
+.ls-dj-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ls-dj-pick span { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid color-mix(in srgb, var(--white) 34%, transparent); border-radius: 10px; font-weight: 600; transition: background-color 0.18s ease, color 0.18s ease; }
+.ls-dj-pick input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.ls-dj-pick input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }
+.ls-dj-when { display: grid; grid-template-columns: 260px 1fr; gap: 20px 48px; padding: 30px 0; border-top: 1px solid var(--edge); }
+.ls-dj-when h3 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; }
+.ls-dj-when ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.ls-dj-when label { display: grid; grid-template-columns: 26px 1fr; gap: 4px 16px; max-width: 680px; cursor: pointer; }
+.ls-dj-when input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--gold); cursor: pointer; }
+.ls-dj-when strong { font-size: 1.1rem; line-height: 1.45; }
+.ls-dj-when label > span { grid-column: 2; line-height: 1.65; color: color-mix(in srgb, var(--white) 76%, transparent); }
+.ls-dj-when input:checked ~ * { opacity: 0.6; }
+.ls-dj-count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 0; padding-top: 24px; border-top: 1px solid var(--edge); font-weight: 600; }
+.ls-dj-count button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 760px) { .ls-dj-when { grid-template-columns: 1fr; } }
+
 @media (max-width: 900px) {
   .ls-scene { height: auto; }
   .ls-sticky { position: relative; grid-template-columns: 1fr; gap: 28px; padding: 60px 20px; min-height: 0; }

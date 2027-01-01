@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent,
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import CreateForm from '../components/ShowCreateForm';
+import DjGuide from '../components/DjGuide';
 import '../show.css';
 import '../liveshow.css';
 
@@ -18,14 +19,22 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 const FAQ = [
   { q: 'What is a live run of show?', a: 'A run of show is the timeline of an event: doors, welcome, dinner, toasts, awards, dancing, last song. A live one is a link instead of a PDF. The planner edits it from a phone, and the DJ sees every change at the booth within seconds, with the time it was made.' },
   { q: 'Is the live run of show free?', a: 'Yes. Anyone planning an event can create one here, even without booking DJ DX. Clients who book DJ DX get one automatically when they send their music plan.' },
-  { q: 'Can I use it if DJ DX is not my DJ?', a: 'Yes. Pick "Another DJ or band" when you create it, and send them the booth link. They see every change you make within seconds. If they use Serato DJ Pro, they can paste their public Live Playlist link to show what is playing and send you a Set Receipt.' },
+  { q: 'Can I use it if DJ DX is not my DJ?', a: 'Yes. Pick "Another DJ or band" when you create it, and send them the booth link. They see every change you make within seconds. If they use Serato DJ Pro, they type in their Serato username to show what is playing and send you a Set Receipt. On other software, they add a set list file after the event.' },
+  { q: 'How does a DJ connect Serato to the run of show?', a: 'Open the History panel in Serato DJ Pro and click Start Live Playlist. Play a song, then open the playlist on serato.com, click Edit Details and set it to Public. On the booth screen, type your Serato username and click Connect. Songs can take a few minutes to appear.' },
   { q: 'What is a Set Receipt?', a: 'After the last song, DJ DX sends the client a list of every song played, in order, with time stamps from his DJ software, checked against their must-play and do-not-play lists. It shows which must-plays were hit and confirms that no do-not-play song was played.' },
   { q: 'How does DJ DX know what he played?', a: 'His DJ software, Serato DJ Pro, records each track as it plays and publishes it to a live playlist. The Set Receipt is built from that record, so it reflects what actually played, not what was planned.' },
   { q: 'Does the Set Receipt work at every venue?', a: 'It needs an internet connection at the DJ booth, usually a phone hotspot. If a venue has no signal, the set is still recorded and the receipt is sent after the event.' },
 ];
 
 export default function LiveRunOfShow() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    // The booth screen links straight to #djs; wait for the scroll scenes to take their height
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const wait = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 350);
+    return () => window.clearTimeout(wait);
+  }, []);
   const reduceMotion = !!useReducedMotion();
   // Starts as the still version, which is what the prerendered snapshot holds
   // (it is captured with reduced motion), so hydration matches; the effect
@@ -68,6 +77,7 @@ export default function LiveRunOfShow() {
             <a href="#create" className="btn-gold">Create a free run of show</a>
             <a href="#receipt" className="btn-ghost">See the Set Receipt</a>
           </div>
+          <p className="ls-p ls-dj-jump">Are you the DJ? <a href="#djs">Here is how to hook it up</a>.</p>
         </section>
 
         <PhoneScene reduce={reduce} />
@@ -81,6 +91,8 @@ export default function LiveRunOfShow() {
             <CreateForm />
           </div>
         </section>
+
+        <DjGuide />
 
         <section className="ls-sec">
           <div className="ls-inner ls-narrow">

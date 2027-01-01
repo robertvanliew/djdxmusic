@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
+import NightLine from '../components/NightLine';
+import RequestScene from '../components/RequestScene';
+import { duskFor, placeMoments, sayTime, seratoLink, skyAt, toMinutes } from '../lib/nightline';
 import { decodeSetlist, parseSetlist, type FileTrack } from '../lib/setlistFile';
 import '../show.css';
+import '../runshow.css';
 
 // /show/:id?t=<token>: one event, two views (see api/agent.ts namespace Show).
 //   edit  -> planner/client edits the run of show from a phone, autosaved
@@ -21,6 +25,7 @@ interface Show {
   guestUrl?: string; guestTitle?: string; requestsOn?: boolean; guestEmailCount?: number; uploadedCount?: number;
   requests?: { id: string; at: number; song: string; name: string }[];
 }
+interface NowPlaying { status: 'none' | 'missing' | 'empty' | 'live' | 'finished'; live: boolean; url: string; recent: Track[]; count: number; first: string; last: string }
 const djOf = (s: Show) => s.dj === 'other' ? (s.djName || 'Your DJ') : 'DJ DX';
 
 const ago = (ms: number) => {
@@ -45,6 +50,8 @@ export default function ShowPage() {
   const [saving, setSaving] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [changed, setChanged] = useState<Record<string, number>>({});
   const prevItems = useRef<Item[] | null>(null);
+  const [active, setActive] = useState<string | null>(null);
+  const [np, setNp] = useState<NowPlaying | null>(null);
   const saveTimer = useRef<number | undefined>(undefined);
 
   const load = useCallback(async () => {
@@ -71,6 +78,14 @@ export default function ShowPage() {
     return () => window.clearInterval(iv);
   }, [show?.role, load]);
 
+  const listen = useCallback(() => fetch(`/api/show?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}&now=1`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d) setNp(d); }).catch(() => {}), [id, t]);
+  const loaded = !!show;
+  useEffect(() => {
+    if (!loaded) return;
+    listen(); const iv = window.setInterval(listen, 20000);
+    return () => window.clearInterval(iv);
+  }, [loaded, listen]);
+
   // Edit: autosave shortly after the last keystroke
   const update = (items: Item[]) => {
     if (!show) return;
@@ -91,242 +106,267 @@ export default function ShowPage() {
   if (error) return <div className="sh-wrap"><p className="sh-empty">{error}</p></div>;
   if (!show) return <div className="sh-wrap"><p className="sh-empty" aria-live="polite">Loading the run of show…</p></div>;
 
+  const pick = (mid: string) => {
+    setActive(mid);
+    const el = document.getElementById(`m-${mid}`);
+    el?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    el?.querySelector<HTMLInputElement>('.rs-label')?.focus({ preventScroll: true });
+  };
+  const take = (s: Show) => { prevItems.current = s.items; setShow(s); };
+  const guestPost = async (body: object) => {
+    try {
+      const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t, ...body }) });
+      const d = await r.json();
+      if (!r.ok) return String(d.error || 'Something went wrong. Try again.');
+      setShow(cur => cur ? { ...d, items: cur.items } : d);
+      return '';
+    } catch { return 'No connection. Check your internet and try again.'; }
+  };
+  const booth = show.role === 'booth';
+  const song = np?.live ? np.recent[0] : undefined;
+
+  const requests = show.guestUrl && <RequestScene key={show.id} role={show.role} url={show.guestUrl} title={show.guestTitle || 'Live set'} on={!!show.requestsOn} requests={show.requests || []}
+    djdx={show.dj !== 'other'} djName={show.djName || ''} emails={show.guestEmailCount || 0} playing={song ? { title: song.title, artist: song.artist } : null} post={guestPost} />;
+
   return (
-    <div className={`sh-wrap sh-${show.role}`}>
+    <div className={`rs rs-${show.role}`}>
       <Helmet>
         <title>{`${show.title} | Run of Show`}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <header className="sh-head">
-        <span className="sh-badge">{show.role === 'booth' ? 'DJ booth · live' : 'Live run of show'}</span>
+      <NightLine date={show.date} moments={show.items} active={active} onPick={pick}>
         <h1>{show.title}</h1>
-        <p>{prettyDate(show.date)}</p>
-      </header>
+        <p>{prettyDate(show.date)}{booth ? '. Booth screen' : ''}</p>
+      </NightLine>
 
-      {show.role === 'edit'
-        ? <Editor show={show} update={update} saving={saving} />
-        : <Booth show={show} changed={changed} reduce={!!reduce} id={id} t={t} onUpdate={s => { prevItems.current = s.items; setShow(s); }} />}
+      <main className="rs-main">
+        {booth
+          ? <Booth show={show} np={np} changed={changed} reduce={!!reduce} id={id} t={t} onUpdate={take} listen={listen}>{requests}</Booth>
+          : <Editor show={show} update={update} saving={saving} active={active} setActive={setActive} />}
 
-      {show.guestUrl && <GuestPanel show={show} id={id} t={t} onUpdate={s => { prevItems.current = s.items; setShow(s); }} />}
+        {!booth && requests}
 
-      {show.receipt && <ReceiptView r={show.receipt} />}
+        {show.receipt && <ReceiptView r={show.receipt} />}
 
-      <section className="sh-card">
-        <h2>Change log</h2>
-        <ul className="sh-log">
-          {[...show.log].reverse().slice(0, 15).map((l, i) => <li key={l.at + '-' + i}><time>{ago(l.at)}</time><span>{l.text}</span></li>)}
-        </ul>
-      </section>
-      <p className="sh-foot">Free live run of show by <a href="/">DJ DX</a> · <a href="/live-run-of-show#create">Make one for your next event</a></p>
+        <details className="rs-log">
+          <summary>Changes, last one {ago(show.updatedAt)}</summary>
+          <ul>{[...show.log].reverse().slice(0, 15).map((l, i) => <li key={l.at + '-' + i}><time>{ago(l.at)}</time><span>{l.text}</span></li>)}</ul>
+        </details>
+        <p className="rs-foot">Free from <a href="/">DJ DX</a>. <a href="/live-run-of-show#create">Make one for your next event</a></p>
+      </main>
     </div>
   );
 }
 
-function Editor({ show, update, saving }: { show: Show; update: (i: Item[]) => void; saving: string }) {
+const IDEAS = ['Cocktail hour', 'Grand entrance', 'First dance', 'Toasts', 'Awards', 'Cake cutting', 'Open dancing', 'Last song'];
+
+function Editor({ show, update, saving, active, setActive }: { show: Show; update: (i: Item[]) => void; saving: string; active: string | null; setActive: (id: string) => void }) {
   const [copied, setCopied] = useState(false);
-  const set = (idx: number, k: keyof Item, v: string) => update(show.items.map((it, i) => i === idx ? { ...it, [k]: v } : it));
-  const move = (idx: number, d: -1 | 1) => {
-    const j = idx + d; if (j < 0 || j >= show.items.length) return;
-    const next = [...show.items]; [next[idx], next[j]] = [next[j], next[idx]]; update(next);
+  const items = show.items;
+  const set = (idx: number, k: keyof Item, v: string) => update(items.map((it, i) => i === idx ? { ...it, [k]: v } : it));
+  // "730" becomes "7:30 PM" once you leave the field
+  const tidy = (idx: number) => {
+    const before = items.slice(0, idx).map(i => toMinutes(i.time)).filter((v): v is number => v !== null).pop();
+    const m = toMinutes(items[idx].time, before);
+    if (m !== null && sayTime(m) !== items[idx].time) set(idx, 'time', sayTime(m));
   };
+  const move = (idx: number, d: -1 | 1) => {
+    const j = idx + d; if (j < 0 || j >= items.length) return;
+    const next = [...items]; [next[idx], next[j]] = [next[j], next[idx]]; update(next);
+  };
+  const add = (label = '') => {
+    const it = { id: newId(), time: '', label, note: '' };
+    // A last song stays last
+    const end = label && label !== 'Last song' && /last song/i.test(items[items.length - 1]?.label || '') ? items.length - 1 : items.length;
+    update([...items.slice(0, end), it, ...items.slice(end)]);
+    setActive(it.id);
+    window.setTimeout(() => document.querySelector<HTMLInputElement>(`#m-${it.id} ${label ? '.rs-time' : '.rs-label'}`)?.focus(), 60);
+  };
+  const { at, x, from, to } = placeMoments(items.map(i => i.time)), dusk = duskFor(show.date, from);
+  const ideas = IDEAS.filter(i => !items.some(it => it.label.toLowerCase() === i.toLowerCase()));
   return (
     <>
-      <div className="sh-status" aria-live="polite">
-        {saving === 'saving' ? 'Saving…' : saving === 'saved' ? `Saved · ${djOf(show)} sees this at the booth` : saving === 'error' ? 'Not saved. Check your connection.' : 'Changes save automatically'}
-      </div>
-      <ol className="sh-items">
-        {show.items.map((it, idx) => (
-          <li key={it.id} className="sh-item">
-            <input className="sh-time" aria-label="Time" placeholder="7:30 PM" value={it.time} onChange={e => set(idx, 'time', e.target.value)} maxLength={20} />
-            <div className="sh-fields">
-              <input className="sh-label" aria-label="Moment" placeholder="What happens" value={it.label} onChange={e => set(idx, 'label', e.target.value)} maxLength={120} />
-              <input className="sh-note" aria-label="Note for the DJ" placeholder="Note for the DJ (song, who speaks, mic)" value={it.note} onChange={e => set(idx, 'note', e.target.value)} maxLength={300} />
-            </div>
-            <div className="sh-tools">
-              <button type="button" onClick={() => move(idx, -1)} aria-label={`Move ${it.label || 'item'} earlier`} disabled={idx === 0}><Icon d={UP} /></button>
-              <button type="button" onClick={() => move(idx, 1)} aria-label={`Move ${it.label || 'item'} later`} disabled={idx === show.items.length - 1}><Icon d={DOWN} /></button>
-              <button type="button" onClick={() => update(show.items.filter((_, i) => i !== idx))} aria-label={`Remove ${it.label || 'item'}`}><Icon d={X} /></button>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <button type="button" className="sh-add" onClick={() => update([...show.items, { id: newId(), time: '', label: '', note: '' }])} disabled={show.items.length >= 40}>+ Add a moment</button>
+      <section className="rs-part" aria-labelledby="rs-night">
+        <div className="rs-part-head">
+          <div><h2 id="rs-night">Plan the night</h2><p>Add a time and its light takes its place in the sky.</p></div>
+          <p className="rs-saved" aria-live="polite">{saving === 'saving' ? 'Saving' : saving === 'saved' ? `Saved. ${djOf(show)} sees it now` : saving === 'error' ? 'Not saved. Check your connection' : 'Saves as you type'}</p>
+        </div>
+        <ol className="rs-items">
+          {items.map((it, idx) => (
+            <li key={it.id} id={`m-${it.id}`} className={`rs-item${active === it.id ? ' rs-on' : ''}`} style={{ '--sky': skyAt(from + x[idx] * (to - from), dusk) } as CSSProperties} onFocus={() => setActive(it.id)}>
+              <span className={`rs-dot${at[idx] === null ? ' rs-untimed' : ''}`} aria-hidden="true" />
+              <input className="rs-time" aria-label="Time" placeholder="Time" value={it.time} onChange={e => set(idx, 'time', e.target.value)} onBlur={() => tidy(idx)} maxLength={20} />
+              <input className="rs-label" aria-label="Moment" placeholder="What happens?" value={it.label} onChange={e => set(idx, 'label', e.target.value)} maxLength={120} />
+              <input className="rs-sub" aria-label="Note for the DJ" placeholder="Note for the DJ: song, who speaks, mic" value={it.note} onChange={e => set(idx, 'note', e.target.value)} maxLength={300} />
+              <div className="rs-tools">
+                <button type="button" onClick={() => move(idx, -1)} aria-label={`Move ${it.label || 'item'} earlier`} disabled={idx === 0}><Icon d={UP} /></button>
+                <button type="button" onClick={() => move(idx, 1)} aria-label={`Move ${it.label || 'item'} later`} disabled={idx === items.length - 1}><Icon d={DOWN} /></button>
+                <button type="button" onClick={() => update(items.filter((_, i) => i !== idx))} aria-label={`Remove ${it.label || 'item'}`}><Icon d={X} /></button>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {items.length < 40 && (
+          <div className="rs-add">
+            <button type="button" className="rs-btn" onClick={() => add()}>Add a moment</button>
+            {ideas.map(i => <button key={i} type="button" className="rs-idea" onClick={() => add(i)}>{i}</button>)}
+          </div>
+        )}
+      </section>
       {show.boothUrl && (
-        <section className="sh-card">
-          <h2>Your DJ's booth link</h2>
-          <p className="sh-muted">{show.dj === 'other'
-            ? `Send this to ${show.djName || 'your DJ'}. It opens a read-only booth screen that refreshes every 5 seconds and highlights every change. Other vendors can use it too.`
-            : 'DJ DX already has it. If another vendor needs to follow the timeline, send them this read-only link.'}</p>
-          <button type="button" className="sh-copy" onClick={async () => { try { await navigator.clipboard.writeText(show.boothUrl!); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ } }}>
-            {copied ? 'Copied' : 'Copy booth link'}
-          </button>
+        <section className="rs-part rs-handoff" aria-labelledby="rs-booth">
+          <div><h2 id="rs-booth">{show.dj === 'other' ? 'Hand it to your DJ' : 'The booth screen'}</h2>
+            <p>{show.dj === 'other' ? `${show.djName || 'Your DJ'} opens it on a laptop or phone. Every change you make shows up within seconds.` : 'DJ DX already has this link. It follows every change you make, and other vendors can use it too.'} {show.dj === 'other' ? 'Are you the DJ? Open it here to connect your music.' : ''}</p></div>
+          <div className="rs-row">
+            <a className="rs-btn" href={show.boothUrl}>Open the booth screen</a>
+            <button type="button" className="rs-btn rs-quiet" onClick={async () => { try { await navigator.clipboard.writeText(show.boothUrl!); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ } }}>{copied ? 'Copied' : 'Copy the link'}</button>
+          </div>
         </section>
       )}
     </>
   );
 }
 
-function Booth({ show, changed, reduce, id, t, onUpdate }: { show: Show; changed: Record<string, number>; reduce: boolean; id: string; t: string; onUpdate: (s: Show) => void }) {
-  const [np, setNp] = useState<{ live: boolean; url: string; recent: Track[] } | null>(null);
-  const [url, setUrl] = useState(show.seratoUrl);
+function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }: { children: ReactNode; show: Show; np: NowPlaying | null; changed: Record<string, number>; reduce: boolean; id: string; t: string; onUpdate: (s: Show) => void; listen: () => Promise<void> }) {
+  const [text, setText] = useState('');
+  const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
+  const [linkMsg, setLinkMsg] = useState('');
   const [found, setFound] = useState<FileTrack[] | null>(null);
   const [fileMsg, setFileMsg] = useState('');
+  const post = async (body: object, label: string): Promise<string> => {
+    setBusy(label); setMsg('');
+    let err = '';
+    try {
+      const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t, ...body }) });
+      const d = await r.json();
+      if (!r.ok) err = d.error || 'Something went wrong. Try again.'; else onUpdate(d);
+    } catch { err = 'No connection. Check your internet and try again.'; }
+    setBusy('');
+    return err;
+  };
+  const connect = async (value: string) => {
+    const url = seratoLink(value);
+    if (!url) { setLinkMsg('Type your Serato username, or paste a serato.com playlist link.'); return; }
+    setLinkMsg(await post({ action: 'serato', url }, 'serato'));
+    await listen(); setEdit(false); setText('');
+  };
   const addFile = async (file?: File) => {
     if (!file) return;
     setFileMsg(''); setFound(null);
     const tracks = file.size > 3_000_000 ? [] : parseSetlist(decodeSetlist(await file.arrayBuffer()));
     if (!tracks.length) { setFileMsg('No songs found in that file. Export the set as .txt, .csv or .m3u and try again.'); return; }
     setFound(tracks);
-    post({ action: 'tracks', tracks }, 'tracks');
+    setFileMsg(await post({ action: 'tracks', tracks }, 'tracks'));
   };
-  useEffect(() => {
-    let alive = true;
-    const get = () => fetch(`/api/show?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}&now=1`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (alive && d) setNp(d); }).catch(() => {});
-    get(); const iv = window.setInterval(get, 20000);
-    return () => { alive = false; window.clearInterval(iv); };
-  }, [id, t]);
-  const post = async (body: object, label: string) => {
-    setBusy(label); setMsg('');
-    try {
-      const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t, ...body }) });
-      const d = await r.json();
-      if (!r.ok) setMsg(d.error || 'Something went wrong'); else { onUpdate(d); if (label !== 'tracks') setMsg(label === 'receipt' ? 'Set Receipt sent to the client.' : 'Saved.'); }
-    } catch { setMsg('No connection.'); }
-    setBusy('');
+  const sendReceipt = async () => {
+    const what = show.uploadedCount ? `${show.uploadedCount} songs from your file` : `${np?.count || 0} songs, from "${np?.first}" to "${np?.last}"`;
+    if (!window.confirm(`Send the Set Receipt to the client now?\n\n${what}`)) return;
+    setMsg(await post({ action: 'receipt' }, 'receipt') || 'Set Receipt sent to the client.');
   };
   // Re-read on every poll render on purpose: "changed recently" is relative to now.
   // eslint-disable-next-line react-hooks/purity
   const recent = Date.now() - 10 * 60 * 1000;
+  const st = np?.status || 'none', who = /playlists\/([^/]+)/.exec(show.seratoUrl)?.[1] || 'your profile';
+  const asking = edit || (np !== null && (st === 'none' || st === 'missing'));
+  const ready = !!show.uploadedCount || st === 'finished';
+  const song = np?.live ? np.recent[0] : null;
   return (
     <>
-      <p className="sh-status">Updates every 5 seconds · last change {ago(show.updatedAt)}</p>
-      <ol className="sh-items sh-booth-items">
-        <AnimatePresence initial={false}>
-          {show.items.map(it => {
-            const fresh = (changed[it.id] || 0) > recent;
-            return (
-              <motion.li key={it.id} layout={!reduce} className={`sh-item${fresh ? ' sh-fresh' : ''}`}
-                initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, x: -20 }}
-                transition={{ type: 'spring', stiffness: 380, damping: 32 }}>
-                <span className="sh-time-big">{it.time || '—'}</span>
-                <div><strong>{it.label}</strong>{it.note && <span className="sh-note-big">{it.note}</span>}</div>
-                {fresh && <span className="sh-pill">Changed {ago(changed[it.id])}</span>}
-              </motion.li>
-            );
-          })}
-        </AnimatePresence>
-      </ol>
-
-      <section className="sh-card">
-        <h2>Now playing</h2>
-        {np?.live
-          ? <ul className="sh-np">{np.recent.slice(0, 3).map((tr, i) => <li key={tr.at + i} className={i === 0 ? 'sh-np-now' : ''}><time>{tr.at}</time>{tr.raw}</li>)}</ul>
-          : <p className="sh-muted">Waiting for Serato. Start a Live Playlist in Serato DJ Pro (History panel) with internet on.</p>}
-        <form className="sh-serato" onSubmit={e => { e.preventDefault(); post({ action: 'serato', url }, 'serato'); }}>
-          <label htmlFor="sh-serato">{show.dj === 'other' ? 'Your public Serato Live Playlist link (needed for now playing and the Set Receipt)' : 'Serato playlist link (optional, newest playlist is used otherwise)'}</label>
-          <div><input id="sh-serato" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://serato.com/playlists/you/…" /><button type="submit" disabled={!!busy}>Save</button></div>
-        </form>
+      <div className="rs-duo">
+      <section className="rs-part rs-music" aria-labelledby="rs-music">
+        {song ? (
+          <>
+            <h2 id="rs-music" className="rs-playing">Playing now<span>Started {song.at}</span></h2>
+            <motion.div key={song.raw} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>
+              <p className="rs-song">{song.title}</p><p className="rs-artist">{song.artist}</p>
+            </motion.div>
+            {np!.recent.length > 1 && <ul className="rs-before">{np!.recent.slice(1, 4).map((tr, i) => <li key={tr.raw + i}><span>{tr.raw}</span><time>{tr.at}</time></li>)}</ul>}
+          </>
+        ) : (
+          <>
+            <h2 id="rs-music">{np === null ? 'Checking Serato' : st === 'finished' ? 'Your last set is ready' : st === 'empty' ? 'Listening for your first song' : 'Connect your music'}</h2>
+            <p>{np === null ? 'One moment.'
+              : st === 'finished' ? <>Nothing is live on <b>{who}</b> right now. Newest finished set: {np.count} songs, from {np.first} to {np.last}.</>
+              : st === 'empty' ? <>We found <b>{who}</b>, but Serato shows no public playlist there yet. Start a Live Playlist, set it to Public, and songs show up here a few minutes later.</>
+              : st === 'missing' ? <>We could not open <b>{who}</b> on Serato. Check the spelling, and make sure the playlist is public.</>
+              : 'Guests see what is playing, and the client gets proof of every song.'}</p>
+            {(st === 'none' || st === 'missing' || st === 'empty') && np !== null && (
+              <ol className="rs-how">
+                <li><b>In Serato DJ Pro</b><span>Open the History panel and click Start Live Playlist. If a Serato window opens, click Start live playlist there too and skip the Twitch box.</span></li>
+                <li><b>On serato.com</b><span>Open the live playlist, click Edit Details and set it to Public.</span></li>
+                <li><b>Here</b><span>Type your Serato username. We take it from there.</span></li>
+              </ol>
+            )}
+            {np !== null && st !== 'finished' && <p><a href="/live-run-of-show#djs" target="_blank" rel="noopener noreferrer">See the full setup guide for DJs</a></p>}
+          </>
+        )}
+        {asking ? (
+          <form className="rs-connect" onSubmit={e => { e.preventDefault(); connect(text); }}>
+            <label htmlFor="rs-serato">Serato username or playlist link</label>
+            <div><input id="rs-serato" value={text} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" onChange={e => setText(e.target.value)} onPaste={e => { const v = e.clipboardData.getData('text'); if (/serato\.com/i.test(v)) { e.preventDefault(); setText(v.trim()); connect(v); } }} />
+              <button type="submit" className="rs-btn" disabled={!!busy || !text.trim()}>{busy === 'serato' ? 'Connecting' : 'Connect'}</button></div>
+          </form>
+        ) : np !== null && <button type="button" className="rs-text" onClick={() => setEdit(true)}>Change the Serato account</button>}
+        {linkMsg && <p className="rs-error" role="alert">{linkMsg}</p>}
       </section>
 
-      <section className="sh-card">
-        <h2>Set Receipt</h2>
-        <p className="sh-muted">After the last song, send the client every track played, checked against {show.plan.mustPlay.length} must-plays and {show.plan.doNotPlay.length} do-not-plays.</p>
-        <div className="sh-file">
-          <label className="sh-ghost sh-file-btn">
-            {show.uploadedCount ? 'Change the set list file' : 'Add a set list file'}
-            <input type="file" accept=".txt,.csv,.m3u,.m3u8,text/plain,text/csv" disabled={!!busy} onChange={e => { addFile(e.target.files?.[0]); e.target.value = ''; }} />
-          </label>
-          {show.uploadedCount
-            ? <p role="status"><strong>{show.uploadedCount} songs ready.</strong>{found && found.length > 1 && <> First: {found[0].raw}. Last: {found[found.length - 1].raw}.</>} <button type="button" className="sh-link" disabled={!!busy} onClick={() => { setFound(null); post({ action: 'tracks', tracks: [] }, 'tracks'); }}>Remove</button></p>
-            : <p>In Serato: History, pick the session, Export. Most DJ programs save a .txt, .csv or .m3u that works here. Without a file, the Serato link above is used.</p>}
+      <section className="rs-part" aria-labelledby="rs-night">
+        <div className="rs-part-head"><h2 id="rs-night">The night</h2><p className="rs-saved">Last change {ago(show.updatedAt)}</p></div>
+        <BoothList items={show.items} date={show.date} changed={changed} recent={recent} reduce={reduce} />
+      </section>
+
+      </div>
+
+      {children}
+
+      <section className="rs-part" aria-labelledby="rs-receipt">
+        <h2 id="rs-receipt">Set Receipt</h2>
+        <p>{np?.live && !show.uploadedCount ? 'Your set is still running. After the last song, stop the Live Playlist in Serato and this button wakes up.' : 'After the last song, send the client every track you played, in order.'}{show.plan.mustPlay.length + show.plan.doNotPlay.length > 0 && ` It is checked against ${show.plan.mustPlay.length} must-plays and ${show.plan.doNotPlay.length} do-not-plays.`}</p>
+        <div className="rs-row">
+          <button type="button" className="rs-btn" disabled={!!busy || !ready} onClick={sendReceipt}>{busy === 'receipt' ? 'Building the receipt' : show.receipt ? 'Send it again' : 'Send the Set Receipt'}</button>
+          <label className="rs-btn rs-quiet rs-file">{show.uploadedCount ? 'Change the file' : 'Use a set list file'}
+            <input type="file" accept=".txt,.csv,.m3u,.m3u8,text/plain,text/csv" disabled={!!busy} onChange={e => { addFile(e.target.files?.[0]); e.target.value = ''; }} /></label>
         </div>
-        {fileMsg && <p className="sh-msg" role="alert">{fileMsg}</p>}
-        <button type="button" className="sh-receipt-btn" disabled={!!busy} onClick={() => { if (window.confirm('Send the Set Receipt to the client now?')) post({ action: 'receipt' }, 'receipt'); }}>
-          {busy === 'receipt' ? 'Building receipt…' : show.receipt ? 'Resend Set Receipt' : 'End set · send Set Receipt'}
-        </button>
-        {msg && <p className="sh-msg" role="status">{msg}</p>}
+        {show.uploadedCount
+          ? <p role="status"><b>{show.uploadedCount} songs ready.</b>{found && found.length > 1 && <> First: {found[0].raw}. Last: {found[found.length - 1].raw}.</>} <button type="button" className="rs-text" disabled={!!busy} onClick={async () => { setFound(null); setFileMsg(await post({ action: 'tracks', tracks: [] }, 'tracks')); }}>Remove the file</button></p>
+          : <p className="rs-small">No internet at the venue, or not on Serato? Export the set from your DJ software as .txt, .csv or .m3u and add it here.</p>}
+        {fileMsg && <p className="rs-error" role="alert">{fileMsg}</p>}
+        {msg && <p className="rs-ok" role="status">{msg}</p>}
       </section>
     </>
+  );
+}
+
+function BoothList({ items, date, changed, recent, reduce }: { items: Item[]; date: string; changed: Record<string, number>; recent: number; reduce: boolean }) {
+  const { at, x, from, to } = placeMoments(items.map(i => i.time)), dusk = duskFor(date, from);
+  return (
+    <ol className="rs-items">
+      {items.map((it, i) => {
+        const fresh = (changed[it.id] || 0) > recent;
+        return (
+          <motion.li key={it.id} id={`m-${it.id}`} layout={!reduce} className={`rs-item${fresh ? ' rs-fresh' : ''}`} style={{ '--sky': skyAt(from + x[i] * (to - from), dusk) } as CSSProperties}>
+            <span className={`rs-dot${at[i] === null ? ' rs-untimed' : ''}`} aria-hidden="true" />
+            <span className="rs-time">{it.time || 'Any time'}</span>
+            <strong className="rs-label">{it.label}</strong>
+            {it.note && <span className="rs-sub">{it.note}</span>}
+            {fresh && <span className="rs-new">Changed {ago(changed[it.id])}</span>}
+          </motion.li>
+        );
+      })}
+    </ol>
   );
 }
 
 function ReceiptView({ r }: { r: Receipt }) {
   const hit = r.mustPlay.filter(m => m.playedAt).length;
   return (
-    <section className="sh-card sh-receipt">
-      <h2>Set Receipt</h2>
-      <div className="sh-stats">
-        <div><strong>{r.tracks.length}</strong><span>songs played</span></div>
-        <div><strong>{hit}/{r.mustPlay.length}</strong><span>must-plays hit</span></div>
-        <div className={r.doNotPlayHits.length ? 'sh-bad' : ''}><strong>{r.doNotPlayHits.length}</strong><span>do-not-plays played</span></div>
-      </div>
-      {r.mustPlay.length > 0 && <ul className="sh-mp">{r.mustPlay.map((m, i) => <li key={i} className={m.playedAt ? 'sh-ok' : 'sh-miss'}><span>{!m.playedAt ? 'Not played' : m.playedAt.startsWith('#') ? `Played, song ${m.playedAt.slice(1)}` : m.playedAt === 'yes' ? 'Played' : `Played at ${m.playedAt}`}</span>{m.song.title}{m.song.artist ? `, ${m.song.artist}` : ''}</li>)}</ul>}
-      <details><summary>Every song, in order ({r.tracks.length})</summary><ol className="sh-np">{r.tracks.map((tr, i) => <li key={i}><time>{tr.at}</time>{tr.raw}</li>)}</ol></details>
-    </section>
-  );
-}
-
-// Guest QR card: guests scan it for now playing, requests and the set list
-function GuestPanel({ show, id, t, onUpdate }: { show: Show; id: string; t: string; onUpdate: (s: Show) => void }) {
-  const [qr, setQr] = useState('');
-  const [title, setTitle] = useState(show.guestTitle || '');
-  const [msg, setMsg] = useState('');
-  const url = show.guestUrl!;
-  useEffect(() => {
-    let alive = true;
-    import('qrcode').then(QR => QR.toDataURL(url, { width: 640, margin: 2, color: { dark: '#0a0805', light: '#ffffff' } })).then(d => { if (alive) setQr(d); }).catch(() => {});
-    return () => { alive = false; };
-  }, [url]);
-  const post = async (body: object, ok: string) => {
-    setMsg('');
-    try {
-      const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t, ...body }) });
-      const d = await r.json();
-      if (!r.ok) setMsg(d.error || 'Something went wrong'); else { onUpdate({ ...d, items: show.items }); setMsg(ok); }
-    } catch { setMsg('No connection.'); }
-  };
-  const printCard = () => {
-    document.body.classList.add('is-printing-card');
-    const done = () => { document.body.classList.remove('is-printing-card'); window.removeEventListener('afterprint', done); };
-    window.addEventListener('afterprint', done);
-    window.print();
-  };
-  const reqs = [...(show.requests || [])].reverse();
-  return (
-    <section className="sh-card">
-      <h2>Guest QR card</h2>
-      <p className="sh-muted">Put this on the booth or the bar. Guests scan it to see what song is playing, save it to Spotify or Apple Music, and get the full set list after the last song.{show.dj === 'other' ? '' : ' Their page has a "Check your date" button for DJ DX.'}</p>
-      <div className="sh-qr">
-        {qr ? <img src={qr} alt="QR code for the guest page" width={150} height={150} /> : <div style={{ width: 150, height: 150 }} />}
-        <div className="sh-qr-actions">
-          <button type="button" className="sh-copy" onClick={printCard} disabled={!qr}>Print the table card</button>
-          <a href={url} target="_blank" rel="noopener noreferrer">Open the guest page</a>
-        </div>
-      </div>
-      <label className="sh-toggle"><input type="checkbox" checked={!!show.requestsOn} onChange={e => post({ action: 'requests', on: e.target.checked }, e.target.checked ? 'Requests are on.' : 'Requests are off.')} /> Let guests send song requests</label>
-      {show.role === 'edit' && (
-        <form className="sh-gtitle" onSubmit={e => { e.preventDefault(); post({ action: 'guestTitle', guestTitle: title }, 'Saved.'); }}>
-          <label htmlFor="sh-gt" className="gl-sr">Name guests see</label>
-          <input id="sh-gt" maxLength={80} placeholder="Name guests see (default: Live set)" value={title} onChange={e => setTitle(e.target.value)} />
-          <button type="submit" className="sh-ghost">Save</button>
-        </form>
-      )}
-      {!!show.guestEmailCount && <p className="sh-muted" style={{ marginTop: 12 }}>{show.guestEmailCount} guest{show.guestEmailCount === 1 ? '' : 's'} asked for the set list. They get it when the Set Receipt is sent.</p>}
-      {msg && <p className="sh-msg" role="status">{msg}</p>}
-      {show.requestsOn && (
-        <>
-          <h3 className="gl-h3">Requests ({reqs.length})</h3>
-          {reqs.length ? <ul className="sh-req">{reqs.map(r => <li key={r.id}><time>{new Date(r.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</time><span>{r.song}{r.name && <em> · {r.name}</em>}</span></li>)}</ul> : <p className="sh-muted">None yet.</p>}
-        </>
-      )}
-      <div className="sh-print-card" aria-hidden="true">
-        <h2>What song is this?</h2>
-        <p>Scan to see what's playing{show.requestsOn ? ', request a song' : ''} and get tonight's set list.</p>
-        {qr && <img src={qr} alt="" />}
-        <small>{show.dj === 'other' ? (show.djName || '') : 'DJ DX · djdxmusic.com'}</small>
-      </div>
+    <section className="rs-paper" aria-labelledby="rs-paper">
+      <h2 id="rs-paper">Set Receipt</h2>
+      <p className="rs-paper-sum">{r.tracks.length} songs played{r.mustPlay.length > 0 && `. ${hit} of ${r.mustPlay.length} must-plays played`}{r.doNotPlayHits.length > 0 && `. ${r.doNotPlayHits.length} do-not-play ${r.doNotPlayHits.length === 1 ? 'song' : 'songs'} played`}.</p>
+      {r.mustPlay.length > 0 && <ul>{r.mustPlay.map((m, i) => <li key={i}><span>{m.song.title}{m.song.artist ? `, ${m.song.artist}` : ''}</span><time>{!m.playedAt ? 'Not played' : m.playedAt.startsWith('#') ? `Song ${m.playedAt.slice(1)}` : m.playedAt === 'yes' ? 'Played' : m.playedAt}</time></li>)}</ul>}
+      <details><summary>Every song, in order</summary><ol>{r.tracks.map((tr, i) => <li key={i}><span>{tr.raw}</span><time>{tr.at}</time></li>)}</ol></details>
     </section>
   );
 }
