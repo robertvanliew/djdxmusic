@@ -110,9 +110,10 @@ export default function RequestScene({ role, url, title, on, requests, djdx, djN
       </LayoutGroup>
 
       <div className="sh-print-card" aria-hidden="true">
+        {name.trim() && name.trim() !== 'Live set' && <h3>{name.trim()}</h3>}
         <h2>What song is this?</h2>
-        <p>Scan to see what's playing{isOn ? ', request a song' : ''} and get tonight's set list.</p>
         {qr && <img src={qr} alt="" />}
+        <p>Scan to see what's playing{isOn ? ', request a song' : ''} and get tonight's set list.</p>
         <small>{djdx ? 'DJ DX · djdxmusic.com' : djName}</small>
       </div>
     </section>

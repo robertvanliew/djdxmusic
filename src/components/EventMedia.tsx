@@ -102,7 +102,7 @@ function InViewVideo({ m }: { m: Media }) {
   );
 }
 
-function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
+function Tile({ m, i, lead, wide, off }: { m: Media; i: number; lead: boolean; wide: boolean; off: boolean }) {
   const reduce = useReducedMotion();
   const by = m.credit && (isCourtesy(m.credit) ? `Courtesy of ${m.credit}` : `Photo: ${m.credit}`);
   const caption = by ? `${m.alt}. ${by}` : m.alt;
@@ -112,9 +112,10 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   // low-density screen take the light one; sharp phone screens still pick the
   // full-size file, so nothing looks softer.
   const webpSet = m.webp && page && m.w ? `${thumbOf(page.slug)} 480w, ${m.webp} ${m.w}w` : m.webp;
-  const sizes = lead ? '(max-width: 700px) 100vw, 640px' : '(max-width: 700px) 50vw, 320px';
+  const sizes = lead || wide ? '(max-width: 700px) 100vw, 740px' : '(max-width: 700px) 50vw, 320px';
   return (
     <motion.figure
+      hidden={off}
       className={`em-tile${lead ? ' em-tile--lead' : ''}${m.kind === 'video' ? ' em-tile--wave' : ''}`}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
       whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -141,12 +142,23 @@ function Tile({ m, i, lead }: { m: Media; i: number; lead: boolean }) {
   );
 }
 
-export default function EventMedia({ items, label, variant = 'bento' }: { items: Media[]; label: string; variant?: 'bento' | 'grid' }) {
+// `first`: show only that many tiles, with a "See all" button for the rest. The rest stay in
+// the page, hidden, so nothing downloads early but their captions and links can be read.
+export default function EventMedia({ items, label, variant = 'bento', first }: { items: Media[]; label: string; variant?: 'bento' | 'grid'; first?: number }) {
+  const [all, setAll] = useState(false);
+  const grid = useRef<HTMLDivElement>(null);
+  const cut = first && !all && items.length > first ? first : 0;
+  const showAll = () => {
+    setAll(true);
+    // Keyboard and screen reader users carry on from the first new tile
+    requestAnimationFrame(() => grid.current?.children[cut]?.querySelector<HTMLElement>('.lb-hit')?.focus({ preventScroll: true }));
+  };
   return (
     <Lightbox label={label}>
-      <div className={`em-grid em-grid--${variant}`} data-count={items.length}>
-        {items.map((m, i) => <Tile key={m.src} m={m} i={i} lead={variant === 'bento' && i === 0} />)}
+      <div ref={grid} className={`em-grid em-grid--${variant}${cut ? ' em-grid--cut' : ''}`} data-count={items.length}>
+        {items.map((m, i) => <Tile key={m.src} m={m} i={cut || !first ? i : Math.max(0, i - first)} lead={variant === 'bento' && i === 0} wide={variant === 'bento' && (i === items.length - 1 || i === cut - 1)} off={!!cut && i >= cut} />)}
       </div>
+      {cut > 0 && <button type="button" className="btn-ghost em-more" onClick={showAll}>See all {items.length}</button>}
     </Lightbox>
   );
 }

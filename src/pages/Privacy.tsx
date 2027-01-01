@@ -71,6 +71,7 @@ export default function Privacy() {
             <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Cloudflare</strong> — Infrastructure, security, and file storage (R2). Your audio files are stored securely in Cloudflare R2 with time-limited access links.</li>
             <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Vercel</strong> — Website hosting and serverless infrastructure.</li>
             <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Upstash</strong> — Database storage for Office Party Music Poll settings and anonymous vote tallies.</li>
+            <li><strong style={{ color: 'color-mix(in srgb, var(--white) 90%, transparent)' }}>Apple</strong> — Song search, album covers and 30-second previews in our song tools. When you search for a song or play a preview, your browser sends the search words and your IP address directly to Apple.</li>
           </ul>
         </LegalSection>
 

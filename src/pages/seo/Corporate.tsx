@@ -34,9 +34,9 @@ const RECENT_CLIENT = 'LS Power';
 
 // Real corporate event photos — add more here as they come in.
 const CORPORATE_HERO_PHOTOS = [
-  { src: '/nautadutilh-dj-booth-cathedral-nyc.jpg', alt: 'DJ DX at the DJ booth, NautaDutilh corporate reception rooftop, NYC skyline and St. Patrick\'s Cathedral' },
+  { src: '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg', alt: 'DJ DX at his booth on the 620 Loft & Garden rooftop, NautaDutilh corporate reception, St. Patrick\'s Cathedral and Midtown towers behind', position: 'center 43%' },
   { src: '/nautadutilh-julie-violin-cathedral-nyc.jpg', alt: 'Julie Schatz performing live violin, NautaDutilh rooftop reception, St. Patrick\'s Cathedral backdrop' },
-  { src: '/nautadutilh-group-photo-cathedral-nyc.jpg', alt: 'NautaDutilh corporate reception guests, rooftop garden with St. Patrick\'s Cathedral and Manhattan skyline' },
+  { src: '/corporate-dj-manhattan-office-party-nyc.jpg', alt: 'DJ DX mixing at an in-office company reception in Midtown Manhattan, skyline windows behind the booth', position: 'center 30%' },
 ];
 
 // One list drives both the visible FAQ and the FAQPage schema, so they always match.

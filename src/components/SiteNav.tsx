@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import ToolIcon from './ToolIcon';
+import { hasOwnForm } from '../lib/ownForm';
+import { ALL_TOOLS, TOOL_GROUPS } from '../data/tools';
 
 // Booking business first, artist second (Sept 2026). Google tends to build
 // sitelinks from the pages a site's menu promotes, and those used to be
@@ -54,19 +57,7 @@ const MUSIC: Item[] = [
   { label: 'EPK', to: '/epk' },
   { label: 'Shop', external: SHOP },
 ];
-// Free tools anyone can use. The remaining song lists are in the footer.
-const TOOLS: Item[] = [
-  { label: 'Live Run of Show', to: '/live-run-of-show' },
-  { label: 'Song Request QR Card', to: '/song-request-qr-code' },
-  { label: 'Office Party Music Poll', to: '/office-party-music-poll' },
-  { label: 'Instant Price Estimate', to: '/event-dj-cost-nyc-nj-ct#quote-calculator' },
-  { label: 'Open Dates', to: '/open-dates' },
-  { label: 'Holiday Party Playlist', to: '/office-holiday-party-playlist' },
-  { label: 'Holiday Party Timeline', to: '/office-holiday-party-run-of-show' },
-  { label: 'Holiday Budget Calculator', to: '/office-holiday-party-budget-calculator' },
-  { label: 'Wedding Entrance Songs', to: '/wedding-entrance-songs' },
-  { label: 'Do-Not-Play List', to: '/wedding-do-not-play-list' },
-];
+// Free tools live in data/tools.ts, grouped by what the planner is doing.
 // For booked clients and planners. /plan stays noindex; this just lets
 // clients find it without the emailed link.
 const CLIENTS: Item[] = [
@@ -82,14 +73,20 @@ export default function SiteNav() {
   const [dd, setDd] = useState<string | null>(null); // which desktop dropdown is open
   const navRef = useRef<HTMLElement>(null);
 
-  const href = (hash: string) => (isHome ? hash : `/${hash}`);
+  const href = (hash: string) => (isHome || (hash === '#booking' && hasOwnForm(pathname)) ? hash : `/${hash}`);
   const close = () => { setOpen(false); setDd(null); };
   const toTop = () => { window.scrollTo(0, 0); close(); };
 
   // Close desktop dropdowns on outside click / Escape, and on navigation
   useEffect(() => {
     const onDown = (e: PointerEvent) => { if (!navRef.current?.contains(e.target as Node)) setDd(null); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDd(null); };
+    const onKey = (e: KeyboardEvent) => { 
+      if (e.key !== 'Escape') return;
+      setDd(null);
+      // The menu also shows while focus is inside it, so let go of the focus too
+      const at = document.activeElement;
+      if (at instanceof HTMLElement && at.closest('.nav-dd')) at.blur();
+    };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
@@ -123,6 +120,25 @@ export default function SiteNav() {
     </li>
   );
 
+  const toTool = (to: string) => () => { if (!to.includes('#')) window.scrollTo(0, 0); setDd(null); };
+  const toolsPanel = (
+    <li key="tools" className={`nav-dd nav-dd--tools${dd === 'tools' ? ' is-open' : ''}`}>
+      <button type="button" className="nav-dd-btn" aria-expanded={dd === 'tools'} aria-controls="nav-dd-tools" onClick={() => setDd(d => (d === 'tools' ? null : 'tools'))}>
+        Free Tools<span className="nav-dd-caret" aria-hidden="true" />
+      </button>
+      <div className="nav-dd-menu nav-tools" id="nav-dd-tools">
+        {TOOL_GROUPS.map(g => (
+          <div key={g.name}>
+            <p id={`nt-${g.tools[0].icon}`}>{g.name}</p>
+            <ul aria-labelledby={`nt-${g.tools[0].icon}`}>{g.tools.map(t => (
+              <li key={t.to}><Link to={t.to} onClick={toTool(t.to)} aria-current={pathname === t.to ? 'page' : undefined}><ToolIcon name={t.icon} /><span><b>{t.label}</b>{t.line}</span></Link></li>
+            ))}</ul>
+          </div>
+        ))}
+      </div>
+    </li>
+  );
+
   return (
     <>
       <nav className="nav" ref={navRef} aria-label="Main">
@@ -134,7 +150,7 @@ export default function SiteNav() {
           {dropdown('events', 'Corporate & Holiday', EVENTS)}
           {dropdown('services', 'Services', SERVICES)}
           <li><Link to="/event-dj-cost-nyc-nj-ct#quote-calculator">Pricing</Link></li>
-          {dropdown('tools', 'Free Tools', TOOLS)}
+          {toolsPanel}
           {dropdown('music', 'Music', MUSIC)}
           {dropdown('clients', 'Clients', CLIENTS)}
           <li className="nav-link--anchor"><a href={href('#about')}>About</a></li>
@@ -190,9 +206,12 @@ export default function SiteNav() {
               <li><Link to="/new-years-eve-dj-nyc" onClick={toTop}>New Year's Eve</Link></li>
               {CLIENTS.map(it => <li key={it.label}>{renderItem(it, close)}</li>)}
             </ul>
-            <ul className="nav-drawer-minor" aria-label="Free tools">
-              {TOOLS.filter(it => !['/live-run-of-show', '/office-party-music-poll'].includes(it.to!)).map(it => <li key={it.label}>{renderItem(it, close)}</li>)}
-            </ul>
+            <div className="nav-drawer-tools">
+              <p id="nav-drawer-tools">Free tools</p>
+              <ul aria-labelledby="nav-drawer-tools">
+                {ALL_TOOLS.filter(t => !['/live-run-of-show', '/office-party-music-poll'].includes(t.to)).map(t => <li key={t.to}><Link to={t.to} onClick={() => { toTool(t.to)(); close(); }}><ToolIcon name={t.icon} size={34} />{t.label}</Link></li>)}
+              </ul>
+            </div>
             <div className="nav-drawer-streams">
               <a href={SPOTIFY} target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.516 17.318a.75.75 0 0 1-1.032.25c-2.827-1.727-6.39-2.117-10.585-1.16a.75.75 0 0 1-.334-1.463c4.592-1.048 8.533-.597 11.701 1.341a.75.75 0 0 1 .25 1.032zm1.472-3.27a.937.937 0 0 1-1.288.308c-3.232-1.987-8.158-2.563-11.984-1.402a.937.937 0 1 1-.543-1.794c4.37-1.323 9.8-.682 13.507 1.6a.937.937 0 0 1 .308 1.288zm.127-3.408C15.37 8.39 9.386 8.2 5.896 9.26a1.124 1.124 0 1 1-.651-2.151c4.07-1.233 10.83-1.003 15.102 1.585a1.124 1.124 0 0 1-1.232 1.936z"/></svg></a>
               <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>

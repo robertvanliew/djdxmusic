@@ -65,7 +65,7 @@ export default function LawFirmFinanceDJ() {
       proof={{
         overline: 'Law firm reception, June 2, 2026',
         title: <>NautaDutilh at <span>620 Loft &amp; Garden</span></>,
-        image: { src: '/nautadutilh-dj-booth-cathedral-nyc.jpg', alt: "DJ DX at the booth during the NautaDutilh reception on the 620 Loft & Garden rooftop, with St. Patrick's Cathedral and the Manhattan skyline behind" },
+        image: { src: '/nautadutilh-violin-skyline-nyc.jpg', alt: "Julie Schatz plays violin beside the DJ booth at the NautaDutilh reception on the 620 Loft & Garden rooftop, St. Patrick's Cathedral and Midtown towers behind" },
         body: <>
           <p style={{ marginBottom: '16px' }}>
             On June 2, 2026, DJ DX and violinist Julie Schatz played a 175-guest reception for the international law firm

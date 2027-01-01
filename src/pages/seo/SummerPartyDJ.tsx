@@ -12,7 +12,7 @@ import ProofBlock from '../../components/ProofBlock';
 import AuthorBio from '../../components/AuthorBio';
 import { CORP_PACKAGES } from '../../data/packages';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../../lib/textLink';
-import { heroSrcSet } from '../../lib/heroSrcSet';
+import HeroImg from '../../components/HeroImg';
 
 // Company summer parties, summer socials and company picnics. Added December
 // 2026 from the conferences and summer socials brief: "summer social" and
@@ -27,7 +27,7 @@ import { heroSrcSet } from '../../lib/heroSrcSet';
 const URL = 'https://djdxmusic.com/summer-party-dj-nyc-nj-ct';
 const TITLE = 'Company Summer Party and Summer Social DJ | NYC, NJ, CT';
 const DESC = 'DJ for company summer parties, rooftop socials and picnics in NYC, New Jersey and Connecticut. Clean sets, outdoor-ready sound, COI on request. From $2,800.';
-const HERO_IMG = '/nautadutilh-dj-booth-cathedral-nyc.jpg';
+const HERO_IMG = '/hero-saks-tent-night-hamptons.jpg'; // (c) Linsey Kromer: the credit under the button must stay
 
 const FAQ_ITEMS = [
   { q: 'How much does a DJ for a company summer party cost in NYC?', a: 'DJ DX starts at $2,800 for company events. Hours, travel and sound for larger or outdoor spaces affect the final price. A 50% deposit holds the date, with the balance due 14 days before the event.' },
@@ -135,9 +135,9 @@ export default function SummerPartyDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '65svh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', inset: 0 }}>
-          <img src={HERO_IMG} srcSet={heroSrcSet(HERO_IMG)} sizes="100vw" alt="DJ DX at the booth on the 620 Loft & Garden rooftop at Rockefeller Center for a June company reception, St. Patrick's Cathedral and the Manhattan skyline behind" width="1920" height="720" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%' }} />
+          <HeroImg src={HERO_IMG} alt="A sailcloth tent glowing warm against a deep blue evening sky, guests at the bar inside, at a Saks Fifth Avenue summer event DJ DX played in Water Mill, New York" width="1920" height="1279" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 42%' }} />
         </div>
-        <div className="epk-hero-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, color-mix(in srgb, var(--surface) 30%, transparent) 0%, color-mix(in srgb, var(--surface) 93%, transparent) 100%)' }} />
+        <div className="epk-hero-overlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, color-mix(in srgb, var(--surface) 12%, transparent) 0%, color-mix(in srgb, var(--surface) 42%, transparent) 60%, color-mix(in srgb, var(--surface) 88%, transparent) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-label">Summer Socials and Company Picnics</span>
@@ -145,13 +145,14 @@ export default function SummerPartyDJ() {
           <h1 className="sec-title" style={{ fontSize: 'clamp(2.1rem, 5.6vw, 4rem)', marginBottom: '1.2rem' }}>
             Company Summer Party and Summer Social DJ <span>in NYC, NJ and CT</span>
           </h1>
-          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 75%, transparent)', lineHeight: 1.7 }}>
+          <p style={{ maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1.1rem', color: 'color-mix(in srgb, var(--white) 94%, transparent)', lineHeight: 1.7 }}>
             Rooftop socials, company picnics and outdoor team days, with sound built for open air. From $2,800.
           </p>
           <a href="#booking" className="btn-gold">Check Your Summer Date</a>
           <p style={{ margin: '14px auto 0', fontSize: '0.92rem', color: muted }}>
             Or text <a href={textHref("Hi DJ DX, I'd like to check a date for a company summer party: ")} onClick={() => trackTextClick('summer_hero')} style={{ color: 'var(--gold)' }}>{TEXT_NUMBER_DISPLAY}</a> with your date and guest count
           </p>
+          <p style={{ margin: '18px auto 0', fontSize: '0.8rem', color: 'color-mix(in srgb, var(--white) 75%, transparent)' }}>Saks Fifth Avenue summer event, Water Mill. Photo: Linsey Kromer</p>
         </div>
       </section>
 

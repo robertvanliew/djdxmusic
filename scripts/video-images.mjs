@@ -1,5 +1,5 @@
 // Makes the grid thumbnails for the video archive (src/data/videoPages.ts):
-//   public/photos/v/<slug>.webp   480 px wide, from the clip's poster frame
+//   public/photos/v/<slug>.webp   480 px on the short side, from the clip's poster frame
 // Existing files are skipped; pass --force to remake them. Run after adding clips
 // (after node scripts/video-meta.mjs):
 //
@@ -33,7 +33,7 @@ for (const p of videoPages()) {
   const dest = path.join(PUB, 'photos', 'v', `${p.slug}.webp`);
   if (!force && fs.existsSync(dest)) continue;
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  await sharp(fs.readFileSync(src)).rotate().resize({ width: 480, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toFile(dest);
+  await sharp(fs.readFileSync(src)).rotate().resize({ width: 480, height: 480, fit: 'outside', withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toFile(dest);
   made++;
 }
 console.log(`video-images: ${videoPages().length} clips, ${made} thumbnails written, ${missing} missing posters`);

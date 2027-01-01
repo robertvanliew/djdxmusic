@@ -9,6 +9,8 @@
 
 export type Genre = 'R&B & Soul' | 'Hip-Hop' | 'Pop' | 'Rock' | 'Latin' | 'Afrobeats' | 'House & Dance' | 'Classics';
 export interface WSong { id: string; title: string; artist: string; year: number; genre: Genre; vibe: string; edit?: boolean }
+/** What the shelf can hold: one of ours, or a song a visitor found (any genre name) */
+export interface ShelfSong extends Omit<WSong, 'genre'> { genre: string; art?: string; preview?: string; url?: string }
 
 export const ENTRANCE_VIBES = ['Hype', 'Feel-good', 'Classy', 'Romantic'] as const;
 export const LAST_VIBES = ['Sing-along', 'Slow dance', 'Upbeat send-off'] as const;

@@ -1026,7 +1026,7 @@ namespace Show {
         ],
         log: [{ at: Date.now(), text: 'Run of show created' }], plan: { mustPlay: [], doNotPlay: [] },
         seratoUrl, receipt: null, createdAt: Date.now(), updatedAt: Date.now(), dj, djName,
-        guestToken: tok(8).toLowerCase(), requestsOn: false,
+        guestToken: tok(8).toLowerCase(), requestsOn: false, guestTitle: s(b.guestTitle, 80),
       };
       await save(rec);
       const editUrl = `${SITE}/show/${rec.id}?t=${rec.editToken}`;

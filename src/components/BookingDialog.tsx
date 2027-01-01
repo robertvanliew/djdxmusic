@@ -85,6 +85,7 @@ export default function BookingDialog({ open, onOpenChange, initialType, initial
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [heldUntil, setHeldUntil] = useState<number | null>(null);
   const startedAt = useRef(Date.now());
+  const busy = useRef(false); // a fast double tap sends once
   const nameRef = useRef<HTMLInputElement>(null);
 
   // On each open: if the page implies an event type and none is chosen yet, skip straight to the calendar.
@@ -119,7 +120,8 @@ export default function BookingDialog({ open, onOpenChange, initialType, initial
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (status === 'sending') return;
+    if (busy.current) return;
+    busy.current = true;
     setStatus('sending');
     try {
       const r = await submitQuickInquiry(
@@ -133,6 +135,8 @@ export default function BookingDialog({ open, onOpenChange, initialType, initial
       go(3);
     } catch {
       setStatus('error');
+    } finally {
+      busy.current = false;
     }
   };
 

@@ -50,15 +50,20 @@ interface BookingFormProps {
   formName?: string;
   // Sent with the inquiry so a booking can be matched back to its music poll
   pollId?: string;
+  // Asks for name, email, event type and date only (the date can be skipped);
+  // everything else waits under "Add details". Same fields, same API.
+  short?: boolean;
 }
 
 const EMPTY = { name: '', email: '', phone: '', eventType: '', eventDate: '', eventStartTime: '', eventEndTime: '', location: '', locationCity: '', locationState: '', locationCountry: '', message: '', company: '', guests: '', budget: '', heard: '' };
 
 const GUESTS = ['Under 50', '50 to 100', '100 to 150', '150 to 250', 'Over 250'];
 const BUDGETS = ['Under $3,000', '$3,000 to $5,000', '$5,000 to $8,000', '$8,000 and up', 'Not sure yet'];
+/** What the email and the lead log say when the visitor ticks "I don't have a date yet". api/booking.ts knows this text. */
+const NO_DATE = 'No date yet';
 const HEARD = ['Instagram ad', 'Instagram', 'Google', 'TikTok', 'YouTube', 'Referral', 'Past client', 'Other'];
 
-export default function BookingForm({ initial, formName = 'booking_widget', pollId }: BookingFormProps = {}) {
+export default function BookingForm({ initial, formName = 'booking_widget', pollId, short = false }: BookingFormProps = {}) {
   const aiRef = typeof window !== 'undefined' ? getAiReferral() : null;
   const [fields, setFields] = useState({ ...EMPTY, ...(initial || {}) });
   // How they found the site. Filled in after mount, so the prerendered page stays empty.
@@ -79,7 +84,16 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
   // Free 72-hour date hold, on by default (see api/booking.ts)
   const [holdDate, setHoldDate] = useState(true);
   const [hold, setHold] = useState<{ status: string; expiresAt?: number } | null>(null);
+  const [noDate, setNoDate] = useState(false);
+  const sentRef = useRef<HTMLDivElement>(null);
+  const busy = useRef(false); // a fast double tap sent the inquiry, and counted the lead, twice
   const mountedAt = useRef(Date.now());
+  // The form is much taller than the thank-you: bring the message into view.
+  useEffect(() => {
+    if (status !== 'sent' || !short) return;
+    sentRef.current?.scrollIntoView({ block: 'center' });
+    sentRef.current?.focus({ preventScroll: true });
+  }, [status, short]);
   // Prerendered HTML can arrive with no option marked selected, and hydration
   // does not fix a <select>'s shown value: the browser then shows "Wedding"
   // while state holds the page's type (or nothing, which the API rejects).
@@ -95,6 +109,8 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (busy.current) return;
+    busy.current = true;
     setStatus('sending');
     trackFormSubmit(formName);
     const metaEventId = crypto.randomUUID();
@@ -104,6 +120,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...fields,
+          ...(noDate ? { eventDate: NO_DATE } : {}),
           honeypot: fields.company,
           elapsedMs: Date.now() - mountedAt.current,
           metaEventId,
@@ -112,7 +129,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
           ...visit,
           ...(aiRef ? { aiReferral: aiRef.source, aiLanding: aiRef.landing } : {}),
           ...(pollId ? { pollId } : {}),
-          hold: holdDate,
+          hold: holdDate && !noDate,
         }),
       });
       if (!res.ok) throw new Error(`http_${res.status}`);
@@ -130,18 +147,22 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
     } catch (err) {
       trackFormError(formName, err instanceof Error ? err.message : 'network_error');
       setStatus('error');
+    } finally {
+      busy.current = false;
     }
   };
 
   if (status === 'sent') return (
-    <div className="booking-success">
+    <div className="booking-success" ref={sentRef} role="status" tabIndex={-1}>
       <div className="booking-success-icon">✓</div>
-      <h3>{hold?.status === 'held' ? 'Your date is on hold' : 'Inquiry sent!'}</h3>
+      <h3>{hold?.status === 'held' ? 'Your date is on hold' : short ? 'Thank you! Your inquiry is in.' : 'Inquiry sent!'}</h3>
       {hold?.status === 'held' && hold.expiresAt
         ? <p>It's held for you, free, until <strong>{new Date(hold.expiresAt).toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</strong>. DJ DX will send your quote and contract within 24 hours. Check your inbox for the confirmation.</p>
         : hold?.status === 'taken'
           ? <p>That date is on hold for another client right now. DJ DX will reply within 24 hours, and you'll hear first if it opens up.</p>
-          : <p>You'll get a straight yes or no on your date within 24 hours. Check your inbox for a confirmation.</p>}
+          : noDate
+            ? <p>DJ DX will reply within 24 hours. You can settle the date together. Check your inbox for a confirmation.</p>
+            : <p>You'll get a straight yes or no on your date within 24 hours. Check your inbox for a confirmation.</p>}
       {estimate && (
         <div className="bf-estimate">
           <span className="bf-estimate-label">Your starting price</span>
@@ -153,65 +174,53 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
     </div>
   );
 
-  return (
-    <form className="booking-form" onSubmit={handleSubmit}>
-      {/* Honeypot — hidden from real visitors, bots fill it blindly.
-          Deliberately NOT named/labeled "Company"/"Organization" — that
-          matches a common saved browser autofill profile field, which was
-          silently autofilling this and causing real (often corporate)
-          submitters to get dropped as false-positive spam. */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
-        <label htmlFor="bf-hp">Leave this field blank</label>
-        <input id="bf-hp" name="bf-hp" type="text" tabIndex={-1} autoComplete="off" value={fields.company} onChange={e => set('company', e.target.value)} />
-      </div>
-
-      {Object.entries(visit).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} readOnly />)}
-
-      <div className="form-row">
-        <div className="form-field">
-          <label htmlFor="bf-name">Full Name</label>
-          <input id="bf-name" type="text" placeholder="Jane Smith" required value={fields.name} onChange={e => set('name', e.target.value)} />
-        </div>
-        <div className="form-field">
-          <label htmlFor="bf-email">Email Address</label>
-          <input id="bf-email" type="email" placeholder="jane@example.com" required value={fields.email} onChange={e => set('email', e.target.value)} />
-        </div>
-      </div>
-      <div className="form-row">
-        <div className="form-field">
-          <label htmlFor="bf-phone">Phone <span className="bf-opt">optional, fastest reply</span></label>
-          <input id="bf-phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" value={fields.phone} onChange={e => set('phone', e.target.value)} />
-        </div>
-        <div className="form-field">
-          <label htmlFor="bf-event-date">Event Date</label>
-          <input id="bf-event-date" type="date" required value={fields.eventDate} onChange={e => set('eventDate', e.target.value)} />
-        </div>
-      </div>
-      <div className="form-row">
-        <div className="form-field">
-          <label htmlFor="bf-event-type">Event Type</label>
-          <select id="bf-event-type" ref={typeRef} required value={fields.eventType} onChange={e => set('eventType', e.target.value)}>
-            <option value="" disabled>Select type…</option>
-            <option>Wedding</option>
-            <option>Corporate Event / Holiday Party</option>
-            <option>Private Party / Birthday</option>
-            <option>Sweet 16 / Quinceañera / Mitzvah</option>
-            <option>Prom / School Dance</option>
-            <option>DJ + Live Violin (Soul Shades)</option>
-            <option>Club / Venue Night</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <AddressAutocomplete
-          id="bf-location"
-          label="Event Location (optional)"
-          placeholder="Venue name, city, state"
-          maxLength={200}
-          value={fields.location}
-          onChange={v => set('location', v)}
-          onSelect={d => setFields(f => ({ ...f, locationCity: d.city, locationState: d.state, locationCountry: d.country }))}
-        />
-      </div>
+  const phoneField = (
+    <div className="form-field">
+      <label htmlFor="bf-phone">Phone <span className="bf-opt">optional, fastest reply</span></label>
+      <input id="bf-phone" type="tel" placeholder="+1 (555) 000-0000" autoComplete="tel" value={fields.phone} onChange={e => set('phone', e.target.value)} />
+    </div>
+  );
+  const dateField = (
+    <div className="form-field">
+      <label htmlFor="bf-event-date">Event Date</label>
+      <input id="bf-event-date" type="date" required={!noDate} disabled={noDate} value={fields.eventDate} onChange={e => set('eventDate', e.target.value)} />
+      {short && (
+        <label className="bf-nodate">
+          <input type="checkbox" checked={noDate} onChange={e => { setNoDate(e.target.checked); if (e.target.checked) set('eventDate', ''); }} />
+          <span>I don't have a date yet</span>
+        </label>
+      )}
+    </div>
+  );
+  const typeField = (
+    <div className="form-field">
+      <label htmlFor="bf-event-type">Event Type</label>
+      <select id="bf-event-type" ref={typeRef} required value={fields.eventType} onChange={e => set('eventType', e.target.value)}>
+        <option value="" disabled>Select type…</option>
+        <option>Wedding</option>
+        <option>Corporate Event / Holiday Party</option>
+        <option>Private Party / Birthday</option>
+        <option>Sweet 16 / Quinceañera / Mitzvah</option>
+        <option>Prom / School Dance</option>
+        <option>DJ + Live Violin (Soul Shades)</option>
+        <option>Club / Venue Night</option>
+        <option>Other</option>
+      </select>
+    </div>
+  );
+  const placeField = (
+    <AddressAutocomplete
+      id="bf-location"
+      label="Event Location (optional)"
+      placeholder="Venue name, city, state"
+      maxLength={200}
+      value={fields.location}
+      onChange={v => set('location', v)}
+      onSelect={d => setFields(f => ({ ...f, locationCity: d.city, locationState: d.state, locationCountry: d.country }))}
+    />
+  );
+  const extraFields = (
+    <>
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="bf-guests">Guests <span className="bf-opt">optional</span></label>
@@ -235,65 +244,137 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
           {HEARD.map(h => <option key={h}>{h}</option>)}
         </select>
       </div>
-      {fields.eventDate && (
-        <label className="bf-hold">
-          <input type="checkbox" checked={holdDate} onChange={e => setHoldDate(e.target.checked)} />
-          <span><strong>Hold this date for 72 hours, free.</strong> Nobody else can book it while you decide. No obligation.</span>
-        </label>
-      )}
-      <details className="bf-more" open={!!initial?.message}>
-        <summary>Add times and details <span className="bf-opt">optional</span></summary>
-        <div className="form-row">
-          <div className="form-field">
-            <label htmlFor="bf-event-start-time">Start Time</label>
-            <input id="bf-event-start-time" type="time" value={fields.eventStartTime} onChange={e => set('eventStartTime', e.target.value)} />
-          </div>
-          <div className="form-field">
-            <label htmlFor="bf-event-end-time">End Time</label>
-            <input id="bf-event-end-time" type="time" value={fields.eventEndTime} onChange={e => set('eventEndTime', e.target.value)} />
-          </div>
+    </>
+  );
+  const timesAndMessage = (
+    <>
+      <div className="form-row">
+        <div className="form-field">
+          <label htmlFor="bf-event-start-time">Start Time</label>
+          <input id="bf-event-start-time" type="time" value={fields.eventStartTime} onChange={e => set('eventStartTime', e.target.value)} />
         </div>
         <div className="form-field">
-          <label htmlFor="bf-message">Tell me about your event</label>
-          <textarea id="bf-message" placeholder="Guest count, the vibe you're going for, must-plays, anything to avoid…" value={fields.message} onChange={e => set('message', e.target.value)} />
-        </div>
-      </details>
-
-      {/* The five things people are actually afraid of when hiring a DJ,
-          answered at the moment they decide. Every line is backed by the
-          published rate card (public/pricing.txt) - nothing here promises a
-          contingency or policy DJ DX hasn't committed to. */}
-      {/* div, not <section>: the site's mobile rules pad every <section> 60px */}
-      <div className={`bf-trust${trustIn ? ' is-in' : ''}`} role="group" aria-label="Booking commitments" ref={trustRef}>
-        <div className="bf-seal" aria-hidden="true">
-          <img src="/favicon-192x192.png" alt="" width="88" height="88" loading="lazy" decoding="async" />
-          <span className="bf-seal-cap">Since 1998</span>
-        </div>
-        <div className="bf-trust-body">
-          <div className="bf-trust-head">
-            <span className="bf-trust-title">The DJ DX Standard</span>
-            <a href="/booking-policy" className="bf-trust-link" target="_blank" rel="noopener">Booking policy <span aria-hidden="true">&rarr;</span></a>
-          </div>
-          <ul className="bf-trust-grid">
-            {TRUST.map((t, i) => (
-              <li key={t.title} style={{ ['--i' as string]: i }}>
-                <span className="bf-trust-icon" aria-hidden="true">{t.icon}</span>
-                <span className="bf-trust-copy"><strong>{t.title}</strong><span>{t.text}</span></span>
-              </li>
-            ))}
-          </ul>
+          <label htmlFor="bf-event-end-time">End Time</label>
+          <input id="bf-event-end-time" type="time" value={fields.eventEndTime} onChange={e => set('eventEndTime', e.target.value)} />
         </div>
       </div>
+      <div className="form-field">
+        <label htmlFor="bf-message">Tell me about your event</label>
+        <textarea id="bf-message" placeholder="Guest count, the vibe you're going for, must-plays, anything to avoid…" value={fields.message} onChange={e => set('message', e.target.value)} />
+      </div>
+    </>
+  );
+  // The things people are actually afraid of when hiring a DJ, answered at the
+  // moment they decide. Every line is backed by the published rate card
+  // (public/pricing.txt) - nothing here promises a contingency or policy DJ DX
+  // hasn't committed to. A div, not <section>: the site's mobile rules pad every
+  // <section> 60px.
+  const trust = (
+    <div className={`bf-trust${trustIn ? ' is-in' : ''}`} role="group" aria-label="Booking commitments" ref={trustRef}>
+      <div className="bf-seal" aria-hidden="true">
+        <img src="/favicon-192x192.png" alt="" width="88" height="88" loading="lazy" decoding="async" />
+        <span className="bf-seal-cap">Since 1998</span>
+      </div>
+      <div className="bf-trust-body">
+        <div className="bf-trust-head">
+          <span className="bf-trust-title">The DJ DX Standard</span>
+          <a href="/booking-policy" className="bf-trust-link" target="_blank" rel="noopener">Booking policy <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul className="bf-trust-grid">
+          {TRUST.map((t, i) => (
+            <li key={t.title} style={{ ['--i' as string]: i }}>
+              <span className="bf-trust-icon" aria-hidden="true">{t.icon}</span>
+              <span className="bf-trust-copy"><strong>{t.title}</strong><span>{t.text}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+
+  return (
+    <form className={`booking-form${short ? ' booking-form--short' : ''}`} onSubmit={handleSubmit}>
+      {/* Honeypot — hidden from real visitors, bots fill it blindly.
+          Deliberately NOT named/labeled "Company"/"Organization" — that
+          matches a common saved browser autofill profile field, which was
+          silently autofilling this and causing real (often corporate)
+          submitters to get dropped as false-positive spam. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+        <label htmlFor="bf-hp">Leave this field blank</label>
+        <input id="bf-hp" name="bf-hp" type="text" tabIndex={-1} autoComplete="off" value={fields.company} onChange={e => set('company', e.target.value)} />
+      </div>
+
+      {Object.entries(visit).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} readOnly />)}
+
+      <div className="form-row">
+        <div className="form-field">
+          <label htmlFor="bf-name">Full Name</label>
+          <input id="bf-name" type="text" placeholder="Jane Smith" required value={fields.name} onChange={e => set('name', e.target.value)} />
+        </div>
+        <div className="form-field">
+          <label htmlFor="bf-email">Email Address</label>
+          <input id="bf-email" type="email" placeholder="jane@example.com" required value={fields.email} onChange={e => set('email', e.target.value)} />
+        </div>
+      </div>
+      {short ? (
+        <>
+          <div className="form-row">
+            {typeField}
+            {dateField}
+          </div>
+          {fields.eventDate && (
+            <label className="bf-hold">
+              <input type="checkbox" checked={holdDate} onChange={e => setHoldDate(e.target.checked)} />
+              <span><strong>Hold this date for 72 hours, free.</strong> Nobody else can book it while you decide. No obligation.</span>
+            </label>
+          )}
+          <details className="bf-more" open={!!initial?.message}>
+            <summary>Add details <span className="bf-opt">optional</span></summary>
+            <div className="bf-more-in">
+              <div className="form-row">
+                {phoneField}
+                {placeField}
+              </div>
+              {extraFields}
+              {timesAndMessage}
+            </div>
+          </details>
+        </>
+      ) : (
+        <>
+          <div className="form-row">
+            {phoneField}
+            {dateField}
+          </div>
+          <div className="form-row">
+            {typeField}
+            {placeField}
+          </div>
+          {extraFields}
+          {fields.eventDate && (
+            <label className="bf-hold">
+              <input type="checkbox" checked={holdDate} onChange={e => setHoldDate(e.target.checked)} />
+              <span><strong>Hold this date for 72 hours, free.</strong> Nobody else can book it while you decide. No obligation.</span>
+            </label>
+          )}
+          <details className="bf-more" open={!!initial?.message}>
+            <summary>Add times and details <span className="bf-opt">optional</span></summary>
+            {timesAndMessage}
+          </details>
+          {trust}
+        </>
+      )}
       {status === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again, or text DJ DX at <a href="sms:+16464703469">646-470-3469</a>.</p>}
       <button type="submit" className="form-submit" disabled={status === 'sending'}>
         <span className="fs-sheen" aria-hidden="true" />
         {status === 'sending' ? <><span className="bf-disc" aria-hidden="true" /><span>Sending…</span></> : <><span>Send Inquiry</span><Arrow /></>}
       </button>
       <ul className="bf-assure" aria-label="What happens next">
-        <li><Tick />Free 72-hour hold</li>
+        {!noDate && <li><Tick />Free 72-hour hold</li>}
         <li><Tick />Reply within 24 hours</li>
         <li><Tick />No obligation</li>
       </ul>
+      {short && trust}
       <div className="bf-alts">
         <span className="bf-alts-label">Or reach DJ DX directly</span>
         <div className={`bf-alts-row${pollId ? ' bf-alts-row--two' : ''}`}>

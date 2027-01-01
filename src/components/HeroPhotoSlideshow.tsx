@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { heroSrcSet } from '../lib/heroSrcSet';
+import { heroSrcSet, phoneHero } from '../lib/heroSrcSet';
 
 export interface HeroPhoto {
   src: string;
   alt: string;
+  /** Which height of the photo to show on a wide screen, when the middle would cut a head off */
+  position?: string;
 }
 
 interface Props {
@@ -15,7 +17,7 @@ interface Props {
 // homepage marquee slideshow, but as a standalone component so any landing
 // page's hero can drop in a growing set of real event photos instead of one
 // static image. Add more photos to the array passed in; no other changes needed.
-// Every photo needs /name-900.webp and /name.webp beside its JPG (heroSrcSet).
+// Every photo needs /name-900.webp, /name.webp and /name-phone.webp beside its JPG (heroSrcSet).
 export default function HeroPhotoSlideshow({ photos, intervalMs = 6000 }: Props) {
   const [index, setIndex] = useState(0);
   // Later slides get no src until the page has finished loading, so on a phone
@@ -40,29 +42,31 @@ export default function HeroPhotoSlideshow({ photos, intervalMs = 6000 }: Props)
   return (
     <>
       {photos.map((photo, i) => (
-        <img
-          key={photo.src}
-          src={i === 0 || rest ? photo.src : undefined}
-          srcSet={i === 0 || rest ? heroSrcSet(photo.src) : undefined}
-          sizes="100vw"
-          alt={i === index ? photo.alt : ''}
-          width="1920"
-          height="720"
-          loading={i === 0 ? 'eager' : 'lazy'}
-          fetchPriority={i === 0 ? 'high' : 'auto'}
-          decoding="async"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center',
-            filter: 'contrast(1.05) saturate(1.1)',
-            opacity: i === index ? 1 : 0,
-            transition: 'opacity 1.2s ease-in-out',
-          }}
-        />
+        <picture key={photo.src} style={{ display: 'contents' }}>
+          {(i === 0 || rest) && <source media="(max-width: 700px) and (orientation: portrait)" type="image/webp" srcSet={phoneHero(photo.src)} />}
+          <img
+            src={i === 0 || rest ? photo.src : undefined}
+            srcSet={i === 0 || rest ? heroSrcSet(photo.src) : undefined}
+            sizes="100vw"
+            alt={i === index ? photo.alt : ''}
+            width="1920"
+            height="720"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: photo.position ?? 'center',
+              filter: 'contrast(1.05) saturate(1.1)',
+              opacity: i === index ? 1 : 0,
+              transition: 'opacity 1.2s ease-in-out',
+            }}
+          />
+        </picture>
       ))}
     </>
   );

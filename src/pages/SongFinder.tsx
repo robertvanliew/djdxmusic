@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useSearchParams } from 'react-router-dom';
 import SiteNav from '../components/SiteNav';
@@ -6,8 +6,13 @@ import SiteFooter from '../components/SiteFooter';
 import StickyMobileCTA from '../components/StickyMobileCTA';
 import AuthorBio from '../components/AuthorBio';
 import BookingForm from '../components/BookingForm';
+import SongShelf from '../components/SongShelf';
+import SongCrate from '../components/SongCrate';
+import { songsById, stopPreview, type Track } from '../lib/appleSongs';
+import { Advice, MoreTools, Questions, ToolSection } from '../components/ToolPage';
 import { trackEvent } from '../lib/analytics';
-import { ENTRANCE, LAST_DANCE, CAKE, DNP, SWEET16, ENTRANCE_VIBES, LAST_VIBES, CAKE_VIBES, DNP_VIBES, SWEET16_VIBES, type WSong, type Genre } from '../data/weddingSongs';
+import '../tools.css';
+import { ENTRANCE, LAST_DANCE, CAKE, DNP, SWEET16, ENTRANCE_VIBES, LAST_VIBES, CAKE_VIBES, DNP_VIBES, SWEET16_VIBES, type ShelfSong, type WSong, type Genre } from '../data/weddingSongs';
 
 // Four wedding song tools built from one component:
 //   /wedding-entrance-songs     (grand entrance + wedding party intros)
@@ -19,13 +24,17 @@ import { ENTRANCE, LAST_DANCE, CAKE, DNP, SWEET16, ENTRANCE_VIBES, LAST_VIBES, C
 // filters only hide rows. A couple's picks live in the URL (?list=e01,e14) so
 // they can send the list to a partner, the wedding party or their DJ.
 //
+// Songs that aren't in our list come from Apple's catalog (lib/appleSongs). They
+// carry an id like am1440792144, so they work in the share link too.
+//
 // Moments can be played on live violin by Julie Schatz with DJ DX mixing
 // underneath (Soul Shades). The "Make it live" option adds that request to the
 // inquiry message so the lead email shows it.
 
 type Kind = 'entrance' | 'last' | 'cake' | 'dnp' | 'sweet16';
 interface Cfg {
-  path: string; title: string; description: string; h1: [string, string]; over: string; lead: string;
+  path: string; title: string; description: string; h1: [string, string]; lead: string;
+  open: string;                // the record facing you when the page opens
   songs: WSong[]; vibes: readonly string[]; vibeLabel: string; others: { to: string; label: string }[];
   howH2: string; how: string[]; faq: { q: string; a: string }[]; event: string;
   listName: string; published: string; modified: string;
@@ -37,15 +46,14 @@ const WEDDING_CRUMB = { to: '/wedding-dj-nyc-nj', label: 'Wedding DJ' };
 
 const CFG: Record<Kind, Cfg> = {
   entrance: {
-    path: '/wedding-entrance-songs',
+    path: '/wedding-entrance-songs', open: 'September',
     title: 'Wedding Entrance Songs: 40+ Picks by Vibe & Genre | DJ DX',
     description: 'Find your wedding grand entrance song: 42 picks filtered by vibe, genre and decade, with clean edits marked. Save a list and send it to your DJ.',
     h1: ['Wedding Entrance', 'Song Finder'],
-    over: 'Free song finder',
-    lead: 'The grand entrance is the moment the party starts. Filter by vibe, genre and decade, tap the songs you love, and send the list to your partner, your wedding party or your DJ. Every pick here has worked on a real dance floor, and the ones with explicit originals are played as clean edits.',
+    lead: 'The grand entrance is the moment the party starts. Flip through the shelf or search any song, keep the ones you love, and send the list to your partner, your wedding party or your DJ.',
     songs: ENTRANCE, vibes: ENTRANCE_VIBES, vibeLabel: 'Vibe',
     others: [{ to: '/last-dance-songs-wedding', label: 'Last dance & exit songs' }, { to: '/cake-cutting-songs', label: 'Cake cutting songs' }, { to: '/wedding-do-not-play-list', label: 'Do-not-play list' }],
-    listName: 'entrance', published: '2026-11-03', modified: '2026-12-17',
+    listName: 'entrance', published: '2026-11-03', modified: '2027-01-01',
     live: 'Walk in to live violin: Julie Schatz plays the hook of your entrance song while DJ DX mixes the full track underneath, then the dance floor opens.',
     howH2: 'How to pick an entrance song that works',
     how: [
@@ -63,15 +71,14 @@ const CFG: Record<Kind, Cfg> = {
     event: 'entrance',
   },
   last: {
-    path: '/last-dance-songs-wedding',
+    path: '/last-dance-songs-wedding', open: 'Last Dance',
     title: 'Last Dance & Wedding Exit Songs: 40 Picks by Vibe | DJ DX',
     description: 'Find your wedding last dance and exit song: 40 sing-alongs, slow dances and send-offs for a sparkler exit, by genre and decade. Save a list for your DJ.',
     h1: ['Last Dance & Exit', 'Song Finder'],
-    over: 'Free song finder',
-    lead: 'The last song is what guests sing on the way to the car, and the exit song plays while they line up with sparklers or bubbles. Choose a sing-along, a slow dance or an upbeat send-off, filter by genre and decade, then send your shortlist to your partner or your DJ.',
+    lead: 'The last song is what guests sing on the way to the car, and the exit song plays while they line up with sparklers or bubbles. Choose a sing-along, a slow dance or an upbeat send-off, or search any song, then send your shortlist to your partner or your DJ.',
     songs: LAST_DANCE, vibes: LAST_VIBES, vibeLabel: 'Vibe',
     others: [{ to: '/wedding-entrance-songs', label: 'Entrance songs' }, { to: '/cake-cutting-songs', label: 'Cake cutting songs' }, { to: '/wedding-do-not-play-list', label: 'Do-not-play list' }],
-    listName: 'last dance and exit', published: '2026-11-03', modified: '2026-12-17',
+    listName: 'last dance and exit', published: '2026-11-03', modified: '2027-01-01',
     live: 'End on live violin: Julie Schatz plays your last dance over DJ DX\'s mix, or leads the send-off as guests walk out.',
     howH2: 'How to pick a last dance song',
     how: [
@@ -92,15 +99,14 @@ const CFG: Record<Kind, Cfg> = {
     event: 'last_dance',
   },
   cake: {
-    path: '/cake-cutting-songs',
+    path: '/cake-cutting-songs', open: 'Sugar, Sugar',
     title: 'Cake Cutting Songs: 30 Picks from Sweet to Romantic | DJ DX',
     description: 'Find your wedding cake cutting song: 30 picks from sugar puns to slow R&B, filtered by vibe, genre and decade. Save a shortlist and send it to your DJ.',
     h1: ['Cake Cutting', 'Song Finder'],
-    over: 'Free song finder',
-    lead: 'The cake cutting lasts about two minutes and every phone in the room is pointed at you. Pick a sweet pun, something playful or a romantic classic, filter by genre and decade, and send the shortlist to your partner or your DJ.',
+    lead: 'The cake cutting lasts about two minutes and every phone in the room is pointed at you. Pick a sweet pun, something playful or a romantic classic, or search any song, and send the shortlist to your partner or your DJ.',
     songs: CAKE, vibes: CAKE_VIBES, vibeLabel: 'Vibe',
     others: [{ to: '/wedding-entrance-songs', label: 'Entrance songs' }, { to: '/last-dance-songs-wedding', label: 'Last dance & exit songs' }, { to: '/wedding-do-not-play-list', label: 'Do-not-play list' }],
-    listName: 'cake cutting', published: '2026-12-17', modified: '2026-12-17',
+    listName: 'cake cutting', published: '2026-12-17', modified: '2027-01-01',
     live: 'Cut the cake to live violin: Julie Schatz plays your song beside the cake table while DJ DX mixes underneath, so the moment sounds as good on everyone\'s phone video as it does in the room.',
     howH2: 'How to pick a cake cutting song',
     how: [
@@ -118,15 +124,14 @@ const CFG: Record<Kind, Cfg> = {
     event: 'cake',
   },
   dnp: {
-    path: '/wedding-do-not-play-list',
+    path: '/wedding-do-not-play-list', open: 'Cha Cha Slide',
     title: 'Wedding Do-Not-Play List: Build Yours & Send It to Your DJ',
     description: 'Build your wedding do-not-play list: line dances, overplayed hits, breakup songs and more, sorted by reason. Add your own, then send the list to your DJ.',
     h1: ['Wedding Do-Not-Play', 'List Builder'],
-    over: 'Free list builder',
-    lead: 'Every couple has songs they never want to hear at their wedding. Tick the ones you want gone, add your own at the bottom, and send the list to your partner or your DJ. These are the songs couples rule out most often, sorted by why.',
+    lead: 'Every couple has songs they never want to hear at their wedding. These are the ones ruled out most often, colored by why. Mark yours, search for any other song, and send the list to your partner or your DJ.',
     songs: DNP, vibes: DNP_VIBES, vibeLabel: 'Reason',
     others: [{ to: '/wedding-entrance-songs', label: 'Entrance songs' }, { to: '/cake-cutting-songs', label: 'Cake cutting songs' }, { to: '/last-dance-songs-wedding', label: 'Last dance & exit songs' }],
-    listName: 'do-not-play', published: '2026-12-17', modified: '2026-12-17',
+    listName: 'do-not-play', published: '2026-12-17', modified: '2027-01-01',
     ban: true,
     howH2: 'How to write a do-not-play list your DJ can use',
     how: [
@@ -144,15 +149,14 @@ const CFG: Record<Kind, Cfg> = {
     event: 'do_not_play',
   },
   sweet16: {
-    path: '/sweet-16-songs',
+    path: '/sweet-16-songs', open: 'My Girl',
     title: 'Sweet 16 Songs: Entrance, Candle Lighting & Father-Daughter',
     description: 'Find Sweet 16 songs for every moment: grand entrance, candle lighting ceremony, father-daughter dance and the dance floor. Save a list and send it to your DJ.',
     h1: ['Sweet 16', 'Song Finder'],
-    over: 'Free song finder',
-    lead: 'A Sweet 16 has four music moments that matter: the grand entrance, the candle lighting, the father-daughter dance and the dance floor. Filter by moment, genre and decade, tap the songs you like, and send the list to your daughter, the family or your DJ. Songs with explicit originals are marked and played as clean edits.',
+    lead: 'A Sweet 16 has four music moments that matter: the grand entrance, the candle lighting, the father-daughter dance and the dance floor. Filter by moment or search any song, tap the ones you like, and send the list to your daughter, the family or your DJ. Songs with explicit originals are marked and played as clean edits.',
     songs: SWEET16, vibes: SWEET16_VIBES, vibeLabel: 'Moment',
     others: [{ to: '/sweet-16-dj-nyc-nj', label: 'Sweet 16 DJ in NYC & NJ' }, { to: '/birthday-party-dj-nyc-nj', label: 'Birthday party DJ' }, { to: '/wedding-do-not-play-list', label: 'Do-not-play list builder' }],
-    listName: 'Sweet 16', published: '2026-12-17', modified: '2026-12-17',
+    listName: 'Sweet 16', published: '2026-12-17', modified: '2027-01-01',
     crumb: { to: '/sweet-16-dj-nyc-nj', label: 'Sweet 16 DJ' }, eventType: 'Sweet 16 / Quinceañera / Mitzvah', faqH2: 'Questions parents ask',
     live: 'Make the father-daughter dance or the candle lighting live: Julie Schatz plays it on violin while DJ DX mixes underneath, so the room goes quiet for the moment and the party picks straight back up after.',
     howH2: 'How to plan the music for a Sweet 16',
@@ -177,6 +181,9 @@ const GENRES: Genre[] = ['R&B & Soul', 'Hip-Hop', 'Pop', 'Rock', 'Latin', 'Afrob
 const keepWords = (t: string) => t.split(' ').map((w, i) => <Fragment key={i}>{i ? ' ' : ''}{w.includes('-') ? <span className="sf-nw">{w}</span> : w}</Fragment>);
 const decade = (y: number) => `${Math.floor(y / 10) * 10}s`;
 const store = (k: string) => { try { return (localStorage.getItem(k) || '').split(',').filter(Boolean); } catch { return []; } };
+const APPLE = /^am\d{3,15}$/;
+const FOUND = 'djdx-songs-found';   // details of the songs this visitor searched for
+const storedFinds = (): Track[] => { try { const v = JSON.parse(localStorage.getItem(FOUND) || '[]'); return Array.isArray(v) ? v.filter(t => APPLE.test(t?.id) && t.title && /^https:/.test(t.url)) : []; } catch { return []; } };
 const keep = (k: string, v: string[]) => { try { localStorage.setItem(k, v.join(',')); } catch { /* storage blocked */ } };
 
 export default function SongFinder({ kind }: { kind: Kind }) {
@@ -186,8 +193,9 @@ export default function SongFinder({ kind }: { kind: Kind }) {
   const KEY = `djdx-songs-${kind}`;
   const valid = useMemo(() => new Set(c.songs.map(s => s.id)), [c.songs]);
   const [params] = useSearchParams();
-  const shared = (params.get('list') || '').split(',').filter(id => valid.has(id));
+  const shared = (params.get('list') || '').split(',').filter(id => valid.has(id) || APPLE.test(id)).slice(0, 120);
 
+  const [open, setOpen] = useState(() => (c.songs.find(s => s.title === c.open) ?? c.songs[0]).id);
   const [vibe, setVibe] = useState('');
   const [genre, setGenre] = useState('');
   const [dec, setDec] = useState('');
@@ -197,26 +205,61 @@ export default function SongFinder({ kind }: { kind: Kind }) {
   const [formKey, setFormKey] = useState(0);
   const [live, setLive] = useState(false);
   const [extra, setExtra] = useState('');
+  const [found, setFound] = useState<Track[]>([]);
+  const [q, setQ] = useState('');
+  const field = useRef<HTMLInputElement>(null);
+  const term = q.trim().replace(/\s+/g, ' ');
+  const finding = term.length > 1;
 
-  useEffect(() => { window.scrollTo(0, 0); setLive(false); setExtra(''); }, [kind]);
+  useEffect(() => { window.scrollTo(0, 0); return stopPreview; }, [kind]);
   // Load saved picks after hydration (prerendered HTML never has them), merging a shared link
   useEffect(() => {
-    const saved = store(KEY).filter(id => valid.has(id));
-    setList([...new Set([...shared, ...saved])]);
+    const saved = store(KEY).filter(id => valid.has(id) || APPLE.test(id));
+    const all = [...new Set([...shared, ...saved])], mine = storedFinds();
+    setList(all);
+    setFound(mine);
+    try { setExtra(localStorage.getItem(`${KEY}-typed`) || ''); } catch { /* storage blocked */ }
+    // Songs in a shared link that this device hasn't seen: ask Apple what they are
+    const ask = all.filter(id => APPLE.test(id) && !mine.some(t => t.id === id));
+    if (ask.length) songsById(ask).then(got => setFound(f => [...f, ...got]), () => { /* they stay in the link */ });
     if (shared.length) trackEvent('song_list_opened', { finder: c.event, count: shared.length });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [KEY]);
 
-  const decades = useMemo(() => [...new Set(c.songs.map(s => decade(s.year)))].sort(), [c.songs]);
-  const shown = c.songs.filter(s => (!vibe || s.vibe === vibe) && (!genre || s.genre === genre) && (!dec || decade(s.year) === dec) && (!cleanOnly || !s.edit));
-  const picked = c.songs.filter(s => list.includes(s.id));
+  const finds = found.filter(t => list.includes(t.id));
+  const songs: ShelfSong[] = [...c.songs, ...finds];
+  const fits = (s: ShelfSong, v: string, g: string, d: string) => (!v || s.vibe === v) && (!g || s.genre === g) && (!d || decade(s.year) === d) && (!cleanOnly || !s.edit);
+  const match = (s: ShelfSong) => fits(s, vibe, genre, dec);
+  const shown = songs.filter(match);
+  const picked = list.map(id => songs.find(s => s.id === id)).filter((s): s is ShelfSong => !!s);   // in the order they were chosen
+  const tone = (v: string) => (c.vibes.includes(v) ? c.vibes.indexOf(v) % 6 : 6);
+  // Nothing matches every filter: offer each way of loosening them that does find songs
+  const near = [
+    { k: 'decade', on: dec, go: () => setDec(''), n: songs.filter(s => fits(s, vibe, genre, '')).length },
+    { k: c.ban ? 'reason' : kind === 'sweet16' ? 'moment' : 'vibe', on: vibe, go: () => setVibe(''), n: songs.filter(s => fits(s, '', genre, dec)).length },
+    { k: 'genre', on: genre, go: () => setGenre(''), n: songs.filter(s => fits(s, vibe, '', dec)).length },
+  ].filter(x => x.on && x.n);
+  const showAll = () => { setVibe(''); setGenre(''); setDec(''); setCleanOnly(false); };
+  // Filtering away the open record turns the next match to face you
+  const facing = shown.some(s => s.id === open) ? open : shown[0]?.id ?? '';
+  const surprise = () => {
+    const rest = shown.filter(s => s.id !== facing && !list.includes(s.id));
+    const pick = rest[Math.floor(Math.random() * rest.length)];
+    if (pick) { setOpen(pick.id); trackEvent('song_shuffled', { finder: c.event }); }
+  };
 
   const toggle = (id: string) => {
-    const next = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
-    setList(next); keep(KEY, next);
+    setList(cur => { const next = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id]; keep(KEY, next); return next; });
     if (!list.includes(id)) trackEvent('song_added', { finder: c.event, song: id });
   };
-  const shareUrl = `${URL}?list=${picked.map(s => s.id).join(',')}`;
+  const toggleFind = (t: Track) => {
+    if (!found.some(f => f.id === t.id)) setFound(f => { const next = [...f, t]; try { localStorage.setItem(FOUND, JSON.stringify(next.slice(-150))); } catch { /* storage blocked */ } return next; });
+    if (!list.includes(t.id)) setOpen(t.id);   // facing you when you go back to the shelf
+    toggle(t.id);
+  };
+  const typeIn = (v: string) => { setExtra(v); try { localStorage.setItem(`${KEY}-typed`, v); } catch { /* storage blocked */ } };
+  const clearFind = () => { setQ(''); stopPreview(); };
+  const shareUrl = `${URL}?list=${list.join(',')}`;
   const share = async () => {
     trackEvent('song_list_shared', { finder: c.event, count: picked.length });
     try {
@@ -256,10 +299,6 @@ export default function SongFinder({ kind }: { kind: Kind }) {
     },
   ];
 
-  const Chip = ({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) => (
-    <button type="button" className={`sf-chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={onClick}>{label}</button>
-  );
-
   return (
     <>
       <Helmet>
@@ -275,111 +314,133 @@ export default function SongFinder({ kind }: { kind: Kind }) {
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Helmet>
       <SiteNav />
-      <main className="vn-main">
-        <div className="vn-inner">
-          <nav className="vn-crumbs" aria-label="Breadcrumb"><Link to={crumb.to}>{crumb.label}</Link> / {c.h1.join(' ')}</nav>
-          <div className="sec-overline"><span className="sec-label">{c.over}</span></div>
-          <h1 className="sec-title vn-h1">{keepWords(c.h1[0])} <span>{keepWords(c.h1[1])}</span></h1>
-          <p className="vn-p vn-lead">{c.lead}</p>
-
-          <div className="sf-filters" role="group" aria-label="Filter songs">
-            <div className="sf-row"><span className="sf-lab">{c.vibeLabel}</span>
-              <Chip on={!vibe} label="All" onClick={() => setVibe('')} />
-              {c.vibes.map(v => <Chip key={v} on={vibe === v} label={v} onClick={() => setVibe(vibe === v ? '' : v)} />)}
+      <main className="tl">
+        <div className={`tl-hero tl-sky-${c.ban ? 'late' : 'dusk'}${finding ? ' is-finding' : ''}`}>
+          <div className="tl-in">
+            <nav className="tl-crumbs" aria-label="Breadcrumb"><Link to={crumb.to}>{crumb.label}</Link> / {c.h1.join(' ')}</nav>
+            <div className="tl-head">
+              <h1>{keepWords(c.h1[0])} <span>{keepWords(c.h1[1])}</span></h1>
+              <p>{c.lead}</p>
             </div>
-            <div className="sf-row"><span className="sf-lab">Genre</span>
-              <Chip on={!genre} label="All" onClick={() => setGenre('')} />
-              {GENRES.filter(g => c.songs.some(s => s.genre === g)).map(g => <Chip key={g} on={genre === g} label={g} onClick={() => setGenre(genre === g ? '' : g)} />)}
-            </div>
-            <div className="sf-row"><span className="sf-lab">Decade</span>
-              <Chip on={!dec} label="All" onClick={() => setDec('')} />
-              {decades.map(d => <Chip key={d} on={dec === d} label={d} onClick={() => setDec(dec === d ? '' : d)} />)}
-            </div>
-            {c.songs.some(s => s.edit) && <label className="sf-clean"><input type="checkbox" checked={cleanOnly} onChange={e => setCleanOnly(e.target.checked)} /> Only songs with clean originals</label>}
-          </div>
 
-          <p className="sf-count" aria-live="polite">{shown.length} of {c.songs.length} songs{list.length ? ` · ${list.length} on your list` : ''}</p>
-          <ul className="sf-list">
-            {shown.map(s => {
-              const on = list.includes(s.id);
-              return (
-                <li key={s.id} className={on ? 'is-on' : ''}>
-                  <div className="sf-song">
-                    <strong>{s.title}</strong>
-                    <span>{s.artist}</span>
-                    <small>{s.year} · {s.genre} · {s.vibe}{s.edit ? ' · ' : ''}{s.edit && <em>Clean edit</em>}</small>
-                  </div>
-                  <button type="button" className="sf-add" aria-pressed={on} aria-label={`${on ? 'Remove' : 'Add'} ${s.title} ${on ? 'from' : 'to'} your ${c.ban ? 'do-not-play ' : ''}list`} onClick={() => toggle(s.id)}>
-                    {c.ban ? (on ? 'Banned' : "Don't play") : (on ? 'Added' : '+ Add')}
-                  </button>
-                </li>
-              );
-            })}
-            {!shown.length && <li className="sf-empty">No songs match all of those. Clear a filter.</li>}
-          </ul>
-
-          {c.live && (
-            <aside className="sf-live" aria-label="Live violin for this moment">
-              <div className="sf-live-copy">
-                <span className="sf-live-tag">Make it live</span>
-                <p>{c.live}</p>
-                <p className="sf-fine">Live violin can be booked for a single moment, added to your DJ booking. <a href="https://soulshadesmusic.com/">Hear Soul Shades</a></p>
+            <form className="sl-find" role="search" onSubmit={e => { e.preventDefault(); field.current?.blur(); }}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" /><path d="m15.500 15.500 5 5" /></svg>
+              <input ref={field} type="search" value={q} maxLength={90} autoComplete="off" enterKeyHint="search" aria-label={c.ban ? 'Search any song or artist to rule out' : 'Search any song or artist'} placeholder={c.ban ? 'Search any song to rule out' : 'Search any song or artist'}
+                onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') clearFind(); }}
+                onFocus={e => { if (window.innerWidth <= 860) e.currentTarget.form?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }} />
+              {finding && <button type="button" onClick={clearFind}>Close</button>}
+            </form>
+            <div className="sl-bar" role="group" aria-label="Filter songs">
+              <div className="sl-vibes" role="group" aria-label={c.vibeLabel}>
+                <button type="button" className="sl-vibe" aria-pressed={!vibe} onClick={() => setVibe('')}>All {songs.length}</button>
+                {c.vibes.map(v => <button key={v} type="button" className={`sl-vibe rec-t${tone(v)}`} aria-pressed={vibe === v} onClick={() => setVibe(vibe === v ? '' : v)}><i aria-hidden="true" />{v}</button>)}
+                {finds.length > 0 && <button type="button" className="sl-vibe rec-t6" aria-pressed={vibe === 'Your find'} onClick={() => setVibe(vibe === 'Your find' ? '' : 'Your find')}><i aria-hidden="true" />Your finds</button>}
               </div>
-              <label className="sf-clean sf-live-check">
-                <input type="checkbox" checked={live} onChange={e => toggleLive(e.target.checked)} /> Add live violin to my request
+              <label className="sl-genre"><span>Genre</span>
+                <select value={genre} onChange={e => setGenre(e.target.value)}>
+                  <option value="">All genres</option>
+                  {[...GENRES.filter(g => songs.some(s => s.genre === g)), ...new Set(finds.map(s => s.genre).filter(g => !(GENRES as string[]).includes(g)))].map(g => <option key={g}>{g}</option>)}
+                </select>
               </label>
-            </aside>
-          )}
+              {!c.ban && <button type="button" className="sl-pull" onClick={surprise} disabled={shown.length < 2}>Surprise me</button>}
+            </div>
 
-          <section className="vn-sec sf-mine" id="my-list" aria-label="Your list">
-            <h2 className="vn-h2">{c.ban ? 'Your do-not-play list' : 'Your shortlist'}</h2>
-            {picked.length > 0 && <ol className="pl-list">{picked.map(s => <li key={s.id}><strong>{s.title}</strong><span>{s.artist}</span></li>)}</ol>}
-            {c.ban && (
-              <div className="sf-extra">
-                <label htmlFor="sf-extra">Anything else to rule out? One song or artist per line.</label>
-                <textarea id="sf-extra" rows={4} maxLength={1500} value={extra} onChange={e => setExtra(e.target.value)} placeholder={'Song title, artist\nAny song by ...'} />
+            {finding
+              ? <SongCrate term={term} picked={list} ban={c.ban} onToggle={toggleFind} onTyped={t => { typeIn([extra.trim(), t].filter(Boolean).join('\n')); clearFind(); document.getElementById('my-list')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }} />
+              : <SongShelf none={<>
+                <p>{near.length ? 'No record here matches all of that' : 'Nothing on this shelf yet'}</p>
+                <span>{near.length ? 'Loosen one filter, or search for the song you have in mind.' : 'Search for the song you have in mind.'}</span>
+                <div>{near.map(x => <button key={x.k} type="button" className="sl-vibe" onClick={x.go}>Any {x.k} <b>{x.n} {x.n === 1 ? 'song' : 'songs'}</b></button>)}<button type="button" className="sl-pull" onClick={() => field.current?.focus()}>Search any song</button></div>
+              </>} songs={songs} tone={tone} match={match} picked={list} ban={c.ban} open={facing} onOpen={setOpen} onToggle={toggle} decade={dec} onDecade={setDec} />}
+          </div>
+        </div>
+
+        <div className="tl-in sl-work">
+          <section className="sl-songs" aria-label="All songs">
+            <div className="sl-songs-head">
+              <p aria-live="polite">{shown.length === songs.length ? `All ${songs.length} songs` : `${shown.length} of ${songs.length} songs`}</p>
+              {(vibe || genre || dec || cleanOnly) && <button type="button" className="tl-link" onClick={showAll}>Show all</button>}
+              {c.songs.some(s => s.edit) && <label className="tl-check"><input type="checkbox" checked={cleanOnly} onChange={e => setCleanOnly(e.target.checked)} /> Only songs with clean originals</label>}
+            </div>
+            <ul className="sl-list">
+              {shown.map(s => {
+                const on = list.includes(s.id);
+                return (
+                  <li key={s.id} className={`rec-t${tone(s.vibe)}${on ? ' is-on' : ''}${c.ban ? ' is-ban' : ''}`}>
+                    <i aria-hidden="true" />
+                    <div className="sl-song"><strong>{s.title}</strong><span>{s.artist}</span></div>
+                    <small><b>{s.year}</b> {s.genre}<em className="sl-br">, </em>{s.vibe}{s.edit && ', clean edit'}</small>
+                    <button type="button" className="sl-add" aria-pressed={on} aria-label={`${on ? 'Remove' : 'Add'} ${s.title} ${on ? 'from' : 'to'} your ${c.ban ? 'do-not-play ' : ''}list`} onClick={() => toggle(s.id)}>
+                      {c.ban ? (on ? 'Ruled out' : "Don't play") : (on ? 'Added' : 'Add')}
+                    </button>
+                  </li>
+                );
+              })}
+              {!shown.length && <li className="sl-none">No songs match all of those. <button type="button" className="tl-link" onClick={showAll}>Show all songs</button></li>}
+            </ul>
+          </section>
+
+          <section className={`slip${c.ban ? ' slip-ban' : ''}`} id="my-list" aria-label="Your list">
+            <header><h2>{c.ban ? 'Please do not play' : `Our ${c.listName} songs`}</h2><p>{picked.length + custom.length ? `${picked.length + custom.length} ${picked.length + custom.length === 1 ? 'song' : 'songs'}` : 'Nothing here yet'}</p></header>
+            {picked.length > 0 ? (
+              <ol>{picked.map(s => (
+                <li key={s.id}><span><b>{s.title}</b>{s.artist}</span>
+                  <button type="button" aria-label={`Take ${s.title} off the list`} onClick={() => toggle(s.id)}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg></button>
+                </li>))}</ol>
+            ) : <p className="slip-empty">{c.ban ? 'Mark a song on the shelf or in the list and it prints here for your DJ.' : 'Add a song from the shelf or the list and it prints here for your DJ.'} Your picks stay on this device.</p>}
+            {(c.ban || extra) && (
+              <div className="slip-extra">
+                <label htmlFor="sf-extra">{c.ban ? 'Anything else? One song or artist per line.' : 'Typed in by you, one song per line'}</label>
+                <textarea id="sf-extra" rows={3} maxLength={1500} value={extra} onChange={e => typeIn(e.target.value)} />
               </div>
             )}
-            {lines.length ? (
-              <>
-                <div className="sf-actions">
-                  <button type="button" className="btn-gold" onClick={sendToDJ}>Send it to DJ DX with my date</button>
-                  {picked.length > 0 && <button type="button" className="btn-ghost" onClick={share}>{copied ? 'Link copied' : 'Share this list'}</button>}
-                </div>
-                <p className="vn-p sf-fine">{c.ban ? 'The share link opens this page with your picks ticked, so your partner can add to it. Songs you type in go with the list when you send it to DJ DX.' : 'The share link opens this page with your songs already picked, so your partner can add to it.'}</p>
-              </>
-            ) : <p className="vn-p">Tap <strong>{c.ban ? "Don't play" : '+ Add'}</strong> on any song. Your picks stay on this device and you can share them as a link.</p>}
+            {c.live && <label className="tl-check slip-live"><input type="checkbox" checked={live} onChange={e => toggleLive(e.target.checked)} /> Add live violin for this moment</label>}
+            {lines.length > 0 && (
+              <div className="slip-acts">
+                <button type="button" className="tl-btn tl-btn-ink" onClick={sendToDJ}>Send it to DJ DX with my date</button>
+                {picked.length > 0 && <button type="button" className="tl-link" onClick={share}>{copied ? 'Link copied' : 'Share the list as a link'}</button>}
+                <p>{c.ban || extra ? 'The link opens this page with your picks marked. Songs you type in go with the list when you send it.' : 'The link opens this page with your songs already picked, so your partner can add to it.'}</p>
+              </div>
+            )}
           </section>
+        </div>
 
-          <section className="vn-sec">
-            <h2 className="vn-h2">{c.howH2}</h2>
-            {c.how.map(p => <p className="vn-p" key={p.slice(0, 24)}>{p}</p>)}
-          </section>
+        <div className="tl-in">
+          {c.live && (
+            <section className="sl-live" aria-label="Live violin for this moment">
+              <img src="/nautadutilh-julie-violin-cathedral-nyc.webp" srcSet="/nautadutilh-julie-violin-cathedral-nyc-900.webp 900w, /nautadutilh-julie-violin-cathedral-nyc.webp 1920w" sizes="(max-width: 860px) 92vw, 660px" width="1920" height="720" loading="lazy" decoding="async" alt="Julie Schatz smiles mid-performance on violin beside the DJ booth" />
+              <div>
+                <h2>Play it live</h2>
+                <p>{c.live}</p>
+                <p>Live violin can be booked for a single moment, added to your DJ booking. <a href="https://soulshadesmusic.com/">Hear Soul Shades</a></p>
+              </div>
+            </section>
+          )}
 
-          <section className="vn-sec" id="faq">
-            <h2 className="vn-h2">{c.faqH2 ?? 'Questions couples ask'}</h2>
-            {c.faq.map(f => <div key={f.q} className="pl-faq"><h3>{f.q}</h3><p className="vn-p">{f.a}</p></div>)}
-          </section>
+          <ToolSection title={c.howH2}><Advice items={c.how} /></ToolSection>
+          <ToolSection id="faq" title={c.faqH2 ?? 'Questions couples ask'}><Questions items={c.faq} /></ToolSection>
 
-          <section className="vn-sec">
-            <h2 className="vn-h2">More for the music plan</h2>
+          <ToolSection title="More for the music plan">
             {kind === 'sweet16' ? (
-              <p className="vn-p">
-                {c.others.map((o, n) => <span key={o.to}>{n ? ' · ' : ''}<Link to={o.to}>{o.label}</Link></span>)} ·{' '}
-                <Link to="/violin-dj-duo-nyc-nj">DJ and live violin</Link> · <Link to="/sweet-16-dj-hudson-valley-ny">Sweet 16 DJ in the Hudson Valley</Link>
-              </p>
+              <ul className="tl-links">
+                {c.others.map(o => <li key={o.to}><Link to={o.to}>{o.label}</Link></li>)}
+                <li><Link to="/violin-dj-duo-nyc-nj">DJ and live violin</Link></li>
+                <li><Link to="/sweet-16-dj-hudson-valley-ny">Sweet 16 DJ in the Hudson Valley</Link></li>
+              </ul>
             ) : (<>
-            <p className="vn-p">
-              {c.others.map(o => <span key={o.to}><Link to={o.to}>{o.label}</Link> · </span>)}<Link to="/plan">Full wedding music plan</Link> ·{' '}
-              <Link to="/wedding-entertainment-package-nyc-nj">Ceremony violin and reception DJ, one booking</Link> ·{' '}
-              <Link to="/wedding-dj-nyc-nj">Wedding DJ in NYC and NJ</Link>
-            </p>
-            <p className="vn-p">
-              Still choosing your first dance? Violinist Julie Schatz has a <a href="https://julieschatzmusic.com/first-dance-song-finder/">first dance song finder</a>, plus finders for the <a href="https://julieschatzmusic.com/walking-down-the-aisle-song-finder/">walk down the aisle</a> and <a href="https://julieschatzmusic.com/parent-dance-song-finder/">parent dances</a>.
-              She and DJ DX perform together as <a href="https://soulshadesmusic.com/">Soul Shades</a>.
-            </p>
+              <ul className="tl-links">
+                {c.others.map(o => <li key={o.to}><Link to={o.to}>{o.label}</Link></li>)}
+                <li><Link to="/plan">Full wedding music plan</Link></li>
+                <li><Link to="/wedding-entertainment-package-nyc-nj">Ceremony violin and reception DJ, one booking</Link></li>
+                <li><Link to="/wedding-dj-nyc-nj">Wedding DJ in NYC and NJ</Link></li>
+              </ul>
+              <p>
+                Still choosing your first dance? Violinist Julie Schatz has a <a href="https://julieschatzmusic.com/first-dance-song-finder/">first dance song finder</a>, plus finders for the <a href="https://julieschatzmusic.com/walking-down-the-aisle-song-finder/">walk down the aisle</a> and <a href="https://julieschatzmusic.com/parent-dance-song-finder/">parent dances</a>.
+                She and DJ DX perform together as <a href="https://soulshadesmusic.com/">Soul Shades</a>.
+              </p>
             </>)}
-          </section>
+          </ToolSection>
+          <MoreTools here={c.path} />
         </div>
       </main>
 
@@ -387,7 +448,6 @@ export default function SongFinder({ kind }: { kind: Kind }) {
         <div className="section-inner">
           <div className="booking-layout">
             <div className="booking-left">
-              <div className="sec-overline"><span className="sec-label">Check a Date</span></div>
               {c.ban
                 ? <h2 className="sec-title">A DJ who <span>reads the list</span></h2>
                 : <h2 className="sec-title">Want these <span>mixed live?</span></h2>}
@@ -402,7 +462,8 @@ export default function SongFinder({ kind }: { kind: Kind }) {
         </div>
       </section>
       <AuthorBio />
-      <StickyMobileCTA formName={`song_finder_${c.event}_sticky`} label="Check My Date" />
+      <StickyMobileCTA formName={`song_finder_${c.event}_sticky`} label={lines.length ? `See my list (${lines.length})` : 'Check My Date'}
+        onPress={lines.length ? () => document.getElementById('my-list')?.scrollIntoView({ behavior: 'smooth' }) : undefined} />
       <SiteFooter />
     </>
   );

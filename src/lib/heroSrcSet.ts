@@ -4,3 +4,6 @@ export const heroSrcSet = (jpg: string) => {
   const base = jpg.replace(/\.jpe?g$/i, '');
   return `${base}-900.webp 900w, ${base}.webp 1920w`;
 };
+
+// The upright cut for phones. Made by scripts/phone-heroes.mjs; add new photos there first.
+export const phoneHero = (jpg: string) => jpg.replace(/\.jpe?g$/i, '-phone.webp');

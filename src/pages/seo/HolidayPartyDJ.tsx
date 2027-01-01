@@ -2,6 +2,7 @@ import { WaveVideo } from '../../components/Wave';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SiteNav from '../../components/SiteNav';
+import HeroImg from '../../components/HeroImg';
 import SiteFooter from '../../components/SiteFooter';
 import RelatedServices from '../../components/RelatedServices';
 import ProcurementNote from '../../components/ProcurementNote';
@@ -209,7 +210,7 @@ export default function HolidayPartyDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '65vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-          <img src="/corporate-dj-manhattan-office-party-nyc.jpg" srcSet="/corporate-dj-manhattan-office-party-nyc-900.webp 900w, /corporate-dj-manhattan-office-party-nyc.webp 1920w" sizes="100vw" alt="Holiday party DJ DX mixing at an in-office company reception in Midtown Manhattan, skyline windows behind the booth" width="1920" height="1080" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
+          <HeroImg src="/corporate-dj-manhattan-office-party-nyc.jpg" alt="Holiday party DJ DX mixing at an in-office company reception in Midtown Manhattan, skyline windows behind the booth" width="1920" height="1080" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%', filter: 'contrast(1.05) saturate(1.1)' }} />
         </div>
         <div className="epk-hero-overlay" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to bottom, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.93) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>

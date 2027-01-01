@@ -81,7 +81,8 @@ export default function Hamptons() {
         <meta name="twitter:title" content="Hamptons DJ | Estate Parties, Brand Events & Weddings" />
         <meta name="twitter:description" content="The DJ Saks Fifth Avenue booked for its Water Mill estate event. Estate parties, brand events and weddings, Southampton to Montauk. From $3,000." />
         <meta name="twitter:image" content="https://djdxmusic.com/hero-hamptons.jpg" />
-        <link rel="preload" as="image" href="/hero-hamptons-1600.webp" fetchPriority="high" imageSrcSet="/hero-hamptons-800.webp 800w, /hero-hamptons-1600.webp 1600w, /hero-hamptons-2560.webp 2560w" imageSizes="100vw" />
+        <link rel="preload" as="image" href="/hero-hamptons-phone.webp" type="image/webp" fetchPriority="high" media="(max-width: 700px) and (orientation: portrait)" />
+        <link rel="preload" as="image" href="/hero-hamptons-1600.webp" fetchPriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imageSrcSet="/hero-hamptons-800.webp 800w, /hero-hamptons-1600.webp 1600w, /hero-hamptons-2560.webp 2560w" imageSizes="100vw" />
         <script type="application/ld+json">
           {`[
             {
@@ -278,6 +279,7 @@ export default function Hamptons() {
       <section className="epk-hero" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
           <picture>
+            <source media="(max-width: 700px) and (orientation: portrait)" type="image/webp" srcSet="/hero-hamptons-phone.webp" />
             <source
               type="image/webp"
               srcSet="/hero-hamptons-800.webp 800w, /hero-hamptons-1600.webp 1600w, /hero-hamptons-2560.webp 2560w"
@@ -309,7 +311,7 @@ export default function Hamptons() {
           <div className="sec-overline" style={{ justifyContent: 'center' }}>
             <span className="sec-label">The Hamptons & Montauk</span>
           </div>
-          <h1 className="epk-title" style={{ fontSize: 'var(--text-6xl)', marginBottom: '1rem' }}>
+          <h1 className="epk-title" style={{ fontSize: 'clamp(2.4rem, 11vw, var(--text-6xl))', lineHeight: 1.15, marginBottom: '1rem' }}>
             Exclusive Estate <br />Entertainment
           </h1>
           <p className="epk-lead" style={{ maxWidth: '600px', margin: '0 auto', fontSize: 'var(--text-lg)' }}>

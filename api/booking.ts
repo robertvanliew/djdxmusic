@@ -355,8 +355,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'Invalid email address' });
   }
 
+  // "I don't have a date yet" on the short form (src/components/BookingForm.tsx)
+  const noDate = eventDate === 'No date yet' || eventDate === 'Date not decided'; // page form / pop-up
+
   // Free 72-hour hold (needs an email to confirm it to the client)
-  const hold: HoldResult | null = req.body.hold === true && email ? await placeHold(String(eventDate), email, String(name)).catch(() => ({ status: 'unavailable' as const })) : null;
+  const hold: HoldResult | null = req.body.hold === true && email && !noDate ? await placeHold(String(eventDate), email, String(name)).catch(() => ({ status: 'unavailable' as const })) : null;
   // A qualified inquiry: a specific upcoming date that isn't already booked,
   // an event type, and where the event is. Quick inquiries without a place
   // still count as leads, just not qualified ones. GA4 gets qualify_lead
@@ -486,14 +489,14 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0c0c0c; color: #fff; padding: 40px; border-radius: 12px;">
             <h1 style="color: #C9A84C; font-size: 24px; margin: 0 0 16px;">Thanks for reaching out.</h1>
             <p style="color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.7; margin: 0 0 24px;">
-              Hey ${safeName.split(' ')[0]}, your booking inquiry for <strong style="color:#fff;">${safeEventType}</strong> on <strong style="color:#fff;">${safeEventDate}</strong>${quick ? '' : ` from <strong style="color:#fff;">${safeEventStartTime} to ${safeEventEndTime}</strong>`} has been received.
+              Hey ${safeName.split(' ')[0]}, your booking inquiry for <strong style="color:#fff;">${safeEventType}</strong>${noDate ? '' : ` on <strong style="color:#fff;">${safeEventDate}</strong>`}${quick || (eventStartTime === 'TBD' && eventEndTime === 'TBD') ? '' : ` from <strong style="color:#fff;">${safeEventStartTime} to ${safeEventEndTime}</strong>`} has been received.
             </p>
             ${hold?.status === 'held' && hold.expiresAt ? `<div style="margin: 0 0 24px; padding: 16px 18px; border: 1px solid #C9A84C; border-radius: 8px; background: rgba(201,168,76,0.08);">
               <p style="color: #C9A84C; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px;">Your date is on hold</p>
               <p style="color: #fff; font-size: 16px; line-height: 1.6; margin: 0;">${escapeHtml(fmtDate(String(eventDate)))} is held for you, free, until <strong>${escapeHtml(fmtExpiry(hold.expiresAt))}</strong>. Nobody else can book it in that time. A signed contract and a 50% deposit lock it in.</p>
             </div>` : hold?.status === 'taken' ? `<p style="color: rgba(255,255,255,0.75); font-size: 15px; line-height: 1.7; margin: 0 0 24px;">Heads up: this date is on hold for another client right now. If their hold ends, you will be the first to know.</p>` : ''}
             <p style="color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.7; margin: 0 0 32px;">
-              DJ DX will review your request and get back to you within <strong style="color:#C9A84C;">24 hours</strong> with ${hold?.status === 'held' ? 'your quote and contract' : 'availability and pricing'}.
+              DJ DX will review your request and get back to you within <strong style="color:#C9A84C;">24 hours</strong> with ${hold?.status === 'held' ? 'your quote and contract' : noDate ? 'pricing and the dates that could work' : 'availability and pricing'}.
             </p>
             <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; color: rgba(255,255,255,0.4); font-size: 13px;">
               DJ DX · djdxmusic.com · New York / New Jersey

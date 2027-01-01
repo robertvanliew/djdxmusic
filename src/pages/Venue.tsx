@@ -11,6 +11,7 @@ import RichText from '../components/RichText';
 import EventMedia, { type Media } from '../components/EventMedia';
 import { groupOf, pageForSrc } from '../data/photoPages';
 import { venueBySlug, VENUES } from '../data/venues';
+import { hasOwnForm } from '../lib/ownForm';
 import { imageSchema, videoRights } from '../lib/mediaRights';
 
 // One template for every /venues/<slug> page. Content lives in
@@ -83,6 +84,7 @@ export default function Venue() {
   const firstPage = photoTiles.map(t => pageForSrc(t.src)).find(Boolean);
   const archiveSet = firstPage ? `${groupOf(firstPage).photos[0].slug}-set` : undefined;
   const videoTiles: Media[] = allVideos.map(vid => ({ kind: 'video', src: vid.src, preview: vid.preview, poster: vid.poster, alt: vid.name, caption: vid.description, ctx: `venue:${v.slug}`, event: v.event?.name, place: where, date: when ?? vid.uploadDate.slice(0, 10), cap: vid.cap || firstClause(vid.name) }));
+  const own = hasOwnForm(`/venues/${v.slug}`);
   const gallery: Media[] = [];
   if (videoTiles[0]) gallery.push(videoTiles[0]);
   const restV = videoTiles.slice(1), restP = [...photoTiles];
@@ -91,6 +93,8 @@ export default function Venue() {
     if (restV.length) gallery.push(restV.shift()!);
     if (restP.length) gallery.push(restP.shift()!);
   }
+  // Six bigger tiles there: the full-size photo leads, a clip's small loop would look soft.
+  if (own && gallery[1]) gallery.splice(0, 2, gallery[1], gallery[0]);
   if (v.event) {
     schema.push({
       '@context': 'https://schema.org', '@type': 'MusicEvent', '@id': `${url}#event`, url, name: v.event.name, startDate: v.event.startDate,
@@ -104,6 +108,86 @@ export default function Venue() {
     });
   }
   const others = VENUES.filter(o => o.slug !== v.slug);
+
+  // The blocks of the page. A page with its own form (src/lib/ownForm.ts) puts the
+  // booking button, the client's words and the form first, and the history after.
+  const head = (
+    <>
+      <nav className="vn-crumbs" aria-label="Breadcrumb"><Link to="/venues">Venues</Link> <span aria-hidden="true">/</span> {v.name}</nav>
+      <div className="sec-overline"><span className="sec-label">{v.overline}</span></div>
+      <h1 className="sec-title vn-h1">{v.h1}</h1>
+    </>
+  );
+  const intro = (
+    <>
+      {v.intro.map((p, i) => <p className="vn-p vn-lead" key={i}><RichText text={p} /></p>)}
+      {v.image && <img className="vn-img" src={v.image.src} alt={v.image.alt} width="1200" height="800" loading="eager" decoding="async" />}
+    </>
+  );
+  const media = (
+    <>
+      {gallery.length > 0 && (
+        <div className="vn-media">
+          <EventMedia items={gallery} label={`${v.name}: photos and video`} first={own ? 6 : undefined} />
+          <p className="vn-media-hint">Tap any photo or clip to see it full screen{allVideos.length ? ', with sound' : ''}.{archiveSet && <> Every photo also has its own record, with credit and licence, in the <Link to={`/photos#${archiveSet}`}>photo archive</Link>{allVideos.length ? <>, and every clip its own page in the <Link to="/videos">video archive</Link></> : null}.</>}</p>
+        </div>
+      )}
+    </>
+  );
+  const review = (
+    <>
+      {v.review && (
+        <blockquote className="wp-quote vn-review">
+          <p>&ldquo;{v.review.text}&rdquo;</p>
+          <cite>{v.review.by}</cite>
+        </blockquote>
+      )}
+      {confirmed.length > 0 && (
+        <div className="vf-confirmed" role="region" aria-label="Confirmed by the client">
+          {confirmed.map((a, i) => (
+            <div key={i}>
+              <strong>✓ Confirmed by the client</strong>: {a.event}, {a.date}{a.displayName ? `, ${a.displayName}` : ''}
+              {a.quote && <blockquote>“{a.quote}”</blockquote>}
+            </div>
+          ))}
+          <a href="/verified">What this means</a>
+        </div>
+      )}
+    </>
+  );
+  const history = (
+    <>
+      {v.sections.map(s => (
+        <div className="vn-sec" key={s.h2}>
+          <h2 className="vn-h2">{s.h2}</h2>
+          {s.paras?.map((p, i) => <p className="vn-p" key={i}><RichText text={p} /></p>)}
+          {s.bullets && <ul className="vn-list">{s.bullets.map(b => <li key={b}><RichText text={b} /></li>)}</ul>}
+        </div>
+      ))}
+
+      <div className="vn-sec">
+        <h2 className="vn-h2">Other venues DJ&nbsp;DX has played</h2>
+        <ul className="vn-others">
+          {others.map(o => <li key={o.slug}><Link to={`/venues/${o.slug}`}>{o.name}</Link><span>{o.area}</span></li>)}
+          <li><Link to="/venues">All venues</Link><span>NYC, Long Island and New Jersey</span></li>
+        </ul>
+      </div>
+    </>
+  );
+  const booking = (
+    <section id="booking" className="booking" style={{ padding: '80px 40px' }}>
+      <div className="section-inner">
+        <div className="booking-layout">
+          <div className="booking-left">
+            <div className="sec-overline"><span className="sec-label">Book DJ DX</span></div>
+            <h2 className="sec-title">Check Your <span>Date</span></h2>
+            <p style={{ color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>{v.cta}</p>
+          </div>
+          <div className="booking-right"><BookingForm initial={own ? undefined : { eventType: v.bookingEventType }} short={own} /></div>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -121,74 +205,46 @@ export default function Venue() {
       </Helmet>
       <SiteNav />
 
-      <main className="vn-main">
-        <div className="vn-inner">
-          <nav className="vn-crumbs" aria-label="Breadcrumb"><Link to="/venues">Venues</Link> <span aria-hidden="true">/</span> {v.name}</nav>
-          <div className="sec-overline"><span className="sec-label">{v.overline}</span></div>
-          <h1 className="sec-title vn-h1">{v.h1}</h1>
-          {v.intro.map((p, i) => <p className="vn-p vn-lead" key={i}><RichText text={p} /></p>)}
-          {v.image && <img className="vn-img" src={v.image.src} alt={v.image.alt} width="1200" height="800" loading="eager" decoding="async" />}
-          {gallery.length > 0 && (
-            <div className="vn-media">
-              <EventMedia items={gallery} label={`${v.name}: photos and video`} />
-              <p className="vn-media-hint">Tap any photo or clip to see it full screen{allVideos.length ? ', with sound' : ''}.{archiveSet && <> Every photo also has its own record, with credit and licence, in the <Link to={`/photos#${archiveSet}`}>photo archive</Link>{allVideos.length ? <>, and every clip its own page in the <Link to="/videos">video archive</Link></> : null}.</>}</p>
+      {own ? (
+        <main>
+          <div className="vn-main">
+            <div className="vn-inner">
+              {head}
+              <p className="vn-p vn-lead vn-offer">{v.offer}</p>
+              <div className="vn-go">
+                <a href="#booking" className="btn-gold">Check Your Date</a>
+                <span>Reply within 24 hours</span>
+              </div>
+              {review}
+              {media}
             </div>
-          )}
-
-          {v.review && (
-            <blockquote className="wp-quote vn-review">
-              <p>&ldquo;{v.review.text}&rdquo;</p>
-              <cite>{v.review.by}</cite>
-            </blockquote>
-          )}
-
-          {confirmed.length > 0 && (
-            <div className="vf-confirmed" role="region" aria-label="Confirmed by the client">
-              {confirmed.map((a, i) => (
-                <div key={i}>
-                  <strong>✓ Confirmed by the client</strong>: {a.event}, {a.date}{a.displayName ? `, ${a.displayName}` : ''}
-                  {a.quote && <blockquote>“{a.quote}”</blockquote>}
-                </div>
-              ))}
-              <a href="/verified">What this means</a>
-            </div>
-          )}
-
-          {v.sections.map(s => (
-            <div className="vn-sec" key={s.h2}>
-              <h2 className="vn-h2">{s.h2}</h2>
-              {s.paras?.map((p, i) => <p className="vn-p" key={i}><RichText text={p} /></p>)}
-              {s.bullets && <ul className="vn-list">{s.bullets.map(b => <li key={b}><RichText text={b} /></li>)}</ul>}
-            </div>
-          ))}
-
-          <div className="vn-sec">
-            <h2 className="vn-h2">Other venues DJ&nbsp;DX has played</h2>
-            <ul className="vn-others">
-              {others.map(o => <li key={o.slug}><Link to={`/venues/${o.slug}`}>{o.name}</Link><span>{o.area}</span></li>)}
-              <li><Link to="/venues">All venues</Link><span>NYC, Long Island and New Jersey</span></li>
-            </ul>
           </div>
-        </div>
-      </main>
+          {booking}
+          <div className="vn-main vn-main--after">
+            <div className="vn-inner">
+              {intro}
+              {history}
+            </div>
+          </div>
+        </main>
+      ) : (
+        <main className="vn-main">
+          <div className="vn-inner">
+            {head}
+            {intro}
+            {media}
+            {review}
+            {history}
+          </div>
+        </main>
+      )}
 
       <AuthorBio />
 
-      <section id="booking" className="booking" style={{ padding: '80px 40px' }}>
-        <div className="section-inner">
-          <div className="booking-layout">
-            <div className="booking-left">
-              <div className="sec-overline"><span className="sec-label">Book DJ DX</span></div>
-              <h2 className="sec-title">Check Your <span>Date</span></h2>
-              <p style={{ color: 'color-mix(in srgb, var(--white) 60%, transparent)', lineHeight: 1.8, marginTop: '16px' }}>{v.cta}</p>
-            </div>
-            <div className="booking-right"><BookingForm initial={{ eventType: v.bookingEventType }} /></div>
-          </div>
-        </div>
-      </section>
+      {!own && booking}
 
-      <StickyMobileCTA formName={`venue_${v.slug.replace(/-/g, '_')}_sticky`} label="Check My Date" />
-      <SiteFooter />
+      <StickyMobileCTA formName={`venue_${v.slug.replace(/-/g, '_')}_sticky`} label={own ? 'Check Your Date' : 'Check My Date'} hideOver={own ? '#booking' : undefined} />
+      <SiteFooter bookHref={own ? '#booking' : undefined} />
     </>
   );
 }

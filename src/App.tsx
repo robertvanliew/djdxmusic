@@ -58,13 +58,12 @@ const marqueePhotos: { src: string; alt: string; credit?: string }[] = [
   { src: '/show-12.jpg', alt: 'DJ DX concert' },
   { src: '/show-13.jpg', alt: 'DJ DX backdrop performance' },
   { src: '/show-15.jpg', alt: 'DJ DX side shot' },
-  { src: '/show-16.jpg', alt: 'DJ DX performing live in concert' },
-  { src: '/show-18.jpg', alt: 'DJ DX performance 2023' },
   { src: '/show-19.jpg', alt: 'DJ DX side profile' },
   { src: '/show-20.jpg', alt: 'DJ DX closeup performance' },
 ].map(p => ({ ...p, alt: photoAlt(p.src, p.alt) }));
 
 import MusicStore from './components/MusicStore';
+import { phoneHero } from './lib/heroSrcSet';
 import NewRelease from './components/NewRelease';
 
 // ── FAQ Section ──────────────────────────────────────────────────────────────
@@ -807,6 +806,7 @@ function App() {
                   the raw JPEGs were shipping up to 2.4MB each to a 390px
                   screen. The 900px webp keeps phones under ~30KB a slide. */}
               {slideLoaded(i) && <picture>
+                <source media="(max-width: 700px) and (orientation: portrait)" type="image/webp" srcSet={phoneHero(photo.src)} />
                 <source
                   type="image/webp"
                   sizes="100vw"
@@ -1102,12 +1102,12 @@ function App() {
                         aria-label={`Play ${mvName(v)} by DJ DX`}
                       >
                         <img
-                          src={`https://i.ytimg.com/vi/${v.id}/sddefault.jpg`}
+                          src={v.id === 'LyopmsT-fiM' ? '/music/made-from-scratch/so-simple-video-poster.jpg' /* no HD still on YouTube */ : `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
                           alt={`${mvName(v)} by DJ DX, ${v.kind.toLowerCase().includes('video') ? 'music video' : v.kind}, ${v.date.slice(0, 4)}`}
                           loading="lazy"
                           decoding="async"
-                          width={640}
-                          height={480}
+                          width={1280}
+                          height={720}
                           className="video-thumb"
                           onError={(e) => { (e.currentTarget as HTMLImageElement).src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; }}
                         />

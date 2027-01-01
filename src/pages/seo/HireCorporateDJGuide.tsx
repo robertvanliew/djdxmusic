@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import SiteNav from '../../components/SiteNav';
+import HeroImg from '../../components/HeroImg';
 import SiteFooter from '../../components/SiteFooter';
 import RelatedServices from '../../components/RelatedServices';
 import StickyMobileCTA from '../../components/StickyMobileCTA';
@@ -25,7 +26,7 @@ const PATH = '/how-to-hire-corporate-event-dj-nyc';
 const URL = `https://djdxmusic.com${PATH}`;
 const TITLE = "How to Hire a Corporate Event DJ in NYC: A Buyer's Guide";
 const DESC = 'What NYC corporate DJs charge, the questions to ask before you sign, COI and building rules, and when to book December. Written by a DJ who plays them.';
-const IMAGE = '/nautadutilh-dj-booth-cathedral-nyc.jpg';
+const IMAGE = '/nautadutilh-dj-dx-620-loft-garden-nyc.jpg';
 
 const QUESTIONS: [string, string][] = [
   ['Will you be the DJ at our event?', 'Agencies often sell one name and send whichever DJ on their roster is free. Ask for the name of the person who will be behind the decks, and talk to that person before you sign.'],
@@ -141,7 +142,7 @@ export default function HireCorporateDJGuide() {
 
       {/* ── HERO ── */}
       <section style={{ minHeight: '48vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', paddingTop: '120px', paddingBottom: '48px', background: 'var(--dark)' }}>
-        <img src={IMAGE} alt="DJ DX at the booth during a law firm reception on a Rockefeller Center rooftop, with St. Patrick's Cathedral behind" width="1920" height="720" loading="eager" decoding="async"
+        <HeroImg src={IMAGE} alt="DJ DX at his booth during a law firm reception on a Rockefeller Center rooftop, with St. Patrick's Cathedral behind" width="1600" height="2133"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', opacity: 0.3 }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(12,12,12,0.55) 0%, rgba(12,12,12,0.97) 100%)' }} />
         <div className="section-inner" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>

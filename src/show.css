@@ -110,13 +110,29 @@
 @media print {
   body.is-printing-card * { visibility: hidden !important; }
   body.is-printing-card .sh-print-card, body.is-printing-card .sh-print-card * { visibility: visible !important; }
-  body.is-printing-card .sh-print-card { display: block; position: fixed; inset: 0; background: var(--paper); color: var(--surface-2); text-align: center; padding: 0.6in 0.4in; font-family: var(--font-body); }
-  .sh-print-card h2 { font-size: 34pt; margin: 0 0 6pt; color: var(--surface-2); }
-  .sh-print-card p { font-size: 15pt; margin: 0 0 18pt; color: #333; }
-  .sh-print-card img { display: block; margin: 0 auto; width: 3.6in; height: 3.6in; }
-  .sh-print-card small { display: block; margin-top: 14pt; font-size: 10pt; color: var(--grey); }
+  body.is-printing-card .sh-print-card { display: block; position: fixed; inset: 0; background: var(--paper); color: #14110c; text-align: center; padding: 0.9in 0.5in; font-family: var(--font-body); }
+  body.is-printing-card .sh-print-card h3 { font: 700 19pt/1.25 var(--font-body); margin: 0 0 14pt; color: #14110c; }
+  body.is-printing-card .sh-print-card h2 { max-width: 9ch; font-family: var(--font-display); font-weight: 400; font-size: 46pt; line-height: 1.02; letter-spacing: -0.02em; margin: 0 auto 20pt; color: #14110c; text-align: center; }
+  body.is-printing-card .sh-print-card p { max-width: 30ch; font-size: 15pt; line-height: 1.4; margin: 20pt auto 0; color: #333; text-align: center; }
+  body.is-printing-card .sh-print-card img { display: block; margin: 0 auto; width: 3.9in; height: 3.9in; }
+  body.is-printing-card .sh-print-card small { display: block; margin-top: 14pt; font-size: 10pt; color: var(--grey); }
 }
-.gl-wrap section.sh-card { padding: 18px !important; } /* beats index.css phone section padding */
+/* The guest page looks like the phone on /song-request-qr-code: tonight's sky at
+   the top, the song large, two big save buttons, then everything else */
+.gl-wrap { --ink: #f6f2e8; --soft: rgb(246 242 232 / 0.78); max-width: 560px; padding-left: 22px; padding-right: 22px; background: linear-gradient(#6a2b52 0, #3b1c48 210px, #17101a 480px, #0d0b0c 760px); color: var(--ink); }
+.gl-wrap .sh-badge { padding: 0; border: 0; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--gold-pale); }
+.gl-wrap .sh-head h1 { margin: 4px 0; font-family: var(--font-body); font-size: 1.35rem; font-weight: 750; letter-spacing: -0.01em; } .gl-wrap .sh-head p, .gl-wrap .sh-muted { color: var(--soft); font-size: 1rem; }
+.gl-wrap section.sh-card { margin-top: 0; padding: 24px 0 !important; border: 0; border-top: 1px solid rgb(246 242 232 / 0.18); border-radius: 0; background: none; }
+.gl-wrap section.gl-now { border-top: 0; padding-top: 8px !important; } .gl-now h2 { font-size: 1rem; font-weight: 500; color: var(--soft); margin: 0; }
+.gl-wrap .gl-now-title { margin: 4px 0 6px; font-size: clamp(2rem, 9.5vw, 2.9rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; color: var(--ink); } .gl-wrap .gl-now-artist { margin-bottom: 18px; font-size: 1.15rem; color: var(--gold-pale); }
+.gl-now > .gl-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .gl-now > .gl-links a { display: grid; place-items: center; min-height: 52px; border-radius: 12px; background: rgb(246 242 232 / 0.15); color: var(--ink); font-size: 1.05rem; font-weight: 650; } .gl-now > .gl-links a:hover { background: rgb(246 242 232 / 0.25); text-decoration: none; }
+.gl-wrap .gl-h3 { margin: 30px 0 4px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gl-wrap .gl-list li { padding: 12px 0; border-color: rgb(246 242 232 / 0.14); font-size: 1.02rem; color: var(--ink); } .gl-wrap .gl-list time { font-family: var(--font-body); font-variant-numeric: tabular-nums; color: var(--soft); } .gl-wrap .gl-links { font-size: 0.95rem; } .gl-list .gl-links a { padding: 8px 0; color: var(--gold-pale); text-decoration: underline; text-decoration-color: rgb(245 229 168 / 0.4); text-underline-offset: 4px; }
+.gl-wrap .gl-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.gl-wrap .gl-inline button { flex: 1 1 130px; }
+.gl-wrap .gl-form label { font-size: 1rem; font-weight: 600; color: var(--ink); } .gl-wrap .gl-form input { min-height: 52px; border-color: rgb(246 242 232 / 0.4); border-radius: 12px; background: rgb(10 8 5 / 0.35); color: var(--ink); } .gl-wrap .gl-form input::placeholder { color: rgb(246 242 232 / 0.62); }
+.gl-wrap .sh-copy { justify-content: center; min-height: 52px; border-radius: 12px; background: var(--gold-pale); color: #14110c; font-size: 1.02rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.gl-wrap :is(a, button, input):focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 3px; }
 .gl-cta .gl-text { display: inline-block; padding: 12px 0; white-space: nowrap; }
 
 /* Set list file for the Set Receipt */

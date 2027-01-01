@@ -222,11 +222,11 @@ const routes = (
             <Route path="/plan" element={<MusicPlan />} />
             <Route path="/venues" element={<Venues />} />
             <Route path="/office-holiday-party-playlist" element={<HolidayPlaylist />} />
-            <Route path="/wedding-entrance-songs" element={<SongFinder kind="entrance" />} />
-            <Route path="/last-dance-songs-wedding" element={<SongFinder kind="last" />} />
-            <Route path="/cake-cutting-songs" element={<SongFinder kind="cake" />} />
-            <Route path="/wedding-do-not-play-list" element={<SongFinder kind="dnp" />} />
-            <Route path="/sweet-16-songs" element={<SongFinder kind="sweet16" />} />
+            <Route path="/wedding-entrance-songs" element={<SongFinder key="entrance" kind="entrance" />} />
+            <Route path="/last-dance-songs-wedding" element={<SongFinder key="last" kind="last" />} />
+            <Route path="/cake-cutting-songs" element={<SongFinder key="cake" kind="cake" />} />
+            <Route path="/wedding-do-not-play-list" element={<SongFinder key="dnp" kind="dnp" />} />
+            <Route path="/sweet-16-songs" element={<SongFinder key="sweet16" kind="sweet16" />} />
             <Route path="/verified" element={<Verified />} />
             <Route path="/confirm" element={<Confirm />} />
             <Route path="/venues/:slug" element={<Venue />} />

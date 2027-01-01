@@ -345,6 +345,7 @@
 .hb-field small { font-size: 0.78rem; color: color-mix(in srgb, var(--white) 50%, transparent); line-height: 1.5; }
 .hb-field select, .hb-field input, .hb-num { min-height: 46px; border-radius: 8px; border: 1px solid var(--edge, color-mix(in srgb, var(--white) 14%, transparent)); background: color-mix(in srgb, var(--white) 4%, transparent); color: var(--white); font: inherit; font-size: 16px; }
 .hb-field select, .hb-field > input { padding: 0 12px; width: 100%; }
+.hb-field select { align-items: center; }
 .hb-field select option { background: var(--surface-2); }
 .hb-num { display: flex; align-items: center; padding: 0 12px; gap: 6px; }
 .hb-num input { flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; font: inherit; min-height: 44px; outline: none; }
@@ -451,3 +452,32 @@ a.od-day { text-decoration: none; }
 .vn-media-hint { margin: 10px 0 0; font-size: 0.85rem; color: color-mix(in srgb, var(--white) 50%, transparent); }
 .vn-media .em-grid { width: min(1120px, calc(100vw - 48px)); margin-left: calc(50% - min(560px, calc(50vw - 24px))); }
 @media (max-width: 700px) { .vn-media .em-grid { width: auto; margin-left: 0; } }
+
+/* ── A venue page that leads with its own booking form (src/lib/ownForm.ts) ── */
+.vn-offer { max-width: 54ch; margin-bottom: 20px; text-wrap: pretty; }
+.vn-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.vn-go .btn-gold { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; }
+.vn-go span { font-size: 0.95rem; color: color-mix(in srgb, var(--white) 80%, transparent); }
+.vn-go + .vn-review { margin-top: 26px; }
+.vn-main--after { padding-top: 24px; }
+#booking h2:focus { outline: none; }
+main > #booking { scroll-margin-top: 28px; }
+.em-tile[hidden] { display: none; }
+.em-more { display: block; margin: 20px auto 0; min-height: 48px; color: var(--white); }
+/* Six tiles: the big one plus five fill a 3 by 3 block; on a phone the sixth spans the row */
+@media (min-width: 701px) { .em-grid--bento.em-grid--cut { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .em-grid--bento.em-grid--cut .em-tile:nth-child(6) { grid-column: span 2; }
+  .vn-go .btn-gold { width: 100%; }
+  .booking-form--short, .booking-form--short .form-row { gap: 22px; }
+  .vn-go { gap: 10px; }
+  .vn-go span { width: 100%; text-align: center; }
+}
+.bf-nodate { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.form-field label.bf-nodate { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--white) 88%, transparent); }
+.form-field .bf-nodate input { width: 20px; height: 20px; flex: none; margin: 0; padding: 0; appearance: auto; -webkit-appearance: auto; accent-color: var(--gold); cursor: pointer; }
+.form-field input:disabled { opacity: 0.4; }
+.bf-more-in { display: flex; flex-direction: column; gap: 20px; padding: 8px 0 10px; }
+.sticky-cta-bar { transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s; }
+.sticky-cta-bar.is-away { transform: translateY(110%); visibility: hidden; transition: transform 200ms ease-in, visibility 0s 200ms; }
+@media (prefers-reduced-motion: reduce) { .sticky-cta-bar, .sticky-cta-bar.is-away { transition: none; } }

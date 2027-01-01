@@ -32,6 +32,7 @@ export interface Venue {
   video?: VenueVideo;
   // More clips for the gallery (muted loops that play on screen, full screen with sound on click). VideoObject schema each.
   videos?: VenueVideo[];
+  offer?: string;               // the line under the H1 on a page that leads with its own booking form (src/lib/ownForm.ts)
   intro: string[];
   review?: { text: string; by: string };  // the client's own words from this event
   sections: VenueSection[];
@@ -67,6 +68,7 @@ export const VENUES: Venue[] = [
     review: { text: MET_REVIEW, by: 'Client feedback, passed on by the booking agency, December 2026' },
     overline: 'Venue: The Metropolitan Museum of Art, 1000 Fifth Avenue',
     address: { street: '1000 Fifth Ave', locality: 'New York', region: 'NY', postalCode: '10028' },
+    offer: 'DJ and live violin for corporate events, weddings and private parties in NYC, the Hamptons, Westchester, NJ and CT.',
     intro: [
       "The Charles Engelhard Court is the glass-roofed sculpture court in the American Wing of The Metropolitan Museum of Art. On December 16, 2026, DJ DX played Baron Capital's holiday party there, performing as Soul Shades, his DJ and live violin duo with Julie Schatz. The booth stood under the stained-glass windows at the end of the court, with the reflecting pool in front of it and Augustus Saint-Gaudens' gilded Diana above the crowd.",
     ],
@@ -88,7 +90,7 @@ export const VENUES: Venue[] = [
         ],
       },
     ],
-    cta: 'Planning a holiday party, gala or company event at The Met or another museum? Send your date and guest count, and you will hear back within 24 hours.',
+    cta: 'Planning a holiday party, gala or company event at The Met or another museum? Send your date, or just the event if you don\'t have one yet, and you will hear back within 24 hours.',
     bookingEventType: 'Corporate Event / Holiday Party',
     photos: [
       // The next three came from the client through the booking agency (Dec 21

@@ -142,7 +142,9 @@ function PhotoGrid({ list, wide = [], show, three }: { list: AlbumData['photos']
     <ul className={`al-grid${three ? ' al-grid--three' : ' al-mosaic'}${cut ? ' is-cut' : ''}`} style={cut ? { ['--al-show' as string]: cut } : undefined}>
       {list.map((ph, i) => {
         const page = pageForSrc(`${ph.src}.jpg`);
-        const img = <img src={page ? thumbOf(page.slug) : `${ph.src}.webp`} alt={ph.alt} width="480" height={Math.round(480 * ph.h / ph.w)} loading="lazy" decoding="async" />;
+        // The big tiles are shown wider than the 480 px copy
+        const big = (!three && i === 0) || wide.includes(base(ph.src));
+        const img = <img srcSet={page && big ? `${thumbOf(page.slug)} 480w, ${ph.src}.webp ${ph.w}w` : undefined} sizes={page && big ? '(max-width: 700px) 92vw, 640px' : undefined} src={page ? thumbOf(page.slug) : `${ph.src}.webp`} alt={ph.alt} width="480" height={Math.round(480 * ph.h / ph.w)} loading="lazy" decoding="async" />;
         return (
           <li key={ph.src} className={[ph.h > ph.w ? 'is-tall' : '', !three && i === 0 ? 'al-lead' : '', wide.includes(base(ph.src)) ? 'al-wide' : '', cut && i >= cut ? 'is-more' : ''].filter(Boolean).join(' ') || undefined}>
             {page ? <Link to={`/photos/${page.slug}`}>{img}<span>{ph.title}</span></Link> : img}

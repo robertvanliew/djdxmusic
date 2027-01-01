@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SiteNav from '../../components/SiteNav';
+import HeroImg from '../../components/HeroImg';
 import SiteFooter from '../../components/SiteFooter';
 import RelatedServices from '../../components/RelatedServices';
 import BookingForm from '../../components/BookingForm';
@@ -108,7 +109,7 @@ export default function PianoDJ() {
       {/* ── HERO ── */}
       <section className="epk-hero" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
         <div className="epk-hero-bg" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-          <img src="/nautadutilh-dj-dx-620-loft-garden-nyc.jpg" srcSet="/nautadutilh-dj-dx-620-loft-garden-nyc-900.webp 900w, /nautadutilh-dj-dx-620-loft-garden-nyc.webp 1600w" sizes="100vw" alt="DJ DX at his booth with live keys on the 620 Loft &amp; Garden rooftop, St. Patrick&#39;s Cathedral behind" width="1600" height="2133" fetchPriority="high" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 70%', filter: 'contrast(1.05) saturate(1.1)' }} />
+          <HeroImg src="/nautadutilh-dj-dx-620-loft-garden-nyc.jpg" alt="DJ DX at his booth with live keys on the 620 Loft &amp; Garden rooftop, St. Patrick&#39;s Cathedral behind" width="1600" height="2133" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 70%', filter: 'contrast(1.05) saturate(1.1)' }} />
         </div>
         <div className="epk-hero-overlay" style={{ 
           position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',

@@ -8,10 +8,12 @@ import { seratoLink } from '../lib/nightline';
 // (the API trims and caps them); without it the API uses its own five defaults.
 // `quick` adds a second way in for a DJ who is already playing: Serato username
 // and email only, then straight to the booth screen with the set connected.
+// `guestTitle` is the name guests see on the card and their page; without one
+// they see "Live set".
 
 export interface ShowItem { time: string; label: string; note: string }
 
-export default function ShowCreateForm({ idp = 'ls', cta = 'Create my run of show', source = 'live-run-of-show', items, quick = false }: { quick?: boolean; idp?: string; cta?: string; source?: string; items?: ShowItem[] }) {
+export default function ShowCreateForm({ idp = 'ls', cta = 'Create my run of show', source = 'live-run-of-show', items, quick = false, guestTitle = '' }: { quick?: boolean; guestTitle?: string; idp?: string; cta?: string; source?: string; items?: ShowItem[] }) {
   const [f, setF] = useState({ title: '', date: '', email: '', name: '', website: '', dj: 'djdx', djName: '' });
   const [st, setSt] = useState<'idle' | 'sending' | 'error'>('idle');
   const [err, setErr] = useState('');
@@ -26,7 +28,7 @@ export default function ShowCreateForm({ idp = 'ls', cta = 'Create my run of sho
     const own = user.toLowerCase() === 'djdxmusic', d0 = new Date();
     const live = { title: own ? 'DJ DX live' : user && !user.startsWith('id:') ? `${user} live` : 'Live set', date: `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`, dj: own ? 'djdx' : 'other', djName: own || user.startsWith('id:') ? '' : user, seratoUrl: url, items: [{ time: '', label: 'First song', note: '' }, { time: '', label: 'Last song', note: '' }] };
     try {
-      const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'create', ...f, ...(items?.length ? { items } : {}), ...(now ? live : {}) }) });
+      const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'create', ...f, ...(guestTitle.trim() ? { guestTitle: guestTitle.trim() } : {}), ...(items?.length ? { items } : {}), ...(now ? live : {}) }) });
       const d = await r.json();
       if (!r.ok) { setErr(d.error || 'Something went wrong.'); setSt('error'); return; }
       trackEvent('show_created', { source, dj: now ? live.dj : f.dj, start: now ? 'playing_now' : 'planned', template: items?.length ? 'yes' : 'no' });
