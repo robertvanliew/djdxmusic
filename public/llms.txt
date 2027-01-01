@@ -232,7 +232,7 @@ Outside the United States: by request; DJ DX confirms within 24 hours whether he
 |-----------------------|------------------------------------------------------------|---------------------------------------|
 | Homepage              | https://djdxmusic.com/                                     | Main hub — bio, videos, booking       |
 | For Planners          | https://djdxmusic.com/planners                             | Stage plot, input list, rates, COI    |
-| Music Store           | https://djdxmusic.com/music                                | Stream & buy exclusive productions    |
+| Discography           | https://djdxmusic.com/music                                | Albums, singles, downloads to buy     |
 | EPK                   | https://djdxmusic.com/epk                                  | Electronic press kit for industry     |
 | Soul Shades           | https://soulshadesmusic.com/                               | The duo's own site and booking home   |
 | Event DJ Pricing      | https://djdxmusic.com/event-dj-cost-nyc-nj-ct              | 2026 NYC/NJ/CT event DJ rates + instant price calculator |

@@ -7,6 +7,7 @@ import SiteFooter from '../components/SiteFooter';
 import { useCart, CartFab, CartPanel } from '../components/CartContext';
 import { usePlayer } from '../components/PlayerContext';
 import type { Track } from '../catalog';
+import { RELEASE_STORE } from '../data/releaseStore';
 import NewRelease from '../components/NewRelease';
 import { MADE_FROM_SCRATCH_LINKS, SINGLES, UNFORTUNATE_CHILD, appleUrl, musicSchema, youtubeUrl, type OfficialSong } from '../data/releases';
 
@@ -94,8 +95,12 @@ const vault: ReleaseTrack[] = [
 /* ── Helpers — convert to Track shape for the shared cart ── */
 let _nextId = 2000;
 function makeTrack(title: string, artists: string, preview: string): Track {
-  return { id: _nextId++, title, artists, tag: 'Original', preview, visible: true, order: 0 };
+  const forSale = RELEASE_STORE.find(r => r.preview === preview);
+  return { id: forSale?.id ?? _nextId++, title, artists, tag: 'Original', preview, visible: true, order: 0, r2FileName: forSale?.r2FileName };
 }
+
+/** Checkout can only deliver songs listed in src/data/releaseStore.ts; the rest show no Buy button. */
+const sellable = (t: Track) => !!t.r2FileName;
 
 /* ── Icons ── */
 const PlayIcon = () => (
@@ -145,7 +150,7 @@ export default function Music() {
     const pageUrl = `${origin}/music`;
     const shareData = {
       title: `${title} · DJ DX`,
-      text: `🎵 ${title} by DJ DX — stream & buy at djdxmusic.com`,
+      text: `🎵 ${title} by DJ DX. Listen at djdxmusic.com`,
       url: pageUrl,
     };
     if (navigator.share) {
@@ -206,7 +211,7 @@ export default function Music() {
     }
   }
 
-  /** One row of the Singles or Vault table. Buying and previews need an audio file here. */
+  /** One row of the Singles or Vault table. Previews need an audio file here. */
   function row(kind: string, track: ReleaseTrack, i: number, song?: OfficialSong) {
     const cartTrack = getSingleTrack(track);
     const inCart = cart.some(t => t.id === cartTrack.id);
@@ -241,7 +246,7 @@ export default function Music() {
             <span>Share</span>
             {toastKey === `${kind}-${i}` && <span className="rl-share-toast">Link Copied!</span>}
           </button>
-          {track.preview && (
+          {sellable(cartTrack) && (
           <button
             className={`rl-track-buy${inCart ? ' rl-track-buy--added' : ''}`}
             onClick={e => addToCart(e, cartTrack)}
@@ -258,12 +263,12 @@ export default function Music() {
     <div className="rl-page">
       <Helmet>
         <title>DJ DX Discography | Albums, Singles & Productions</title>
-        <meta name="description" content="Every DJ DX album and single with links to Apple Music and YouTube, plus remixes and collaborations. Preview 40 seconds of each track and buy exclusives." />
+        <meta name="description" content="Every DJ DX album and single with links to Apple Music and YouTube, plus remixes and collaborations. Preview 40 seconds of each track and buy downloads." />
         <link rel="canonical" href="https://djdxmusic.com/music" />
         <meta property="og:type" content="music.musician" />
         <meta property="og:url" content="https://djdxmusic.com/music" />
         <meta property="og:title" content="DJ DX Discography | Albums, Singles & Productions" />
-        <meta property="og:description" content="Browse the full DJ DX discography — albums, singles, and original productions. Preview and buy exclusive tracks." />
+        <meta property="og:description" content="Browse the full DJ DX discography — albums, singles, and original productions. Preview the tracks." />
         <meta property="og:image" content="https://djdxmusic.com/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="DJ DX Discography | Albums, Singles & Productions" />
@@ -339,12 +344,12 @@ export default function Music() {
               <p className="rl-album-genre">{album.genre} · {album.tracks.length} tracks</p>
 
               <div className="rl-album-ctas">
-                <button
+                {album.tracks.every(t => sellable(getAlbumTrack(album.title, t))) && <button
                   className="rl-cta"
                   onClick={e => album.tracks.forEach(t => addToCart(e, getAlbumTrack(album.title, t)))}
                 >
                   Add Full Album to Cart
-                </button>
+                </button>}
                 {album.id === 'made-from-scratch' && <Link className="rl-cta" to="/music/made-from-scratch">Credits, videos and photos</Link>}
               </div>
 
@@ -378,12 +383,12 @@ export default function Music() {
                           <span>Share</span>
                           {toastKey === `album-${album.id}-${ti}` && <span className="rl-share-toast">Link Copied!</span>}
                         </button>
-                        <button
+                        {sellable(cartTrack) && <button
                           className={`rl-track-buy${inCart ? ' rl-track-buy--added' : ''}`}
                           onClick={e => addToCart(e, cartTrack)}
                         >
                           {inCart ? <><Check size={12} strokeWidth={3} /><span>Added</span></> : 'Buy'}
-                        </button>
+                        </button>}
                       </div>
                     </div>
                   );
