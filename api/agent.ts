@@ -1107,7 +1107,7 @@ namespace Show {
       if (!tracks.length) return res.status(409).json({ error: 'No songs yet. Connect Serato above or add your set list file.' });
       // Live pages have no set times yet, and the set isn't over
       if (!fromFile && isLiveSet(tracks)) return res.status(409).json({ error: 'Your set is still running. Stop the Live Playlist in Serato, then send the receipt.' });
-      if (status === 'past') return res.status(409).json({ error: 'That is an older set, not one we saw you play here. Pick it under Connect your music first, or add your set list file.' });
+      if (status === 'past') return res.status(409).json({ error: 'We did not see this set being played live, so check it is the right one. Pick it at the top of this page, then send the receipt.' });
       rec.receipt = buildReceipt(tracks, rec.plan, url);
       rec.log = [...rec.log, { at: Date.now(), text: `Set Receipt sent: ${tracks.length} songs` }].slice(-60);
       await save(rec);

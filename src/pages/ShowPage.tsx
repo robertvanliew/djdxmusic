@@ -232,11 +232,12 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
   const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
+  const [sendErr, setSendErr] = useState('');
   const [linkMsg, setLinkMsg] = useState('');
   const [found, setFound] = useState<FileTrack[] | null>(null);
   const [fileMsg, setFileMsg] = useState('');
   const post = async (body: object, label: string): Promise<string> => {
-    setBusy(label); setMsg('');
+    setBusy(label); setMsg(''); setSendErr('');
     let err = '';
     try {
       const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t, ...body }) });
@@ -263,7 +264,9 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
   const sendReceipt = async () => {
     const what = show.uploadedCount ? `${show.uploadedCount} songs from your file` : `${np?.count || 0} songs, from "${np?.first}" to "${np?.last}"${np?.date ? `\nPlayed ${np.date}` : ''}`;
     if (!window.confirm(`Send the Set Receipt to the client now?\n\n${what}`)) return;
-    setMsg(await post({ action: 'receipt' }, 'receipt') || 'Set Receipt sent to the client.');
+    const err = await post({ action: 'receipt' }, 'receipt');
+    setSendErr(err); setMsg(err ? '' : 'Set Receipt sent to the client.');
+    if (err) await listen();
   };
   // Re-read on every poll render on purpose: "changed recently" is relative to now.
   // eslint-disable-next-line react-hooks/purity
@@ -273,6 +276,8 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
   const ready = !!show.uploadedCount || st === 'finished';
   const song = np?.live ? np.recent[0] : null;
   // The DJ picked one finished playlist instead of following the live one
+  // Sets run past midnight, so a day either side still counts as this event
+  const sameNight = !!np?.date && Math.abs(Date.parse(np.date) - Date.parse(`${show.date}T00:00:00`)) < 1.5 * 864e5;
   const picked = !!show.seratoUrl && !show.seratoUrl.endsWith('/live');
   return (
     <>
@@ -288,15 +293,16 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
           </>
         ) : (
           <>
-            <h2 id="rs-music">{np === null ? 'Checking Serato' : st === 'finished' ? 'Your set is ready' : st === 'past' ? 'You are not live yet' : st === 'busy' ? 'Waiting for Serato' : st === 'empty' ? 'Listening for your first song' : 'Connect your music'}</h2>
+            <h2 id="rs-music">{np === null ? 'Checking Serato' : st === 'finished' ? 'Your set is ready' : st === 'past' ? (sameNight ? 'Is this your set?' : 'You are not live yet') : st === 'busy' ? 'Waiting for Serato' : st === 'empty' ? 'Listening for your first song' : 'Connect your music'}</h2>
             <p>{np === null ? 'One moment.'
               : st === 'finished' ? <>{np.count} songs{np.date && `, played ${np.date}`}. First: {np.first}. Last: {np.last}.</>
               : st === 'busy' ? 'Serato is not answering right now. We keep trying, and your songs show up here by themselves.'
+              : st === 'past' && sameNight ? <>Nothing is live on <b>{who}</b> right now, but there is a finished set from this event's date. If it is yours, use it. If you have not played yet, start your set in Serato.</>
               : st === 'past' ? <>Nothing is playing live on <b>{who}</b> right now. Start your set in Serato and the songs show up here by themselves.</>
               : st === 'empty' ? <>We found <b>{who}</b>, but Serato shows no public playlist there yet. Start a Live Playlist, set it to Public, and songs show up here a few minutes later.</>
               : st === 'missing' ? <>We could not open <b>{who}</b> on Serato. Check the spelling, and make sure the playlist is public.</>
               : 'Guests see what is playing, and the client gets proof of every song.'}</p>
-            {(st === 'none' || st === 'missing' || st === 'empty' || st === 'past') && np !== null && (
+            {(st === 'none' || st === 'missing' || st === 'empty' || (st === 'past' && !sameNight)) && np !== null && (
               <ol className="rs-how">
                 <li><b>In Serato DJ Pro</b><span>Open the History panel and click Start Live Playlist. If a Serato window opens, click Start live playlist there too and skip the Twitch box.</span></li>
                 <li><b>On serato.com</b><span>Open the live playlist, click Edit Details and set it to Public.</span></li>
@@ -306,9 +312,9 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
             {np !== null && st !== 'finished' && <p><a href="/live-run-of-show#djs" target="_blank" rel="noopener noreferrer">See the full setup guide for DJs</a></p>}
             {np !== null && st === 'past' && (
               <div className="rs-older">
-                <h3>Older set{np.date && `, played ${np.date}`}</h3>
+                <h3>{sameNight ? 'Finished set' : 'Older set'}{np.date && `, played ${np.date}`}</h3>
                 <p>{np.count} songs. First: {np.first}. Last: {np.last}.</p>
-                <button type="button" className="rs-btn rs-quiet" disabled={!!busy} onClick={() => connect(np.url)}>{busy === 'serato' ? 'Loading the set' : 'Use this older set'}</button>
+                <button type="button" className="rs-btn rs-quiet" disabled={!!busy} onClick={() => connect(np.url)}>{busy === 'serato' ? 'Loading the set' : sameNight ? 'Use this set' : 'Use this older set'}</button>
               </div>
             )}
             {np !== null && st === 'finished' && picked && <button type="button" className="rs-text" disabled={!!busy} onClick={() => connect(who)}>Follow my live set instead</button>}
@@ -335,7 +341,7 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
 
       <section className="rs-part" aria-labelledby="rs-receipt">
         <h2 id="rs-receipt">Set Receipt</h2>
-        <p>{np?.live && !show.uploadedCount ? 'Your set is still running. After the last song, stop the Live Playlist in Serato and this button wakes up.' : st === 'past' && !show.uploadedCount ? 'This button wakes up after your live set ends, or when you pick the older set above.' : 'After the last song, send the client every track you played, in order.'}{show.plan.mustPlay.length + show.plan.doNotPlay.length > 0 && ` It is checked against ${show.plan.mustPlay.length} must-plays and ${show.plan.doNotPlay.length} do-not-plays.`}</p>
+        <p>{np?.live && !show.uploadedCount ? 'Your set is still running. After the last song, stop the Live Playlist in Serato and this button wakes up.' : st === 'past' && !show.uploadedCount ? 'This button wakes up after your live set ends, or when you pick the finished set above.' : 'After the last song, send the client every track you played, in order.'}{show.plan.mustPlay.length + show.plan.doNotPlay.length > 0 && ` It is checked against ${show.plan.mustPlay.length} must-plays and ${show.plan.doNotPlay.length} do-not-plays.`}</p>
         <div className="rs-row">
           <button type="button" className="rs-btn" disabled={!!busy || !ready} onClick={sendReceipt}>{busy === 'receipt' ? 'Building the receipt' : show.receipt ? 'Send it again' : 'Send the Set Receipt'}</button>
           <label className="rs-btn rs-quiet rs-file">{show.uploadedCount ? 'Change the file' : 'Use a set list file'}
@@ -345,6 +351,7 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
           ? <p role="status"><b>{show.uploadedCount} songs ready.</b>{found && found.length > 1 && <> First: {found[0].raw}. Last: {found[found.length - 1].raw}.</>} <button type="button" className="rs-text" disabled={!!busy} onClick={async () => { setFound(null); setFileMsg(await post({ action: 'tracks', tracks: [] }, 'tracks')); }}>Remove the file</button></p>
           : <p className="rs-small">No internet at the venue, or not on Serato? Export the set from your DJ software as .txt, .csv or .m3u and add it here.</p>}
         {fileMsg && <p className="rs-error" role="alert">{fileMsg}</p>}
+        {sendErr && <p className="rs-error" role="alert">{sendErr}</p>}
         {msg && <p className="rs-ok" role="status">{msg}</p>}
       </section>
     </>
