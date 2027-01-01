@@ -27,7 +27,7 @@ export default function ShowCreateForm({ idp = 'ls', cta = 'Create my run of sho
       <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}><label htmlFor={`${idp}-w`}>Leave blank</label><input id={`${idp}-w`} tabIndex={-1} autoComplete="off" value={f.website} onChange={e => setF({ ...f, website: e.target.value })} /></div>
       <div className="form-field"><label htmlFor={`${idp}-title`}>Event name</label><input id={`${idp}-title`} required maxLength={120} placeholder="Acme Holiday Party" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} /></div>
       <div className="form-row">
-        <div className="form-field"><label htmlFor={`${idp}-date`}>Event date</label><input id={`${idp}-date`} type="date" required value={f.date} onChange={e => setF({ ...f, date: e.target.value })} /></div>
+        <div className="form-field"><label htmlFor={`${idp}-date`}>Event date</label><input id={`${idp}-date`} type="date" data-past="" required value={f.date} onChange={e => setF({ ...f, date: e.target.value })} /></div>
         <div className="form-field"><label htmlFor={`${idp}-email`}>Your email</label><input id={`${idp}-email`} type="email" required autoComplete="email" placeholder="you@company.com" value={f.email} onChange={e => setF({ ...f, email: e.target.value })} /></div>
       </div>
       <div className="form-row">

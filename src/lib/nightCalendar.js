@@ -262,13 +262,13 @@ function sunset(iso) {
 }
 function away(from, to) {
 	const d = Math.round((utc(to).getTime() - utc(from).getTime()) / 864e5);
-	return d < 1 ? "Today" : d === 1 ? "Tomorrow" : d < 14 ? `In ${d} days` : d < 120 ? `In ${Math.round(d / 7)} weeks` : `In ${Math.round(d / 30.44)} months`;
+	return d < 0 ? d === -1 ? "Yesterday" : `${-d} days ago` : d < 1 ? "Today" : d === 1 ? "Tomorrow" : d < 14 ? `In ${d} days` : d < 120 ? `In ${Math.round(d / 7)} weeks` : `In ${Math.round(d / 30.44)} months`;
 }
 var CSS = `
 .nc{--bg:#1a120b;--ink:#f4f1ec;--soft:rgba(244,241,236,.74);--line:rgba(244,241,236,.18);--mark:#E2C8AA;--fill:#C6A07A;--on:#171513;--r:2px;--font:inherit;
  box-sizing:border-box;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font:500 16px/1.3 var(--font);text-align:left;text-transform:none;letter-spacing:normal;user-select:none;-webkit-user-select:none}
 .nc *{box-sizing:border-box}.nc:focus{outline:none}.nc:focus-visible{border-color:var(--mark)}.nc-compact{padding:12px}.nc-compact .nc-say{min-height:42px;margin-bottom:10px}.nc-compact .nc-wave{height:28px}.nc-compact .nc-years{margin-bottom:0}.nc-compact .nc-day{height:36px!important}.nc-compact .nc-hours,.nc-compact .nc-sky{display:none!important}.nc-compact .nc-eve{margin-top:4px;padding-top:10px}.nc-compact .nc-note{min-height:21px!important;margin-top:2px!important}
-.nc[popover]{position:fixed;inset:auto;margin:0;z-index:2147483000;width:364px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 18px 44px rgba(10,8,5,.42);animation:ncIn .16s cubic-bezier(.23,1,.32,1)}
+.nc[popover]{position:fixed;inset:auto;margin:0;z-index:2147483000;width:364px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 18px 44px rgba(10,8,5,.42);animation:ncIn .16s cubic-bezier(.23,1,.32,1)}
 .nc p{margin:0;font:inherit;color:inherit}
 .nc button{appearance:none;width:auto;min-width:0;min-height:0;height:auto;margin:0;padding:0;border:0;border-radius:var(--r);background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;cursor:pointer;transform:none}
 .nc button:disabled{opacity:.3;cursor:default}
@@ -314,8 +314,8 @@ function styles() {
 }
 var ARROW = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`;
 function build(root, o, done) {
-	const now = today(), min = o.min && o.min > now ? o.min : now, max = o.max || addMonths(now, 36);
-	let value = o.value || "", at = value >= min && value <= max ? value : min, months = false, words = "", shown = "";
+	const now = today(), floor = o.past ? addMonths(now, -3) : now, min = o.min && o.min > floor ? o.min : floor, max = o.max || addMonths(now, 36);
+	let value = o.value || "", at = value >= min && value <= max ? value : min > now ? min : now, months = false, words = "", shown = "";
 	const chosen = () => value;
 	root.classList.add("nc");
 	root.classList.toggle("nc-compact", !!o.compact);
@@ -323,7 +323,7 @@ function build(root, o, done) {
 	const all = [];
 	for (let m = `${min.slice(0, 7)}-15`; m.slice(0, 7) <= max.slice(0, 7); m = addMonths(m, 1)) all.push(m.slice(0, 7));
 	root.innerHTML = `<p class="nc-say" role="status"></p><div class="nc-wave" aria-hidden="true">${all.map((m) => `<i style="height:${22 + (sunset(`${m}-15`).at - 990) / 241 * 78}%"></i>`).join("")}</div>
-    <p class="nc-years" aria-hidden="true">${all.map((m, i) => m.endsWith("-01") || i === 0 && all.findIndex((x) => x.endsWith("-01")) > 3 ? `<span style="left:${i / all.length * 100}%">${m.slice(0, 4)}</span>` : "").join("")}</p>
+    <p class="nc-years" aria-hidden="true">${all.map((m, i) => i / all.length > .9 ? "" : m.endsWith("-01") || i === 0 && all.findIndex((x) => x.endsWith("-01")) > 3 ? `<span style="left:${i / all.length * 100}%">${m.slice(0, 4)}</span>` : "").join("")}</p>
     <div class="nc-head"></div><div class="nc-body"></div><div class="nc-eve"></div>`;
 	const $ = (q) => root.querySelector(q);
 	const [line, wave, head, body, eve] = [
@@ -334,7 +334,7 @@ function build(root, o, done) {
 		".nc-eve"
 	].map($);
 	const heard = () => {
-		const r = words ? readDate(words, min) : null;
+		const r = words ? readDate(words, /^\s*(today|tonight|tomorrow|this|next|in|sun|mon|tue|wed|thu|fri|sat)/i.test(words) ? min > now ? min : now : min) : null;
 		return {
 			r,
 			out: !!r && (r.iso > max || r.day && r.iso < min)
@@ -574,7 +574,8 @@ function enhance(input, o = {}) {
 			...o,
 			value: input.value,
 			min: input.min || o.min,
-			max: input.max || o.max
+			max: input.max || o.max,
+			past: "past" in input.dataset
 		}, (iso) => {
 			Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, iso);
 			input.dispatchEvent(new Event("input", { bubbles: true }));

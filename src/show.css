@@ -43,7 +43,7 @@
 .sh-np-now { color: var(--white) !important; font-weight: 700; }
 .sh-serato label { display: block; font-size: 0.8rem; color: color-mix(in srgb, var(--white) 60%, transparent); margin-bottom: 6px; }
 .sh-serato div { display: flex; gap: 8px; }
-.sh-serato input { flex: 1; min-height: 44px; background: transparent; border: 1px solid var(--edge); border-radius: 8px; color: var(--white); font: inherit; padding: 0 12px; }
+.sh-serato input { flex: 1; min-width: 0; min-height: 44px; background: transparent; border: 1px solid var(--edge); border-radius: 8px; color: var(--white); font: inherit; padding: 0 12px; }
 .sh-msg { margin: 10px 0 0; color: var(--gold); }
 .sh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
 .sh-stats div { text-align: center; padding: 14px 6px; border-radius: 10px; background: var(--gold-dim); }
@@ -118,3 +118,13 @@
 }
 .gl-wrap section.sh-card { padding: 18px !important; } /* beats index.css phone section padding */
 .gl-cta .gl-text { display: inline-block; padding: 12px 0; white-space: nowrap; }
+
+/* Set list file for the Set Receipt */
+.sh-file { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.sh-file p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: color-mix(in srgb, var(--white) 72%, transparent); overflow-wrap: anywhere; }
+.sh-file p strong { color: var(--white); }
+.sh-file-btn { position: relative; display: inline-flex; align-items: center; flex: none; font-size: 0.8rem; }
+.sh-file-btn input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.sh-file-btn:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sh-link { min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) { .sh-file { flex-direction: column; align-items: stretch; } .sh-file-btn { justify-content: center; } }

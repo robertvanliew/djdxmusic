@@ -674,6 +674,8 @@ namespace Show {
     requests?: GuestRequest[];
     // Guests who asked for the set list by email. Used once, for that email only.
     guestEmails?: string[]; guestEmailsSent?: boolean;
+    // Songs from a set list file the DJ added. Used instead of the Serato page.
+    uploaded?: Track[];
   }
   export interface GuestRequest { id: string; at: number; song: string; name: string }
   const djLabel = (rec: ShowRecord) => rec.dj === 'other' ? (rec.djName || 'your DJ') : 'DJ DX';
@@ -716,10 +718,10 @@ namespace Show {
   }
   // What each link may see: never another link's token, the client's email or guest emails
   function view(rec: ShowRecord, r: 'edit' | 'booth') {
-    const { editToken: _e, boothToken: _b, clientEmail: _c, guestToken: _g, guestEmails, ...rest } = rec;
+    const { editToken: _e, boothToken: _b, clientEmail: _c, guestToken: _g, guestEmails, uploaded, ...rest } = rec;
     return {
       ...rest, role: r, requests: rec.requests || [], requestsOn: !!rec.requestsOn,
-      guestUrl: guestUrl(rec), guestTitle: guestTitleOf(rec), guestEmailCount: (guestEmails || []).length,
+      guestUrl: guestUrl(rec), guestTitle: guestTitleOf(rec), guestEmailCount: (guestEmails || []).length, uploadedCount: (uploaded || []).length,
       ...(r === 'edit' ? { boothUrl: `${SITE}/show/${rec.id}?t=${rec.boothToken}` } : {}),
     };
   }
@@ -757,16 +759,22 @@ namespace Show {
   // Public serato.com playlist pages list rows like
   //   <div class="playlist-track" id="track_…"><div class="playlist-tracktime">00:02:47</div>
   //   <div class="playlist-trackname">Artist - Title</div>
+  // While a set is live, times read "2 mins ago" and the newest song is first.
+  // Tracks always come back oldest first.
+  const CLOCK = /^\d{1,2}:\d{2}(:\d{2})?$/;
+  export const isLiveSet = (tracks: Track[]) => tracks.some(t => !!t.at && !CLOCK.test(t.at));
   export function parseSerato(html: string): Track[] {
     const out: Track[] = [];
-    const re = /class="playlist-track[\s\S]*?class="playlist-tracktime">\s*([\d:]+)\s*<\/div>[\s\S]*?class="playlist-trackname">\s*([\s\S]*?)\s*<\/div>/g;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(html))) {
-      const raw = m[2].replace(/&amp;/g, '&').replace(/&#039;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    const text = (x: string) => x.replace(/<[^>]*>/g, ' ').replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    for (const row of html.split(/<div class="playlist-track[\s"]/).slice(1)) {
+      const name = /class="playlist-trackname">([\s\S]*?)<\/div>/.exec(row);
+      const raw = name ? text(name[1]) : '';
+      if (!raw) continue;
+      const time = /class="playlist-tracktime">([\s\S]*?)<\/div>/.exec(row);
       const cut = raw.indexOf(' - ');
-      out.push({ at: m[1], raw, artist: cut > 0 ? raw.slice(0, cut) : '', title: cut > 0 ? raw.slice(cut + 3) : raw });
+      out.push({ at: time ? text(time[1]) : '', raw, artist: cut > 0 ? raw.slice(0, cut) : '', title: cut > 0 ? raw.slice(cut + 3) : raw });
     }
-    return out;
+    return isLiveSet(out) ? out.reverse() : out;
   }
   async function seratoUrl(rec: ShowRecord): Promise<string> {
     if (/^https:\/\/serato\.com\/playlists\/[\w.-]+\/[\w.-]+$/.test(rec.seratoUrl)) return rec.seratoUrl;
@@ -785,7 +793,7 @@ namespace Show {
   }
 
   // ── Matching ────────────────────────────────────────────────────────────
-  export const norm = (x: string) => x.toLowerCase()
+  export const norm = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/\((?:feat|ft|with)[^)]*\)|\[(?:feat|ft)[^\]]*\]/g, ' ')
     .replace(/\b(feat|ft|featuring)\.?\s.*$/g, ' ')
     .replace(/\((?:clean|dirty|radio|explicit|intro|outro|extended|edit|remix|mix|version|remaster(?:ed)?)[^)]*\)/g, ' ')
@@ -796,7 +804,7 @@ namespace Show {
     const mustPlay = plan.mustPlay.map(song => {
       const title = norm(song.title), artist = norm(song.artist).split(' ')[0] || '';
       const hit = played.find(p => title && (p.title === title || p.title.startsWith(title) || (title.length > 5 && p.all.includes(title))) && (!artist || p.all.includes(artist)));
-      return { song, playedAt: hit ? hit.t.at : null };
+      return { song, playedAt: hit ? hit.t.at || 'yes' : null };
     });
     const doNotPlayHits: Receipt['doNotPlayHits'] = [];
     for (const entry of plan.doNotPlay) {
@@ -823,7 +831,7 @@ namespace Show {
     ${r.doNotPlayHits.length ? `<h2 style="font-size:13px;letter-spacing:.08em;color:#b3261e;margin:18px 0 6px">DO-NOT-PLAY MATCHES</h2><table style="width:100%;border-collapse:collapse">${r.doNotPlayHits.map(h => row(h.track.at, `${h.track.raw} (matched “${h.entry}”)`)).join('')}</table>` : ''}
     <h2 style="font-size:13px;letter-spacing:.08em;color:#C9A84C;margin:18px 0 6px">EVERY SONG, IN ORDER</h2>
     <table style="width:100%;border-collapse:collapse">${r.tracks.map(t => row(t.at, t.raw)).join('')}</table>
-    <p style="font-size:12px;color:#888;margin-top:18px">Times are minutes into the set, recorded live by ${esc(djLabel(rec))}'s Serato software. Matching is automatic; if something looks off, reply to this email.</p>
+    <p style="font-size:12px;color:#888;margin-top:18px">${r.tracks[0]?.at.startsWith('#') ? `Songs are numbered in the order they played, from ${esc(djLabel(rec))}'s DJ software.` : `Times are hours, minutes and seconds into the set, recorded by ${esc(djLabel(rec))}'s DJ software.`} Matching is automatic; if something looks off, reply to this email.</p>
   </div></div>`;
   }
 
@@ -835,7 +843,7 @@ namespace Show {
     return `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden">
   <div style="background:#111;padding:24px 28px;border-bottom:3px solid #C9A84C"><h1 style="color:#C9A84C;font-size:20px;margin:0">Last night's set list</h1><p style="color:rgba(255,255,255,.65);margin:6px 0 0;font-size:13px">${esc(guestTitleOf(rec))} · ${esc(rec.date)} · ${esc(djLabel(rec))}</p></div>
   <div style="padding:22px 28px">
-    <p style="font-size:14px;color:#333;line-height:1.6">You asked for this at the event. Every song, in the order it played (times are minutes into the set):</p>
+    <p style="font-size:14px;color:#333;line-height:1.6">You asked for this at the event. Every song, in the order it played${tracks[0]?.at.startsWith('#') ? '' : ' (times are hours, minutes and seconds into the set)'}:</p>
     <table style="width:100%;border-collapse:collapse">${songs}</table>
     ${dx
       ? `<div style="margin-top:22px;padding:18px;background:#f7f4ea;border-radius:8px"><p style="margin:0 0 10px;font-size:15px;color:#111"><strong>Planning your own event?</strong> DJ DX plays corporate events, weddings and private parties in NYC, NJ and CT.</p><a href="${SITE}/open-dates?${camp}" style="display:inline-block;background:#C9A84C;color:#111;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:700">Check your date</a></div>`
@@ -891,7 +899,9 @@ namespace Show {
         else {
           const url = await seratoUrl(rec);
           const tracks = await fetchTracks(url).catch(() => []);
-          out = { url, live: tracks.length > 0, recent: tracks.slice(-10).reverse() };
+          // A finished playlist is an older set, so it never shows as now playing
+          const live = isLiveSet(tracks);
+          out = { url, live, recent: live ? tracks.slice(-10).reverse() : [] };
           await redis([['SET', `show:np:${rec.id}`, JSON.stringify(out), 'EX', 20]]);
         }
         // Guests never learn which Serato account or playlist this is
@@ -1006,11 +1016,26 @@ namespace Show {
       await save(rec);
       return res.status(200).json(view(rec, r));
     }
+    if (action === 'tracks') {
+      if (r !== 'booth') return res.status(403).json({ error: 'Booth only' });
+      const tracks = (Array.isArray(b.tracks) ? b.tracks : []).slice(0, 600).map(x => {
+        const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+        const artist = s(o.artist, 160), title = s(o.title, 200), at = s(o.at, 10);
+        return { at: /^(\d{2,3}:\d{2}:\d{2}|#\d{1,3})$/.test(at) ? at : '', artist, title, raw: artist ? `${artist} - ${title}` : title };
+      }).filter(t => t.title);
+      rec.uploaded = tracks;
+      rec.log = [...rec.log, { at: Date.now(), text: tracks.length ? `Set list file added: ${tracks.length} songs` : 'Set list file removed' }].slice(-60);
+      await save(rec);
+      return res.status(200).json(view(rec, r));
+    }
     if (action === 'receipt') {
       if (r !== 'booth') return res.status(403).json({ error: 'Booth only' });
-      const url = await seratoUrl(rec);
-      const tracks = await fetchTracks(url).catch(() => []);
-      if (!tracks.length) return res.status(409).json({ error: 'No tracks found on the Serato playlist yet. Check the playlist link and that Live Playlists is on.' });
+      const fromFile = !!rec.uploaded?.length;
+      const url = fromFile ? '' : await seratoUrl(rec);
+      const tracks = fromFile ? rec.uploaded! : await fetchTracks(url).catch(() => []);
+      if (!tracks.length) return res.status(409).json({ error: 'No songs yet. Add your set list file, or paste a public Serato playlist link.' });
+      // Live pages have no set times yet, and the set isn't over
+      if (!fromFile && isLiveSet(tracks)) return res.status(409).json({ error: 'Your Serato Live Playlist is still running. Stop it in Serato, paste the finished playlist link above, then send the receipt.' });
       rec.receipt = buildReceipt(tracks, rec.plan, url);
       rec.log = [...rec.log, { at: Date.now(), text: `Set Receipt sent: ${tracks.length} songs` }].slice(-60);
       await save(rec);

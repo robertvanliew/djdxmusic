@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { decodeSetlist, parseSetlist, type FileTrack } from '../lib/setlistFile';
 import '../show.css';
 
 // /show/:id?t=<token>: one event, two views (see api/agent.ts namespace Show).
@@ -17,7 +18,7 @@ interface Show {
   items: Item[]; log: { at: number; text: string }[]; plan: { mustPlay: { artist: string; title: string }[]; doNotPlay: string[] };
   seratoUrl: string; receipt: Receipt | null; updatedAt: number; boothUrl?: string;
   dj?: 'djdx' | 'other'; djName?: string;
-  guestUrl?: string; guestTitle?: string; requestsOn?: boolean; guestEmailCount?: number;
+  guestUrl?: string; guestTitle?: string; requestsOn?: boolean; guestEmailCount?: number; uploadedCount?: number;
   requests?: { id: string; at: number; song: string; name: string }[];
 }
 const djOf = (s: Show) => s.dj === 'other' ? (s.djName || 'Your DJ') : 'DJ DX';
@@ -170,6 +171,16 @@ function Booth({ show, changed, reduce, id, t, onUpdate }: { show: Show; changed
   const [url, setUrl] = useState(show.seratoUrl);
   const [busy, setBusy] = useState('');
   const [msg, setMsg] = useState('');
+  const [found, setFound] = useState<FileTrack[] | null>(null);
+  const [fileMsg, setFileMsg] = useState('');
+  const addFile = async (file?: File) => {
+    if (!file) return;
+    setFileMsg(''); setFound(null);
+    const tracks = file.size > 3_000_000 ? [] : parseSetlist(decodeSetlist(await file.arrayBuffer()));
+    if (!tracks.length) { setFileMsg('No songs found in that file. Export the set as .txt, .csv or .m3u and try again.'); return; }
+    setFound(tracks);
+    post({ action: 'tracks', tracks }, 'tracks');
+  };
   useEffect(() => {
     let alive = true;
     const get = () => fetch(`/api/show?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}&now=1`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (alive && d) setNp(d); }).catch(() => {});
@@ -181,7 +192,7 @@ function Booth({ show, changed, reduce, id, t, onUpdate }: { show: Show; changed
     try {
       const r = await fetch('/api/show', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, t, ...body }) });
       const d = await r.json();
-      if (!r.ok) setMsg(d.error || 'Something went wrong'); else { onUpdate(d); setMsg(label === 'receipt' ? 'Set Receipt sent to the client.' : 'Saved.'); }
+      if (!r.ok) setMsg(d.error || 'Something went wrong'); else { onUpdate(d); if (label !== 'tracks') setMsg(label === 'receipt' ? 'Set Receipt sent to the client.' : 'Saved.'); }
     } catch { setMsg('No connection.'); }
     setBusy('');
   };
@@ -222,6 +233,16 @@ function Booth({ show, changed, reduce, id, t, onUpdate }: { show: Show; changed
       <section className="sh-card">
         <h2>Set Receipt</h2>
         <p className="sh-muted">After the last song, send the client every track played, checked against {show.plan.mustPlay.length} must-plays and {show.plan.doNotPlay.length} do-not-plays.</p>
+        <div className="sh-file">
+          <label className="sh-ghost sh-file-btn">
+            {show.uploadedCount ? 'Change the set list file' : 'Add a set list file'}
+            <input type="file" accept=".txt,.csv,.m3u,.m3u8,text/plain,text/csv" disabled={!!busy} onChange={e => { addFile(e.target.files?.[0]); e.target.value = ''; }} />
+          </label>
+          {show.uploadedCount
+            ? <p role="status"><strong>{show.uploadedCount} songs ready.</strong>{found && found.length > 1 && <> First: {found[0].raw}. Last: {found[found.length - 1].raw}.</>} <button type="button" className="sh-link" disabled={!!busy} onClick={() => { setFound(null); post({ action: 'tracks', tracks: [] }, 'tracks'); }}>Remove</button></p>
+            : <p>In Serato: History, pick the session, Export. Most DJ programs save a .txt, .csv or .m3u that works here. Without a file, the Serato link above is used.</p>}
+        </div>
+        {fileMsg && <p className="sh-msg" role="alert">{fileMsg}</p>}
         <button type="button" className="sh-receipt-btn" disabled={!!busy} onClick={() => { if (window.confirm('Send the Set Receipt to the client now?')) post({ action: 'receipt' }, 'receipt'); }}>
           {busy === 'receipt' ? 'Building receipt…' : show.receipt ? 'Resend Set Receipt' : 'End set · send Set Receipt'}
         </button>
@@ -241,7 +262,7 @@ function ReceiptView({ r }: { r: Receipt }) {
         <div><strong>{hit}/{r.mustPlay.length}</strong><span>must-plays hit</span></div>
         <div className={r.doNotPlayHits.length ? 'sh-bad' : ''}><strong>{r.doNotPlayHits.length}</strong><span>do-not-plays played</span></div>
       </div>
-      {r.mustPlay.length > 0 && <ul className="sh-mp">{r.mustPlay.map((m, i) => <li key={i} className={m.playedAt ? 'sh-ok' : 'sh-miss'}><span>{m.playedAt ? `Played at ${m.playedAt}` : 'Not played'}</span>{m.song.title}{m.song.artist ? `, ${m.song.artist}` : ''}</li>)}</ul>}
+      {r.mustPlay.length > 0 && <ul className="sh-mp">{r.mustPlay.map((m, i) => <li key={i} className={m.playedAt ? 'sh-ok' : 'sh-miss'}><span>{!m.playedAt ? 'Not played' : m.playedAt.startsWith('#') ? `Played, song ${m.playedAt.slice(1)}` : m.playedAt === 'yes' ? 'Played' : `Played at ${m.playedAt}`}</span>{m.song.title}{m.song.artist ? `, ${m.song.artist}` : ''}</li>)}</ul>}
       <details><summary>Every song, in order ({r.tracks.length})</summary><ol className="sh-np">{r.tracks.map((tr, i) => <li key={i}><time>{tr.at}</time>{tr.raw}</li>)}</ol></details>
     </section>
   );
