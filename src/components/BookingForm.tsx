@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from '../lib/analytics';
 import AddressAutocomplete from './AddressAutocomplete';
 import { getAiReferral } from '../lib/aiReferral';
+import { visitFields } from '../lib/visitSource';
 import { proofParams, proofSummary } from '../lib/proofTracking';
 import { STARTING_PRICES, FORM_TYPE_TO_PRICE } from '../lib/pricing';
 import { textHref, trackTextClick, TEXT_NUMBER_DISPLAY } from '../lib/textLink';
@@ -55,12 +56,14 @@ const EMPTY = { name: '', email: '', phone: '', eventType: '', eventDate: '', ev
 
 const GUESTS = ['Under 50', '50 to 100', '100 to 150', '150 to 250', 'Over 250'];
 const BUDGETS = ['Under $3,000', '$3,000 to $5,000', '$5,000 to $8,000', '$8,000 and up', 'Not sure yet'];
-const AI_OPTION = 'ChatGPT or another AI assistant';
-const HEARD = ['Google search', AI_OPTION, 'Instagram or TikTok', 'A friend or past client', 'A venue or planner', 'Eventective or PartySlate', 'Other'];
+const HEARD = ['Instagram ad', 'Instagram', 'Google', 'TikTok', 'YouTube', 'Referral', 'Past client', 'Other'];
 
 export default function BookingForm({ initial, formName = 'booking_widget', pollId }: BookingFormProps = {}) {
   const aiRef = typeof window !== 'undefined' ? getAiReferral() : null;
-  const [fields, setFields] = useState({ ...EMPTY, ...(aiRef ? { heard: AI_OPTION } : {}), ...(initial || {}) });
+  const [fields, setFields] = useState({ ...EMPTY, ...(initial || {}) });
+  // How they found the site. Filled in after mount, so the prerendered page stays empty.
+  const [visit, setVisit] = useState<Record<string, string>>({});
+  useEffect(() => { setVisit(visitFields()); }, []);
   // Commitments card: staggered reveal once it scrolls into view.
   const trustRef = useRef<HTMLDivElement>(null);
   const [trustIn, setTrustIn] = useState(false);
@@ -106,6 +109,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
           metaEventId,
           pageUrl: window.location.href,
           proof: proofSummary(),
+          ...visit,
           ...(aiRef ? { aiReferral: aiRef.source, aiLanding: aiRef.landing } : {}),
           ...(pollId ? { pollId } : {}),
           hold: holdDate,
@@ -160,6 +164,8 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
         <label htmlFor="bf-hp">Leave this field blank</label>
         <input id="bf-hp" name="bf-hp" type="text" tabIndex={-1} autoComplete="off" value={fields.company} onChange={e => set('company', e.target.value)} />
       </div>
+
+      {Object.entries(visit).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} readOnly />)}
 
       <div className="form-row">
         <div className="form-field">
@@ -223,7 +229,7 @@ export default function BookingForm({ initial, formName = 'booking_widget', poll
         </div>
       </div>
       <div className="form-field">
-        <label htmlFor="bf-heard">How did you hear about DJ DX? <span className="bf-opt">optional</span></label>
+        <label htmlFor="bf-heard">How did you hear about us? <span className="bf-opt">optional</span></label>
         <select id="bf-heard" value={fields.heard} onChange={e => set('heard', e.target.value)}>
           <option value="">Select…</option>
           {HEARD.map(h => <option key={h}>{h}</option>)}

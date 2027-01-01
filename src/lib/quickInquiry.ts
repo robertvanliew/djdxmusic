@@ -1,5 +1,6 @@
 import { trackLead, trackQualifiedLead, trackFormSubmit, trackFormError } from './analytics';
 import { getAiReferral } from './aiReferral';
+import { visitFields } from './visitSource';
 import { proofParams, proofSummary } from './proofTracking';
 
 // One quick inquiry to /api/booking (quick: true). Shared by the sticky-bar
@@ -30,6 +31,7 @@ export async function submitQuickInquiry(fields: QuickFields, formName: string, 
         metaEventId,
         pageUrl: window.location.href,
         proof: proofSummary(),
+        ...visitFields(),
         ...extra,
       }),
     });

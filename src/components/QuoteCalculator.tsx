@@ -16,6 +16,7 @@ import { trackEvent, trackLead, trackQualifiedLead, trackFormSubmit, trackFormEr
 // exactly which extras the client wanted.
 
 import { STARTING_PRICES, HAMPTONS_FLOOR as HAMPTONS_MIN, UPLIGHTING_ADDON, PHOTO_BOOTH_ADDON } from '../lib/pricing';
+import { visitFields } from '../lib/visitSource';
 
 type EventKey = 'wedding' | 'corporate' | 'private' | 'sweet16' | 'duo';
 
@@ -180,6 +181,7 @@ export default function QuoteCalculator({ formName = 'quote_calculator', default
           elapsedMs: Date.now() - mountedAt.current,
           metaEventId,
           pageUrl: window.location.href,
+          ...visitFields(),
         }),
       });
       if (!res.ok) throw new Error(`http_${res.status}`);

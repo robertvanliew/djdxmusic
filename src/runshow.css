@@ -145,3 +145,24 @@
   .rs-scene { grid-template-columns: 1fr; } .rs-card { height: auto; gap: 16px; } .rs-phone { height: auto; } .rs-step .rs-btn { align-self: stretch; }
 }
 @media (prefers-reduced-motion: reduce) { .rs *, .rs *::before { transition-duration: 0.01ms !important; } }
+
+/* The client's music: two lists, checked off as the set runs */
+.rs-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 72px; }
+.rs-lists h3 { display: flex; align-items: baseline; gap: 10px; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.rs-lists h3 span { font-size: 1rem; font-weight: 500; color: var(--gold-pale); font-variant-numeric: tabular-nums; }
+.rs-list-add { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; margin: 14px 0; }
+.rs-list-one { grid-template-columns: minmax(0, 1fr) auto; }
+.rs-list-add label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--soft); }
+.rs-list-add input { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid rgb(246 242 232 / 0.4); border-radius: 10px; background: rgb(246 242 232 / 0.06); color: var(--ink); font: 500 1rem/1 var(--font-body); }
+.rs .rs-list { margin-top: 10px; }
+.rs-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 54px; padding: 6px 0; border-top: 1px solid var(--hair); }
+.rs-list li p { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--soft); overflow-wrap: anywhere; } .rs-list li b { font-size: 1.06rem; }
+.rs-list em { font-style: normal; font-size: 0.92rem; font-weight: 650; }
+.rs-list button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; border: 0; border-radius: 8px; background: none; color: var(--soft); cursor: pointer; }
+.rs-mark { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid rgb(246 242 232 / 0.5); border-radius: 50%; color: var(--soft); }
+[aria-labelledby="rs-dont"] .rs-mark { border-color: transparent; }
+.rs-hit .rs-mark { border-color: #b9e6c3; background: #b9e6c3; color: #0a0805; } .rs-hit em { color: #b9e6c3; }
+.rs-miss .rs-mark, .rs-miss em { color: #ffb4a8; }
+.rs-flash { animation: rs-flash 1.6s var(--ease); } @keyframes rs-flash { from { background: rgb(185 230 195 / 0.3); } }
+@media (max-width: 760px) { .rs-lists { grid-template-columns: 1fr; } .rs-list-add:not(.rs-list-one) { grid-template-columns: minmax(0, 1fr) auto; } .rs-list-add:not(.rs-list-one) > div:first-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .rs-flash { animation: none; } }

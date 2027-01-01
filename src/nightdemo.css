@@ -1,0 +1,112 @@
+/* /live-run-of-show first screen: one sample night, played or dragged (NightDemo.tsx) */
+.nd { --ink: #f6f2e8; --ease: cubic-bezier(0.16, 1, 0.3, 1); --band: clamp(188px, 27vh, 276px); position: relative; display: flex; flex-direction: column; min-height: clamp(740px, 100svh, 1080px); padding: 78px 0 0 !important; overflow: hidden; background-color: #1b1430; color: var(--ink); }
+.nd p { margin: 0; }
+.nd-stars, .nd-shade { position: absolute; inset: 0; pointer-events: none; }
+.nd-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--ink); }
+/* The part of the night that has not happened yet is still dark */
+.nd-shade { background: linear-gradient(90deg, rgb(10 8 5 / 0), rgb(10 8 5 / 0.46) 22%); width: 110%; will-change: transform; }
+
+.nd-in { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 44px; width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(22px, 5vh, 60px) 32px var(--band); }
+.nd-copy { align-self: start; padding-bottom: 22px; }
+.nd-copy h1 { margin: 0 0 20px; font-family: var(--font-display); font-size: clamp(2.3rem, min(4.35vw, 7.2vh), 4.3rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+.nd-copy h1 span { color: var(--gold-pale); }
+.nd-copy .nd-lead { max-width: 44ch; margin-bottom: 26px; font-size: 1.12rem; line-height: 1.6; color: rgb(246 242 232 / 0.9); }
+.nd-copy .ls-ctas { justify-content: flex-start; } .nd-copy .ls-ctas a { padding-left: 24px; padding-right: 24px; }
+.nd-copy .btn-ghost { color: var(--ink); border-color: rgb(246 242 232 / 0.6); background: rgb(10 8 5 / 0.28); }
+.nd-copy .nd-jump { margin-top: 18px; color: rgb(246 242 232 / 0.9); } .nd-copy .nd-jump a { color: var(--gold-pale); text-underline-offset: 4px; }
+
+/* Devices stand on the horizon; the ground hides their feet */
+.nd-stage { position: relative; align-self: end; height: 100%; max-height: 600px; min-height: 430px; perspective: 1300px; --h: 1; --pre: translateX(0); --post: translateX(0); }
+/* The phone: a cherry metal frame with real thickness (stacked shadows follow the
+   rounded shape), a thin black bezel, then the screen */
+.nd-phone { position: absolute; left: calc(-26px * var(--h)); bottom: calc(-64px * var(--h)); width: 292px; z-index: 1; padding: 3px; border-radius: 52px; background: linear-gradient(115deg, #d9a3a8 0%, #7b3540 9%, #4a1c26 42%, #8c4450 78%, #e3b4b6 100%); box-shadow: -1px 0 0 #a5606a, -2px 0 0 #6d2d38, -3px 0 0 #59222d, -4px 0 0 #4b1b25, -5px 0 0 #43171f, -6px 0 0 #3d151d, -7px 0 0 #3a141b, -8px 0 0 #4d1e27, -9px 0 0 #874550, 0 34px 60px rgb(10 8 5 / 0.55); transform: var(--pre) rotateY(17deg) rotateX(3deg) var(--post); transform-origin: 50% 100%; animation: nd-rise 1.5s var(--ease); }
+.nd-key { position: absolute; left: -9px; width: 4px; border-radius: 3px; background: linear-gradient(90deg, #c98d93, #7a3641 45%, #35121a); box-shadow: 0 0 0 1px #2c0e15; }
+.nd-key-a { top: 104px; height: 24px; } .nd-key-b { top: 150px; height: 44px; } .nd-key-c { top: 206px; height: 44px; }
+.nd-screen { position: relative; overflow: hidden; min-height: 430px; padding: 0 6px 76px; border: 6px solid #030202; border-radius: 49px; background: linear-gradient(#8a3b2c 0, #6a2b52 92px, #2c1838 168px, #0d0b0c 250px); }
+.nd-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 4px 16px 0 22px; } .nd-status b { font-size: 0.98rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nd-island { position: absolute; top: 10px; left: 50%; width: 80px; height: 24px; margin-left: -40px; border-radius: 99px; background: radial-gradient(circle at 67px 12px, #1b2b55 0 2px, #0b0f1f 3px 5px, #030202 6px); }
+.nd-phone-title { margin: 12px 8px 16px !important; font-size: 1.16rem; font-weight: 700; letter-spacing: -0.01em; }
+.nd ul, .nd ol { list-style: none; margin: 0; padding: 0; }
+.nd-phone li { position: relative; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 9px; border-radius: 14px; font-size: 0.94rem; transition: background-color 400ms var(--ease); }
+.nd-phone time { flex: none; width: 70px; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--gold-pale); }
+.nd-phone li span { flex: 1; white-space: nowrap; }
+.nd-phone li.is-now { background: rgb(246 242 232 / 0.13); }
+.nd-phone li.is-moved { background: rgb(245 229 168 / 0.2); }
+.nd-phone button { min-height: 44px; margin-right: -4px; padding: 0 8px; border: 0; background: none; color: var(--gold-pale); font: 650 0.9rem/1 var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; white-space: nowrap; }
+.nd-booth { position: absolute; right: calc(-28px * var(--h)); top: 0; width: 282px; min-height: 322px; padding: 16px 14px 14px; border-radius: 26px; background: #0f0d0a; border: 7px solid #030202; box-shadow: 0 0 0 1.5px #8d8378, 3px 0 0 1.5px #4a443d, 0 34px 60px rgb(10 8 5 / 0.45); transform: var(--pre) rotateY(-11deg) rotateX(2deg) var(--post); animation: nd-rise-2 1.7s var(--ease); }
+.nd-booth-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; color: rgb(246 242 232 / 0.8); font-variant-numeric: tabular-nums; } .nd-booth-head b { color: var(--ink); }
+.nd-now { display: flex; flex-direction: column; min-height: 126px; padding: 18px 0 14px; }
+.nd-now small { font-size: 0.92rem; color: rgb(246 242 232 / 0.8); }
+.nd-now strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; }
+.nd-live .nd-now strong { animation: nd-song 500ms var(--ease); }
+.nd-now span { margin-top: 4px; color: var(--gold-pale); }
+.nd-note { display: flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 10px; white-space: nowrap; border-radius: 10px; background: rgb(246 242 232 / 0.09); font-size: 0.95rem; transition: background-color 400ms var(--ease), color 400ms var(--ease); }
+.nd-note + .nd-note { margin-top: 6px !important; }
+.nd-note em { margin-left: auto; font-style: normal; font-weight: 650; }
+.nd-note.is-in:not(.nd-ask) { background: #f5e5a8; color: #0a0805; }
+.nd-wait { background: none; padding: 0 2px; color: rgb(246 242 232 / 0.72); }
+.nd-ask:not(.is-in) { position: absolute; visibility: hidden; }
+.nd-ask { clip-path: inset(0 100% 0 0 round 10px); transition: clip-path 600ms var(--ease); } .nd-ask.is-in { clip-path: inset(0 0 0 0 round 10px); } .nd-ask em { color: #b9e6c3; }
+.nd-receipt { position: absolute; z-index: 2; right: calc(-28px * var(--h)); bottom: calc(-48px * var(--h)); width: 282px; padding: 20px 18px 74px; background: #f6f2e8; color: #14110c; box-shadow: 0 24px 50px rgb(10 8 5 / 0.5); transform: var(--pre) translateY(125%) var(--post); visibility: hidden; transition: transform 1.3s var(--ease), visibility 0s 1.3s; }
+.nd-done .nd-receipt { transform: var(--pre) rotate(-2deg) var(--post); visibility: visible; transition: transform 1.3s var(--ease), visibility 0s; }
+.nd-receipt > p:first-child { display: flex; justify-content: space-between; font-weight: 800; } .nd-receipt > p span { font-weight: 500; }
+.nd-sum span { display: block; white-space: nowrap; }
+.nd-sum { margin: 6px 0 10px !important; font-size: 0.95rem; line-height: 1.45; }
+.nd-receipt li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed #a79d86; font-size: 0.92rem; } .nd-receipt em { font-style: normal; font-size: 0.78rem; font-weight: 700; color: #1f6b3a; white-space: nowrap; }
+
+.nd-ground { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: var(--band); border-top: 1px solid rgb(246 242 232 / 0.3); background: #0a0805; pointer-events: none; }
+/* The night as a DAW track: markers on top, the audio clip, hours under it */
+.nd-track { position: absolute; inset: 0 0 52px; overflow: hidden; }
+.nd-clip { position: absolute; left: 0; top: 32px; width: 100%; height: calc(100% - 60px); background: linear-gradient(transparent 24.6%, rgb(246 242 232 / 0.1) 24.6% 25.4%, transparent 25.4% 74.6%, rgb(246 242 232 / 0.1) 74.6% 75.4%, transparent 75.4%), #17130c; }
+.nd-peaks { fill: #c08f2e; } .nd-body { fill: #ffe7a6; } .nd-zero { fill: none; stroke: #ffe7a6; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.nd-marks i { position: absolute; top: 0; bottom: 28px; width: 1px; background: rgb(246 242 232 / 0.3); font-style: normal; transition: left 900ms var(--ease); }
+.nd-marks span { position: absolute; top: 6px; left: 0; padding: 0 8px; font-size: 0.84rem; font-weight: 600; line-height: 20px; white-space: nowrap; color: rgb(246 242 232 / 0.78); } .nd-marks .is-lit span { color: var(--gold-pale); } .nd-marks .is-lit { background: var(--gold-pale); z-index: 1; }
+.nd-hours i { position: absolute; bottom: 0; height: 28px; padding-left: 7px; border-left: 1px solid rgb(246 242 232 / 0.34); font-size: 0.8rem; font-style: normal; font-variant-numeric: tabular-nums; line-height: 28px; white-space: nowrap; color: rgb(246 242 232 / 0.74); }
+.nd-rest { position: absolute; left: 0; right: 0; top: 32px; bottom: 28px; background: rgb(10 8 5 / 0.64); pointer-events: none; will-change: transform; }
+.nd-here { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.nd-here span { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: #fffaf0; }
+.nd-here b { position: absolute; bottom: 0; left: 0; padding: 0 10px; border-radius: 0 7px 0 0; background: #fffaf0; color: #0a0805; font-size: 1rem; font-weight: 700; line-height: 28px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nd-here.is-late b { left: auto; right: 0; border-radius: 7px 0 0; }
+.nd-track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; appearance: none; cursor: ew-resize; pointer-events: auto; touch-action: pan-y; }
+.nd-track input:focus { outline: none; } .nd-track input:focus-visible ~ .nd-here b { outline: 3px solid var(--gold); outline-offset: 2px; }
+.nd-track input::-webkit-slider-runnable-track { height: 100%; background: none; } .nd-track input::-moz-range-track { height: 100%; background: none; }
+.nd-track input::-webkit-slider-thumb { appearance: none; width: 2px; height: 100%; background: none; } .nd-track input::-moz-range-thumb { width: 2px; height: 100%; border: 0; background: none; }
+.nd-foot { position: absolute; left: max(32px, calc(50% - 588px)); right: 32px; bottom: 6px; display: flex; align-items: center; gap: 20px; pointer-events: auto; }
+.nd-foot button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold-pale); font: 650 1rem/1 var(--font-body); cursor: pointer; white-space: nowrap; }
+.nd-foot p { font-size: 0.98rem; line-height: 1.35; color: rgb(246 242 232 / 0.86); }
+.nd :is(button, a):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 900px) { .nd-booth { padding: 16px 16px 14px; } .nd-note { gap: 7px; padding: 0 10px; font-size: 0.95rem; } }
+@keyframes nd-rise { from { transform: var(--pre) translateY(210px) rotateY(42deg) rotateX(14deg) var(--post); } }
+@keyframes nd-rise-2 { from { transform: var(--pre) translateY(120px) rotateY(-36deg) rotateX(10deg) var(--post); } }
+@keyframes nd-song { from { clip-path: inset(0 100% 0 0); transform: translateX(-10px); } to { clip-path: inset(0 0 0 0); } }
+
+@media (min-width: 901px) and (max-width: 1100px) { .nd-foot { left: 24px; } }
+@media (max-width: 1100px) { .nd-in { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 24px; padding-left: 24px; padding-right: 24px; } .nd-phone { left: 0; width: 286px; } .nd-booth, .nd-receipt { right: calc(-8px * var(--h)); width: 252px; } .nd-booth { padding-left: 9px; padding-right: 9px; } .nd-note { gap: 5px; padding: 0 7px; font-size: 0.85rem; } }
+@media (min-width: 1600px) and (min-height: 940px) { .nd-in { max-width: 1400px; } .nd-copy .nd-lead { font-size: 1.25rem; } .nd-copy h1 { font-size: 4.7rem; } .nd-stage { max-height: none; } .nd-phone, .nd-booth, .nd-receipt { zoom: 1.2; } .nd-foot { left: calc(50% - 668px); } }
+@media (max-width: 900px) {
+  .nd { --band: 212px; min-height: 0; padding-top: 72px !important; }
+  .nd-in { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 26px 20px var(--band); }
+  .nd-copy { padding-bottom: 0; } .nd-copy h1 { margin-bottom: 14px; font-size: clamp(2.05rem, 9.4vw, 3.4rem); } .nd-copy .nd-lead { margin-bottom: 18px; font-size: 1.04rem; }
+  .nd-copy .btn-ghost { display: none; } .nd-copy .nd-jump { margin-top: 12px; }
+  .nd-stage { width: 100%; max-width: 560px; height: 610px; max-height: none; min-height: 0; margin: 0 auto; }
+  .nd-booth { z-index: 1; top: auto; bottom: 20px; left: 0; right: 0; width: auto; min-height: 0; transform: none; animation: none; } .nd-now { min-height: 104px; padding: 12px 0 8px; }
+  .nd-phone { z-index: 0; left: 50%; margin-left: -143px; top: 0; bottom: auto; transform: var(--pre) rotateY(12deg) var(--post); }
+  .nd-receipt { right: 50%; margin-right: -150px; width: 300px; bottom: -40px; }
+  .nd-marks span { display: none; } .nd-clip { top: 10px; height: calc(100% - 38px); } .nd-rest { top: 10px; } .nd-hours i { padding-left: 5px; }
+  .nd-foot { left: 20px; right: 20px; gap: 16px; } .nd-foot p { font-size: 0.92rem; }
+}
+/* Tilted text goes soft on ordinary (not Retina) screens, because the browser draws it
+   once and then bends the picture. There, the devices are drawn at twice the size and
+   shown at half, so the letters stay sharp. Same size, same place, same tilt. */
+@supports (zoom: 2) {
+  @media (min-width: 901px) and (max-resolution: 1.99dppx) {
+    .nd-stage { --h: 0.5; }
+    .nd-phone, .nd-booth, .nd-receipt { zoom: 2; will-change: transform; }
+    .nd-phone { transform-origin: 0 100%; --pre: scale3d(.5, .5, .5) translateX(50%); --post: translateX(-50%); }
+    .nd-booth { transform-origin: 100% 0; --pre: scale3d(.5, .5, .5) translate(-50%, 50%); --post: translate(50%, -50%); }
+    .nd-receipt { transform-origin: 100% 100%; --pre: scale3d(.5, .5, .5) translate(-50%, -50%); --post: translate(50%, 50%); }
+  }
+  @media (min-width: 1600px) and (min-height: 940px) and (max-resolution: 1.99dppx) { .nd-phone, .nd-booth, .nd-receipt { zoom: 2.4; } }
+}
+@media (prefers-reduced-motion: reduce) { .nd *, .nd *::before { animation: none !important; transition: none !important; } }

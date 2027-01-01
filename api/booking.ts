@@ -287,6 +287,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const aiReferral = opt(req.body.aiReferral, 40), aiLanding = opt(req.body.aiLanding, 200);
   // Which photos/videos/events the visitor looked at first (src/lib/proofTracking.ts)
   const proof = opt(req.body.proof, 300);
+  // First and latest visit (src/lib/visitSource.ts). Never required: anything missing or odd is just left blank.
+  const VISIT = [['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'], ['referrer', 'Referrer'], ['landing_page', 'Landing page']] as const;
+  const visitOf = (which: 'first' | 'latest') => {
+    const v: Record<string, string> = Object.fromEntries(VISIT.map(([k]) => [k, opt(req.body[`${which}_${k}`], 200)]));
+    const at = opt(req.body[`${which}_visit_at`], 40);
+    return Object.values(v).some(Boolean) ? { ...v, at: Number.isNaN(Date.parse(at)) ? '' : at } as Record<string, string> : null;
+  };
+  const firstVisit = visitOf('first'), latestVisit = visitOf('latest');
+  const visitRow = (label: string, v: Record<string, string> | null) => v ? `              <tr style="border-top: 1px solid #eee;">
+                <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">${label}</td>
+                <td style="padding: 10px 0; color: #111; font-size: 15px; line-height: 1.6; word-break: break-word;">${v.at ? `${escapeHtml(new Date(v.at).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }))}<br>` : ''}${VISIT.map(([k, name]) => `<span style="color: #888;">${name}:</span> ${escapeHtml(v[k]) || (k === 'referrer' ? 'none (direct, or an app that hides it)' : 'none')}`).join('<br>')}</td>
+              </tr>` : '';
 
   if (quick) {
     if (!name || !eventType || !eventDate || (!email && !phone)) {
@@ -365,7 +377,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const safeLocation = escapeHtml(location);
   const safeMessage = escapeHtml(message);
 
-  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', qualified, name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, proof, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
+  const leadRecord = { source: quick ? 'quick' : pollId ? 'poll' : 'booking', qualified, name, email, phone, eventType, eventDate, eventStartTime, eventEndTime, location, guests, budget, heard, aiReferral, proof, firstVisit, latestVisit, message: String(message).slice(0, 1500), pageUrl: typeof pageUrl === 'string' ? pageUrl.slice(0, 300) : '', hold: hold?.status || '' };
   let leadSaved = false;
 
   try {
@@ -425,16 +437,16 @@ ${[guests ? `              <tr style="border-top: 1px solid #eee;">
               </tr>` : '', budget ? `              <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">Budget</td>
                 <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(budget)}</td>
-              </tr>` : '', heard ? `              <tr style="border-top: 1px solid #eee;">
+              </tr>` : '', (heard || !quick) ? `              <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">Heard about us</td>
-                <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(heard)}</td>
+                <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(heard) || 'Not answered'}</td>
               </tr>` : '', aiReferral ? `              <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">AI referral</td>
                 <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(aiReferral) + (aiLanding ? ' → ' + escapeHtml(aiLanding) : '') + ' (auto-detected)'}</td>
               </tr>` : '', proof ? `              <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">Looked at</td>
                 <td style="padding: 10px 0; color: #111; font-size: 15px;">${escapeHtml(proof)}</td>
-              </tr>` : ''].join('')}
+              </tr>` : '', visitRow('First visit', firstVisit), visitRow('Latest visit', latestVisit)].join('')}
               <tr style="border-top: 1px solid #eee;">
                 <td style="padding: 10px 0; color: #888; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: top;">Message</td>
                 <td style="padding: 10px 0; color: #111; font-size: 15px; line-height: 1.7;">${safeMessage.replace(/\n/g, '<br>')}</td>

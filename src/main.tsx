@@ -19,6 +19,7 @@ import HolidayBoot from './components/HolidayBoot.tsx'
 import { trackPageView } from './lib/analytics.ts'
 import { initTrackingPixelsDeferred } from './lib/pixels.ts'
 import { captureAiReferral } from './lib/aiReferral.ts'
+import { captureVisit } from './lib/visitSource.ts'
 import { initDateFields } from './lib/dateFields.ts'
 
 // /plan links carry the client's name and date in the query string. An inline
@@ -34,6 +35,7 @@ if (isPlan && window.location.search) {
 // domain=localhost, loading at page start and throwing console errors.
 if (!isPlan && !(window as Window & { __PRERENDER?: boolean }).__PRERENDER) initTrackingPixelsDeferred()
 captureAiReferral()
+captureVisit()
 if (!(window as Window & { __PRERENDER?: boolean }).__PRERENDER) initDateFields()
 
 // Lazy load all non-home routes — they only download when first visited.
@@ -156,8 +158,13 @@ function ScrollManager() {
       // in index.css), so sections passed during the glide take their real
       // height mid-scroll and the target moves. Re-measure when the glide ends
       // and correct, up to 4 times.
-      let tries = 0, waits = 0
+      // The moment the visitor scrolls, taps or types, the page is theirs: stop correcting.
+      let tries = 0, waits = 0, theirs = false
+      const HANDS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+      const letGo = () => { theirs = true; HANDS.forEach(e => window.removeEventListener(e, letGo)) }
+      HANDS.forEach(e => window.addEventListener(e, letGo, { passive: true }))
       const go = () => {
+        if (theirs) return
         let el: HTMLElement | null = null
         try { el = document.querySelector(hash) } catch { return } // hash that is not a valid selector
         // Lazy pages (the photo archive) render a moment later: wait up to 2 s for the target.
@@ -173,6 +180,7 @@ function ScrollManager() {
         setTimeout(next, 900) // browsers without scrollend
       }
       setTimeout(go, 120)
+      return letGo
     } else {
       setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }), 0)
     }

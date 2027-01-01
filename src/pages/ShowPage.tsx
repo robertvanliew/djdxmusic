@@ -4,6 +4,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import NightLine from '../components/NightLine';
 import RequestScene from '../components/RequestScene';
+import { MusicBooth, MusicEditor, type Plan, type PlanCheck } from '../components/MusicLists';
 import { duskFor, placeMoments, sayTime, seratoLink, skyAt, toMinutes } from '../lib/nightline';
 import { decodeSetlist, parseSetlist, type FileTrack } from '../lib/setlistFile';
 import '../show.css';
@@ -19,13 +20,13 @@ interface Track { at: string; artist: string; title: string; raw: string }
 interface Receipt { createdAt: number; tracks: Track[]; mustPlay: { song: { artist: string; title: string }; playedAt: string | null }[]; doNotPlayHits: { entry: string; track: Track }[] }
 interface Show {
   id: string; role: 'edit' | 'booth'; title: string; date: string; clientName: string;
-  items: Item[]; log: { at: number; text: string }[]; plan: { mustPlay: { artist: string; title: string }[]; doNotPlay: string[] };
+  items: Item[]; log: { at: number; text: string }[]; plan: Plan; check?: PlanCheck;
   seratoUrl: string; receipt: Receipt | null; updatedAt: number; boothUrl?: string;
   dj?: 'djdx' | 'other'; djName?: string;
   guestUrl?: string; guestTitle?: string; requestsOn?: boolean; guestEmailCount?: number; uploadedCount?: number;
   requests?: { id: string; at: number; song: string; name: string }[];
 }
-interface NowPlaying { status: 'none' | 'missing' | 'empty' | 'live' | 'finished' | 'past' | 'busy'; live: boolean; url: string; recent: Track[]; count: number; first: string; last: string; date?: string }
+interface NowPlaying { status: 'none' | 'missing' | 'empty' | 'live' | 'finished' | 'past' | 'busy'; live: boolean; url: string; recent: Track[]; count: number; first: string; last: string; date?: string; check?: PlanCheck }
 const djOf = (s: Show) => s.dj === 'other' ? (s.djName || 'Your DJ') : 'DJ DX';
 
 const ago = (ms: number) => {
@@ -144,6 +145,7 @@ export default function ShowPage() {
           ? <Booth show={show} np={np} changed={changed} reduce={!!reduce} id={id} t={t} onUpdate={take} listen={listen}>{requests}</Booth>
           : <Editor show={show} update={update} saving={saving} active={active} setActive={setActive} />}
 
+        {!booth && <MusicEditor key={show.id} plan={show.plan} check={show.check ?? np?.check} djName={djOf(show)} post={guestPost} />}
         {!booth && requests}
 
         {show.receipt && <ReceiptView r={show.receipt} />}
@@ -336,6 +338,8 @@ function Booth({ show, np, changed, reduce, id, t, onUpdate, listen, children }:
       </section>
 
       </div>
+
+      <MusicBooth plan={show.plan} check={show.check ?? np?.check} />
 
       {children}
 

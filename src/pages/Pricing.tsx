@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { Link, useNavigate } from 'react-router-dom'
+import { STARTING_PRICES } from '../lib/pricing'
 
 export default function Pricing() {
   const navigate = useNavigate()
@@ -7,10 +8,10 @@ export default function Pricing() {
   return (
     <div style={{ background: 'var(--black)', minHeight: '100vh', color: 'var(--light)' }}>
       <Helmet>
-        <title>Pricing — DJ DX Music Store</title>
+        <title>Music Download Pricing, From $3 a Track | DJ DX</title>
         <meta name="description" content="Buy exclusive DJ DX blends, remixes, and originals. Name your price — starting at $3.00 per track. Instant digital download delivered to your email." />
         <link rel="canonical" href="https://djdxmusic.com/pricing" />
-        <meta property="og:title" content="Pricing — DJ DX Music Store" />
+        <meta property="og:title" content="Music Download Pricing, From $3 a Track | DJ DX" />
         <meta property="og:description" content="Buy exclusive DJ DX blends, remixes, and originals. Name your price — starting at $3.00 per track. Instant digital download delivered to your email." />
         <meta property="og:url" content="https://djdxmusic.com/pricing" />
         <meta property="og:type" content="website" />
@@ -28,10 +29,13 @@ export default function Pricing() {
         </button>
 
         <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 700, color: 'var(--white)', marginBottom: '8px', lineHeight: 1.1 }}>
-          Pricing
+          Music Download Pricing
         </h1>
-        <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '56px', opacity: 0.7 }}>
+        <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '28px', opacity: 0.7 }}>
           Digital downloads · Name your price · Instant delivery
+        </p>
+        <p style={{ color: 'var(--light)', fontSize: '16px', lineHeight: 1.6, marginBottom: '48px' }}>
+          Booking DJ DX for an event? These prices are for music downloads only. Corporate events and weddings start at ${STARTING_PRICES.corporate.toLocaleString('en-US')}. <Link to="/event-dj-cost-nyc-nj-ct" style={{ color: 'var(--gold)' }}>See event DJ prices</Link>.
         </p>
 
         {/* Main pricing card */}

@@ -26,7 +26,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p style={{ color: 'var(--gold)', fontSize: '14px', marginBottom: '56px', opacity: 0.7 }}>
-          Last updated: September 29, 2026 &nbsp;·&nbsp; FRANKPELLA LLC
+          Last updated: January 1, 2027 &nbsp;·&nbsp; FRANKPELLA LLC
         </p>
 
         <LegalSection title="1. Introduction">
@@ -86,6 +86,7 @@ export default function Privacy() {
 
         <LegalSection title="6. Cookies and Tracking">
           <p>Our Site may use cookies and similar tracking technologies to enhance your browsing experience. Essential cookies are required for core functionality. You can control non-essential cookies through your browser settings. We do not currently use third-party advertising cookies.</p>
+          <p>When you visit, your browser remembers how you found the Site: the website that sent you, any campaign tags in the link, the first page you opened, and the date. We keep this for your first and most recent visits, for up to 12 months, and it is sent to us only if you send a booking inquiry. If your browser sends a Global Privacy Control signal, nothing is stored and only the current page visit is used.</p>
           <p>We use Microsoft Clarity to understand how visitors use the Site, through anonymized usage data such as clicks, scrolling and page heatmaps, and session replays. Text typed into forms is masked and is not recorded. Clarity uses cookies and similar technologies; Microsoft processes this data as described in the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</p>
         </LegalSection>
 

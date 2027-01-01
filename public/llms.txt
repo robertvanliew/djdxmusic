@@ -257,7 +257,7 @@ Outside the United States: by request; DJ DX confirms within 24 hours whether he
 | 80s & 90s Throwback DJ | https://djdxmusic.com/80s-90s-throwback-party-dj-nyc-nj | Old school hip-hop, R&B, freestyle, new jack swing parties |
 | Bilingual DJ & Emcee  | https://djdxmusic.com/bilingual-dj-emcee-nyc-nj | English and Spanish emcee; reggaeton to hip-hop |
 | Open Dates            | https://djdxmusic.com/open-dates | Party nights through Dec 31, booked dates marked |
-| Live Run of Show      | https://djdxmusic.com/live-run-of-show | Free shareable event timeline the DJ sees live; DJ DX clients also get a Set Receipt of every song played |
+| Live Run of Show      | https://djdxmusic.com/live-run-of-show | Free web tool for planners and DJs: the planner edits the event timeline from a phone and the DJ sees it at the booth within seconds; must-play and do-not-play lists; guest song requests; Set Receipt of the songs played, checked against both lists. Works with any DJ; live song tracking needs Serato DJ Pro |
 | Song Request QR Code  | https://djdxmusic.com/song-request-qr-code | Free printable QR card: guests see what song is playing, save it to Spotify/Apple Music, request songs, get the set list after |
 | Holiday Party Budget Calculator | https://djdxmusic.com/office-holiday-party-budget-calculator | Free NYC office holiday party budget: food, open bar, service charge, 8.875% tax, DJ, photos; sourced defaults |
 | Holiday Party Run of Show | https://djdxmusic.com/office-holiday-party-run-of-show | Free sample timelines for 2, 3 and 4 hour office holiday parties; opens as a live run of show |

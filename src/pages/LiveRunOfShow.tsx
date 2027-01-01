@@ -6,21 +6,22 @@ import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import CreateForm from '../components/ShowCreateForm';
 import DjGuide from '../components/DjGuide';
+import NightDemo from '../components/NightDemo';
 import '../show.css';
 import '../liveshow.css';
 
-// /live-run-of-show: the two planner-facing tools, explained with scroll-driven
-// 3D scenes (motion), plus the free "create a live run of show" form.
+// /live-run-of-show: a playable sample night (NightDemo), the Set Receipt scroll
+// scene, and the free "create a live run of show" form.
 // The receipt shown here is a labelled sample, not a real event.
 
 const URL = 'https://djdxmusic.com/live-run-of-show';
-const EASE = [0.23, 1, 0.32, 1] as const;
 
 const FAQ = [
   { q: 'What is a live run of show?', a: 'A run of show is the timeline of an event: doors, welcome, dinner, toasts, awards, dancing, last song. A live one is a link instead of a PDF. The planner edits it from a phone, and the DJ sees every change at the booth within seconds, with the time it was made.' },
   { q: 'Is the live run of show free?', a: 'Yes. Anyone planning an event can create one here, even without booking DJ DX. Clients who book DJ DX get one automatically when they send their music plan.' },
   { q: 'Can I use it if DJ DX is not my DJ?', a: 'Yes. Pick "Another DJ or band" when you create it, and send them the booth link. They see every change you make within seconds. If they use Serato DJ Pro, they type in their Serato username to show what is playing and send you a Set Receipt. On other software, they add a set list file after the event.' },
   { q: 'How does a DJ connect Serato to the run of show?', a: 'Open the History panel in Serato DJ Pro and click Start Live Playlist. Play a song, then open the playlist on serato.com, click Edit Details and set it to Public. On the booth screen, type your Serato username and click Connect. Songs can take a few minutes to appear.' },
+  { q: 'Can I give the DJ a must-play and do-not-play list?', a: 'Yes. Your private edit page has a box for both lists. Type songs one at a time or paste a whole list. The DJ sees them at the booth, and the Set Receipt is checked against them. Only your edit link can change the lists.' },
   { q: 'What is a Set Receipt?', a: 'After the last song, DJ DX sends the client a list of every song played, in order, with time stamps from his DJ software, checked against their must-play and do-not-play lists. It shows which must-plays were hit and confirms that no do-not-play song was played.' },
   { q: 'How does DJ DX know what he played?', a: 'His DJ software, Serato DJ Pro, records each track as it plays and publishes it to a live playlist. The Set Receipt is built from that record, so it reflects what actually played, not what was planned.' },
   { q: 'Does the Set Receipt work at every venue?', a: 'It needs an internet connection at the DJ booth, usually a phone hotspot. If a venue has no signal, the set is still recorded and the receipt is sent after the event.' },
@@ -44,7 +45,7 @@ export default function LiveRunOfShow() {
   // Scroll-linked 3D only where the scenes pin (desktop) and motion is allowed
   const reduce = reduceMotion || small;
   const schema = [
-    { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Free online planning tool', name: 'Live Run of Show', url: URL, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, provider: { '@id': 'https://djdxmusic.com/#djdx' }, description: 'A free, shareable event timeline the planner edits from a phone and the DJ sees live at the booth, with timestamped changes.' },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Live Run of Show', url: URL, applicationCategory: 'BusinessApplication', operatingSystem: 'Any, in a web browser', isAccessibleForFree: true, dateModified: '2027-01-01', featureList: ['Event timeline the planner edits from a phone', 'Booth screen that shows the DJ each change within seconds', 'Must-play and do-not-play lists', 'Guest song requests by QR code', 'Set Receipt of the songs played, checked against both lists'], offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, provider: { '@id': 'https://djdxmusic.com/#djdx' }, description: 'A free, shareable event timeline the planner edits from a phone and the DJ sees live at the booth, with timestamped changes.' },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://djdxmusic.com/' }, { '@type': 'ListItem', position: 2, name: 'Live Run of Show', item: URL }] },
   ];
@@ -64,24 +65,18 @@ export default function LiveRunOfShow() {
       </Helmet>
       <SiteNav />
       <main className="ls-main">
-        <section className="ls-hero">
-          <motion.p className="ls-over" initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>For planners and clients</motion.p>
-          <motion.h1 className="ls-h1" initial={reduce ? false : { y: 14 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.05 }}>
-            Change the night from your phone. <span>Get proof of every song.</span>
-          </motion.h1>
-          <motion.p className="ls-lead" initial={reduce ? false : { y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}>
-            Two tools DJ DX built for the people running the event. A live run of show that reaches the DJ booth in seconds,
-            and a Set Receipt that lists every song played against your must-play and do-not-play lists.
-          </motion.p>
+        <NightDemo>
+          <h1>Change the night from your phone. <span>Get proof of every song.</span></h1>
+          <p className="nd-lead">A free live run of show that reaches the DJ booth in seconds, and a Set Receipt that checks every song against your must-play and do-not-play lists.</p>
           <div className="ls-ctas">
             <a href="#create" className="btn-gold">Create a free run of show</a>
             <a href="#receipt" className="btn-ghost">See the Set Receipt</a>
           </div>
-          <p className="ls-p ls-dj-jump">Are you the DJ? <a href="#djs">Here is how to hook it up</a>.</p>
-        </section>
+          <p className="nd-jump">Are you the DJ? <a href="#djs">Here is how to hook it up</a>.</p>
+        </NightDemo>
 
-        <PhoneScene reduce={reduce} />
-        <ReceiptScene reduce={reduce} />
+        {/* A new key when the scroll scene takes over: no style from the still version may linger */}
+        <ReceiptScene key={reduce ? 'still' : 'scroll'} reduce={reduce} />
 
         <section className="ls-sec" id="create">
           <div className="ls-inner ls-narrow">
@@ -97,6 +92,7 @@ export default function LiveRunOfShow() {
         <section className="ls-sec">
           <div className="ls-inner ls-narrow">
             <h2 className="ls-h2">Questions</h2>
+            <p className="ls-p">Updated <time dateTime="2027-01-01">January 1, 2027</time></p>
             {FAQ.map(f => <div key={f.q} className="pl-faq"><h3>{f.q}</h3><p className="ls-p">{f.a}</p></div>)}
             <p className="ls-p">Every run of show also comes with a <Link to="/song-request-qr-code">song request QR card</Link> for your guests. Planning an office party? Start from a <Link to="/office-holiday-party-run-of-show">sample holiday party timeline</Link>.</p>
             <p className="ls-p">Booking DJ DX? Both tools are included. <Link to="/corporate-event-dj-nyc-nj-ct">Corporate events</Link> · <Link to="/wedding-dj-nyc-nj">Weddings</Link> · <Link to="/open-dates">Open dates</Link></p>
@@ -105,73 +101,6 @@ export default function LiveRunOfShow() {
       </main>
       <SiteFooter />
     </>
-  );
-}
-
-// ── Scene 1: the phone turns toward you; a change travels to the booth ──────
-const TIMELINE = [
-  { t: '6:00 PM', l: 'Doors open' },
-  { t: '7:15 PM', l: 'CEO welcome', moved: '7:45 PM' },
-  { t: '8:00 PM', l: 'Awards' },
-  { t: '9:00 PM', l: 'Dance floor opens' },
-];
-function PhoneScene({ reduce }: { reduce: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const rotY = useTransform(scrollYProgress, [0, 0.35], [-28, 0]);
-  const rotX = useTransform(scrollYProgress, [0, 0.35], [14, 0]);
-  const boothY = useTransform(scrollYProgress, [0.45, 0.7], [60, 0]);
-  const boothO = useTransform(scrollYProgress, [0.45, 0.62], [0, 1]);
-  const [scrollStep, setStep] = useState(0);
-  const stepRef = useRef(0);
-  useMotionValueEvent(scrollYProgress, 'change', v => {
-    const s = v < 0.3 ? 0 : v < 0.6 ? 1 : 2;
-    if (s !== stepRef.current) { stepRef.current = s; setStep(s); }
-  });
-  // Without the pinned scroll scene (phones, reduced motion) show the finished story
-  const step = reduce ? 2 : scrollStep;
-  const STEPS = [
-    ['Edit from your phone', 'The CEO is running late. Drag the welcome to 7:45 PM from the coat check, no call needed.'],
-    ['It saves itself', 'No save button, no email thread. The change is stored the second you type it.'],
-    ['The booth sees it in seconds', 'DJ DX\'s booth screen refreshes every 5 seconds and lights up what moved, with the time it changed.'],
-  ];
-  return (
-    <section ref={ref} className="ls-scene" aria-label="How the live run of show works">
-      <div className="ls-sticky">
-        <div className="ls-copy">
-          <p className="ls-over">Live run of show</p>
-          <h2 className="ls-h2">Last-minute changes, <span>handled.</span></h2>
-          <ol className="ls-steps">
-            {STEPS.map(([h, p], i) => (
-              <li key={h} className={i <= step ? 'is-on' : ''}><strong>{h}</strong><span>{p}</span></li>
-            ))}
-          </ol>
-        </div>
-        <div className="ls-stage">
-          <motion.div className="ls-phone" style={reduce ? undefined : { rotateY: rotY, rotateX: rotX }}
-            initial={reduce ? { opacity: 0, rotateX: 18, y: 30 } : false} whileInView={reduce ? { opacity: 1, rotateX: 0, y: 0 } : undefined} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6, ease: EASE }}>
-            <div className="ls-phone-notch" />
-            <p className="ls-phone-title">Company Holiday Party</p>
-            <ul>
-              {TIMELINE.map(r => {
-                const moved = r.moved && step >= 1;
-                return (
-                  <li key={r.l} className={moved ? 'is-moved' : ''}>
-                    <motion.span key={moved ? 'm' : 'o'} initial={reduce ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>{moved ? r.moved : r.t}</motion.span>
-                    {r.l}
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="ls-phone-saved">{step >= 1 ? 'Saved · the DJ sees this' : 'Changes save automatically'}</p>
-          </motion.div>
-          <motion.div className="ls-booth" style={reduce ? undefined : { y: boothY, opacity: boothO }}>
-            <span className="ls-booth-tag">DJ booth</span>
-            <p><b>7:45 PM</b> CEO welcome <em>Changed just now</em></p>
-          </motion.div>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -213,7 +142,7 @@ function ReceiptScene({ reduce }: { reduce: boolean }) {
         </div>
         <div className="ls-stage">
           <motion.div className="ls-receipt" style={reduce ? undefined : { rotateX: rotX, y }}
-            initial={reduce ? { opacity: 0, rotateX: 30, y: 40 } : false} whileInView={reduce ? { opacity: 1, rotateX: 0, y: 0 } : undefined} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, ease: EASE }}>
+            initial={false}>
             <p className="ls-r-head">SET RECEIPT <span>Sample</span></p>
             <div className="ls-r-stats">
               <div><b>{reduce ? 64 : <Counter to={64} progress={scrollYProgress} at={[0.3, 0.75]} />}</b><span>songs</span></div>

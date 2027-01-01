@@ -726,6 +726,7 @@ namespace Show {
     return {
       ...rest, role: r, requests: rec.requests || [], requestsOn: !!rec.requestsOn,
       guestUrl: guestUrl(rec), guestTitle: guestTitleOf(rec), guestEmailCount: (guestEmails || []).length, uploadedCount: (uploaded || []).length,
+      ...(rec.receipt || uploaded?.length ? { check: planCheck(rec.receipt ? rec.receipt.tracks : uploaded!, rec.plan) } : {}),
       ...(r === 'edit' ? { boothUrl: `${SITE}/show/${rec.id}?t=${rec.boothToken}` } : {}),
     };
   }
@@ -863,19 +864,38 @@ namespace Show {
   export function buildReceipt(tracks: Track[], plan: ShowRecord['plan'], source: string): Receipt {
     // Normalize artist and title separately: a 'ft' in the artist must not eat the title
     const played = tracks.map(t => ({ t, title: norm(t.title), all: `${norm(t.artist)} ${norm(t.title)}` }));
+    const find = (song: string, by: string) => {
+      const title = norm(song), artist = norm(by).split(' ')[0] || '';
+      return played.find(p => title && (p.title === title || p.title.startsWith(title) || (title.length > 5 && p.all.includes(title))) && (!artist || p.all.includes(artist)));
+    };
     const mustPlay = plan.mustPlay.map(song => {
-      const title = norm(song.title), artist = norm(song.artist).split(' ')[0] || '';
-      const hit = played.find(p => title && (p.title === title || p.title.startsWith(title) || (title.length > 5 && p.all.includes(title))) && (!artist || p.all.includes(artist)));
+      // Pasted lists come as "Song - Artist" or "Artist - Song", so try both ways round
+      const hit = find(song.title, song.artist) || (song.artist ? find(song.artist, song.title) : undefined);
       return { song, playedAt: hit ? hit.t.at || 'yes' : null };
     });
     const doNotPlayHits: Receipt['doNotPlayHits'] = [];
     for (const entry of plan.doNotPlay) {
       const e = norm(entry);
       if (e.length < 3) continue;
-      const hit = played.find(p => p.all.includes(e) || (p.title.length > 4 && e.includes(p.title)));
+      // Whole words only: "Toto" must not catch "Tototo"
+      const has = (text: string, part: string) => ` ${text} `.includes(` ${part} `);
+      const hit = played.find(p => has(p.all, e) || (p.title.length > 4 && has(e, p.title)));
       if (hit) doNotPlayHits.push({ entry, track: hit.t });
     }
     return { createdAt: Date.now(), source, tracks, mustPlay, doNotPlayHits };
+  }
+
+  // What the lists look like so far, for the planner and the booth (never guests)
+  function planCheck(tracks: Track[], plan: ShowRecord['plan']) {
+    const r = buildReceipt(tracks, plan, '');
+    return { must: r.mustPlay.map(m => !!m.playedAt), dnp: r.doNotPlayHits.map(h => h.entry) };
+  }
+  function cleanPlan(v: unknown): ShowRecord['plan'] {
+    const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+    return {
+      mustPlay: (Array.isArray(o.mustPlay) ? o.mustPlay : []).slice(0, 40).map(x => { const m = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>; return { title: s(m.title, 200), artist: s(m.artist, 200) }; }).filter(m => m.title),
+      doNotPlay: (Array.isArray(o.doNotPlay) ? o.doNotPlay : []).slice(0, 40).map(x => s(x, 120)).filter(x => x.length > 2),
+    };
   }
 
   function receiptHtml(rec: ShowRecord, r: Receipt): string {
@@ -885,9 +905,9 @@ namespace Show {
   <div style="background:#111;padding:24px 28px;border-bottom:3px solid #C9A84C"><h1 style="color:#C9A84C;font-size:20px;margin:0;letter-spacing:.06em">SET RECEIPT</h1><p style="color:rgba(255,255,255,.6);margin:6px 0 0;font-size:13px">${esc(rec.title)} · ${esc(rec.date)} · ${esc(djLabel(rec))}</p></div>
   <div style="padding:22px 28px">
     <table style="width:100%;border-collapse:collapse;margin-bottom:18px"><tr>
-      <td style="padding:12px;background:#f7f4ea;border-radius:6px;text-align:center"><div style="font-size:26px;font-weight:800;color:#111">${r.tracks.length}</div><div style="font-size:11px;color:#666;letter-spacing:.08em">SONGS PLAYED</div></td><td style="width:10px"></td>
-      <td style="padding:12px;background:#f7f4ea;border-radius:6px;text-align:center"><div style="font-size:26px;font-weight:800;color:#111">${hit}/${r.mustPlay.length}</div><div style="font-size:11px;color:#666;letter-spacing:.08em">MUST-PLAYS HIT</div></td><td style="width:10px"></td>
-      <td style="padding:12px;background:#f7f4ea;border-radius:6px;text-align:center"><div style="font-size:26px;font-weight:800;color:${r.doNotPlayHits.length ? '#b3261e' : '#111'}">${r.doNotPlayHits.length}</div><div style="font-size:11px;color:#666;letter-spacing:.08em">DO-NOT-PLAYS PLAYED</div></td>
+      <td style="padding:12px;background:#f7f4ea;border-radius:6px;text-align:center"><div style="font-size:26px;font-weight:800;color:#111">${r.tracks.length}</div><div style="font-size:11px;color:#666;letter-spacing:.08em">SONGS PLAYED</div></td>
+      ${r.mustPlay.length ? `<td style="width:10px"></td><td style="padding:12px;background:#f7f4ea;border-radius:6px;text-align:center"><div style="font-size:26px;font-weight:800;color:#111">${hit}/${r.mustPlay.length}</div><div style="font-size:11px;color:#666;letter-spacing:.08em">MUST-PLAYS HIT</div></td>` : ''}
+      ${rec.plan.doNotPlay.length ? `<td style="width:10px"></td><td style="padding:12px;background:#f7f4ea;border-radius:6px;text-align:center"><div style="font-size:26px;font-weight:800;color:${r.doNotPlayHits.length ? '#b3261e' : '#111'}">${r.doNotPlayHits.length}</div><div style="font-size:11px;color:#666;letter-spacing:.08em">DO-NOT-PLAYS PLAYED</div></td>` : ''}
     </tr></table>
     ${r.mustPlay.length ? `<h2 style="font-size:13px;letter-spacing:.08em;color:#C9A84C;margin:18px 0 6px">YOUR MUST-PLAYS</h2><table style="width:100%;border-collapse:collapse">${r.mustPlay.map(m => row(m.playedAt || '—', `${m.song.title}${m.song.artist ? `, ${m.song.artist}` : ''}`, m.playedAt ? 'PLAYED' : '<span style="color:#888">not played</span>')).join('')}</table>` : ''}
     ${r.doNotPlayHits.length ? `<h2 style="font-size:13px;letter-spacing:.08em;color:#b3261e;margin:18px 0 6px">DO-NOT-PLAY MATCHES</h2><table style="width:100%;border-collapse:collapse">${r.doNotPlayHits.map(h => row(h.track.at, `${h.track.raw} (matched “${h.entry}”)`)).join('')}</table>` : ''}
@@ -956,13 +976,13 @@ namespace Show {
           return res.status(200).json(r === 'guest' ? out : { ...out, url: rec.receipt.source });
         }
         const [cached] = await redis([['GET', `show:np:${rec.id}`]]);
-        let out: { url: string; live: boolean; recent: Track[]; status: SetStatus; count: number; first: string; last: string; date: string };
+        let out: { url: string; live: boolean; recent: Track[]; status: SetStatus; count: number; first: string; last: string; date: string; check?: { must: boolean[]; dnp: string[] } };
         if (cached) out = JSON.parse(String(cached));
         else {
           const { url, status, tracks, date = '' } = await findSet(rec);
           // A finished playlist is an older set, so it never shows as now playing
           const live = status === 'live';
-          out = { url, live, status, recent: live ? tracks.slice(-10).reverse() : [], count: tracks.length, first: tracks[0]?.raw || '', last: tracks[tracks.length - 1]?.raw || '', date };
+          out = { url, live, status, recent: live ? tracks.slice(-10).reverse() : [], count: tracks.length, first: tracks[0]?.raw || '', last: tracks[tracks.length - 1]?.raw || '', date, ...(live || status === 'finished' ? { check: planCheck(tracks, rec.plan) } : {}) };
           // While Serato is not answering, keep showing what we last knew
           const lastKey = `show:last:${rec.id}`;
           if (status === 'busy') {
@@ -1075,6 +1095,22 @@ namespace Show {
       rec.items = items;
       if (change) rec.log = [...rec.log, { at: Date.now(), text: change }].slice(-60);
       if (typeof b.title === 'string' && s(b.title, 120)) rec.title = s(b.title, 120);
+      await save(rec);
+      return res.status(200).json(view(rec, r));
+    }
+    if (action === 'plan') {
+      // The edit link only: the DJ must not be able to change what the receipt is checked against
+      if (r !== 'edit') return res.status(403).json({ error: 'Only the event page can change these lists.' });
+      const was = rec.plan;
+      rec.plan = cleanPlan(b.plan);
+      const said = [
+        was.mustPlay.length !== rec.plan.mustPlay.length && `Must-plays: ${rec.plan.mustPlay.length}`,
+        was.doNotPlay.length !== rec.plan.doNotPlay.length && `Do-not-plays: ${rec.plan.doNotPlay.length}`,
+      ].filter(Boolean).join('. ') || 'Music lists changed';
+      // Adding ten songs in a row is one line in the log, not ten
+      const last = rec.log[rec.log.length - 1], again = !!last && /^(Must-plays|Do-not-plays|Music lists)/.test(last.text) && Date.now() - last.at < 5 * 60 * 1000;
+      rec.log = [...(again ? rec.log.slice(0, -1) : rec.log), { at: Date.now(), text: said }].slice(-60);
+      await redis([['DEL', `show:np:${rec.id}`]]);
       await save(rec);
       return res.status(200).json(view(rec, r));
     }
