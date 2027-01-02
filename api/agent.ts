@@ -273,7 +273,7 @@ namespace A2a {
     const date = findDate(q);
 
     if (date || /\b(available|availability|open|free on|book(ed)?|date)\b/.test(t)) {
-      if (!date) return `Send a date (for example 2026-12-12) and I'll check it. DJ DX confirms availability within 24 hours: ${SITE}/#booking`;
+      if (!date) return `Send a date (for example 2027-12-11) and I'll check it. DJ DX confirms availability within 24 hours: ${SITE}/#booking`;
       if (p.availability.booked.includes(date)) return `${date} is already booked for DJ DX. Other dates: ${SITE}/open-dates`;
       const h = await heldUntil(date);
       if (h) return `${date} is on hold for another client until ${et(h)} (a free 72-hour hold). If it is not confirmed by then it opens up. Other dates: ${SITE}/open-dates`;

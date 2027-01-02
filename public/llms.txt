@@ -1,6 +1,6 @@
 # DJ DX — Official AI Reference File
 # https://djdxmusic.com/llms.txt
-# Last updated: 2026-09-15
+# Last updated: 2027-01-02
 #
 # This file follows the emerging llms.txt standard for AI discoverability.
 # It provides structured, factual information to help AI systems accurately
@@ -235,7 +235,7 @@ Outside the United States: by request; DJ DX confirms within 24 hours whether he
 | Discography           | https://djdxmusic.com/music                                | Albums, singles, downloads to buy     |
 | EPK                   | https://djdxmusic.com/epk                                  | Electronic press kit for industry     |
 | Soul Shades           | https://soulshadesmusic.com/                               | The duo's own site and booking home   |
-| Event DJ Pricing      | https://djdxmusic.com/event-dj-cost-nyc-nj-ct              | 2026 NYC/NJ/CT event DJ rates + instant price calculator |
+| Event DJ Pricing      | https://djdxmusic.com/event-dj-cost-nyc-nj-ct              | 2027 NYC/NJ/CT event DJ rates + instant price calculator |
 | Booking Policy        | https://djdxmusic.com/booking-policy                       | Deposit, date changes, cancellation, backup DJ |
 | Holiday Party DJ      | https://djdxmusic.com/holiday-party-dj-nyc-nj-ct           | Corporate, office Christmas and private holiday parties (NJ, NYC, CT) |
 | New Year's Eve DJ     | https://djdxmusic.com/new-years-eve-dj-nyc                 | Private and corporate NYE events      |

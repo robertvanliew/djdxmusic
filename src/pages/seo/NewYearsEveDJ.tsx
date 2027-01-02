@@ -19,8 +19,8 @@ export default function NewYearsEveDJ() {
   return (
     <>
       <Helmet>
-        <title>New Year's Eve DJ NYC 2026 | Hire for a Private Party</title>
-        <meta name="description" content="Hire a New Year's Eve DJ for a private party, corporate gala or rooftop in NYC and NJ. One NYE booking a year. See if December 31, 2026 is still open." />
+        <title>New Year's Eve DJ NYC 2027 | Hire for a Private Party</title>
+        <meta name="description" content="Hire a New Year's Eve DJ for a private party, corporate gala or rooftop in NYC and NJ. One NYE booking a year. See if December 31, 2027 is still open." />
         <link rel="canonical" href="https://djdxmusic.com/new-years-eve-dj-nyc" />
         <meta property="og:title" content="Hire a New Year's Eve DJ in NYC | DJ DX" />
         <meta property="og:description" content="NYC's premier NYE DJ for private parties, corporate galas, and rooftop countdowns. DJ DX engineers the midnight moment. One slot per year — book early." />

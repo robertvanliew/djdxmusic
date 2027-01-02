@@ -96,17 +96,17 @@ export default function HolidayPartyDJ() {
     <>
       <Helmet>
         <title>Holiday Party DJ NYC &amp; NJ | Office Parties From $2,800</title>
-        <meta name="description" content="Office and corporate holiday party DJ in NYC, NJ and CT. From $2,800 for up to 5 hours with sound, mics and a free COI. See open December 2026 dates." />
+        <meta name="description" content="Office and corporate holiday party DJ in NYC, NJ and CT. From $2,800 for up to 5 hours with sound, mics and a free COI. See open December 2027 dates." />
         <link rel="canonical" href="https://djdxmusic.com/holiday-party-dj-nyc-nj-ct" />
         <meta property="og:title" content="Holiday Party DJ NYC &amp; NJ | Office Parties From $2,800" />
-        <meta property="og:description" content="Office and corporate holiday party DJ in NYC, NJ and CT. From $2,800 for up to 5 hours with sound, mics and a free COI. See open December 2026 dates." />
+        <meta property="og:description" content="Office and corporate holiday party DJ in NYC, NJ and CT. From $2,800 for up to 5 hours with sound, mics and a free COI. See open December 2027 dates." />
         <meta property="og:url" content="https://djdxmusic.com/holiday-party-dj-nyc-nj-ct" />
         <meta property="og:image" content="https://djdxmusic.com/corporate-dj-manhattan-office-party-nyc.jpg" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@djdxmusic" />
         <meta name="twitter:title" content="Holiday Party DJ NYC &amp; NJ | Office Parties From $2,800" />
-        <meta name="twitter:description" content="Office holiday party DJ in NYC, NJ and CT. From $2,800 for up to 5 hours. See open December 2026 dates." />
+        <meta name="twitter:description" content="Office holiday party DJ in NYC, NJ and CT. From $2,800 for up to 5 hours. See open December 2027 dates." />
         <meta name="twitter:image" content="https://djdxmusic.com/corporate-dj-manhattan-office-party-nyc.jpg" />
         <script type="application/ld+json">
           {`[
